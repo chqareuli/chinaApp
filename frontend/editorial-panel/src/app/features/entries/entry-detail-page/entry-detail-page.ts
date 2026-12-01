@@ -7,6 +7,8 @@ import {
   Component,
   computed,
   ElementRef,
+  Injector,
+  afterNextRender,
   inject,
   OnDestroy,
   OnInit,
@@ -64,7 +66,7 @@ import {
 import { getStatusMeta } from '../../../shared/status-badge/status-badge';
 import { EditorialDecorations } from '../../../shared/editorial-decorations/editorial-decorations';
 import { RepeatableTextList } from '../../../shared/repeatable-text-list/repeatable-text-list';
-import { InlineEntryText } from '../../../shared/inline-entry-text';
+import { InlineEntryImage, InlineEntryText } from '../../../shared/inline-entry-text';
 import { LinkedMessageBody } from '../../../shared/linked-message-body/linked-message-body';
 import { ReferenceText } from '../../../shared/reference-text';
 import { InlineRichField } from '../../../shared/inline-rich-field';
@@ -102,6 +104,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   private readonly fb = inject(FormBuilder);
 
   @ViewChild('mediaInput') private mediaInput?: ElementRef<HTMLInputElement>;
+  @ViewChildren(InlineRichField) private richFields?: QueryList<InlineRichField>;
   @ViewChildren(RepeatableTextList) private writtenForms?: QueryList<RepeatableTextList>;
 
   private entryId = 0;
@@ -112,7 +115,15 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   );
   readonly editing = signal(false);
   readonly readerPreview = signal(false);
-  readonly canEditFields = computed(() => this.canEdit() && this.editing());
+  readonly canEditFields = computed(() => this.canEdit() && this.editing() && !this.readerPreview());
+  toggleReaderPreview(): void {
+    if (this.writtenForms?.some(list => !list.flushInline())) {
+      this.saveError.set('გადაამოწმეთ პინინი და ტრადიციული ფორმები — მნიშვნელობები არ უნდა მეორდებოდეს.');
+      return;
+    }
+    this.activeEditorNode.set(null);
+    this.readerPreview.update(value => !value);
+  }
   startEditing(): void {
     if (!this.canEdit() || this.saving()) return;
     this.saveSuccess.set(false);
@@ -135,6 +146,49 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
   readonly structureVisible = signal(false);
   readonly editingHomograph = signal<number | null>(null);
+  readonly activeEditorNode = signal<FormGroup | null>(null);
+  @ViewChildren('homographName') private homographNames?: QueryList<ElementRef<HTMLInputElement>>;
+  homographNameControl(node: FormGroup) {
+    if (node.get('labelMode')?.value !== 'labelWithPinyin') {
+      const index = this.homographPronunciationIndex(node);
+      if (index !== '') return this.pinyins.at(Number(index)).get('value')!;
+    }
+    return node.get('text')!;
+  }
+  editHomographName(index: number, node: FormGroup): void {
+    this.activateEditorNode(node);
+    if (!this.canEditFields()) return;
+    afterNextRender(() => { const input = this.homographNames?.get(index)?.nativeElement; input?.focus(); input?.select(); }, {injector: this.injector});
+  }
+  activateEditorFromFocus(node: FormGroup, event: Event): void {
+    event.stopPropagation();
+    if (event.target instanceof Element && event.target.closest('.row-menu-trigger')) return;
+    this.activateEditorNode(node);
+  }
+  toggleEditorTools(node: FormGroup, event: Event): void {
+    event.stopPropagation();
+    if (this.readerPreview()) return;
+    if (this.activeEditorNode() === node) this.activeEditorNode.set(null);
+    else this.activateEditorNode(node);
+  }
+  activateEditorNode(node: FormGroup, target?: HTMLElement): void {
+    if (this.readerPreview()) return;
+    if (!this.canEdit()) { this.activeEditorNode.set(node); return; }
+    const starting = !this.editing();
+    if (starting) this.startEditing();
+    const changed = this.activeEditorNode() !== node;
+    this.activeEditorNode.set(node);
+    if (changed && (target || starting)) afterNextRender(() => {
+      if (target instanceof HTMLTextAreaElement) this.richFields?.find(field => field.bridge() === target)?.focusEditor();
+      else if (target) target.focus();
+      else this.richFields?.find(field => field.control() === (node.get('definition') ?? node.get('ka')))?.focusEditor();
+    }, { injector: this.injector });
+  }
+  closeEditorOnBackground(event: Event): void {
+    const target = event.target;
+    if (target instanceof Element && target.closest('.definition-line, .sense-head, .example, .scope-head, .grammar-row, .add-row, .mode, .row-menu-trigger, .pronunciation-settings')) return;
+    this.activeEditorNode.set(null);
+  }
   homographLabel(index: number): string {
     const label = this.homographParts(index);
     return label.number ? `${label.text} ${label.number}` : label.text;
@@ -190,12 +244,17 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     return index != null && index >= 0 ? String(index) : '';
   }
   homographPronunciation(node: FormGroup): string {
+    const linkedIds = node.get('pinyinIds')?.value as number[] | undefined;
+    if (linkedIds?.length)
+      return this.pinyins.controls.filter(p => linkedIds.includes(p.get('id')?.value))
+        .map(p => String(p.get('value')?.value ?? '')).join('; ');
     const index = this.homographPronunciationIndex(node);
     return index === '' ? '' : String(this.pinyins.at(Number(index))?.get('value')?.value ?? '');
   }
   linkHomographPronunciation(node: FormGroup, value: string): void {
     const pinyin = value === '' ? null : this.pinyins.at(Number(value));
     node.patchValue({
+      pinyinIds: [],
       pinyinId: pinyin?.get('id')?.value ?? null,
       pinyinOrder: pinyin && pinyin.get('id')?.value == null ? Number(value) : null,
       labelMode: pinyin
@@ -213,7 +272,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
   setHomographLabelMode(node: FormGroup, mode: string): void {
     node.get('labelMode')?.setValue(mode);
-    if (mode === 'independent') node.patchValue({ pinyinId: null, pinyinOrder: null });
+    if (mode === 'independent') node.patchValue({ pinyinId: null, pinyinOrder: null, pinyinIds: [] });
     if (mode === 'pinyin')
       this.linkHomographPronunciation(node, this.homographPronunciationIndex(node));
     this.markContentChanged();
@@ -285,6 +344,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly saving = signal(false);
   readonly saveSuccess = signal(false);
   readonly saveError = signal<string | null>(null);
+  readonly saveNotice = signal<string | null>(null);
+  private contentBaseline: { entryId: number; request: string } | null = null;
+  private readonly injector = inject(Injector);
   readonly draftWarning = signal<string | null>(null);
   readonly concurrencyConflict = signal(false);
   readonly changingStatus = signal<string | null>(null);
@@ -318,10 +380,13 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     }
     return [...threads.values()].sort(
       (a, b) =>
-        Date.parse(byId.get(b.id)!.createdAtUtc) - Date.parse(byId.get(a.id)!.createdAtUtc) ||
-        b.id - a.id,
+        this.threadActivity(a.comments) - this.threadActivity(b.comments) || a.id - b.id,
     );
   });
+  private threadActivity(comments: CommentSummary[]): number {
+    return Math.max(...comments.map(c => Date.parse(c.updatedAtUtc || c.createdAtUtc)));
+  }
+  readonly stageClass = (status: string) => getStatusMeta(status).cssClass;
   readonly commentsLoading = signal(false);
   inheritedNodeMarkers(node: FormGroup): EditorialMarker[] {
     const ancestors: EditorialMarker[][] = [];
@@ -346,7 +411,6 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly commentsPinned = signal(false);
   readonly commentFontSize = signal(16);
   readonly referenceQuery = signal('');
-  readonly referenceGroup = signal('all');
   readonly referencePinned = signal(false);
   readonly referenceRaw = signal(false);
   readonly referenceFontSize = signal(16);
@@ -389,12 +453,15 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     size.update((value) => Math.min(40, Math.max(12, value + delta)));
   }
   selectReferenceGroup(group: string): void {
-    this.referenceGroup.set(group);
-    if (group !== 'all')
-      this.collapsedReferenceGroups.update((items) => items.filter((item) => item !== group));
+    if (group === 'all') {
+      this.collapsedReferenceGroups.update((items) =>
+        items.length ? [] : this.referenceGroups.map(({ key }) => key),
+      );
+    } else {
+      this.toggleReferenceGroup(group);
+    }
   }
   referenceVisible(group: string): boolean {
-    if (this.referenceGroup() !== 'all' && this.referenceGroup() !== group) return false;
     const query = this.referenceQuery().trim().toLocaleLowerCase();
     return (
       !query ||
@@ -404,11 +471,14 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     );
   }
   readonly commentSaving = signal(false);
-  referenceLines(group: string): string[] {
-    return String(this.referenceForm.get(group)?.value ?? '')
-      .split(/\r?\n|\/{2,}/)
-      .map((line) => line.trim())
-      .filter(Boolean);
+  rawReferenceText(): string {
+    return this.referenceGroups.map(({ key }, index) => {
+      const body = String(this.referenceForm.get(key)?.value ?? '')
+        .replace(/(^|\n)([●•]{1,2})(?=\s)/g, (_, line, bullets) => line + '/'.repeat(bullets.length + 1))
+        .replace(/[ \t]*(\/{2,3})(?=\s|$)/g, (_, slashes, offset, text) =>
+          (offset === 0 || text[offset - 1] === '\n' ? '' : '\n') + slashes);
+      return index === 0 ? body : '*'.repeat(index + 1) + '\n' + body;
+    }).join('\n');
   }
   readonly editingCommentId = signal<number | null>(null);
   readonly editingCommentText = signal('');
@@ -618,14 +688,31 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
   nodeMedia(kind: 'sense' | 'example', node: FormGroup): MediaAssetItem[] {
     const id = node.get('id')?.value;
-    return id ? this.media().filter((item) => item.placement === kind + ':' + id) : [];
+    return id ? this.media().filter((item) =>
+      item.placement === kind + ':' + id &&
+      !this.legacyImageLink(item, node.get(kind === 'sense' ? 'definition' : 'ka')?.value || ''),
+    ) : [];
+  }
+  private legacyImageLink(asset: MediaAssetItem, body: string) {
+    const name = asset.displayName || asset.originalFilename?.replace(/\.[^.]+$/, '');
+    if (!name) return null;
+    const prefix = 'იხ. სურ. ';
+    const phrase = prefix + name;
+    const offset = body.indexOf(phrase);
+    if (offset < 0 || body.indexOf(phrase, offset + 1) >= 0) return null;
+    return { offset: offset + prefix.length, text: name };
   }
   inlineNodeMedia(kind: 'sense' | 'example', node: FormGroup, field: 'definition' | 'zh' | 'ka') {
     const id = node.get('id')?.value;
     const body = node.get(field)?.value || '';
-    return this.media().flatMap((asset) => {
+    return this.media().flatMap<InlineEntryImage>((asset) => {
       const placement = readMediaPlacement(asset.placement);
       const url = this.mediaUrl(asset.id);
+      if (id && url && asset.placement === kind + ':' + id &&
+          field === (kind === 'sense' ? 'definition' : 'ka')) {
+        const link = this.legacyImageLink(asset, body);
+        return link ? [{ ...link, id: asset.id, url, alt: link.text, label: link.text }] : [];
+      }
       return placement &&
         url &&
         placement.kind === kind &&
@@ -681,6 +768,8 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly vocabularyError = signal<string | null>(null);
 
   readonly entryForm = this.fb.group({
+    markers: this.createMarkers(),
+    crossReferences: this.createCrossReferences(),
     lemma: ['', [Validators.required, Validators.maxLength(255)]],
     pinyins: this.fb.array<FormGroup>([]),
     complexForms: this.fb.array<FormGroup>([]),
@@ -778,6 +867,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       return;
     }
     this.loadVocabularies();
+    this.route.fragment?.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.scrollToLinkedSegment();
+    });
     this.route.paramMap
       .pipe(
         map((params) => Number(params.get('id'))),
@@ -797,6 +889,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         this.statusError.set(null);
         this.statusConfirmation.set(null);
         this.saveError.set(null);
+        this.saveNotice.set(null);
         this.saveSuccess.set(false);
         this.reattachingMedia.set(null);
         this.pendingStaleMediaId.set(null);
@@ -808,6 +901,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         this.commentText.set('');
         this.privateMessageRecipient.set(null);
         this.history.set([]);
+        this.referenceBaseline = { g1: '', g2: '', g3: '', g4: '', g5: '' };
         this.referenceForm.reset();
         this.entryForm.markAsPristine();
         this.searchHighlight.query.set(this.route.snapshot.queryParamMap.get('q') ?? '');
@@ -867,7 +961,16 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   posOptions(): VocabularyItem[] {
-    return this.vocabularies().filter((item) => item.category === 'pos');
+    const options = this.vocabularies().filter((item) => item.category === 'pos');
+    const visit = (node: FormGroup | FormArray): void => {
+      if (node instanceof FormGroup) {
+        const value = node.get('pos')?.value;
+        if (value && !options.some(item => item.code === value)) options.push({id: -options.length - 1, category: 'pos', code: value, label: value, sortOrder: options.length});
+      }
+      for (const child of Object.values(node.controls)) if (child instanceof FormGroup || child instanceof FormArray) visit(child);
+    };
+    visit(this.entryForm);
+    return options;
   }
 
   markContentChanged(): void {
@@ -1042,6 +1145,8 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       return;
     senses.push(this.createSense(senses.length + 1));
     this.entryForm.markAsDirty();
+    const control = senses.at(senses.length - 1).get('definition');
+    afterNextRender(() => this.richFields?.find(field => field.control() === control)?.focusEditor(), { injector: this.injector });
   }
 
   removeSenseFrom(senses: FormArray<FormGroup>, index: number): void {
@@ -1098,12 +1203,26 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
   saveContent(): void {
     const item = this.entry();
-    if (!item || !this.canEditFields() || this.saving() || this.referenceSaving()) return;
+    if (!item || !this.canEdit() || !this.editing() || this.saving() || this.referenceSaving()) return;
+    this.saveNotice.set(null);
 
     if (this.writtenForms?.some((list) => !list.flushInline())) {
       this.saveError.set(
         'გადაამოწმეთ პინინი და ტრადიციული ფორმები — მნიშვნელობები არ უნდა მეორდებოდეს.',
       );
+      return;
+    }
+    if (item.id && this.contentBaseline?.entryId === item.id &&
+        this.contentBaseline.request === JSON.stringify(this.toSaveRequest(0))) {
+      this.entryForm.markAsPristine();
+      if (this.referenceChanged()) {
+        this.saveReferenceMaterial();
+        return;
+      }
+      this.referenceForm.markAsPristine();
+      this.saveSuccess.set(false);
+      this.saveError.set(null);
+      this.saveNotice.set('No changes to save. · 内容未更改，无需保存。');
       return;
     }
 
@@ -1429,14 +1548,20 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   saveReferenceMaterial(): void {
-    if (!this.canEditFields() || this.referenceSaving() || this.saving()) return;
+    if (!this.canEdit() || !this.editing() || this.referenceSaving() || this.saving()) return;
     if (!this.entryId) {
       this.saveContent();
       return;
     }
-    this.referenceSaving.set(true);
     this.referenceSaved.set(false);
     this.referenceError.set(null);
+    this.saveNotice.set(null);
+    if (!this.referenceChanged()) {
+      this.referenceForm.markAsPristine();
+      this.saveNotice.set('No changes to save. · 内容未更改，无需保存。');
+      return;
+    }
+    this.referenceSaving.set(true);
     const value = this.referenceForm.getRawValue();
     this.collaboration
       .saveReferenceMaterial(this.entryId, {
@@ -1618,12 +1743,23 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         next: (entry) => {
           this.entry.set(entry);
           this.populateEntryForm(entry);
+          this.scrollToLinkedSegment();
         },
         error: (error: HttpErrorResponse) =>
           this.error.set(
             error.status === 404 ? 'სტატია ვერ მოიძებნა.' : 'სტატიის ჩატვირთვა ვერ მოხერხდა.',
           ),
       });
+  }
+
+  private scrollToLinkedSegment(): void {
+    const fragment = this.route.snapshot.fragment;
+    if (!fragment || !/^segment-\d+$/.test(fragment)) return;
+    this.activeTab.set('content');
+    afterNextRender(() => {
+      if (fragment !== this.route.snapshot.fragment) return;
+      document.getElementById(fragment)?.scrollIntoView({ block: 'start' });
+    }, { injector: this.injector });
   }
 
   private loadVocabularies(): void {
@@ -1735,6 +1871,8 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   private populateEntryForm(entry: EntryDetail): void {
+    this.entryForm.setControl('markers', this.createMarkers(entry.markers));
+    this.entryForm.setControl('crossReferences', this.createCrossReferences(entry.crossReferences));
     this.entryForm.controls.lemma.setValue(entry.lemma);
     this.pinyins.clear();
     for (const pinyin of entry.pinyins ?? []) this.pinyins.push(this.createPinyin(pinyin));
@@ -1752,6 +1890,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     for (const sense of entry.senses ?? [])
       this.rootSenses.push(this.createSense(sense.number, sense));
     this.entryForm.markAsPristine();
+    this.contentBaseline = { entryId: entry.id, request: JSON.stringify(this.toSaveRequest(0)) };
   }
 
   private populateReference(detail: ReferenceMaterialDetail): void {
@@ -1772,6 +1911,13 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     this.referenceForm.markAsPristine();
   }
 
+  private referenceChanged(): boolean {
+    const current = this.referenceForm.getRawValue();
+    return Object.entries(this.referenceBaseline).some(([key, value]) =>
+      (current[key as keyof typeof current] ?? '') !== value,
+    );
+  }
+
   private statusFromAuditValue(value: string | null): string | null {
     if (!value) return null;
     try {
@@ -1784,6 +1930,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
   private createHomonym(homonym?: Homonym & { senses?: Sense[] }): FormGroup {
     return this.fb.group({
+      pinyinIds: this.fb.nonNullable.control<number[]>(homonym?.pinyinIds ?? []),
       id: [homonym?.id ?? null],
       pinyinId: [homonym?.pinyinId ?? null],
       pinyinOrder: [homonym?.pinyinOrder ?? null],
@@ -1977,7 +2124,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         order: index,
       })),
       rowVersion,
+      markers: (raw.markers ?? []) as unknown as EditorialMarker[],
+      crossReferences: (raw.crossReferences ?? []) as unknown as CrossReference[],
       homonyms: homonyms.map((homonym) => ({
+        pinyinIds: homonym.pinyinIds ?? [],
         pinyinId: homonym.pinyinId ?? null,
         pinyinOrder: homonym.pinyinOrder ?? null,
         labelMode: homonym.labelMode ?? null,

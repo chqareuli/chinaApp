@@ -7,13 +7,16 @@ import {
   OnDestroy,
   OnInit,
   signal,
+  viewChild,
+  ElementRef,
 } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
   catchError,
   debounceTime,
   distinctUntilChanged,
   finalize,
+  filter,
   of,
   Subject,
   switchMap,
@@ -38,6 +41,7 @@ import { UnreadActivityService } from '../../core/services/unread-activity.servi
 })
 export class AppShell implements OnInit, OnDestroy {
   private readonly panelSearch = inject(PanelSearchService);
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
   private isCollaborationPage(): boolean {
     return /\/adminpanel\/(messages|notifications)(?:\?|$)/.test(this.router.url);
   }
@@ -51,6 +55,16 @@ export class AppShell implements OnInit, OnDestroy {
   readonly searchResults = signal<EntrySummary[]>([]);
   readonly roleCode = computed(() => editorRoleCodes[this.editor()?.role ?? 'Editor']);
   constructor() {
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      takeUntilDestroyed(),
+    ).subscribe(() => {
+      if (!this.isCollaborationPage()) return;
+      this.panelSearch.query.set('');
+      this.searchResults.set([]);
+      const input = this.searchInput()?.nativeElement;
+      if (input) input.value = '';
+    });
     this.searchQueries
       .pipe(
         debounceTime(240),
@@ -65,8 +79,8 @@ export class AppShell implements OnInit, OnDestroy {
       .subscribe((items) => this.searchResults.set(items));
   }
   searchChanged(query: string): void {
-    this.panelSearch.query.set(query);
     if (this.isCollaborationPage()) {
+      this.panelSearch.query.set(query);
       this.searchResults.set([]);
       return;
     }

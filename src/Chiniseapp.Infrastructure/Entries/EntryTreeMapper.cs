@@ -35,10 +35,11 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
 
     public void Apply(SaveEntryContentRequest request)
     {
+        Decorations(null, request.Markers, request.CrossReferences);
         foreach (var (h, i) in (request.Homonyms ?? []).Select((x, i) => (x, i)))
         {
             var node = Node(h.Id, SegmentType.Homonym, null, i, h.Text);
-            node.Attributes = JsonSerializer.Serialize(new { h.PinyinId, h.LabelMode }, Json);
+            node.Attributes = JsonSerializer.Serialize(new { h.PinyinId, h.LabelMode, h.PinyinIds }, Json);
             Decorations(node, h.Markers, h.CrossReferences);
             var groups = h.GramGroups ?? [new GramGroupDto { Senses = h.Senses ?? [] }];
             Groups(node, groups);
@@ -86,7 +87,7 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
         }
     }
 
-    private void Decorations(Segment parent, List<MarkerDto> markers, List<CrossReferenceDto> references)
+    private void Decorations(Segment? parent, List<MarkerDto> markers, List<CrossReferenceDto> references)
     {
         foreach (var (m, i) in markers.Select((x, i) => (x, i)))
         {
@@ -113,10 +114,10 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
     {
         var children = segments.ToLookup(s => s.ParentSegmentId);
         List<Segment> Children(int? id, SegmentType type) => children[id].Where(s => s.SegmentType == type).OrderBy(s => s.OrderIndex).ThenBy(s => s.Id).ToList();
-        List<MarkerDto> Markers(int id) => children[id].Where(s => s.SegmentType is SegmentType.Style or SegmentType.Domain or SegmentType.Abbr or SegmentType.Lang)
+        List<MarkerDto> Markers(int? id) => children[id].Where(s => s.SegmentType is SegmentType.Style or SegmentType.Domain or SegmentType.Abbr or SegmentType.Lang)
             .OrderBy(s => s.OrderIndex).Select(s => s.Attributes is not null && JsonSerializer.Deserialize<MarkerDto>(s.Attributes, Json) is { } marker
                 ? marker with { Id = s.Id } : new MarkerDto(s.Id, s.SegmentType.ToString(), s.Value ?? "")).ToList();
-        List<CrossReferenceDto> References(int id) => Children(id, SegmentType.Xr).Select(s =>
+        List<CrossReferenceDto> References(int? id) => Children(id, SegmentType.Xr).Select(s =>
             (s.Attributes is not null ? ReadReference(s.Attributes) : null) is { } r
                 ? r with { Id = s.Id, Placement = s.Placement?.ToString() ?? "Attached" }
                 : new CrossReferenceDto(s.Id, "see", "", s.Value ?? "", null, null, null, s.Placement?.ToString() ?? "Attached")).ToList();
@@ -142,10 +143,12 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
             var groups = Groups(h.Id);
             return new HomonymDto(groups.SelectMany(g => g.Senses).ToList())
                 { Id = h.Id, PinyinId = h.Attributes is not null ? JsonSerializer.Deserialize<HomonymDto>(h.Attributes, Json)?.PinyinId : null,
+                    PinyinIds = h.Attributes is not null ? JsonSerializer.Deserialize<HomonymDto>(h.Attributes, Json)?.PinyinIds ?? [] : [],
                     LabelMode = h.Attributes is not null ? JsonSerializer.Deserialize<HomonymDto>(h.Attributes, Json)?.LabelMode : null,
                     Text = h.Value ?? "", GramGroups = groups, DirectSenses=Senses(h.Id), Markers = Markers(h.Id), CrossReferences = References(h.Id) };
         }).ToList(), 0)
         {
+            Markers = Markers(null), CrossReferences = References(null),
             GramGroups = Groups(null), Senses = Senses(null),
             DirectPoses = Children(null, SegmentType.Pos).Select(p => new DirectPosDto
                 { Id = p.Id, Pos = p.Value ?? "", Senses = Senses(p.Id), Markers = Markers(p.Id), CrossReferences = References(p.Id) }).ToList()
@@ -167,6 +170,16 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
     {
         return request with { Homonyms = request.Homonyms.Select(h =>
         {
+            if (h.PinyinIds.Count > 0 || h.PinyinOrders.Count > 0)
+            {
+                var linked = h.PinyinOrders.Count > 0
+                    ? h.PinyinOrders.Select(order => forms.Pinyins.SingleOrDefault(p => p.Order == order)).ToList()
+                    : h.PinyinIds.Select(id => forms.Pinyins.SingleOrDefault(p => p.Id == id)).ToList();
+                if (linked.Any(p => p is null) || linked.Select(p => p!.Id).Distinct().Count() != linked.Count)
+                    throw new EntryValidationException("Homograph pronunciation links are missing or duplicated.");
+                return h with { PinyinIds = linked.Select(p => p!.Id!.Value).ToList(), PinyinOrders = [],
+                    PinyinId = null, PinyinOrder = null, LabelMode = "independent", Text = h.Text.Trim() };
+            }
             var mode = h.LabelMode ?? (h.PinyinId is null && h.PinyinOrder is null ? "independent" : "pinyin");
             if (mode is not ("independent" or "pinyin" or "labelWithPinyin")) throw new EntryValidationException("Unknown homograph label mode.");
             if (h.PinyinId is null && h.PinyinOrder is null)

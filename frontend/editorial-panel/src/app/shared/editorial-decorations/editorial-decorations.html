@@ -1,20 +1,7 @@
 <div
   class="decorations"
-  [class.has-content]="markers.length || crossReferences.length || inheritedMarkers.length"
+  [class.has-content]="markers.length || crossReferences.length"
 >
-  @if (visibleInheritedMarkers().length) {
-    <div class="chips inherited-markers" aria-label="Inherited markers · 继承标记">
-      @for (marker of visibleInheritedMarkers(); track marker.category + ':' + marker.value) {
-        <span
-          class="chip inherited-marker"
-          [class.marker-style]="marker.category === 'Style'"
-          [class.marker-domain]="marker.category === 'Domain'"
-          title="Inherited from a parent block · 继承自上级内容块"
-          >↳ {{ inheritedMarkerText(marker) }}</span
-        >
-      }
-    </div>
-  }
   @if (markers.length || crossReferences.length) {
     <div class="chips">
       @for (i of orderedMarkerIndices(); track i) {
@@ -116,7 +103,7 @@
               }}
             </option>
             @for (item of valuesFor(category.value); track item.id) {
-              <option [value]="item.code">{{ item.code }} · {{ item.label }}</option>
+              <option [value]="item.code">{{ item.code }}{{ item.label && item.label !== item.code && category.value !== 'Abbr' ? ' · ' + item.label : '' }}</option>
             }
           </select>
         }
@@ -126,6 +113,7 @@
       <button class="btn btn-ghost xr-trigger" type="button" (click)="openXrAdd()">
         Link · 链接
       </button>
+      <ng-content select="[toolbar-tools]" />
     </div>
   }
   @if (!readonly && markerEditorOpen()) {

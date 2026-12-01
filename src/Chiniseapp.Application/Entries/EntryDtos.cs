@@ -24,7 +24,11 @@ public record CrossReferenceDto(int? Id, string Type, string Label, string Targe
 }
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public record CrossReferenceTargetDto(string? Id, string Target, int? TargetEntryId,
-    string? TargetEntryLemma, string DisplayText, int TextOffset);
+    string? TargetEntryLemma, string DisplayText, int TextOffset)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? TargetSegmentId { get; init; }
+}
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public record FormItemDto(int? Id, string Value, int Order);
 public record LexicalForms(List<FormItemDto> Pinyins, List<FormItemDto> ComplexForms);
@@ -68,6 +72,8 @@ public record DirectPosDto
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public record HomonymDto(List<SenseDto>? Senses)
 {
+    public List<int> PinyinIds { get; init; } = [];
+    public List<int> PinyinOrders { get; init; } = [];
     public string? LabelMode { get; init; }
     public int? PinyinId { get; init; }
     public int? PinyinOrder { get; init; }
@@ -81,6 +87,8 @@ public record HomonymDto(List<SenseDto>? Senses)
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public record SaveEntryContentRequest(string? Lemma, string? Pinyin, List<HomonymDto> Homonyms, uint RowVersion)
 {
+    public List<MarkerDto> Markers { get; init; } = [];
+    public List<CrossReferenceDto> CrossReferences { get; init; } = [];
     public List<FormItemDto>? Pinyins { get; init; }
     public List<FormItemDto>? ComplexForms { get; init; }
     public List<GramGroupDto> GramGroups { get; init; } = [];
@@ -101,6 +109,8 @@ public record EntryDetail(
     List<HomonymDto> Homonyms,
     EntryCapabilities Capabilities)
 {
+    public List<MarkerDto> Markers { get; init; } = [];
+    public List<CrossReferenceDto> CrossReferences { get; init; } = [];
     public List<FormItemDto> Pinyins { get; init; } = [];
     public List<FormItemDto> ComplexForms { get; init; } = [];
     public List<GramGroupDto> GramGroups { get; init; } = [];

@@ -1,0 +1,195 @@
+{
+  "lemma": "累",
+  "pinyin": "léi · lěi · lèi",
+  "pinyins": [
+    {
+      "id": 1,
+      "value": "léi",
+      "order": 0
+    },
+    {
+      "id": 2,
+      "value": "lěi",
+      "order": 1
+    },
+    {
+      "id": 3,
+      "value": "lèi",
+      "order": 2
+    }
+  ],
+  "complexForms": [],
+  "markers": [],
+  "crossReferences": [],
+  "gramGroups": [],
+  "directPoses": [],
+  "senses": [],
+  "homonyms": [
+    {
+      "id": null,
+      "text": "léi",
+      "labelMode": "independent",
+      "pinyinIds": [],
+      "markers": [],
+      "crossReferences": [],
+      "directSenses": [],
+      "gramGroups": [
+        {
+          "id": null,
+          "number": 1,
+          "pos": "素",
+          "markers": [],
+          "crossReferences": [],
+          "senses": [
+            {
+              "id": null,
+              "number": 1,
+              "definition": "",
+              "markers": [],
+              "crossReferences": [],
+              "examples": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": null,
+      "text": "lěi",
+      "labelMode": "independent",
+      "pinyinIds": [],
+      "markers": [],
+      "crossReferences": [],
+      "directSenses": [],
+      "gramGroups": [
+        {
+          "id": null,
+          "number": 1,
+          "pos": "动",
+          "markers": [],
+          "crossReferences": [],
+          "senses": [
+            {
+              "id": null,
+              "number": 1,
+              "definition": "იგივეა, რაც 叁 II",
+              "markers": [],
+              "crossReferences": [],
+              "examples": []
+            },
+            {
+              "id": null,
+              "number": 2,
+              "definition": "დაგროვება (დააგროვებს); მოგროვება; დახროვება",
+              "markers": [],
+              "crossReferences": [],
+              "examples": [
+                {
+                  "id": null,
+                  "zh": "累年而成",
+                  "ka": "წლების განმავლობაში გაწეული ძალისხმევის შედეგად მიღწეული",
+                  "markers": [],
+                  "crossReferences": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": null,
+          "number": 2,
+          "pos": "副",
+          "markers": [],
+          "crossReferences": [],
+          "senses": [
+            {
+              "id": null,
+              "number": 1,
+              "definition": "უწყვეტად; განუწყვეტლივ; განმეორებით; არაერთხელ",
+              "markers": [],
+              "crossReferences": [],
+              "examples": [
+                {
+                  "id": null,
+                  "zh": "累建奇功",
+                  "ka": "ბრწყინვალე წარმატების არაერთხელ მიღწევა",
+                  "markers": [],
+                  "crossReferences": []
+                },
+                {
+                  "id": null,
+                  "zh": "累戒不改",
+                  "ka": "არაერთი აკრძალვის მიუხედავად, მაინც თავისას აგრძელებს (მაინც გამოუსწორებელია)",
+                  "markers": [],
+                  "crossReferences": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": null,
+      "text": "lěi",
+      "labelMode": "independent",
+      "pinyinIds": [],
+      "markers": [],
+      "crossReferences": [],
+      "directSenses": [],
+      "gramGroups": [
+        {
+          "id": null,
+          "number": 1,
+          "pos": "动",
+          "markers": [],
+          "crossReferences": [],
+          "senses": [
+            {
+              "id": null,
+              "number": 1,
+              "definition": "ჩარევა, გარევა, გაბმა, გახვევა, თავის გაყოფა (ჩაერევა, გაერევა, გაებმება, გაეხვევა, თავს გაყოფს პრობლემებში, უსიამოვნებაში და მისთ.)",
+              "markers": [],
+              "crossReferences": [],
+              "examples": [
+                {
+                  "id": null,
+                  "zh": "这件事他偶然受累。",
+                  "ka": "ამ საქმეში ის სრულიად შემთხვევით გაერია.",
+                  "markers": [],
+                  "crossReferences": []
+                },
+                {
+                  "id": null,
+                  "zh": "连累",
+                  "ka": "(იხ. 连累)",
+                  "markers": [],
+                  "crossReferences": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": null,
+      "text": "lěi",
+      "labelMode": "independent",
+      "pinyinIds": [],
+      "markers": [],
+      "crossReferences": [],
+      "directSenses": [
+        {
+          "id": null,
+          "number": 1,
+          "definition": "სატესტო პირდაპირი განმარტება",
+          "markers": [],
+          "crossReferences": [],
+          "examples": []
+        }
+      ],
+      "gramGroups": []
+    }
+  ]
+}

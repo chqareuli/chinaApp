@@ -120,11 +120,12 @@
                 ><select
                   class="form-select"
                   [value]="roleFilter()"
+                  [attr.data-role]="selectedRoleCode()"
                   (change)="roleFilter.set($any($event.target).value)"
                 >
                   <option value="">Role · 角色</option>
                   @for (role of roles; track role) {
-                    <option [value]="role">
+                    <option [value]="role" [attr.data-role]="roleCodes[role]">
                       {{ roleNames[role].en }} · {{ roleNames[role].zh }}
                     </option>
                   }
@@ -137,12 +138,13 @@
                 ><select
                   class="form-select"
                   [value]="statusFilter()"
+                  [attr.data-account-status]="statusFilter()"
                   (change)="statusFilter.set($any($event.target).value)"
                 >
                   <option value="">Account status · 账户状态</option>
-                  <option value="active">Active · 启用</option>
-                  <option value="blocked">Blocked · 已封锁</option>
-                  <option value="cancelled">Cancelled · 已注销</option>
+                  <option value="active" data-account-status="active">Active · 启用</option>
+                  <option value="blocked" data-account-status="blocked">Blocked · 已封锁</option>
+                  <option value="cancelled" data-account-status="cancelled">Cancelled · 已注销</option>
                 </select></label
               >
             </th>
@@ -213,7 +215,7 @@
                         stroke-linejoin="round"
                         aria-hidden="true"
                       >
-                        <path d="m15 5 4 4M3 21l3.8-.8L19.2 7.8a2.8 2.8 0 0 0-4-4L2.8 16.2 2 20z" />
+                        <path d="M3 21l2-6L16 4a2.8 2.8 0 0 1 4 4L9 19l-6 2zm2-6 4 4m4-12 4 4M4 18l2 2" />
                       </svg>
                     </button>
                   </td>

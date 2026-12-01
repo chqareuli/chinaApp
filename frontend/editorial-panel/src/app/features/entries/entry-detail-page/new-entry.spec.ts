@@ -116,4 +116,25 @@ describe('New entry in the full editor', () => {
     expect(component.saveSuccess()).toBe(true);
     expect(component.editing()).toBe(false);
   });
+  it('keeps unsaved definitions and examples when preview is opened and closed', () => {
+    component.startEditing();
+    component.entryForm.controls.lemma.setValue('累');
+    component.startStructure('sense');
+    const sense = component.rootSenses.at(0);
+    sense.get('definition')!.setValue('შეუნახავი განმარტება');
+    const examples = component.formArrayAt(sense, 'examples');
+    component.addExampleTo(examples);
+    examples.at(0).patchValue({ zh: '累年而成', ka: 'შეუნახავი თარგმანი' });
+    const draft = component.entryForm.getRawValue();
+    component.toggleReaderPreview();
+    expect(component.readerPreview()).toBe(true);
+    expect(component.canEditFields()).toBe(false);
+    expect(component.editing()).toBe(true);
+    expect(component.entryForm.getRawValue()).toEqual(draft);
+    component.toggleReaderPreview();
+    expect(component.canEditFields()).toBe(true);
+    expect(component.entryForm.getRawValue()).toEqual(draft);
+    expect(create).not.toHaveBeenCalled();
+  });
+
 });

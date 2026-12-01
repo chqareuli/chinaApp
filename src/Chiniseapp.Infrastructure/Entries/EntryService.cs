@@ -271,7 +271,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         // Matches Entries(status_priority, updated_at_utc) WHERE status <> 'new_entry'.
         var query = currentEditorRole == EditorRole.KaEditor
             ? db.Entries.Where(e => e.Status == EntryStatus.KaReview)
-            : db.Entries.Where(e => e.Status != EntryStatus.NewEntry);
+            : db.Entries.Where(e => e.Status != EntryStatus.NewEntry && e.Status != EntryStatus.Archived);
 
         var totalCount = await query.CountAsync(ct);
         var page1 = await query
@@ -299,10 +299,6 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         // Matches Entries(search_normalized_title) with text_pattern_ops.
         // Includes new_entry (unlike the main list) per the 5.2 search algorithm.
         var entries = db.Entries.AsQueryable();
-        if (currentEditorRole == EditorRole.KaEditor)
-        {
-            entries = entries.Where(e => e.Status == EntryStatus.KaReview);
-        }
 
         var matches = await entries
             .Where(e => EF.Functions.Like(e.SearchNormalizedTitle, normalized + "%"))
@@ -378,6 +374,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
                     .ToList()))
         {
             Pinyins = forms.Pinyins, ComplexForms = forms.ComplexForms,
+            Markers = tree.Markers, CrossReferences = tree.CrossReferences,
             GramGroups = tree.GramGroups, DirectPoses = tree.DirectPoses, Senses = tree.Senses
         };
     }

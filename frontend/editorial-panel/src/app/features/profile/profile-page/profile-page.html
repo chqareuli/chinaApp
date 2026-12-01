@@ -2,9 +2,9 @@
   @if (editor(); as current) {
     <div class="cge-owner">
       <div class="cge-owner-name">
-        <span class="viz-badge">{{ roleCodes[current.editorialRole || current.role] }}</span>
+        <span class="viz-badge" [attr.data-role]="roleCodes[current.editorialRole || current.role]">{{ roleCodes[current.editorialRole || current.role] }}</span>
         @if (current.isSupervisor && current.editorialRole) {
-          <span class="viz-badge">SV</span>
+          <span class="viz-badge" data-role="SV">SV</span>
         }
         <span>{{ current.displayName }}</span
         ><span class="text-small">{{ current.chineseName }}</span>

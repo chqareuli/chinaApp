@@ -8,6 +8,8 @@ The export endpoint keeps the outer JSON array and existing JSON/XML download na
 
 Homonyms have `labelMode: "pinyin"` when they hold an explicit `pinyinId`, otherwise `"independent"`. Unlinked legacy labels are not guessed to be pronunciations. XML uses a linked `form/pron/@corresp` for the first case and `label[@type='independent']` for the second. Form IDs in XML are scoped to the entry, since pronunciation/traditional-form IDs are entry-local.
 
+JSON exports traditional characters in the `traditionalForms` array. Entries without traditional forms have an empty array.
+
 ## Text and annotations
 
 Version 3 adds `labelMode: "labelWithPinyin"`: `text` remains the editor's chosen title while `pinyinId` links independently to a pronunciation. XML emits both `label[@type='labelWithPinyin']` and `form/pron/@corresp`. Existing `pinyin` labels still follow pronunciation edits, and existing independent labels remain unlinked. Several homographs may share the same pronunciation. No label is inferred from its script or spelling.

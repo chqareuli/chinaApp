@@ -1,0 +1,1185 @@
+[
+  {
+    "id": 1,
+    "category": "pos",
+    "code": "名",
+    "label": "名词",
+    "sortOrder": 24
+  },
+  {
+    "id": 2,
+    "category": "pos",
+    "code": "动",
+    "label": "动词",
+    "sortOrder": 25
+  },
+  {
+    "id": 3,
+    "category": "pos",
+    "code": "形",
+    "label": "形容词",
+    "sortOrder": 26
+  },
+  {
+    "id": 4,
+    "category": "pos",
+    "code": "副",
+    "label": "副词",
+    "sortOrder": 27
+  },
+  {
+    "id": 5,
+    "category": "pos",
+    "code": "代",
+    "label": "代词",
+    "sortOrder": 28
+  },
+  {
+    "id": 6,
+    "category": "pos",
+    "code": "量",
+    "label": "量词",
+    "sortOrder": 29
+  },
+  {
+    "id": 7,
+    "category": "pos",
+    "code": "数",
+    "label": "数词",
+    "sortOrder": 30
+  },
+  {
+    "id": 8,
+    "category": "pos",
+    "code": "介",
+    "label": "介词",
+    "sortOrder": 31
+  },
+  {
+    "id": 9,
+    "category": "pos",
+    "code": "连",
+    "label": "连词",
+    "sortOrder": 32
+  },
+  {
+    "id": 10,
+    "category": "pos",
+    "code": "助",
+    "label": "助词",
+    "sortOrder": 33
+  },
+  {
+    "id": 11,
+    "category": "pos",
+    "code": "叹",
+    "label": "叹词",
+    "sortOrder": 34
+  },
+  {
+    "id": 12,
+    "category": "pos",
+    "code": "象",
+    "label": "象声词",
+    "sortOrder": 35
+  },
+  {
+    "id": 13,
+    "category": "pos",
+    "code": "缀",
+    "label": "词缀",
+    "sortOrder": 36
+  },
+  {
+    "id": 14,
+    "category": "pos",
+    "code": "素",
+    "label": "单音语素",
+    "sortOrder": 37
+  },
+  {
+    "id": 15,
+    "category": "pos",
+    "code": "音",
+    "label": "无义音节",
+    "sortOrder": 38
+  },
+  {
+    "id": 21,
+    "category": "style",
+    "code": "多讽",
+    "label": "〈多讽〉",
+    "sortOrder": 6
+  },
+  {
+    "id": 84,
+    "category": "style",
+    "code": "褒",
+    "label": "褒义",
+    "sortOrder": 39
+  },
+  {
+    "id": 85,
+    "category": "style",
+    "code": "本",
+    "label": "本义",
+    "sortOrder": 40
+  },
+  {
+    "id": 86,
+    "category": "style",
+    "code": "贬",
+    "label": "贬义",
+    "sortOrder": 41
+  },
+  {
+    "id": 87,
+    "category": "style",
+    "code": "常贬",
+    "label": "经常贬义",
+    "sortOrder": 42
+  },
+  {
+    "id": 16,
+    "category": "style",
+    "code": "插",
+    "label": "插入语",
+    "sortOrder": 43
+  },
+  {
+    "id": 17,
+    "category": "style",
+    "code": "成",
+    "label": "成语",
+    "sortOrder": 44
+  },
+  {
+    "id": 18,
+    "category": "style",
+    "code": "粗",
+    "label": "粗鄙",
+    "sortOrder": 45
+  },
+  {
+    "id": 19,
+    "category": "style",
+    "code": "方",
+    "label": "方言",
+    "sortOrder": 46
+  },
+  {
+    "id": 20,
+    "category": "style",
+    "code": "讽",
+    "label": "讽刺",
+    "sortOrder": 47
+  },
+  {
+    "id": 22,
+    "category": "style",
+    "code": "古",
+    "label": "古代",
+    "sortOrder": 48
+  },
+  {
+    "id": 23,
+    "category": "style",
+    "code": "惯",
+    "label": "惯用语",
+    "sortOrder": 49
+  },
+  {
+    "id": 24,
+    "category": "style",
+    "code": "诙",
+    "label": "诙谐",
+    "sortOrder": 50
+  },
+  {
+    "id": 25,
+    "category": "style",
+    "code": "讳",
+    "label": "忌讳",
+    "sortOrder": 51
+  },
+  {
+    "id": 97,
+    "category": "style",
+    "code": "简",
+    "label": "简略",
+    "sortOrder": 52
+  },
+  {
+    "id": 98,
+    "category": "style",
+    "code": "敬",
+    "label": "敬语",
+    "sortOrder": 53
+  },
+  {
+    "id": 99,
+    "category": "style",
+    "code": "旧",
+    "label": "旧时用语",
+    "sortOrder": 54
+  },
+  {
+    "id": 100,
+    "category": "style",
+    "code": "口",
+    "label": "口语",
+    "sortOrder": 55
+  },
+  {
+    "id": 101,
+    "category": "style",
+    "code": "多口",
+    "label": "多用于口语",
+    "sortOrder": 56
+  },
+  {
+    "id": 102,
+    "category": "style",
+    "code": "俚",
+    "label": "俚语",
+    "sortOrder": 57
+  },
+  {
+    "id": 103,
+    "category": "style",
+    "code": "昵",
+    "label": "昵称",
+    "sortOrder": 58
+  },
+  {
+    "id": 104,
+    "category": "style",
+    "code": "谦",
+    "label": "谦辞",
+    "sortOrder": 59
+  },
+  {
+    "id": 105,
+    "category": "style",
+    "code": "书",
+    "label": "书面语",
+    "sortOrder": 60
+  },
+  {
+    "id": 106,
+    "category": "style",
+    "code": "熟",
+    "label": "熟语",
+    "sortOrder": 61
+  },
+  {
+    "id": 107,
+    "category": "style",
+    "code": "俗",
+    "label": "俗称",
+    "sortOrder": 62
+  },
+  {
+    "id": 108,
+    "category": "style",
+    "code": "套",
+    "label": "套话",
+    "sortOrder": 63
+  },
+  {
+    "id": 109,
+    "category": "style",
+    "code": "通",
+    "label": "通称",
+    "sortOrder": 64
+  },
+  {
+    "id": 110,
+    "category": "style",
+    "code": "婉",
+    "label": "委婉",
+    "sortOrder": 65
+  },
+  {
+    "id": 111,
+    "category": "style",
+    "code": "文",
+    "label": "文言",
+    "sortOrder": 66
+  },
+  {
+    "id": 112,
+    "category": "style",
+    "code": "歇",
+    "label": "歇后语",
+    "sortOrder": 67
+  },
+  {
+    "id": 113,
+    "category": "style",
+    "code": "音译",
+    "label": "音译",
+    "sortOrder": 68
+  },
+  {
+    "id": 114,
+    "category": "style",
+    "code": "喻",
+    "label": "比喻",
+    "sortOrder": 69
+  },
+  {
+    "id": 115,
+    "category": "style",
+    "code": "直",
+    "label": "直义",
+    "sortOrder": 70
+  },
+  {
+    "id": 116,
+    "category": "style",
+    "code": "转",
+    "label": "转义",
+    "sortOrder": 71
+  },
+  {
+    "id": 26,
+    "category": "domain",
+    "code": "材",
+    "label": "材料学",
+    "sortOrder": 72
+  },
+  {
+    "id": 27,
+    "category": "domain",
+    "code": "测",
+    "label": "测绘",
+    "sortOrder": 73
+  },
+  {
+    "id": 28,
+    "category": "domain",
+    "code": "船",
+    "label": "造船",
+    "sortOrder": 74
+  },
+  {
+    "id": 29,
+    "category": "domain",
+    "code": "道",
+    "label": "道家",
+    "sortOrder": 75
+  },
+  {
+    "id": 30,
+    "category": "domain",
+    "code": "地理",
+    "label": "地理学",
+    "sortOrder": 76
+  },
+  {
+    "id": 31,
+    "category": "domain",
+    "code": "地质",
+    "label": "地质学",
+    "sortOrder": 77
+  },
+  {
+    "id": 32,
+    "category": "domain",
+    "code": "电",
+    "label": "电器、电学",
+    "sortOrder": 78
+  },
+  {
+    "id": 33,
+    "category": "domain",
+    "code": "电子",
+    "label": "电子",
+    "sortOrder": 79
+  },
+  {
+    "id": 34,
+    "category": "domain",
+    "code": "动",
+    "label": "动物",
+    "sortOrder": 80
+  },
+  {
+    "id": 35,
+    "category": "domain",
+    "code": "法",
+    "label": "法律",
+    "sortOrder": 81
+  },
+  {
+    "id": 127,
+    "category": "domain",
+    "code": "纺",
+    "label": "纺织",
+    "sortOrder": 82
+  },
+  {
+    "id": 128,
+    "category": "domain",
+    "code": "佛",
+    "label": "佛教",
+    "sortOrder": 83
+  },
+  {
+    "id": 129,
+    "category": "domain",
+    "code": "工",
+    "label": "工程",
+    "sortOrder": 84
+  },
+  {
+    "id": 130,
+    "category": "domain",
+    "code": "工美",
+    "label": "工艺美术",
+    "sortOrder": 85
+  },
+  {
+    "id": 131,
+    "category": "domain",
+    "code": "航",
+    "label": "航空,航天,航海",
+    "sortOrder": 86
+  },
+  {
+    "id": 132,
+    "category": "domain",
+    "code": "核",
+    "label": "核能",
+    "sortOrder": 87
+  },
+  {
+    "id": 133,
+    "category": "domain",
+    "code": "化",
+    "label": "化工，化学",
+    "sortOrder": 88
+  },
+  {
+    "id": 134,
+    "category": "domain",
+    "code": "画",
+    "label": "中国绘画",
+    "sortOrder": 89
+  },
+  {
+    "id": 135,
+    "category": "domain",
+    "code": "机",
+    "label": "机械",
+    "sortOrder": 90
+  },
+  {
+    "id": 136,
+    "category": "domain",
+    "code": "基",
+    "label": "基督教",
+    "sortOrder": 91
+  },
+  {
+    "id": 137,
+    "category": "domain",
+    "code": "计",
+    "label": "计算机",
+    "sortOrder": 92
+  },
+  {
+    "id": 138,
+    "category": "domain",
+    "code": "建",
+    "label": "建筑学",
+    "sortOrder": 93
+  },
+  {
+    "id": 139,
+    "category": "domain",
+    "code": "交",
+    "label": "交通",
+    "sortOrder": 94
+  },
+  {
+    "id": 140,
+    "category": "domain",
+    "code": "教",
+    "label": "教育",
+    "sortOrder": 95
+  },
+  {
+    "id": 141,
+    "category": "domain",
+    "code": "解",
+    "label": "解剖学",
+    "sortOrder": 96
+  },
+  {
+    "id": 142,
+    "category": "domain",
+    "code": "金",
+    "label": "金融",
+    "sortOrder": 97
+  },
+  {
+    "id": 143,
+    "category": "domain",
+    "code": "经",
+    "label": "经济学",
+    "sortOrder": 98
+  },
+  {
+    "id": 144,
+    "category": "domain",
+    "code": "剧",
+    "label": "戏剧",
+    "sortOrder": 99
+  },
+  {
+    "id": 145,
+    "category": "domain",
+    "code": "军",
+    "label": "军事",
+    "sortOrder": 100
+  },
+  {
+    "id": 146,
+    "category": "domain",
+    "code": "考古",
+    "label": "考古学",
+    "sortOrder": 101
+  },
+  {
+    "id": 147,
+    "category": "domain",
+    "code": "会",
+    "label": "会计",
+    "sortOrder": 102
+  },
+  {
+    "id": 148,
+    "category": "domain",
+    "code": "矿",
+    "label": "矿业",
+    "sortOrder": 103
+  },
+  {
+    "id": 149,
+    "category": "domain",
+    "code": "昆",
+    "label": "昆虫",
+    "sortOrder": 104
+  },
+  {
+    "id": 150,
+    "category": "domain",
+    "code": "历",
+    "label": "历法",
+    "sortOrder": 105
+  },
+  {
+    "id": 151,
+    "category": "domain",
+    "code": "儒",
+    "label": "如家",
+    "sortOrder": 106
+  },
+  {
+    "id": 152,
+    "category": "domain",
+    "code": "林",
+    "label": "林业",
+    "sortOrder": 107
+  },
+  {
+    "id": 153,
+    "category": "domain",
+    "code": "逻",
+    "label": "逻辑",
+    "sortOrder": 108
+  },
+  {
+    "id": 154,
+    "category": "domain",
+    "code": "美",
+    "label": "美术",
+    "sortOrder": 109
+  },
+  {
+    "id": 155,
+    "category": "domain",
+    "code": "民",
+    "label": "民俗",
+    "sortOrder": 110
+  },
+  {
+    "id": 156,
+    "category": "domain",
+    "code": "鸟",
+    "label": "鸟类",
+    "sortOrder": 111
+  },
+  {
+    "id": 157,
+    "category": "domain",
+    "code": "农",
+    "label": "农业",
+    "sortOrder": 112
+  },
+  {
+    "id": 158,
+    "category": "domain",
+    "code": "烹",
+    "label": "烹饪",
+    "sortOrder": 113
+  },
+  {
+    "id": 159,
+    "category": "domain",
+    "code": "气",
+    "label": "气象",
+    "sortOrder": 114
+  },
+  {
+    "id": 160,
+    "category": "domain",
+    "code": "曲",
+    "label": "曲艺",
+    "sortOrder": 115
+  },
+  {
+    "id": 161,
+    "category": "domain",
+    "code": "棋",
+    "label": "象棋",
+    "sortOrder": 116
+  },
+  {
+    "id": 162,
+    "category": "domain",
+    "code": "商",
+    "label": "商业",
+    "sortOrder": 117
+  },
+  {
+    "id": 163,
+    "category": "domain",
+    "code": "摄",
+    "label": "摄影",
+    "sortOrder": 118
+  },
+  {
+    "id": 164,
+    "category": "domain",
+    "code": "神",
+    "label": "神话",
+    "sortOrder": 119
+  },
+  {
+    "id": 165,
+    "category": "domain",
+    "code": "生化",
+    "label": "生物化学",
+    "sortOrder": 120
+  },
+  {
+    "id": 166,
+    "category": "domain",
+    "code": "生理",
+    "label": "生理学",
+    "sortOrder": 121
+  },
+  {
+    "id": 167,
+    "category": "domain",
+    "code": "生态",
+    "label": "生态学",
+    "sortOrder": 122
+  },
+  {
+    "id": 168,
+    "category": "domain",
+    "code": "生物",
+    "label": "生物学",
+    "sortOrder": 123
+  },
+  {
+    "id": 169,
+    "category": "domain",
+    "code": "古生",
+    "label": "古生物",
+    "sortOrder": 124
+  },
+  {
+    "id": 170,
+    "category": "domain",
+    "code": "食",
+    "label": "食品",
+    "sortOrder": 125
+  },
+  {
+    "id": 171,
+    "category": "domain",
+    "code": "石化",
+    "label": "石油化工",
+    "sortOrder": 126
+  },
+  {
+    "id": 172,
+    "category": "domain",
+    "code": "石油",
+    "label": "石油",
+    "sortOrder": 127
+  },
+  {
+    "id": 173,
+    "category": "domain",
+    "code": "史",
+    "label": "历史学",
+    "sortOrder": 128
+  },
+  {
+    "id": 174,
+    "category": "domain",
+    "code": "书法",
+    "label": "书法",
+    "sortOrder": 129
+  },
+  {
+    "id": 175,
+    "category": "domain",
+    "code": "数",
+    "label": "数学",
+    "sortOrder": 130
+  },
+  {
+    "id": 176,
+    "category": "domain",
+    "code": "水",
+    "label": "水利",
+    "sortOrder": 131
+  },
+  {
+    "id": 177,
+    "category": "domain",
+    "code": "体",
+    "label": "体育",
+    "sortOrder": 132
+  },
+  {
+    "id": 178,
+    "category": "domain",
+    "code": "天",
+    "label": "天文",
+    "sortOrder": 133
+  },
+  {
+    "id": 179,
+    "category": "domain",
+    "code": "统",
+    "label": "统计学",
+    "sortOrder": 134
+  },
+  {
+    "id": 180,
+    "category": "domain",
+    "code": "外",
+    "label": "外交",
+    "sortOrder": 135
+  },
+  {
+    "id": 181,
+    "category": "domain",
+    "code": "网",
+    "label": "网络",
+    "sortOrder": 136
+  },
+  {
+    "id": 182,
+    "category": "domain",
+    "code": "微",
+    "label": "微生物学",
+    "sortOrder": 137
+  },
+  {
+    "id": 183,
+    "category": "domain",
+    "code": "文",
+    "label": "文学",
+    "sortOrder": 138
+  },
+  {
+    "id": 184,
+    "category": "domain",
+    "code": "武",
+    "label": "武术",
+    "sortOrder": 139
+  },
+  {
+    "id": 185,
+    "category": "domain",
+    "code": "舞",
+    "label": "舞蹈",
+    "sortOrder": 140
+  },
+  {
+    "id": 186,
+    "category": "domain",
+    "code": "物",
+    "label": "物理",
+    "sortOrder": 141
+  },
+  {
+    "id": 187,
+    "category": "domain",
+    "code": "无",
+    "label": "无线电",
+    "sortOrder": 142
+  },
+  {
+    "id": 188,
+    "category": "domain",
+    "code": "信",
+    "label": "电信,信息技术",
+    "sortOrder": 143
+  },
+  {
+    "id": 189,
+    "category": "domain",
+    "code": "修",
+    "label": "修辞",
+    "sortOrder": 144
+  },
+  {
+    "id": 190,
+    "category": "domain",
+    "code": "心",
+    "label": "心理学",
+    "sortOrder": 145
+  },
+  {
+    "id": 191,
+    "category": "domain",
+    "code": "畜",
+    "label": "畜牧",
+    "sortOrder": 146
+  },
+  {
+    "id": 192,
+    "category": "domain",
+    "code": "药",
+    "label": "药学",
+    "sortOrder": 147
+  },
+  {
+    "id": 193,
+    "category": "domain",
+    "code": "冶",
+    "label": "冶金",
+    "sortOrder": 148
+  },
+  {
+    "id": 194,
+    "category": "domain",
+    "code": "伊",
+    "label": "伊斯兰教",
+    "sortOrder": 149
+  },
+  {
+    "id": 195,
+    "category": "domain",
+    "code": "医",
+    "label": "医学",
+    "sortOrder": 150
+  },
+  {
+    "id": 196,
+    "category": "domain",
+    "code": "印",
+    "label": "印刷",
+    "sortOrder": 151
+  },
+  {
+    "id": 197,
+    "category": "domain",
+    "code": "影视",
+    "label": "电影，电视",
+    "sortOrder": 152
+  },
+  {
+    "id": 198,
+    "category": "domain",
+    "code": "鱼",
+    "label": "鱼类",
+    "sortOrder": 153
+  },
+  {
+    "id": 199,
+    "category": "domain",
+    "code": "渔",
+    "label": "渔业",
+    "sortOrder": 154
+  },
+  {
+    "id": 200,
+    "category": "domain",
+    "code": "语",
+    "label": "语言学",
+    "sortOrder": 155
+  },
+  {
+    "id": 201,
+    "category": "domain",
+    "code": "园",
+    "label": "园业",
+    "sortOrder": 156
+  },
+  {
+    "id": 202,
+    "category": "domain",
+    "code": "乐",
+    "label": "音乐",
+    "sortOrder": 157
+  },
+  {
+    "id": 203,
+    "category": "domain",
+    "code": "杂",
+    "label": "杂技",
+    "sortOrder": 158
+  },
+  {
+    "id": 204,
+    "category": "domain",
+    "code": "哲",
+    "label": "哲学",
+    "sortOrder": 159
+  },
+  {
+    "id": 205,
+    "category": "domain",
+    "code": "政",
+    "label": "政治",
+    "sortOrder": 160
+  },
+  {
+    "id": 206,
+    "category": "domain",
+    "code": "植",
+    "label": "植物学",
+    "sortOrder": 161
+  },
+  {
+    "id": 207,
+    "category": "domain",
+    "code": "纸",
+    "label": "造纸",
+    "sortOrder": 162
+  },
+  {
+    "id": 208,
+    "category": "domain",
+    "code": "制图",
+    "label": "制图学",
+    "sortOrder": 163
+  },
+  {
+    "id": 209,
+    "category": "domain",
+    "code": "中医",
+    "label": "中医学",
+    "sortOrder": 164
+  },
+  {
+    "id": 210,
+    "category": "domain",
+    "code": "中药",
+    "label": "中药学",
+    "sortOrder": 165
+  },
+  {
+    "id": 211,
+    "category": "domain",
+    "code": "宗",
+    "label": "宗教",
+    "sortOrder": 166
+  },
+  {
+    "id": 46,
+    "category": "abbr",
+    "code": "და ა.შ.",
+    "label": "და ა.შ.",
+    "sortOrder": 1
+  },
+  {
+    "id": 47,
+    "category": "abbr",
+    "code": "და მისთ.",
+    "label": "და მისთ.",
+    "sortOrder": 2
+  },
+  {
+    "id": 38,
+    "category": "abbr",
+    "code": "ა.შ.",
+    "label": "ა.შ.",
+    "sortOrder": 3
+  },
+  {
+    "id": 39,
+    "category": "abbr",
+    "code": "გადატ.",
+    "label": "გადატ.",
+    "sortOrder": 3
+  },
+  {
+    "id": 36,
+    "category": "abbr",
+    "code": "ჩვეულ.",
+    "label": "ჩვეულ.",
+    "sortOrder": 4
+  },
+  {
+    "id": 37,
+    "category": "abbr",
+    "code": "ითქმ.",
+    "label": "ითქმ.",
+    "sortOrder": 5
+  },
+  {
+    "id": 51,
+    "category": "abbr",
+    "code": "იხ. ანტ.",
+    "label": "იხ. ანტ.",
+    "sortOrder": 6
+  },
+  {
+    "id": 52,
+    "category": "abbr",
+    "code": "იხ. სურ.",
+    "label": "იხ. სურ.",
+    "sortOrder": 7
+  },
+  {
+    "id": 53,
+    "category": "abbr",
+    "code": "მაგ.",
+    "label": "მაგ.",
+    "sortOrder": 8
+  },
+  {
+    "id": 54,
+    "category": "abbr",
+    "code": "წ.",
+    "label": "წ.",
+    "sortOrder": 9
+  },
+  {
+    "id": 55,
+    "category": "abbr",
+    "code": "წწ.",
+    "label": "წწ.",
+    "sortOrder": 10
+  },
+  {
+    "id": 40,
+    "category": "abbr",
+    "code": "ახ. წ.",
+    "label": "ახ. წ.",
+    "sortOrder": 11
+  },
+  {
+    "id": 57,
+    "category": "abbr",
+    "code": "ძვ. წ.",
+    "label": "ძვ. წ.",
+    "sortOrder": 12
+  },
+  {
+    "id": 43,
+    "category": "lang",
+    "code": "ფრანგ.",
+    "label": "ფრანგ.",
+    "sortOrder": 3
+  },
+  {
+    "id": 42,
+    "category": "lang",
+    "code": "ინგ.",
+    "label": "ინგ.",
+    "sortOrder": 13
+  },
+  {
+    "id": 59,
+    "category": "lang",
+    "code": "ფრან.",
+    "label": "ფრან.",
+    "sortOrder": 14
+  },
+  {
+    "id": 45,
+    "category": "lang",
+    "code": "ესპ.",
+    "label": "ესპ.",
+    "sortOrder": 15
+  },
+  {
+    "id": 61,
+    "category": "lang",
+    "code": "რუს.",
+    "label": "რუს.",
+    "sortOrder": 16
+  },
+  {
+    "id": 62,
+    "category": "lang",
+    "code": "გერმ.",
+    "label": "გერმ.",
+    "sortOrder": 17
+  },
+  {
+    "id": 63,
+    "category": "lang",
+    "code": "იტალ.",
+    "label": "იტალ.",
+    "sortOrder": 18
+  },
+  {
+    "id": 44,
+    "category": "lang",
+    "code": "სანსკრ.",
+    "label": "სანსკრ.",
+    "sortOrder": 19
+  },
+  {
+    "id": 65,
+    "category": "lang",
+    "code": "ბერძ.",
+    "label": "ბერძ.",
+    "sortOrder": 20
+  },
+  {
+    "id": 41,
+    "category": "lang",
+    "code": "ლათ.",
+    "label": "ლათ.",
+    "sortOrder": 21
+  },
+  {
+    "id": 67,
+    "category": "lang",
+    "code": "არაბ.",
+    "label": "არაბ.",
+    "sortOrder": 22
+  },
+  {
+    "id": 68,
+    "category": "lang",
+    "code": "ებრ.",
+    "label": "ებრ.",
+    "sortOrder": 23
+  }
+]

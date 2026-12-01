@@ -23,6 +23,9 @@ public static class LegacySemanticParser
         var issues = baseline.Issues.Where(i => i.Field is "workingSet" or "comment" ||
             i.Code is "MissingHeadword" or "EmptyTranslation" or "UnmatchedBracket").ToList();
         var text = (source.Translation ?? "").Replace('\u00a0', ' ').Replace('　', ' ').Replace('：', ':');
+        if (complex)
+            text = Rx(@"\([^()]*\)").Replace(text, match =>
+                Rx(@"იხ\.|ასევე|იგივეა").IsMatch(match.Value) ? Markers.Replace(match.Value, "") : match.Value);
         if (!complex && text.IndexOfAny(['{', '}', '｛', '｝', '_', '◊']) >= 0)
             issues.Add(new("UnsupportedSemanticNotation", "translation", 0, source.Translation ?? ""));
         var pinyins = Forms(source.Transcription);
@@ -35,9 +38,11 @@ public static class LegacySemanticParser
         var groups = new List<GramGroupDto>();
         var direct = new List<SenseDto>();
         var homonyms = new List<HomonymDto>();
+        var scopeMarkers = new List<MarkerDto>();
+        var scopeReferences = new List<CrossReferenceDto>();
         var homographLabels = complex ? Rx(@"\{(?<label>[^{}]+)\}").Matches(text).Cast<Match>().ToList() : [];
         if (homographLabels.Count == 0)
-            ParseScope(text, groups, direct, issues, complex);
+            ParseScope(text, groups, direct, issues, complex, scopeMarkers, scopeReferences);
         else
         {
             if (!string.IsNullOrWhiteSpace(text[..homographLabels[0].Index]))
@@ -47,38 +52,82 @@ public static class LegacySemanticParser
                 var match = homographLabels[i];
                 var label = match.Groups["label"].Value.Trim();
                 var pronunciation = Rx(@"\s+\d+$").Replace(label, "");
+                var pronunciations = Forms(pronunciation);
+                if (!Chinese.IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+$").IsMatch(pronunciation))
+                    foreach (var reading in pronunciations)
+                        if (!pinyins.Any(p => p.Value.Normalize() == reading.Value.Normalize()))
+                            pinyins.Add(new(null, reading.Value, pinyins.Count));
+                var linkedOrders = pronunciations.Select(p => pinyins.FindIndex(existing => existing.Value.Normalize() == p.Value.Normalize()))
+                    .Where(index => index >= 0).ToList();
                 var order = pinyins.FindIndex(p => p.Value.Normalize() == pronunciation.Normalize());
                 if (order < 0 && pronunciation == source.Word && pinyins.Count == 1) order = 0;
                 var end = i + 1 < homographLabels.Count ? homographLabels[i + 1].Index : text.Length;
                 var localGroups = new List<GramGroupDto>();
                 var localSenses = new List<SenseDto>();
-                ParseScope(text[(match.Index + match.Length)..end], localGroups, localSenses, issues, complex);
+                var localMarkers = new List<MarkerDto>();
+                var localReferences = new List<CrossReferenceDto>();
+                ParseScope(text[(match.Index + match.Length)..end], localGroups, localSenses, issues, complex, localMarkers, localReferences);
                 homonyms.Add(new HomonymDto(null) { Text = label, PinyinOrder = order < 0 ? null : order,
+                    PinyinOrders = linkedOrders.Count > 1 ? linkedOrders : [],
+                    Markers = localMarkers, CrossReferences = localReferences,
                     LabelMode = order < 0 ? "independent" : "pinyin", GramGroups = localGroups, DirectSenses = localSenses });
-                if (order < 0) issues.Add(new("HomographPronunciationNeedsReview", "translation", match.Index, label));
+                if (order < 0 && linkedOrders.Count == 0) issues.Add(new("HomographPronunciationNeedsReview", "translation", match.Index, label));
             }
         }
         var proposal = new SaveEntryContentRequest(source.Word.Trim(), source.Transcription, homonyms, 0)
         {
+            Markers = scopeMarkers, CrossReferences = scopeReferences,
             Pinyins = pinyins, ComplexForms = traditional, GramGroups = groups, Senses = direct
         };
+        if (pinyins.Count > 6)
+            return baseline with { ProposedContent = null, Issues = [new("TooManyLexicalForms", "word", 0, source.Word)] };
+        if (complex) proposal = LegacyDisplayText.Clean(proposal);
         issues.Add(new("StagingDraftNeedsEditorialReview", "migration", 0, source.SourceId));
         var blocking = issues.Any(i => i.Code is "UnassignedPrefix" or "UnparsedExampleText" or
-            "InvalidSenseSequence" or "UnparsedChineseDefinition" or "InvalidCrossReference" or "DuplicatePosGroupsNeedReview");
+            "InvalidSenseSequence" or "UnparsedChineseDefinition" or "InvalidCrossReference" or "DuplicatePosGroupsNeedReview" or
+            "UnsupportedSharedSenseDecorations");
         return baseline with { ProposedContent = blocking ? null : proposal, Issues = issues };
     }
 
     private static void ParseScope(string text, List<GramGroupDto> groups, List<SenseDto> direct,
-        List<LegacyIssue> issues, bool complex)
+        List<LegacyIssue> issues, bool complex, List<MarkerDto> scopeMarkers, List<CrossReferenceDto> scopeReferences)
     {
         // Roman labels precede POS, and never establish homograph identity.
         var roman = Rx(@"(?<!\S)(?:VIII|VII|III|VI|IV|IX|II|V|X|I)(?=\s+[名动形副代量数介连助叹象缀素音]\s)");
+        var firstPos = Pos.Match(text);
+        if (complex && firstPos.Success)
+        {
+            var firstRoman = roman.Match(text);
+            var prefixEnd = firstRoman.Success && firstRoman.Index < firstPos.Index ? firstRoman.Index : firstPos.Index;
+            var leadingMarkers = new List<MarkerDto>();
+            var leadingReferences = new List<CrossReferenceDto>();
+            if (string.IsNullOrWhiteSpace(Decorations(text[..prefixEnd], leadingMarkers, leadingReferences, issues, complex: true)))
+            {
+                scopeMarkers.AddRange(leadingMarkers);
+                scopeReferences.AddRange(leadingReferences);
+                text = text[prefixEnd..];
+            }
+        }
         var blocks = roman.Split(text).Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
         foreach (var block in blocks)
         {
             var matches = Pos.Matches(block).Cast<Match>().ToList();
             if (matches.Count == 0)
             {
+                var numberedStart = Number.Match(block);
+                if (complex && numberedStart.Success && numberedStart.Value == "1")
+                {
+                    var sharedPrefix = block[..numberedStart.Index];
+                    var sharedMarkers = new List<MarkerDto>();
+                    var sharedReferences = new List<CrossReferenceDto>();
+                    if (string.IsNullOrWhiteSpace(Decorations(sharedPrefix, sharedMarkers, sharedReferences, issues, complex: true)))
+                    {
+                        scopeMarkers.AddRange(sharedMarkers);
+                        scopeReferences.AddRange(sharedReferences);
+                        direct.AddRange(ParseSenses(block[numberedStart.Index..], issues, complex));
+                        continue;
+                    }
+                }
                 direct.AddRange(ParseSenses(block, issues, complex));
                 continue;
             }
@@ -88,29 +137,58 @@ public static class LegacySemanticParser
             var remainingPrefix = Decorations(prefix, prefixMarkers, prefixReferences, issues, complex: complex);
             if (!string.IsNullOrWhiteSpace(remainingPrefix))
                 issues.Add(new("UnassignedPrefix", "translation", 0, prefix));
+            var groupsBeforeBlock = groups.Count;
+            var repeatedPosPrefix = "";
             for (var i = 0; i < matches.Count; i++)
             {
                 var start = matches[i].Index + matches[i].Length;
                 var end = i + 1 < matches.Count ? matches[i + 1].Index : block.Length;
                 var body = block[start..end];
+                if (complex && i + 1 < matches.Count && matches[i].Value == matches[i + 1].Value &&
+                    ComplexLinks.IsMatch(body) && string.IsNullOrWhiteSpace(ComplexLinks.Replace(body, "")))
+                {
+                    repeatedPosPrefix += body;
+                    continue;
+                }
                 var groupMarkers = new List<MarkerDto>();
+                var sharedInsertion = complex && Rx(@"^\s*\(-//-\)").IsMatch(body);
+                if (sharedInsertion) body = Rx(@"^\s*\(-//-\)\s*").Replace(body, "");
                 // Leading style/domain apply to the whole POS group, before sense numbers.
                 body = Rx(@"^\s*(?:(?:〈[^〈〉]+〉|【[^【】]+】)\s*)+").Replace(body, m =>
                 {
                     _ = Decorations(m.Value, groupMarkers, [], issues);
                     return "";
                 });
-                if (i == 0) groupMarkers.InsertRange(0, prefixMarkers);
+                var firstGroup = groups.Count == groupsBeforeBlock;
+                if (firstGroup) groupMarkers.InsertRange(0, prefixMarkers);
+                var senses = ParseSenses(repeatedPosPrefix + body, issues, complex);
+                if (sharedInsertion)
+                    senses = senses.Select(sense => PrefixInsertion(sense)).ToList();
                 groups.Add(new GramGroupDto
                 {
                     Number = groups.Count + 1, Pos = matches[i].Value,
-                    Markers = groupMarkers, CrossReferences = i == 0 ? prefixReferences : [],
-                    Senses = ParseSenses(body, issues, complex)
+                    Markers = groupMarkers, CrossReferences = firstGroup ? prefixReferences : [],
+                    Senses = senses
                 });
+                repeatedPosPrefix = "";
             }
         }
-        if (groups.GroupBy(g => g.Pos).Any(g => g.Count() > 1))
+        if (groups.GroupBy(g => g.Pos).Any(g => g.Count() > 1) && (!complex || !roman.IsMatch(text)))
             issues.Add(new("DuplicatePosGroupsNeedReview", "translation", 0, text));
+    }
+
+    private static SenseDto PrefixInsertion(SenseDto sense)
+    {
+        const string prefix = "(-//-) ";
+        if (sense.Definition.StartsWith("(-//-)", StringComparison.Ordinal)) return sense;
+        return sense with
+        {
+            Definition = prefix + sense.Definition,
+            Markers = sense.Markers.Select(marker => marker.TextField == "definition" && marker.TextOffset.HasValue
+                ? marker with { TextOffset = marker.TextOffset + prefix.Length } : marker).ToList(),
+            CrossReferences = sense.CrossReferences.Select(reference => reference.TextField == "definition" && reference.TextOffset.HasValue
+                ? reference with { TextOffset = reference.TextOffset + prefix.Length } : reference).ToList()
+        };
     }
 
     private static List<FormItemDto> Forms(string? value) => string.IsNullOrWhiteSpace(value) ? [] :
@@ -145,6 +223,8 @@ public static class LegacySemanticParser
         }
         if (complex && result.Count > 0)
         {
+            if (result.Count > 1 && (prefixMarkers.Count > 0 || prefixReferences.Count > 0))
+                issues.Add(new("UnsupportedSharedSenseDecorations", "translation", 0, prefix));
             result[0].CrossReferences.InsertRange(0, prefixReferences);
             foreach (var sense in result) sense.Markers.InsertRange(0, prefixMarkers);
         }
@@ -168,6 +248,12 @@ public static class LegacySemanticParser
         }
         if (complex && examplesRaw.TrimStart().StartsWith("."))
             examplesRaw = examplesRaw.TrimStart()[1..];
+        if (complex && ComplexLinks.IsMatch(examplesRaw) &&
+            Rx(@"^\s*(?:იხ\.\s*)?$").IsMatch(ComplexLinks.Replace(examplesRaw, "")))
+        {
+            definition = definition.TrimEnd() + " " + examplesRaw.Trim();
+            examplesRaw = "";
+        }
         var markers = new List<MarkerDto>();
         var references = new List<CrossReferenceDto>();
         definition = Decorations(definition, markers, references, issues, complex ? "definition" : null, complex).Trim();
@@ -178,18 +264,26 @@ public static class LegacySemanticParser
         // Protect cross-reference targets from being mistaken for new Chinese examples.
         var maskedExamples = (complex ? ComplexLinks : Links).Replace(examplesRaw, m => new string(' ', m.Length));
         if (complex) maskedExamples = Markers.Replace(maskedExamples, m => new string(' ', m.Length));
-        var starts = Chinese.Matches(maskedExamples).Cast<Match>().ToList();
+        var starts = complex ? LegacyExampleBoundaries.Find(examplesRaw, ComplexLinks) :
+            Chinese.Matches(maskedExamples).Cast<Match>().Select(m => (m.Index, m.Length)).ToList();
+        var decoratedStarts = starts.Select(start =>
+        {
+            var leading = complex ? Rx(@"(?:(?:〈[^〈〉]+〉|【[^【】]+】)\s*)+$").Match(examplesRaw[..start.Index]) : Match.Empty;
+            return (start.Index, start.Length, Prefix: leading.Success ? leading.Index : start.Index);
+        }).ToList();
         if (starts.Count == 0 && !string.IsNullOrWhiteSpace(examplesRaw))
             issues.Add(new("UnparsedExampleText", "translation", 0, examplesRaw));
-        if (starts.Count > 0 && !string.IsNullOrWhiteSpace(examplesRaw[..starts[0].Index]))
-            issues.Add(new("UnparsedExampleText", "translation", 0, examplesRaw[..starts[0].Index]));
+        if (starts.Count > 0 && !string.IsNullOrWhiteSpace(examplesRaw[..decoratedStarts[0].Prefix]))
+            issues.Add(new("UnparsedExampleText", "translation", 0, examplesRaw[..decoratedStarts[0].Prefix]));
         for (var i = 0; i < starts.Count; i++)
         {
             var start = starts[i];
-            var end = i + 1 < starts.Count ? starts[i + 1].Index : examplesRaw.Length;
+            var end = i + 1 < starts.Count ? decoratedStarts[i + 1].Prefix : examplesRaw.Length;
             var ka = examplesRaw[(start.Index + start.Length)..end];
             var exampleMarkers = new List<MarkerDto>();
             var exampleReferences = new List<CrossReferenceDto>();
+            if (decoratedStarts[i].Prefix < start.Index)
+                _ = Decorations(examplesRaw[decoratedStarts[i].Prefix..start.Index], exampleMarkers, exampleReferences, issues, complex: true);
             ka = Decorations(ka, exampleMarkers, exampleReferences, issues, complex ? "ka" : null, complex).Trim();
             if (ka.Length == 0)
                 issues.Add(new("IncompleteExample", "translation", 0, examplesRaw[start.Index..end]));
@@ -206,7 +300,7 @@ public static class LegacySemanticParser
         {
             var kind = m.Groups["Style"].Success ? "Style" : "Domain";
             foreach (var code in m.Value[1..^1].Split([',', '，'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-                markers.Add(new(null, kind, code));
+                markers.Add(new(null, kind, kind == "Style" && code == "多贬" ? "常贬" : code));
             return "";
         });
         text = text.Trim();
@@ -245,7 +339,7 @@ public static class LegacySemanticParser
         return text;
     }
 
-    private const string Target = @"[\u3400-\u9fff]+(?:\s+(?:_\d+|_[IVX]+|\d+(?=\s*[),，:.]|$)))?";
+    private const string Target = @"[\u3400-\u9fff]+(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[(),，:.]|$))?";
     private static readonly Regex ComplexLinks = Rx(
         @"(?:\(\s*)?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>" +
         Target + @"(?:\s*[,，]\s*" + Target + @")*)(?:\s*\))?");
@@ -255,10 +349,13 @@ public static class LegacySemanticParser
         var depth = 0;
         for (var i = 0; i < text.Length; i++)
         {
-            if (text[i] is '(' or '[') depth++;
-            if (text[i] is ')' or ']') depth = Math.Max(0, depth - 1);
+            if (text[i] is '(' or '[' or '（') depth++;
+            if (text[i] is ')' or ']' or '）') depth = Math.Max(0, depth - 1);
             if (text[i] == ':' && depth == 0) return i;
         }
-        return -1;
+        // Legacy sources can contain an unmatched explanatory parenthesis. The
+        // workbook's colon + Chinese-run boundary still identifies examples.
+        var fallback = Rx(@":\s*(?=[\u3400-\u9fff\u3000-\u303f])").Match(text);
+        return fallback.Success ? fallback.Index : -1;
     }
 }

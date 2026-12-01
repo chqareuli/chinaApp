@@ -16,10 +16,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 // The connection string is inherited from the server environment, never a CLI argument.
 // Explicit --apply is required. An entire batch is one transaction and never overwrites entries.
-if (args.Length is < 5 or > 6 || args[0] is not ("--dry-run" or "--apply") ||
-    (args.Length == 6 && args[5] != "--complex") || !int.TryParse(args[3], out var actorId))
+if (args.Length is < 5 or > 7 || args[0] is not ("--dry-run" or "--apply") ||
+    (args.Length >= 6 && args[5] != "--complex") || !int.TryParse(args[3], out var actorId))
 {
-    Console.Error.WriteLine("Usage: LegacyImport --dry-run|--apply input.json source-system actor-id report.json [--complex]");
+    Console.Error.WriteLine("Usage: LegacyImport --dry-run|--apply input.json source-system actor-id report.json [--complex [reviewed-translations.json]]");
     return 1;
 }
 var apply = args[0] == "--apply";
@@ -31,9 +31,21 @@ if (rows.Count == 0 || rows.Any(r => r is null || string.IsNullOrWhiteSpace(r.So
     rows.Select(r => r.SourceId).Distinct().Count() != rows.Count ||
     rows.Select(r => TitleNormalizer.Normalize(r.Word.Trim())).Distinct().Count() != rows.Count)
     throw new InvalidDataException("Source IDs and normalized headwords must be nonempty and unique.");
+var reviewedTranslations = args.Length == 7
+    ? JsonSerializer.Deserialize<Dictionary<string, string>>(await File.ReadAllTextAsync(args[6]), json)
+        ?? throw new InvalidDataException("Expected reviewed translations keyed by source ID.")
+    : [];
+foreach (var (sourceId, reviewedTranslation) in reviewedTranslations)
+{
+    var source = rows.SingleOrDefault(row => row.SourceId == sourceId);
+    if (source is null || reviewedTranslation is null ||
+        (string.IsNullOrWhiteSpace(reviewedTranslation) && !IsReferenceOnlySource(source, reviewedTranslation)))
+        throw new InvalidDataException("An empty reviewed translation requires an empty source translation and existing reference material.");
+}
 if (args[2].Length is < 1 or > 80 || !args[2].All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_'))
     throw new InvalidDataException("Use a stable source-system identifier.");
-if (Path.GetFullPath(args[1]).Equals(Path.GetFullPath(args[4]), StringComparison.OrdinalIgnoreCase))
+if (new[] { args[1], args.Length == 7 ? args[6] : args[1] }
+    .Any(path => Path.GetFullPath(path).Equals(Path.GetFullPath(args[4]), StringComparison.OrdinalIgnoreCase)))
     throw new InvalidDataException("Source and report paths must differ.");
 var services = new ServiceCollection().AddInfrastructure(new ConfigurationBuilder().AddEnvironmentVariables().Build())
     .BuildServiceProvider();
@@ -51,11 +63,15 @@ foreach (var row in rows)
     var key = $"legacy-import:{args[2]}:{row.SourceId}";
     var sourceJson = JsonSerializer.Serialize(row, json);
     var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sourceJson)));
+    var reviewed = reviewedTranslations.GetValueOrDefault(row.SourceId);
     var previous = await db.AuditLogEntries.SingleOrDefaultAsync(a => a.EntityType == "LegacyImport" && a.Notes == key);
     if (previous is not null)
     {
         using var snapshot = JsonDocument.Parse(previous.NewValue!);
+        var previousReview = snapshot.RootElement.TryGetProperty("reviewedTranslation", out var storedReview)
+            ? storedReview.GetString() : null;
         if (snapshot.RootElement.GetProperty("sourceHash").GetString() != hash ||
+            previousReview != reviewed ||
             !await db.Entries.AnyAsync(e => e.Id == previous.EntityId))
             throw new InvalidDataException($"Source {row.SourceId} changed or destination is missing; review before reimport.");
         outcomes.Add(new { row.SourceId, row.Word, entryId = previous.EntityId, action = "already-imported" });
@@ -64,7 +80,16 @@ foreach (var row in rows)
     var normalized = TitleNormalizer.Normalize(row.Word.Trim());
     if (await db.Entries.AnyAsync(e => e.SearchNormalizedTitle == normalized))
         throw new InvalidDataException($"Headword conflict for source {row.SourceId}; batch rolled back.");
-    var parsed = LegacySemanticParser.Parse(row, args.Length == 6);
+    var parsed = LegacySemanticParser.Parse(reviewed is null ? row : row with { Translation = reviewed }, args.Length >= 6)
+        with { Source = row };
+    if (IsReferenceOnlySource(row, reviewed))
+        parsed = parsed with
+        {
+            ProposedContent = new SaveEntryContentRequest(row.Word.Trim(), row.Transcription, [], 0),
+            Issues = [.. parsed.Issues, new("ReferenceOnlySourceWasEmpty", "migration", 0, row.SourceId)]
+        };
+    else if (reviewed is not null)
+        parsed.Issues.Add(new("ReviewedTranslationUsed", "migration", 0, row.SourceId));
     if (parsed.ProposedContent is null)
         throw new InvalidDataException($"Source {row.SourceId} has blocking parser issues: {string.Join(',', parsed.Issues.Select(i => i.Code))}");
     var tree = parsed.ProposedContent;
@@ -86,7 +111,9 @@ foreach (var row in rows)
         StatusPriority = EntryStatusPriority.For(EntryStatus.NewEntry),
         CreatedByEditorId = actorId, LastEditorEditorId = actorId,
         CreatedAtUtc = now, UpdatedAtUtc = now, IsFlaggedForRepair = true,
-        RepairNotes = $"Legacy staging import {row.SourceId}. Review source snapshot and parser issues in migration audit.",
+        RepairNotes = IsReferenceOnlySource(row, reviewed)
+            ? $"Legacy staging import {row.SourceId}. The source contains reference materials and has no translation."
+            : $"Legacy staging import {row.SourceId}. Review source snapshot and parser issues in migration audit.",
         LegacyRawCommentBlob = row.Comment
     };
     EntryTreeMapper.SaveForms(entry, tree.Pinyins, tree.ComplexForms);
@@ -116,6 +143,7 @@ foreach (var (parsed, entry, key, hash) in imported)
     { Senses = g.Senses.Select(ResolveSense).ToList(), CrossReferences = g.CrossReferences.Select(Resolve).ToList() };
     var tree = parsed.ProposedContent! with
     {
+        CrossReferences = parsed.ProposedContent!.CrossReferences.Select(Resolve).ToList(),
         GramGroups = parsed.ProposedContent!.GramGroups.Select(ResolveGroup).ToList(),
         Senses = parsed.ProposedContent.Senses.Select(ResolveSense).ToList(),
         Homonyms = parsed.ProposedContent.Homonyms.Select(h => h with
@@ -164,7 +192,8 @@ foreach (var (parsed, entry, key, hash) in imported)
     }
     await db.SaveChangesAsync();
     var snapshot = new { schemaVersion = 1, sourceSystem = args[2], sourceHash = hash,
-        source = parsed.Source, issues = parsed.Issues, content = EntryTreeMapper.Read(mapper.Nodes),
+        source = parsed.Source, reviewedTranslation = reviewedTranslations.GetValueOrDefault(parsed.Source.SourceId),
+        issues = parsed.Issues, content = EntryTreeMapper.Read(mapper.Nodes),
         forms = EntryTreeMapper.ReadForms(entry), reference = r };
     db.AuditLogEntries.Add(new AuditLogEntry
     {
@@ -184,7 +213,8 @@ foreach (var item in imported)
 {
     var nodes = await db.Segments.AsNoTracking().Where(s => s.EntryId == item.Entry.Id).ToListAsync();
     var read = EntryTreeMapper.Read(nodes);
-    if (read.GramGroups.Count + read.Senses.Count + read.Homonyms.Count == 0 ||
+    if ((read.GramGroups.Count + read.Senses.Count + read.Homonyms.Count == 0 &&
+        !IsReferenceOnlySource(item.Parsed.Source, reviewedTranslations.GetValueOrDefault(item.Parsed.Source.SourceId))) ||
         !await db.ReferenceMaterials.AnyAsync(r => r.EntryId == item.Entry.Id && r.OriginalRawReferenceMaterial == (item.Parsed.Source.WorkingSet ?? "")))
         throw new InvalidDataException($"Verification failed for {item.Parsed.Source.SourceId}");
 }
@@ -194,3 +224,8 @@ await File.WriteAllTextAsync(args[4], JsonSerializer.Serialize(report, json));
 if (apply) await tx.CommitAsync(); else await tx.RollbackAsync();
 Console.WriteLine($"{(apply ? "Committed" : "Rolled back dry-run")}: {imported.Count} new drafts; {rows.Count - imported.Count} already imported.");
 return 0;
+
+static bool IsReferenceOnlySource(LegacyArticle source, string? reviewedTranslation) =>
+    reviewedTranslation == "" && string.IsNullOrWhiteSpace(source.Translation) &&
+    !string.IsNullOrWhiteSpace(source.WorkingSet) &&
+    string.IsNullOrWhiteSpace(source.Transcription) && string.IsNullOrWhiteSpace(source.Traditional);

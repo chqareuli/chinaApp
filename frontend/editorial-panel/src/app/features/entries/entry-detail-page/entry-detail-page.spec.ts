@@ -64,6 +64,79 @@ describe('EntryDetailPage status confirmation', () => {
   let component: EntryDetailPage;
   let entriesService: EntriesServiceStub;
   let collaborationService: CollaborationServiceStub;
+  it('preserves shared decorations and compound pronunciation links on save', () => {
+    const markers = [{ id: 901, category: 'Style', value: '成' }];
+    const model = { ...entry, markers, crossReferences: [],
+      homonyms: [{ id: 902, text: 'lào; luò', labelMode: 'independent', pinyinIds: [2, 3],
+        markers: [], crossReferences: [], gramGroups: [], directSenses: [] }] };
+    (component as any).populateEntryForm(model);
+    const saved = (component as any).toSaveRequest(1);
+    expect(saved.markers).toHaveLength(1);
+    expect(saved.markers[0]).toMatchObject(markers[0]);
+    expect(saved.homonyms[0].pinyinIds).toEqual([2, 3]);
+  });
+
+  it('preserves the complete save payload when only the visual mode and active row change', () => {
+    const xr = { id: 81, type: 'see', label: 'იხ.', target: '中国', targetEntryId: 14,
+      targetEntryLemma: '中国', displayText: 'იხ. 中国', placement: 'Inline', textField: 'ka', textOffset: 0 };
+    const marker = { id: 82, category: 'Style', value: '口' };
+    const sense = { id: 83, definitionId: 84, number: 1, definition: 'განმარტება',
+      markers: [{ id: 85, category: 'Domain', value: '医' }], crossReferences: [],
+      examples: [{ id: 86, zhSegmentId: 87, kaSegmentId: 88, zh: '中国', ka: 'იხ. 中国',
+        markers: [marker], crossReferences: [xr] }] };
+    const model = { ...entry, markers: [marker], crossReferences: [xr],
+      homonyms: [{ id: 89, text: 'ჩანაწერი', labelMode: 'labelWithPinyin', pinyinId: 1,
+        pinyinIds: [1], markers: [marker], crossReferences: [xr], directSenses: [],
+        gramGroups: [{ id: 90, number: 1, pos: '名', markers: [marker], crossReferences: [xr], senses: [sense] }] }],
+      gramGroups: [], directPoses: [], senses: [] };
+    (component as any).populateEntryForm(model);
+    component.startEditing();
+    const baseline = (component as any).toSaveRequest(entry.rowVersion);
+    const raw = component.entryForm.getRawValue();
+    const node = component.formArrayAt(component.formArrayAt(component.homonyms.at(0), 'gramGroups').at(0), 'senses').at(0);
+    component.activeEditorNode.set(node);
+    component.toggleReaderPreview();
+    expect(component.activeEditorNode()).toBeNull();
+    component.toggleReaderPreview();
+    component.activeEditorNode.set(null);
+    expect(component.entryForm.getRawValue()).toEqual(raw);
+    expect((component as any).toSaveRequest(entry.rowVersion)).toEqual(baseline);
+    expect(baseline.homonyms[0]).toMatchObject({ id: 89, labelMode: 'labelWithPinyin', pinyinId: 1, pinyinIds: [1] });
+    expect(baseline.homonyms[0].gramGroups[0].senses[0].examples[0]).toMatchObject({ id: 86, zh: '中国', ka: 'იხ. 中国', crossReferences: [expect.objectContaining({ targetEntryId: 14 })] });
+  });
+
+  it('keeps block comments available without entering content editing', () => {
+    expect(component.editing()).toBe(false);
+    const sense = new FormBuilder().group({ id: [83], definition: ['განმარტება'] });
+    component.commentOn(sense);
+    expect(component.commentTarget()).toBe(83);
+    expect(component.notesTab()).toBe('comments');
+    expect(component.notesExpanded()).toBe(true);
+    expect(component.editing()).toBe(false);
+  });
+
+  it('activates a clicked row without changing its form values and ignores preview clicks', () => {
+    component.startStructure('sense');
+    const node = component.rootSenses.at(0);
+    const original = component.entryForm.getRawValue();
+    component.activateEditorNode(node);
+    expect(component.editing()).toBe(true);
+    expect(component.activeEditorNode()).toBe(node);
+    expect(component.entryForm.getRawValue()).toEqual(original);
+    component.toggleReaderPreview();
+    component.activateEditorNode(node);
+    expect(component.activeEditorNode()).toBeNull();
+    expect(component.entryForm.getRawValue()).toEqual(original);
+  });
+  it('keeps a stored POS selectable when the vocabulary response omits it', () => {
+    component.startStructure('grammar');
+    const node = component.rootGramGroups.at(0);
+    node.get('pos')!.setValue('素');
+    component.vocabularies.set([{id: 1, category: 'pos', code: '动', label: 'Verb', sortOrder: 1}]);
+    expect(component.posOptions().map(item => item.code)).toEqual(['动', '素']);
+    expect(component.vocabularies()).toHaveLength(1);
+    expect(node.get('pos')!.value).toBe('素');
+  });
   it('removes only the obsolete link through the preservation endpoint', () => {
     const obsolete = { id: 12, hasMissingTarget: true } as any;
     const working = { id: 22, hasMissingTarget: false } as any;
@@ -329,8 +402,8 @@ describe('EntryDetailPage status confirmation', () => {
     expect(
       component.commentThreads().map((thread) => thread.comments.map((comment) => comment.id)),
     ).toEqual([
-      [2, 5],
       [1, 3, 4],
+      [2, 5],
     ]);
   });
   it('includes the entered homonym text in the save request', () => {
@@ -616,4 +689,41 @@ describe('EntryDetailPage status confirmation', () => {
     expect(component.structureKind()).toBe('sense');
     expect(component.rootSenses.length).toBe(1);
   });
+  it('edits linked homograph text through its existing pinyin control without changing its association', () => {
+    component.startStructure('homonym');
+    component.pinyins.push(new FormGroup({ id: new FormControl(7), value: new FormControl('hé'), order: new FormControl(0) }));
+    const node = component.homonyms.at(0);
+    component.linkHomographPronunciation(node, '0');
+    const mode = node.get('labelMode')?.value;
+    component.homographNameControl(node).setValue('huó');
+    expect(component.pinyins.at(0).get('value')?.value).toBe('huó');
+    expect(node.get('pinyinId')?.value).toBe(7);
+    expect(node.get('labelMode')?.value).toBe(mode);
+  });
+
+  it('keeps independent homograph names separate from pinyin', () => {
+    component.startStructure('homonym');
+    const node = component.homonyms.at(0);
+    node.patchValue({labelMode: 'labelWithPinyin', text: '介'});
+    component.homographNameControl(node).setValue('界');
+    expect(node.get('text')?.value).toBe('界');
+    expect(component.pinyins.getRawValue()).toEqual([]);
+  });
+
+  it('does not activate a row when its ellipsis receives focus', () => {
+    component.startStructure('homonym');
+    const node = component.homonyms.at(0);
+    const button = document.createElement('button');
+    button.className = 'row-menu-trigger';
+    const event = new Event('focusin');
+    Object.defineProperty(event, 'target', {value: button});
+    component.activeEditorNode.set(null);
+    component.activateEditorFromFocus(node, event);
+    expect(component.activeEditorNode()).toBeNull();
+    component.toggleEditorTools(node, new Event('click'));
+    expect(component.activeEditorNode()).toBe(node);
+    component.toggleEditorTools(node, new Event('click'));
+    expect(component.activeEditorNode()).toBeNull();
+  });
+
 });

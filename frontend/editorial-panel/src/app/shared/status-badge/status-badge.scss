@@ -16,9 +16,11 @@
   background: currentColor;
   flex: 0 0 8px;
 }
-.status-new,
-.status-archived {
+.status-new {
   color: #85888e;
+}
+.status-archived {
+  color: #c0b094;
 }
 .status-zh {
   color: #a62c2b;

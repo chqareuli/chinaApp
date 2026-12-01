@@ -39,6 +39,33 @@ describe('InlineEntryText', () => {
     expect(fixture.nativeElement.querySelector('mark').textContent).toBe('靜');
     expect(fixture.nativeElement.textContent).toBe('河深流靜');
   });
+  it('opens a legacy illustration from its text and links to the requested entry section', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    const body = 'იხ. სურ. 十二生肖 · 阴历 2';
+    fixture.componentRef.setInput('body', body);
+    fixture.componentRef.setInput('route', '/adminpanel/entries');
+    fixture.componentRef.setInput('images', [
+      { offset: body.indexOf('十二生肖'), text: '十二生肖', alt: '十二生肖', url: 'blob:test' },
+    ]);
+    fixture.componentRef.setInput('references', [
+      { placement: 'Inline', textField: 'definition', textOffset: 0, displayText: 'იხ. სურ. 十二生肖',
+        targets: [{ displayText: '十二生肖', textOffset: body.indexOf('十二生肖'), targetEntryId: 1 }] },
+      { placement: 'Inline', textField: 'definition', textOffset: body.indexOf('阴历'), displayText: '阴历 2',
+        targets: [{ displayText: '阴历 2', textOffset: 0, targetEntryId: 2, targetSegmentId: 42 }] },
+    ]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toBe(body);
+    expect(fixture.nativeElement.querySelector('img')).toBeNull();
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href'))
+      .toBe('/adminpanel/entries/2#segment-42');
+    const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
+    dialog.showModal = () => { dialog.open = true; };
+    fixture.nativeElement.querySelector('button.image-thumbnail').click();
+    fixture.detectChanges();
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector('img')?.alt).toBe('十二生肖');
+  });
   it('renders multiple images at the start, middle and end without losing formatted text', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(InlineEntryText);

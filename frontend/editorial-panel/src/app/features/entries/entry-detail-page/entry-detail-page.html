@@ -87,12 +87,21 @@
           (change)="changeStatus(stage.value); stage.value = item.status"
           [disabled]="isNew() || saving() || !!changingStatus() || !allowedTransitions().length"
         >
-          <option [value]="item.status" [selected]="true">{{ statusLabel(item.status) }}</option>
+          <option [value]="item.status" [class]="stageClass(item.status)" [selected]="true">{{ statusLabel(item.status) }}</option>
           @for (status of allowedTransitions(); track status) {
-            <option [value]="status">{{ statusLabel(status) }}</option>
+            <option [value]="status" [class]="stageClass(status)">{{ statusLabel(status) }}</option>
           }
         </select>
         <div class="editor-actions">
+        <label class="structure-toggle"
+          ><input
+            type="checkbox"
+            [checked]="structureVisible()"
+            (change)="structureVisible.set(!structureVisible())"
+          />
+          Show structure · 显示结构</label
+        >
+
           <button
             id="frame-toggle"
             class="btn"
@@ -118,17 +127,16 @@
           <button
             class="btn"
             type="button"
-            [disabled]="editing()"
             [attr.aria-pressed]="readerPreview()"
-            (click)="readerPreview.set(!readerPreview())"
+            (click)="toggleReaderPreview()"
           >
-            {{ readerPreview() ? 'Editor view · 编辑视图' : 'Preview · 预览' }}
+            {{ readerPreview() ? 'Edit · 编辑' : 'Preview · 预览' }}
           </button>
           @if (editing()) {
             <button class="btn" type="button" [disabled]="saving()" (click)="cancelEditing()">
               Cancel · 取消
             </button>
-          } @else {
+          } @else if (!readerPreview()) {
             <button class="btn" type="button" [disabled]="!canEdit()" (click)="startEditing()">
               Edit · 编辑
             </button>
@@ -138,7 +146,7 @@
             type="button"
             (click)="activeTab() === 'reference' ? saveReferenceMaterial() : saveContent()"
             [disabled]="
-              !canEditFields() ||
+              !canEdit() || !editing() ||
               saving() ||
               referenceSaving() ||
               (activeTab() !== 'content' && activeTab() !== 'reference')
@@ -148,6 +156,15 @@
           </button>
         </div>
       </div>
+      @if (saveNotice(); as notice) {
+        <div class="status-confirm-backdrop" (click)="saveNotice.set(null)">
+          <section class="status-confirm save-notice" role="dialog" aria-modal="true"
+            aria-label="Save · 保存" (click)="$event.stopPropagation()">
+            <p role="status">{{ notice }}</p>
+            <button class="btn" type="button" (click)="saveNotice.set(null)">OK · 确定</button>
+          </section>
+        </div>
+      }
     </div>
 
     <ng-template #mediaIcon
@@ -169,10 +186,8 @@
       <div class="node-media-list">
         @for (asset of nodeMedia(kind, node); track asset.id) {
           @if (mediaUrl(asset.id); as url) {
-            <img [src]="url" [alt]="asset.originalFilename" />
-          }
-          @if (canEditFields()) {
-            <span>{{ asset.originalFilename }}</span>
+            @let name = asset.displayName || asset.originalFilename;
+            <app-inline-entry-text [images]="[{ offset: 0, url: url, alt: name, label: name }]" />
           }
         }
       </div>
@@ -437,10 +452,12 @@
     @if (activeTab() === 'content') {
       <form
         id="entry-content-form"
+ (click)="closeEditorOnBackground($event)" (keydown.escape)="activeEditorNode.set(null)"
         class="editor-card"
         [formGroup]="entryForm"
         (ngSubmit)="saveContent()"
       >
+        <div class="entry-lexical-header">
         <div class="title-grid single-title head">
           <div class="field">
             <label for="entry-lemma">Headword · 词目</label>
@@ -480,14 +497,7 @@
           />
         </div>
 
-        <label class="structure-toggle"
-          ><input
-            type="checkbox"
-            [checked]="structureVisible()"
-            (change)="structureVisible.set(!structureVisible())"
-          />
-          Show structure · 显示结构</label
-        >
+        </div>
         @if (structureVisible()) {
           <div class="structure-outline" role="status" aria-label="სტატიის სტრუქტურა">
             <strong>სტატიის სტრუქტურა · Structure</strong>
@@ -512,9 +522,13 @@
         >
           <section
             class="sense-editor sense structure-node structure-node--sense"
+ [class.preview-empty]="!sense.get('definition')?.value?.trim() && !formArrayAt(sense, 'examples').length && !formArrayAt(sense, 'markers').length && !formArrayAt(sense, 'crossReferences').length && !nodeMedia('sense', sense).length && !inlineNodeMedia('sense', sense, 'definition').length"
+ [class.tool-row-active]="!readerPreview() && activeEditorNode() === sense"
+ (focusin)="activateEditorFromFocus(sense, $event)"
+            [id]="sense.get('id')?.value ? 'segment-' + sense.get('id')?.value : null"
             [formGroup]="sense"
           >
-            <div class="sense-head">
+            <div class="sense-head" (click)="$event.stopPropagation(); activateEditorNode(sense, definitionField)">
               <strong
                 ><span class="node-type">Sense · 义项</span
                 ><span class="node-number" [class.single-sense]="senses.length <= 1">{{
@@ -536,7 +550,8 @@
               }
             </div>
             <input formControlName="number" type="hidden" />
-            <div class="definition-line">
+            @if (canEditFields()) { <button type="button" class="row-menu-trigger sense-menu" aria-label="Sense tools · 义项工具" [attr.aria-expanded]="activeEditorNode() === sense" (click)="toggleEditorTools(sense, $event)">⋯</button> }
+            <div class="definition-line" (click)="$event.stopPropagation(); activateEditorNode(sense)">
               <div class="field">
                 <label [for]="prefix + '-definition-' + index">Definition · 释义</label>
                 <textarea
@@ -580,31 +595,14 @@
                   </div>
                 }
               </div>
-              <div class="font-controls" aria-label="Text size · 文字大小">
-                <button
-                  class="btn btn-ghost font-control"
-                  type="button"
-                  title="Decrease text size · 缩小字号"
-                  (click)="resizeEditorText([definitionField], -1)"
-                >
-                  A−</button
-                ><button
-                  class="btn btn-ghost font-control"
-                  type="button"
-                  title="Increase text size · 放大字号"
-                  (click)="resizeEditorText([definitionField], 1)"
-                >
-                  A+</button
-                ><button
-                  class="btn btn-ghost"
-                  type="button"
-                  [disabled]="!sense.get('id')?.value"
-                  (click)="commentOn(sense)"
-                  title="Comment on this definition · 评论此释义"
-                >
-                  💬
-                </button>
-              </div>
+
+@if (!canEditFields()) {
+ <div class="reading-row-tools">
+  <button class="btn" type="button" title="Decrease text size · 缩小字号" (click)="resizeEditorText([definitionField], -1)">A−</button>
+  <button class="btn" type="button" title="Increase text size · 放大字号" (click)="resizeEditorText([definitionField], 1)">A+</button>
+  <button class="btn" type="button" [disabled]="!sense.get('id')?.value" (click)="commentOn(sense)">Comment · 评论</button>
+ </div>
+}
               <div class="definition-tools tools">
                 <app-editorial-decorations
                   layout="definition"
@@ -612,7 +610,7 @@
                   [textControl]="sense.get('definition')"
                   fieldName="definition"
                   [markers]="formArrayAt(sense, 'markers')"
-                  [inheritedMarkers]="inheritedNodeMarkers(sense)"
+                  [inheritedMarkers]="[]"
                   [crossReferences]="formArrayAt(sense, 'crossReferences')"
                   [vocabularies]="vocabularies()"
                   [readonly]="!canEditFields()"
@@ -637,9 +635,33 @@
                     [disabled]="!canEditFields()"
                     (click)="openNodeMedia('sense', sense, definitionField, 'definition')"
                   >
-                    <ng-container [ngTemplateOutlet]="mediaIcon" />
+                    Image · 图片
                   </button>
-                </app-editorial-decorations>
+                <div toolbar-tools class="row-extra-tools">
+                <button
+                  class="btn btn-ghost font-control"
+                  type="button"
+                  title="Decrease text size · 缩小字号"
+                  (click)="resizeEditorText([definitionField], -1)"
+                >
+                  A−</button
+                ><button
+                  class="btn btn-ghost font-control"
+                  type="button"
+                  title="Increase text size · 放大字号"
+                  (click)="resizeEditorText([definitionField], 1)"
+                >
+                  A+</button
+                ><button
+                  class="btn btn-ghost"
+                  type="button"
+                  [disabled]="!sense.get('id')?.value"
+                  (click)="commentOn(sense)"
+                  title="Comment on this definition · 评论此释义"
+                >
+                  Comment · 评论
+                </button>
+              <button class="btn row-delete" type="button" [disabled]="!!senses.parent?.get('pos') && senses.length === 1" (click)="removeSenseFrom(senses, index)">Delete · 删除</button></div></app-editorial-decorations>
               </div>
             </div>
             <ng-container
@@ -655,6 +677,10 @@
               ) {
                 <div
                   class="example-editor-wrap example structure-node structure-node--example"
+ (click)="$event.stopPropagation(); activateEditorNode(example)"
+ [class.tool-row-active]="!readerPreview() && activeEditorNode() === example"
+ (focusin)="activateEditorFromFocus(example, $event)"
+                  [id]="example.get('id')?.value ? 'segment-' + example.get('id')?.value : null"
                   [formGroup]="example"
                 >
                   <div class="row">
@@ -672,6 +698,14 @@
                       </button>
                     }
                   </div>
+                  @if (!canEditFields() && (formArrayAt(example, 'markers').length || formArrayAt(example, 'crossReferences').length)) {
+                    <app-editorial-decorations
+                      [markers]="formArrayAt(example, 'markers')"
+                      [crossReferences]="formArrayAt(example, 'crossReferences')"
+                      [vocabularies]="vocabularies()" [readonly]="true"
+                    />
+                  }
+                  @if (canEditFields()) { <button type="button" class="row-menu-trigger" aria-label="Example tools · 例句工具" [attr.aria-expanded]="activeEditorNode() === example" (click)="toggleEditorTools(example, $event)">⋯</button> }
                   <div class="example-grid">
                     <div class="example-side">
                       <textarea
@@ -685,7 +719,7 @@
                         rows="1"
                         lang="zh"
                         aria-label="Chinese example · 中文例句"
-                        placeholder="Enter Chinese example · 请输入中文例句"
+                        placeholder="Chinese example · 中文例句"
                         [readOnly]="!canEditFields()"
                       ></textarea>
                       @if (canEditFields()) {
@@ -710,52 +744,13 @@
                           />
                         </div>
                       }
-                      <app-editorial-decorations
-                        layout="example"
-                        class="tools"
-                        [textField]="exampleGeorgian"
-                        [textControl]="example.get('ka')"
-                        fieldName="ka"
-                        [markers]="formArrayAt(example, 'markers')"
-                        [inheritedMarkers]="inheritedNodeMarkers(example)"
-                        [crossReferences]="formArrayAt(example, 'crossReferences')"
-                        [vocabularies]="vocabularies()"
-                        [readonly]="!canEditFields()"
-                        (contentChanged)="markContentChanged()"
-                      >
-                        <button
-                          media-tool
-                          class="btn btn-ghost"
-                          type="button"
-                          aria-label="Insert image in active example field · 在当前例句字段插入图片"
-                          title="Place the cursor in Chinese or Georgian text, then insert an image · 先定位光标，再插入图片"
-                          [disabled]="!canEditFields() || !exampleMediaFields().has(example)"
-                          (mousedown)="$event.preventDefault()"
-                          (click)="openExampleMedia(example, exampleChinese, exampleGeorgian)"
-                        >
-                          <ng-container [ngTemplateOutlet]="mediaIcon" /></button
-                      ></app-editorial-decorations>
+
                       <ng-container
                         [ngTemplateOutlet]="nodeMediaList"
                         [ngTemplateOutletContext]="{ kind: 'example', node: example }"
                       />
                     </div>
                     <div class="example-side">
-                      @if (
-                        readerPreview() &&
-                        (inheritedNodeMarkers(example).length ||
-                          formArrayAt(example, 'markers').length ||
-                          formArrayAt(example, 'crossReferences').length)
-                      ) {
-                        <app-editorial-decorations
-                          class="preview-example-markers"
-                          [markers]="formArrayAt(example, 'markers')"
-                          [inheritedMarkers]="inheritedNodeMarkers(example)"
-                          [crossReferences]="formArrayAt(example, 'crossReferences')"
-                          [vocabularies]="vocabularies()"
-                          [readonly]="true"
-                        />
-                      }
                       <textarea
                         class="form-control"
                         #exampleGeorgian
@@ -764,7 +759,7 @@
                         [class.rich-text-bridge]="canEditFields()"
                         rows="1"
                         aria-label="Georgian translation · 格文译文"
-                        placeholder="Enter Georgian translation · 请输入格文译文"
+                        placeholder="Georgian translation · 格文译文"
                         [readOnly]="!canEditFields()"
                       ></textarea>
                       @if (canEditFields()) {
@@ -802,7 +797,34 @@
                         </div>
                       }
                     </div>
-                    <div class="font-controls" aria-label="Text size · 文字大小">
+
+                  </div>
+<app-editorial-decorations
+                        layout="example"
+                        class="tools"
+                        [hidden]="!canEditFields()"
+                        [textField]="exampleGeorgian"
+                        [textControl]="example.get('ka')"
+                        fieldName="ka"
+                        [markers]="formArrayAt(example, 'markers')"
+                        [inheritedMarkers]="[]"
+                        [crossReferences]="formArrayAt(example, 'crossReferences')"
+                        [vocabularies]="vocabularies()"
+                        [readonly]="!canEditFields()"
+                        (contentChanged)="markContentChanged()"
+                      >
+                        <button
+                          media-tool
+                          class="btn btn-ghost"
+                          type="button"
+                          aria-label="Insert image in active example field · 在当前例句字段插入图片"
+                          title="Place the cursor in Chinese or Georgian text, then insert an image · 先定位光标，再插入图片"
+                          [disabled]="!canEditFields() || !exampleMediaFields().has(example)"
+                          (mousedown)="$event.preventDefault()"
+                          (click)="openExampleMedia(example, exampleChinese, exampleGeorgian)"
+                        >
+                          <ng-container [ngTemplateOutlet]="mediaIcon" /></button
+                      ><div toolbar-tools class="row-extra-tools">
                       <button
                         class="btn btn-ghost font-control"
                         type="button"
@@ -824,10 +846,15 @@
                         (click)="commentOn(example)"
                         title="Comment on this example · 评论此例句"
                       >
-                        💬
+                        Comment · 评论
                       </button>
-                    </div>
-                  </div>
+                    <button class="btn row-delete" type="button" (click)="removeExampleFrom(examples, e)">Delete · 删除</button></div></app-editorial-decorations>@if (!canEditFields()) {
+ <div class="reading-row-tools">
+  <button class="btn" type="button" title="Decrease text size · 缩小字号" (click)="resizeEditorText([exampleChinese, exampleGeorgian], -1)">A−</button>
+  <button class="btn" type="button" title="Increase text size · 放大字号" (click)="resizeEditorText([exampleChinese, exampleGeorgian], 1)">A+</button>
+  <button class="btn" type="button" [disabled]="!example.get('id')?.value" (click)="commentOn(example)">Comment · 评论</button>
+ </div>
+}
                 </div>
               }
             </div>
@@ -846,17 +873,21 @@
           let-index="index"
           let-prefix="prefix"
           let-showDecorations="showDecorations"
+          let-direct="direct"
         >
           <section
             class="grammar-editor pos structure-node structure-node--grammar"
+            [class.direct-pos]="direct === true"
+            [id]="group.get('id')?.value ? 'segment-' + group.get('id')?.value : null"
             [formGroup]="group"
           >
-            <div class="row grammar-row">
+            <div class="row grammar-row" [class.tool-row-active]="!readerPreview() && activeEditorNode() === group"
+ (click)="$event.stopPropagation(); activateEditorNode(group, posSelect)" (focusin)="activateEditorFromFocus(group, $event)">
               @if (groups.length > 1) {
                 <span class="chip num grammar-mark">{{ toRoman(index + 1) }}</span>
               }
               <select
-                class="form-select pos-select grow"
+                class="form-select pos-select grow" #posSelect
                 [class.has-value]="group.get('pos')?.value"
                 formControlName="pos"
                 [attr.disabled]="!canEditFields() ? true : null"
@@ -867,8 +898,8 @@
                   <option [value]="pos.code">{{ pos.code }}</option>
                 }
               </select>
-              @if (!canEditFields() && group.get('pos')?.value) {
-                <span class="pos-symbol">{{ group.get('pos')?.value }}</span>
+              @if (activeEditorNode() !== group || !canEditFields()) {
+                <span class="pos-symbol pos-read">{{ group.get('pos')?.value || 'POS' }}</span>
               }
               @if (showDecorations !== false) {
                 <div class="grammar-tools">
@@ -880,7 +911,12 @@
                     [vocabularies]="vocabularies()"
                     [readonly]="!canEditFields()"
                     (contentChanged)="markContentChanged()"
-                  />
+                  >
+                    <div toolbar-tools class="row-extra-tools">
+                      <button type="button" class="btn" (click)="addSenseTo(formArrayAt(group, 'senses'))">+ Sense · 添加义项</button>
+                      <button type="button" class="btn row-delete" (click)="direct ? removeDirectPos(index) : removeGroupFrom(groups, index)">Delete · 删除</button>
+                    </div>
+                  </app-editorial-decorations>
                 </div>
               }
               @if (canEditFields()) {
@@ -888,12 +924,13 @@
                   class="btn btn-ghost remove-pos"
                   type="button"
                   aria-label="Remove POS · 删除词性"
-                  (click)="removeGroupFrom(groups, index)"
+                  (click)="direct ? removeDirectPos(index) : removeGroupFrom(groups, index)"
                 >
                   ×
                 </button>
               }
             </div>
+            @if (canEditFields()) { <button type="button" class="row-menu-trigger pos-menu" aria-label="POS tools · 词性工具" [attr.aria-expanded]="activeEditorNode() === group" (click)="toggleEditorTools(group, $event)">⋯</button> }
             @let senses = formArrayAt(group, 'senses');
             <div class="sense-list nested-senses">
               @for (
@@ -908,19 +945,25 @@
                     senses,
                     index: s,
                     prefix: prefix + '-group-' + index,
-                    implicit: false,
+                    implicit: direct === true,
                   }"
                 />
               }
             </div>
-            @if (canEditFields()) {
-              <button class="add-row" type="button" (click)="addSenseTo(senses)">
-                + Sense · 添加义项
-              </button>
-            }
           </section>
         </ng-template>
 
+        @if (canEditFields() || entryForm.controls.markers.length || entryForm.controls.crossReferences.length) {
+          <details class="entry-settings" [open]="!canEditFields()">
+            <summary>Entry options · 词目设置</summary>
+          <app-editorial-decorations
+            [markers]="entryForm.controls.markers"
+            [crossReferences]="entryForm.controls.crossReferences"
+            [vocabularies]="vocabularies()" [readonly]="!canEditFields()"
+            (contentChanged)="markContentChanged()"
+          />
+          </details>
+        }
         @if (structureKind() === null) {
           <section class="scope initial-scope">
             <div class="mode">
@@ -959,67 +1002,20 @@
               let h = $index
             ) {
               <article class="scope structure-node structure-node--homonym" [formGroup]="homonym">
-                <div class="scope-head">
-                  <button
-                    type="button"
-                    class="chip hom-index"
-                    [class.placeholder-homonym]="
-                      !homonym.get('text')?.value &&
-                      homonym.get('pinyinId')?.value == null &&
-                      homonym.get('pinyinOrder')?.value == null
-                    "
-                    [disabled]="!canEditFields()"
-                    (click)="editingHomograph.set(h)"
-                  >
-                    @let label = homographParts(h);
-                    <span class="homonym-caption">{{ label.text }}</span>
-                    @if (homonym.get('labelMode')?.value === 'labelWithPinyin') {
-                      <small class="homograph-pronunciation">
-                        · {{ homographPronunciation(homonym) }}</small
-                      >
-                    }
-                    @if (label.number) {
-                      <span class="homonym-number">{{ label.number }}</span>
-                    }
-                  </button>
-                  @if (
-                    canEditFields() && (editingHomograph() === h || !homonym.get('text')?.value)
-                  ) {
-                    <select
-                      #labelMode
-                      class="form-select"
-                      aria-label="Label mode · 标识方式"
-                      [value]="homonym.get('labelMode')?.value"
-                      (change)="setHomographLabelMode(homonym, labelMode.value)"
-                    >
-                      <option value="independent">Independent label · 独立标识</option>
-                      <option value="pinyin">Pronunciation as label · 读音标识</option>
-                      <option value="labelWithPinyin">Label with pronunciation · 标识及读音</option>
-                    </select>
-                    <select
-                      #pronunciation
-                      class="form-select"
-                      aria-label="Homograph pronunciation · 同形词读音"
-                      [value]="homographPronunciationIndex(homonym)"
-                      (change)="linkHomographPronunciation(homonym, pronunciation.value)"
-                    >
-                      <option value="">No pronunciation selected · 未选择读音</option>
-                      @for (pinyin of pinyins.controls; track pinyin; let p = $index) {
-                        <option [value]="p">{{ pinyin.get('value')?.value }}</option>
-                      }
-                    </select>
-                    @if (homonym.get('labelMode')?.value !== 'pinyin') {
-                      <input
-                        class="form-control hom-label grow"
-                        formControlName="text"
-                        aria-label="Homograph label · 同形词标识"
-                        placeholder="Homograph label · 同形词标识 — Optional · 可选"
-                        [readOnly]="!canEditFields()"
-                        (input)="markContentChanged()"
-                        (blur)="normalizeHomograph(homonym); editingHomograph.set(null)"
-                        (keydown.enter)="$event.preventDefault(); editingHomograph.set(null)"
-                      />
-                    }
+                <div class="scope-head" [class.tool-row-active]="!readerPreview() && activeEditorNode() === homonym">
+                  @if (canEditFields()) {
+                    <input #homographName class="hom-name-input" [formControl]="$any(homographNameControl(homonym))"
+                      aria-label="Homograph name · 同形词名称" placeholder="Homograph · 同形词"
+                      (focus)="activateEditorNode(homonym)" (input)="markContentChanged()"
+                      (blur)="normalizeHomograph(homonym)" (keydown.enter)="$event.preventDefault(); homographName.blur()" />
+                    @if (homographParts(h).number) { <span class="homograph-edit-number">{{ homographParts(h).number }}</span> }
+                  } @else {
+                    <button type="button" class="chip hom-index" [disabled]="!canEdit() || readerPreview()"
+                      (click)="editHomographName(h, homonym)">{{ homographLabel(h) }}</button>
+                  }
+                  @if (canEditFields()) {
+                    <button type="button" class="row-menu-trigger" aria-label="Homograph tools · 同形词工具"
+                      [attr.aria-expanded]="activeEditorNode() === homonym" (click)="toggleEditorTools(homonym, $event)">⋯</button>
                   }
                   <div class="scope-tools">
                     <app-editorial-decorations
@@ -1030,7 +1026,14 @@
                       [vocabularies]="vocabularies()"
                       [readonly]="!canEditFields()"
                       (contentChanged)="markContentChanged()"
-                    />
+                    >
+                      <div toolbar-tools class="row-extra-tools">
+                        <button type="button" class="btn" [disabled]="homonyms.length >= 10" (click)="addHomonym()">+ Homograph · 添加同形词</button>
+                        <button type="button" class="btn" [disabled]="formArrayAt(homonym, 'directSenses').length > 0" (click)="addGroupTo(formArrayAt(homonym, 'gramGroups'))">+ POS · 添加词性</button>
+                        <button type="button" class="btn" [disabled]="formArrayAt(homonym, 'gramGroups').length > 0" (click)="addSenseTo(formArrayAt(homonym, 'directSenses'))">+ Sense · 添加义项</button>
+                        <button type="button" class="btn row-delete" (click)="removeHomonym(h)">Delete · 删除</button>
+                      </div>
+                    </app-editorial-decorations>
                   </div>
                   @if (canEditFields()) {
                     <button
@@ -1045,37 +1048,6 @@
                 </div>
                 @let groups = formArrayAt(homonym, 'gramGroups');
                 @let directSenses = formArrayAt(homonym, 'directSenses');
-                @if (canEditFields()) {
-                  <div class="mode">
-                    <span class="text-small text-muted">Start structure · 选择结构</span>
-                    @if (h === 0) {
-                      <button
-                        class="btn structure-choice add-homograph"
-                        type="button"
-                        [disabled]="homonyms.length >= 10"
-                        (click)="addHomonym()"
-                      >
-                        +H
-                      </button>
-                    }
-                    <button
-                      class="btn structure-choice add-pos"
-                      type="button"
-                      [disabled]="directSenses.length > 0"
-                      (click)="addGroupTo(groups)"
-                    >
-                      +POS
-                    </button>
-                    <button
-                      class="btn structure-choice add-direct-sense"
-                      type="button"
-                      [disabled]="groups.length > 0"
-                      (click)="addSenseTo(directSenses)"
-                    >
-                      +S
-                    </button>
-                  </div>
-                }
                 @for (sense of directSenses.controls; track sense; let s = $index) {
                   <ng-container
                     [ngTemplateOutlet]="senseEditor"
@@ -1191,68 +1163,10 @@
                 track posGroup.get('id')?.value ?? $index;
                 let p = $index
               ) {
-                <section
-                  class="grammar-editor pos direct-pos structure-node structure-node--pos"
-                  [formGroup]="posGroup"
-                >
-                  <div class="grammar-head">
-                    <strong>POS {{ p + 1 }}</strong>
-                    @if (canEditFields()) {
-                      <button class="text-button danger" type="button" (click)="removeDirectPos(p)">
-                        ×
-                      </button>
-                    }
-                  </div>
-                  <div class="field pos-field">
-                    <label [for]="'direct-pos-' + p"
-                      >POS · 词性 <span class="term-note">POS</span></label
-                    ><select
-                      [id]="'direct-pos-' + p"
-                      formControlName="pos"
-                      [attr.disabled]="!canEditFields() ? true : null"
-                    >
-                      <option value="">Select · 选择</option>
-                      @for (pos of posOptions(); track pos.id) {
-                        <option [value]="pos.code">{{ pos.code }}</option>
-                      }
-                    </select>
-                  </div>
-                  @if (!canEditFields() && posGroup.get('pos')?.value) {
-                    <span class="pos-symbol">{{ posGroup.get('pos')?.value }}</span>
-                  }
-                  <app-editorial-decorations
-                    [markers]="formArrayAt(posGroup, 'markers')"
-                    [inheritedMarkers]="inheritedNodeMarkers(posGroup)"
-                    [crossReferences]="formArrayAt(posGroup, 'crossReferences')"
-                    [vocabularies]="vocabularies()"
-                    [readonly]="!canEditFields()"
-                    (contentChanged)="markContentChanged()"
-                  />
-                  @let senses = formArrayAt(posGroup, 'senses');
-                  <div class="sense-list nested-senses">
-                    @for (
-                      sense of senses.controls;
-                      track sense.get('id')?.value ?? $index;
-                      let s = $index
-                    ) {
-                      <ng-container
-                        [ngTemplateOutlet]="senseEditor"
-                        [ngTemplateOutletContext]="{
-                          sense,
-                          senses,
-                          index: s,
-                          prefix: 'direct-pos-' + p,
-                          implicit: true,
-                        }"
-                      />
-                    }
-                  </div>
-                  @if (canEditFields()) {
-                    <button class="add-row" type="button" (click)="addSenseTo(senses)">
-                      + Sense · 添加义项
-                    </button>
-                  }
-                </section>
+                <ng-container
+                  [ngTemplateOutlet]="grammarEditor"
+                  [ngTemplateOutletContext]="{group: posGroup, groups: directPoses, index: p, prefix: 'direct-pos', showDecorations: true, direct: true}"
+                />
               }
             </div>
             @if (canEditFields()) {
@@ -1383,7 +1297,7 @@
                   <button
                     class="btn"
                     type="button"
-                    (click)="startEditing()"
+                    (click)="referenceRaw.set(false); startEditing()"
                     [disabled]="!canEdit()"
                   >
                     Edit · 编辑
@@ -1394,7 +1308,7 @@
                     [attr.aria-pressed]="referenceRaw()"
                     (click)="referenceRaw.set(!referenceRaw())"
                   >
-                    Raw view · 原始文本
+                    {{ referenceRaw() ? 'Card view · 分组视图' : 'Raw view · 原始文本' }}
                   </button>
                   <button
                     class="btn"
@@ -1412,11 +1326,13 @@
                     [value]="referenceQuery()"
                     (input)="referenceQuery.set($any($event.target).value)"
                   />
-                  @for (filter of ['all', 'g1', 'g2', 'g3', 'g4', 'g5']; track filter) {
+                  @for (filter of (referenceRaw() ? [] : ['all', 'g1', 'g2', 'g3', 'g4', 'g5']); track filter) {
                     <button
                       class="btn"
                       type="button"
-                      [attr.aria-pressed]="referenceGroup() === filter"
+                      [attr.aria-expanded]="filter === 'all'
+                        ? collapsedReferenceGroups().length === 0
+                        : !collapsedReferenceGroups().includes(filter)"
                       (click)="selectReferenceGroup(filter)"
                     >
                       {{ filter === 'all' ? 'All · 全部' : 'R' + filter.slice(1) }}
@@ -1425,6 +1341,8 @@
                 </div>
                 @if (referenceLoading()) {
                   <div class="empty-state">Loading… · 加载中</div>
+                } @else if (referenceRaw()) {
+                  <pre class="raw-reference"><app-reference-text [body]="rawReferenceText()" [query]="referenceQuery()" [raw]="true" /></pre>
                 } @else {
                   <div class="reference-grid">
                     @for (
@@ -1465,12 +1383,11 @@
                         @if (!collapsedReferenceGroups().includes(group)) {
                           @if (canEditFields()) {
                             <textarea
+                              [style.font-size.px]="referenceFontSize()"
                               [id]="'inline-reference-' + group"
                               [formControlName]="group"
                               rows="3"
                             ></textarea>
-                          } @else if (referenceRaw()) {
-                            <pre class="raw-reference">{{ referenceForm.get(group)?.value }}</pre>
                           } @else {
                             <div class="reference-content">
                               <app-reference-text
@@ -1541,7 +1458,7 @@
                                   {{ comment.authorDisplayName || 'Unknown editor · 未知编辑' }}
                                 </button>
                                 @if (comment.authorRole) {
-                                  <span class="viz-badge comment-role">{{
+                                  <span class="viz-badge comment-role" [attr.data-role]="commentRole(comment.authorRole)">{{
                                     commentRole(comment.authorRole)
                                   }}</span>
                                 }
@@ -1557,7 +1474,7 @@
                                       {{ parent.authorDisplayName }}
                                     </button>
                                     @if (parent.authorRole) {
-                                      <span class="viz-badge comment-role">{{
+                                      <span class="viz-badge comment-role" [attr.data-role]="commentRole(parent.authorRole)">{{
                                         commentRole(parent.authorRole)
                                       }}</span>
                                     }
@@ -1603,7 +1520,7 @@
                                     <blockquote class="reply-quote">
                                       <strong>{{ parent.authorDisplayName }}</strong
                                       ><app-linked-message-body
-                                        [body]="parent.commentText"
+                                        [legacyComment]="true" [body]="parent.commentText"
                                         [links]="parent.entryLinks ?? null"
                                       />
                                     </blockquote>
@@ -1611,7 +1528,7 @@
                                 }
                                 <p [style.font-size.px]="commentFontSize()">
                                   <app-linked-message-body
-                                    [body]="comment.commentText"
+                                    [legacyComment]="true" [body]="comment.commentText"
                                     [links]="comment.entryLinks ?? null"
                                   />
                                 </p>
@@ -2077,7 +1994,7 @@
                     <td>
                       {{ item.performedByDisplayName }}
                       @if (item.performedByRole) {
-                        <span class="viz-badge">{{ commentRole(item.performedByRole) }}</span>
+                        <span class="viz-badge" [attr.data-role]="commentRole(item.performedByRole)">{{ commentRole(item.performedByRole) }}</span>
                       }
                     </td>
                     <td>{{ historySection(item) }}</td>

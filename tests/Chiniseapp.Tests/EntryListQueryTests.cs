@@ -26,18 +26,27 @@ public class EntryListQueryTests
         EntryListQuery.Filter(Entries.AsQueryable(), Array.Empty<Segment>().AsQueryable(), filter, role).ToArray();
 
     [Fact]
-    public void ExplicitStageCannotExpandGeorgianEditorVisibility() =>
-        Assert.Empty(Find(new(Status: EntryStatus.Published), EditorRole.KaEditor));
+    public void GeorgianEditorCanFindPublishedEntries() =>
+        Assert.Equal([3], Find(new(Status: EntryStatus.Published), EditorRole.KaEditor).Select(e => e.Id));
 
     [Fact]
-    public void GeorgianEditorOnlySeesReviewEntries() =>
-        Assert.Equal([2], Find(new(), EditorRole.KaEditor).Select(e => e.Id));
+    public void GeorgianEditorHomeOnlyShowsReviewEntries() =>
+        Assert.Equal([2], Find(new(ExcludeDrafts: true), EditorRole.KaEditor).Select(e => e.Id));
 
     [Fact]
     public void HomeExcludesDraftsWithoutHidingThemFromAllEntries()
     {
         Assert.Equal([2, 3], Find(new(ExcludeDrafts: true)).Select(e => e.Id));
         Assert.Equal([1, 2, 3], Find(new()).Select(e => e.Id));
+    }
+
+    [Fact]
+    public void ArchivedEntriesStayAvailableThroughAnExplicitStageFilter()
+    {
+        var entries = new[] { new Entry { Id = 4, Status = EntryStatus.Archived } }.AsQueryable();
+        var segments = Array.Empty<Segment>().AsQueryable();
+        Assert.Empty(EntryListQuery.Filter(entries, segments, new(ExcludeDrafts: true), EditorRole.Editor));
+        Assert.Single(EntryListQuery.Filter(entries, segments, new(Status: EntryStatus.Archived), EditorRole.KaEditor));
     }
 
     [Fact]

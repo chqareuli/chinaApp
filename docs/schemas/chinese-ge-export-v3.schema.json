@@ -532,6 +532,14 @@
           "items": {
             "$ref": "#/definitions/sense"
           }
+        },
+        "pinyinIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
         }
       }
     },
@@ -689,7 +697,7 @@
         "id",
         "lemma",
         "pinyins",
-        "complexForms",
+        "traditionalForms",
         "homonyms",
         "gramGroups",
         "directPoses",
@@ -723,7 +731,7 @@
             "$ref": "#/definitions/form"
           }
         },
-        "complexForms": {
+        "traditionalForms": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/form"
@@ -763,6 +771,18 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/warning"
+          }
+        },
+        "markers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/marker"
+          }
+        },
+        "crossReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/reference"
           }
         }
       }

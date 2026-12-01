@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
 const editor = {
@@ -37,8 +38,8 @@ const entryTemplate = {
     allowedStatusTransitions: ['NewEntry', 'KaReview', 'Ready', 'Published', 'Archived'],
   },
 };
-let entry = null;
-let nextEntryId = 1;
+let entry = process.env.QA_ENTRY_FILE ? JSON.parse(readFileSync(process.env.QA_ENTRY_FILE, 'utf8')) : null;
+let nextEntryId = (entry?.id ?? 0) + 1;
 let comments = [
   {
     id: 1,
@@ -214,13 +215,7 @@ createServer(async (request, response) => {
   const url = new URL(request.url, 'http://127.0.0.1');
   const path = url.pathname;
   if (request.method === 'OPTIONS') return json(response, 204);
-  if (path === '/vocabularies') return json(response, 200, [
-    { id: 1, category: 'pos', code: '名', label: '名 · Noun', sortOrder: 1 },
-    { id: 2, category: 'pos', code: '动', label: '动 · Verb', sortOrder: 2 },
-    { id: 3, category: 'style', code: '口', label: '口 · Colloquial', sortOrder: 1 },
-    { id: 4, category: 'domain', code: '医', label: '医 · Medicine', sortOrder: 1 },
-    { id: 5, category: 'abbr', code: 'ჩვეულ.', label: 'ჩვეულ.', sortOrder: 1 },
-  ]);
+  if (path === '/vocabularies') return json(response, 200, JSON.parse(readFileSync(new URL('./real-vocabularies.json', import.meta.url), 'utf8')));
   if (path === '/auth/login' || path === '/auth/refresh')
     return json(response, 200, {
       accessToken: 'qa-access-token',

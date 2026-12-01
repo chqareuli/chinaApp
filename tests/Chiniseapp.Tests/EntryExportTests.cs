@@ -244,4 +244,14 @@ public class EntryExportTests
         var error = Assert.Throws<EntryValidationException>(() => EntryExportSerializer.Xml([entry]));
         Assert.Contains("profile 3", error.Message);
     }
+
+    [Fact]
+    public void JsonExportsTraditionalFormsUnderTheRequestedFieldName()
+    {
+        var entry = Entry();
+        Assert.Equal(0, Json(entry, []).GetProperty("traditionalForms").GetArrayLength());
+        var withForm = Json(entry with { ComplexForms = [new(1, "測", 0)] }, []);
+        Assert.Equal("測", withForm.GetProperty("traditionalForms")[0].GetProperty("value").GetString());
+        Assert.False(withForm.TryGetProperty("complexForms", out _));
+    }
 }

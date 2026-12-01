@@ -23,7 +23,7 @@ public class EntryPermissionRulesTests
     {
         foreach (var status in Enum.GetValues<EntryStatus>())
         {
-            Assert.Equal(status == EntryStatus.KaReview, EntryPermissionRules.CanView(EditorRole.KaEditor, status));
+            Assert.True(EntryPermissionRules.CanView(EditorRole.KaEditor, status));
         }
     }
 

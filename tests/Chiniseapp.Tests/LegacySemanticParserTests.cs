@@ -6,6 +6,71 @@ namespace Chiniseapp.Tests;
 
 public class LegacySemanticParserTests
 {
+    [Theory]
+    [InlineData("合、 四、 一、 上、 尺、 工、 凡、 六、 五、 乙")]
+    [InlineData("合、四、一、上、尺、工、凡、六、五、乙")]
+    public void MusicalNoteListStaysInGeorgianExample(string notes)
+    {
+        var parsed = LegacySemanticParser.Parse(new("review", "工尺",
+            $"名 განმარტება: 工尺谱 ქართული თარგმანი ({notes})"), true);
+        var example = Assert.Single(Assert.Single(parsed.ProposedContent!.GramGroups).Senses.Single().Examples);
+        Assert.Equal("工尺谱", example.Zh);
+        Assert.Equal($"ქართული თარგმანი ({notes})", example.Ka);
+    }
+
+    [Fact]
+    public void SharedLinksBelongToTheRootAndLinkInternalStyleIsOmitted()
+    {
+        var tree = LegacySemanticParser.Parse(new("review", "鸦片",
+            "(ასევე 雅片 〈旧〉) 名 განმარტება:."), true).ProposedContent!;
+        Assert.Empty(tree.GramGroups.Single().Markers);
+        Assert.Equal("雅片", Assert.Single(tree.CrossReferences).Target);
+        Assert.Empty(tree.GramGroups.Single().CrossReferences);
+    }
+
+    [Fact]
+    public void SharedInsertionNotationPrefixesEachVerbSenseOnce()
+    {
+        var tree = LegacySemanticParser.Parse(new("review", "哈腰",
+            "I 动 (-//-) 〈口〉 1 ერთი:. 2 ორი:. II 形 მესამე:."), true).ProposedContent!;
+        Assert.All(tree.GramGroups[0].Senses, sense => Assert.StartsWith("(-//-) ", sense.Definition));
+        Assert.DoesNotContain("(-//-)", tree.GramGroups[1].Senses.Single().Definition);
+    }
+
+    [Fact]
+    public void NestedIllustrationDoesNotHideTheSecondCrossReferenceTarget()
+    {
+        var tree = LegacySemanticParser.Parse(new("review", "老子",
+            "名 განმარტება (იხ. 春秋 2-1 , 道教 (იხ. სურ. 老子)):."), true).ProposedContent!;
+        var references = tree.GramGroups.Single().Senses.Single().CrossReferences;
+        Assert.Equal(new[] { "春秋", "道教" }, references.First().Targets.Select(t => t.Target));
+        Assert.Equal("illustration", references.Last().Type);
+        foreach (var reference in references) CrossReferenceRules.ValidateTargets(reference);
+    }
+
+    [Fact]
+    public void MarksBeforeExamplesBelongToTheFollowingExample()
+    {
+        var tree = LegacySemanticParser.Parse(new("review", "周期",
+            "名 პერიოდი: 【化】 周期表 სისტემა 【化】 周期律 კანონი 周期现象 მოვლენა"), true).ProposedContent!;
+        var examples = tree.GramGroups.Single().Senses.Single().Examples;
+        Assert.Equal(3, examples.Count);
+        Assert.Equal("化", Assert.Single(examples[0].Markers).Value);
+        Assert.Equal("化", Assert.Single(examples[1].Markers).Value);
+        Assert.Empty(examples[2].Markers);
+        Assert.Equal("სისტემა", examples[0].Ka);
+    }
+
+    [Fact]
+    public void QuotedChineseCallAndResponseRemainOneExample()
+    {
+        var tree = LegacySemanticParser.Parse(new("review", "有",
+            "动 ვარ: \"王强！\" \"有！\" \"ვანგ ციანგი!\" \"ვარ!\""), true).ProposedContent!;
+        var example = Assert.Single(tree.GramGroups.Single().Senses.Single().Examples);
+        Assert.Equal("\"王强！\" \"有！\"", example.Zh);
+        Assert.Equal("\"ვანგ ციანგი!\" \"ვარ!\"", example.Ka);
+    }
+
     [Fact]
     public void ComplexParserKeepsInlineReferenceOffsetsAfterMarkersAndEmoji()
     {

@@ -6,7 +6,7 @@ Reviewed the implementation guide, relevant Entry Editor and Editorial Panel spe
 
 - G1–G5 now show the HTML design's titles and sources, individual collapse controls, Chinese text styling, preserved legacy bullets, highlighted searches, and a safe formatted/raw view. Untrusted HTML is never inserted into the live page.
 - Comments show author and reply-recipient role labels. Names open a private-message composer, as the supplied HTML specifies. Replies notify their eligible author, preserving the GE notification exclusion.
-- Comment entry links are persisted with offsets and entry IDs; entry renaming does not retarget them. Legacy comments without saved link metadata use unambiguous lookup. Updated and archived comments produce history and notification events.
+- Comment entry links are persisted with offsets and entry IDs; entry renaming does not retarget them. Legacy comments without saved link metadata use unambiguous lookup. Updated and archived ss -lntp 'sport = :22'comments produce history and notification events.
 - Inline abbreviation controls remove both text and annotation metadata. Ordinary text edits move or clear annotations. Definition and Georgian translation fields now render formatting during editing, preserve plain text storage, support plain-text paste and Undo/Redo, and keep the cursor bridge used by insertion tools.
 - Chinese examples now have an image insertion control as well. Existing image context-anchor fallback behavior remains documented in `ep-photo-fixes.md`.
 - Removed duplicate reference-material navigation and prevented the hidden Helper Materials form from appearing inside the reference tab.

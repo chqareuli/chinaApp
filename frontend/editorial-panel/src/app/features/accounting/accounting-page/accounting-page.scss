@@ -33,3 +33,8 @@
 .personal-card h2 {
   font-size: 18px;
 }
+[data-stage]:not([data-stage='']) { font-weight: 700; }
+[data-stage='ZhReview'], option[value='ZhReview'] { color: #a62c2b; }
+[data-stage='KaReview'], option[value='KaReview'] { color: #286fac; }
+[data-stage='Ready'], option[value='Ready'] { color: #23743f; }
+[data-stage='Published'], option[value='Published'] { color: #1a1c1f; }

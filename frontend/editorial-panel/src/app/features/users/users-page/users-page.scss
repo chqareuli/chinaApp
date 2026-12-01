@@ -42,8 +42,17 @@
   }
 }
 :host .cge-state.cge-blocked {
-  color: #1a1c1f;
+  color: #a62c2b;
 }
+[data-account-status='active'] { color: #23743f; }
+[data-account-status='blocked'] { color: #a62c2b; }
+[data-account-status='cancelled'] { color: #85888e; }
+[data-role='AE'] { color: #667683; }
+[data-role='CE'] { color: #a84b6c; }
+[data-role='GE'] { color: #3079a4; }
+[data-role='DE'] { color: #38805e; }
+[data-role='EC'] { color: #8a64a8; }
+[data-role='SV'] { color: #9a6924; }
 #cge-editorial-team-refined .editor-profile-dialog .cge-fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

@@ -26,7 +26,7 @@ export class EditorDirectory {
   template: `<span class="person" [class.team]="team()"
     ><span class="roles">
       @for (code of codes(); track code) {
-        <span class="viz-badge">{{ code }}</span>
+        <span class="viz-badge" [attr.data-role]="code">{{ code }}</span>
       }
     </span>
     @if (clickable()) {

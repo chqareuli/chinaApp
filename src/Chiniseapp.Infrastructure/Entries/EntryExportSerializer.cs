@@ -27,9 +27,10 @@ public static class EntryExportSerializer
         return new
     {
         SchemaVersion, TextOffsetUnit = "utf16CodeUnit", TextOffsetOrigin = 0, TextNormalization = "none",
-        e.Id, e.Lemma, e.Pinyins, e.ComplexForms,
+        e.Id, e.Lemma, e.Pinyins, TraditionalForms = e.ComplexForms,
+        Markers = Markers(e.Markers), CrossReferences = References(e.CrossReferences),
         Homonyms = e.Homonyms.Select(h => new {
-            h.Id, h.Text, LabelMode = h.LabelMode ?? (h.PinyinId.HasValue ? "pinyin" : "independent"), h.PinyinId,
+            h.Id, h.Text, LabelMode = h.LabelMode ?? (h.PinyinId.HasValue ? "pinyin" : "independent"), h.PinyinId, h.PinyinIds,
             Markers = Markers(h.Markers), CrossReferences = References(h.CrossReferences),
             GramGroups = (h.GramGroups ?? []).Select(GroupContent), DirectSenses = h.DirectSenses.Select(SenseContent)
         }),
@@ -185,18 +186,22 @@ public static class EntryExportSerializer
         {
             foreach (var asset in media) _ = MediaPosition(asset, entry);
             foreach (var homonym in entry.Homonyms)
-                if (homonym.PinyinId is int linked && !entry.Pinyins.Any(p => p.Id == linked))
-                    throw new EntryValidationException($"Homograph {homonym.Id}: linked Pinyin {linked} is missing.");
+                foreach (var linked in homonym.PinyinIds.Concat(homonym.PinyinId is int id ? [id] : []))
+                    if (!entry.Pinyins.Any(p => p.Id == linked))
+                        throw new EntryValidationException($"Homograph {homonym.Id}: linked Pinyin {linked} is missing.");
             var result = new XElement(Tei + "entryFree", new XAttribute(XNamespace.Xml + "id", $"entry-{entry.Id}"),
                 new XElement(Tei + "form", new XElement(Tei + "orth", entry.Lemma), entry.Pinyins.Select(p =>
                     new XElement(Tei + "pron", new XAttribute(XNamespace.Xml + "id", $"entry-{entry.Id}-pinyin-{p.Id}"), p.Value))),
                 entry.ComplexForms.Select(f => new XElement(Tei + "form", new XAttribute("type", "traditional"),
                     new XElement(Tei + "orth", new XAttribute(XNamespace.Xml + "id", $"entry-{entry.Id}-traditional-{f.Id}"), f.Value))),
+                Decorations(entry.Markers, entry.CrossReferences),
                 entry.Homonyms.Select(h => new XElement(Tei + "hom", Identity(h.Id), h.LabelMode == "labelWithPinyin"
                     ? new XElement(Tei + "label", new XAttribute("type", "labelWithPinyin"), h.Text) : null,
                     h.PinyinId is int id
                     ? new XElement(Tei + "form", new XElement(Tei + "pron", new XAttribute("corresp", $"#entry-{entry.Id}-pinyin-{id}"), entry.Pinyins.Single(p => p.Id == id).Value))
                     : new XElement(Tei + "label", new XAttribute("type", "independent"), h.Text),
+                    h.PinyinIds.Select(id => new XElement(Tei + "form", new XElement(Tei + "pron",
+                        new XAttribute("corresp", $"#entry-{entry.Id}-pinyin-{id}"), entry.Pinyins.Single(p => p.Id == id).Value))),
                     Decorations(h.Markers, h.CrossReferences), (h.GramGroups ?? []).Select(Group), h.DirectSenses.Select(Sense))),
                 entry.GramGroups.Select(Group), entry.DirectPoses.Select(p => new XElement(Tei + "entryFree", Identity(p.Id),
                     new XElement(Tei + "gramGrp", new XElement(Tei + "pos", p.Pos)), Decorations(p.Markers, p.CrossReferences), p.Senses.Select(Sense))),

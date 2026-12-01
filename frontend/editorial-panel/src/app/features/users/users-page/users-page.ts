@@ -107,6 +107,10 @@ export class UsersPage implements OnInit {
   private readonly service = inject(EditorsService);
 
   readonly roleCodes = editorRoleCodes;
+  readonly selectedRoleCode = computed(() => {
+    const role = this.roles.find(role => role === this.roleFilter());
+    return role ? this.roleCodes[role] : null;
+  });
   readonly roles: EditorRole[] = [
     'ChiefEditor',
     'DeputyChiefEditor',

@@ -142,8 +142,9 @@ public class StructuredEntryPostgresTests
                 referenceController.HttpContext.User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity([
                     new(System.Security.Claims.ClaimTypes.NameIdentifier, other.Id.ToString()),
                     new(System.Security.Claims.ClaimTypes.Role, nameof(EditorRole.KaEditor))], "test"));
-                var deniedReference = await referenceController.Get(entryId, CancellationToken.None);
-                Assert.IsType<Microsoft.AspNetCore.Mvc.NotFoundResult>(deniedReference.Result);
+                // KA editors can read every stage, but can only edit their review stage.
+                var readableReference = await referenceController.Get(entryId, CancellationToken.None);
+                Assert.IsType<Microsoft.AspNetCore.Mvc.OkObjectResult>(readableReference.Result);
                 var deniedSave = await referenceController.Save(entryId, new("must not save", "", "", "", ""), CancellationToken.None);
                 Assert.IsType<Microsoft.AspNetCore.Mvc.ForbidResult>(deniedSave.Result);
                 Assert.Equal("都 dōu\n● all", (await db.ReferenceMaterials.SingleAsync(r => r.EntryId == entryId)).G1);

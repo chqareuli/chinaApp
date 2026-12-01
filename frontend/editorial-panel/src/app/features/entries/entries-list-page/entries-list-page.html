@@ -42,12 +42,12 @@
             <th>
               <select class="form-select" aria-label="Stage · 状态" [formControl]="statusControl">
                 @for (status of statuses; track status.value) {
-                  <option [value]="status.value">{{ status.label }}</option>
+                  <option [value]="status.value" [class]="statusClass(status.value)">{{ status.label }}</option>
                 }
               </select>
             </th>
             <th class="text-nowrap">
-              Last modified<br /><span class="text-small">最后修改时间</span>
+              <span class="last-modified-heading">Last modified</span><br /><span class="last-modified-heading">最后修改时间</span>
             </th>
             <th>
               <button

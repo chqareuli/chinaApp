@@ -71,6 +71,7 @@ export interface DirectPos {
 }
 
 export interface Homonym {
+  pinyinIds?: number[];
   labelMode?: 'independent' | 'pinyin' | 'labelWithPinyin' | null;
   pinyinId?: number | null;
   pinyinOrder?: number | null;
@@ -121,6 +122,7 @@ export interface CrossReferenceTarget {
   id: string | null;
   target: string;
   targetEntryId: number | null;
+  targetSegmentId?: number | null;
   targetEntryLemma: string | null;
   displayText: string;
   textOffset: number;
@@ -135,6 +137,8 @@ export interface VocabularyItem {
 }
 
 export interface EntryDetail extends EntrySummary {
+  markers?: EditorialMarker[];
+  crossReferences?: CrossReference[];
   createdAtUtc: string;
   rowVersion: number;
   pinyins: PinyinItem[];
@@ -182,6 +186,8 @@ export interface MediaAssetItem {
 }
 
 export interface SaveEntryContentRequest {
+  markers?: EditorialMarker[];
+  crossReferences?: CrossReference[];
   lemma: string;
   pinyins: PinyinItem[];
   complexForms: ComplexFormItem[];

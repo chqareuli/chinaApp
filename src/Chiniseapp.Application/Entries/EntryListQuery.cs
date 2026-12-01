@@ -23,9 +23,9 @@ public static class EntryListQuery
         EntryListFilter filter, EditorRole role)
     {
         var query = entries;
-        if (role == EditorRole.KaEditor) query = query.Where(e => e.Status == EntryStatus.KaReview);
+        if (role == EditorRole.KaEditor && filter.ExcludeDrafts) query = query.Where(e => e.Status == EntryStatus.KaReview);
         if (filter.Status is { } status) query = query.Where(e => e.Status == status);
-        if (filter.ExcludeDrafts) query = query.Where(e => e.Status != EntryStatus.NewEntry);
+        if (filter.ExcludeDrafts) query = query.Where(e => e.Status != EntryStatus.NewEntry && e.Status != EntryStatus.Archived);
         if (filter.EditorId is { } editorId) query = query.Where(e => e.LastEditorEditorId == editorId);
         if (filter.AuthorId is { } authorId) query = query.Where(e => e.MainAuthorEditorId == authorId);
         if (!string.IsNullOrWhiteSpace(filter.Query))

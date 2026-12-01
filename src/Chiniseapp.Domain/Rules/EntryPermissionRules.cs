@@ -13,7 +13,7 @@ public static class EntryPermissionRules
         EditorRole.AssistantEditor;
 
     public static bool CanView(EditorRole role, EntryStatus status) =>
-        role != EditorRole.KaEditor || status == EntryStatus.KaReview;
+        true;
 
     public static bool CanEditContent(EditorRole role, EntryStatus status) => role switch
     {

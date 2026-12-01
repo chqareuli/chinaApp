@@ -39,68 +39,6 @@
       </div>
       <app-panel-font-control />
     </div>
-    @if (canExport()) {
-      <section class="cge-download" aria-label="Database download · 数据库下载">
-        <div class="cge-heading">
-          <h2>DATABASE DOWNLOAD<br />数据库下载</h2>
-        </div>
-        <div class="cge-supervisor text-small">
-          <span class="viz-badge">SV</span> Supervisor · 主管
-        </div>
-        <div class="cge-filter-grid">
-          <label class="form-label"
-            >Status · 状态<select class="form-select" [(ngModel)]="exportStatus">
-              <option value="">All eligible · 全部可导出</option>
-              <option value="ZhReview">CHT-review · 中文审核</option>
-              <option value="KaReview">GEL-review · 格文审核</option>
-              <option value="Ready">Ready · 待发布</option>
-              <option value="Published">Published · 已发布</option>
-            </select></label
-          >
-          <label class="form-label"
-            >Editor · 编辑<select class="form-select" [(ngModel)]="exportEditor">
-              <option value="">All editors · 全部编辑</option>
-              @for (editor of editors(); track editor.editorId) {
-                <option [value]="editor.editorId">{{ editor.displayName }}</option>
-              }
-            </select></label
-          >
-          <label class="form-label"
-            >From · 起始日期<input
-              class="form-control"
-              type="date"
-              [max]="today"
-              [(ngModel)]="exportFrom"
-          /></label>
-          <label class="form-label"
-            >To · 截止日期<input
-              class="form-control"
-              type="date"
-              [max]="today"
-              [(ngModel)]="exportTo"
-          /></label>
-        </div>
-        <div class="cge-download-actions">
-          <button
-            class="btn btn-primary export-format"
-            [disabled]="exporting()"
-            (click)="exportFile('xml')"
-          >
-            ↓ TEI/XML
-          </button>
-          <button class="btn export-format" [disabled]="exporting()" (click)="exportFile('json')">
-            ↓ JSON
-          </button>
-          <button class="btn" [disabled]="exporting()" (click)="exportFile('helper')">
-            ↓ Helper Materials · 辅助资料
-          </button>
-        </div>
-        <p class="text-small text-center">Last modified · 最后修改时间 (UTC)</p>
-        @if (exportError()) {
-          <p class="error-banner" role="alert">{{ exportError() }}</p>
-        }
-      </section>
-    }
     @if (canViewGlobal()) {
       <div class="cge-heading">
         <h2>EDITORIAL WORK<br />编辑工作</h2>
@@ -151,6 +89,68 @@
           </tbody>
         </table>
       </div>
+    }
+    @if (canExport()) {
+      <section class="cge-download" aria-label="Database download · 数据库下载">
+        <div class="cge-heading">
+          <h2>DATABASE DOWNLOAD<br />数据库下载</h2>
+        </div>
+        <div class="cge-supervisor text-small">
+          <span class="viz-badge" data-role="SV">SV</span> Supervisor · 主管
+        </div>
+        <div class="cge-filter-grid">
+          <label class="form-label"
+            >Stage · 状态<select class="form-select" [(ngModel)]="exportStatus" [attr.data-stage]="exportStatus">
+              <option value="">All eligible · 全部可导出</option>
+              <option value="ZhReview">● CHT-review · 中文审核</option>
+              <option value="KaReview">● GEL-review · 格文审核</option>
+              <option value="Ready">● Ready · 待发布</option>
+              <option value="Published">● Published · 已发布</option>
+            </select></label
+          >
+          <label class="form-label"
+            >Editor · 编辑<select class="form-select" [(ngModel)]="exportEditor">
+              <option value="">All editors · 全部编辑</option>
+              @for (editor of editors(); track editor.editorId) {
+                <option [value]="editor.editorId">{{ editor.displayName }}</option>
+              }
+            </select></label
+          >
+          <label class="form-label"
+            >From · 起始日期<input
+              class="form-control"
+              type="date"
+              [max]="today"
+              [(ngModel)]="exportFrom"
+          /></label>
+          <label class="form-label"
+            >To · 截止日期<input
+              class="form-control"
+              type="date"
+              [max]="today"
+              [(ngModel)]="exportTo"
+          /></label>
+        </div>
+        <div class="cge-download-actions">
+          <button
+            class="btn btn-primary export-format"
+            [disabled]="exporting()"
+            (click)="exportFile('xml')"
+          >
+            ↓ TEI/XML
+          </button>
+          <button class="btn export-format" [disabled]="exporting()" (click)="exportFile('json')">
+            ↓ JSON
+          </button>
+          <button class="btn" [disabled]="exporting()" (click)="exportFile('helper')">
+            ↓ Helper Materials · 辅助资料
+          </button>
+        </div>
+        <p class="text-small text-center">Last modified · 最后修改时间 (UTC)</p>
+        @if (exportError()) {
+          <p class="error-banner" role="alert">{{ exportError() }}</p>
+        }
+      </section>
     }
   }
 </section>
