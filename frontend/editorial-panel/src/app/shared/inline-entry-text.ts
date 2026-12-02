@@ -86,7 +86,7 @@ export type InlineEntryImage = {
           }
         </a>
       } @else if (part.italic) {
-        <em [class.inline-domain]="part.category === 'Domain'">
+        <em [class.inline-domain]="part.category === 'Domain'" [class.inline-style]="part.category === 'Style'">
           @if (part.highlighted) {
             <mark>{{ part.text }}</mark>
           } @else {
@@ -94,7 +94,7 @@ export type InlineEntryImage = {
           }
         </em>
       } @else {
-        <span [class.definition-number]="part.numbered">
+        <span [class.definition-number]="part.numbered" [class.definition-number-break]="part.breakBefore">
           @if (part.highlighted) {
             <mark>{{ part.text }}</mark>
           } @else {
@@ -124,7 +124,7 @@ export type InlineEntryImage = {
       }
     </dialog>`,
   styles: [
-    ':host{white-space:pre-wrap}a{color:#286fac;text-decoration:underline}em{font-style:italic;font-weight:700;color:#5a6373}.definition-number::before{content:"\\a";white-space:pre}.definition-number{color:#5b59eb;font-style:normal;font-weight:500}.image-thumbnail{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;padding:2px;margin:0 4px;border:0;border-radius:4px;background:transparent;color:#3685b5;cursor:zoom-in;line-height:inherit;gap:4px;font:inherit;text-decoration:underline}.inline-image{display:inline-flex;align-items:center}.image-remove{border:0;background:transparent;color:#a24b4b;cursor:pointer;padding:0 3px;font-size:16px}.image-thumbnail:hover{border-color:#86bde9;box-shadow:0 2px 8px #00000015}.image-thumbnail img{display:block;width:auto;height:auto;max-width:min(160px,100%);max-height:120px;object-fit:contain}.image-viewer{padding:40px 16px 16px;border:0;border-radius:14px;max-width:94vw;max-height:94vh;background:#fff;box-shadow:0 12px 50px #0004}.image-viewer::backdrop{background:#14202bc4}.image-viewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}.image-close{position:absolute;top:5px;right:8px;border:0;background:transparent;font-size:28px;cursor:pointer;line-height:1}',
+    ':host{white-space:pre-wrap}a{color:#286fac;text-decoration:underline;font-weight:700}em{font-style:italic;font-weight:700;color:#5a6373}.definition-number-break::before{content:"\\a";white-space:pre}em.inline-domain{font-style:normal;color:#6495ed}em.inline-style{font-style:normal;color:#8a2be2}.definition-number{color:#5b59eb;font-style:normal;font-weight:500}.image-thumbnail{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;padding:2px;margin:0 4px;border:0;border-radius:4px;background:transparent;color:#3685b5;cursor:zoom-in;line-height:inherit;gap:4px;font:inherit;text-decoration:underline}.inline-image{display:inline-flex;align-items:center}.image-remove{border:0;background:transparent;color:#a24b4b;cursor:pointer;padding:0 3px;font-size:16px}.image-thumbnail:hover{border-color:#86bde9;box-shadow:0 2px 8px #00000015}.image-thumbnail img{display:block;width:auto;height:auto;max-width:min(160px,100%);max-height:120px;object-fit:contain}.image-viewer{padding:40px 16px 16px;border:0;border-radius:14px;max-width:94vw;max-height:94vh;background:#fff;box-shadow:0 12px 50px #0004}.image-viewer::backdrop{background:#14202bc4}.image-viewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}.image-close{position:absolute;top:5px;right:8px;border:0;background:transparent;font-size:28px;cursor:pointer;line-height:1}',
   ],
 })
 export class InlineEntryText {
@@ -208,6 +208,7 @@ export class InlineEntryText {
       italic?: boolean;
       category?: string;
       numbered?: boolean;
+      breakBefore?: boolean;
       image?: InlineEntryImage;
     }[] = [];
     let cursor = 0;
@@ -240,16 +241,13 @@ export class InlineEntryText {
       position += part.text.length;
     }
     if (this.field() !== 'definition') return highlightRuns(result, this.searchHighlight.query());
-    return highlightRuns(
-      result.flatMap((part) =>
-        part.image || part.target || part.italic
-          ? [part]
-          : part.text
-              .split(/([①-⑳])/u)
-              .filter(Boolean)
-              .map((text) => ({ ...part, text, numbered: /^[①-⑳]$/u.test(text) })),
-      ),
-      this.searchHighlight.query(),
-    );
+    const numbered = result.flatMap((part) => part.image || part.target || part.italic ? [part] : part.text
+      .split(/([①-⑳])/u).filter(Boolean).map(text => ({...part, text, numbered: /^[①-⑳]$/u.test(text)})));
+    let offset = 0;
+    return highlightRuns(numbered.map(part => {
+      const breakBefore = !!part.numbered && offset > 0 && body[offset - 1] !== '\n';
+      offset += part.text.length;
+      return {...part, breakBefore};
+    }), this.searchHighlight.query());
   });
 }

@@ -553,6 +553,7 @@
             @if (canEditFields()) { <button type="button" class="row-menu-trigger sense-menu" aria-label="Sense tools · 义项工具" [attr.aria-expanded]="activeEditorNode() === sense" (click)="toggleEditorTools(sense, $event)">⋯</button> }
             <div class="definition-line" (click)="$event.stopPropagation(); activateEditorNode(sense)">
               <div class="field">
+                <app-editorial-decorations class="annotation-preview" [markers]="formArrayAt(sense, 'markers')" [crossReferences]="formArrayAt(sense, 'crossReferences')" [vocabularies]="vocabularies()" [readonly]="true" />
                 <label [for]="prefix + '-definition-' + index">Definition · 释义</label>
                 <textarea
                   #definitionField
@@ -698,13 +699,6 @@
                       </button>
                     }
                   </div>
-                  @if (!canEditFields() && (formArrayAt(example, 'markers').length || formArrayAt(example, 'crossReferences').length)) {
-                    <app-editorial-decorations
-                      [markers]="formArrayAt(example, 'markers')"
-                      [crossReferences]="formArrayAt(example, 'crossReferences')"
-                      [vocabularies]="vocabularies()" [readonly]="true"
-                    />
-                  }
                   @if (canEditFields()) { <button type="button" class="row-menu-trigger" aria-label="Example tools · 例句工具" [attr.aria-expanded]="activeEditorNode() === example" (click)="toggleEditorTools(example, $event)">⋯</button> }
                   <div class="example-grid">
                     <div class="example-side">
@@ -750,6 +744,7 @@
                         [ngTemplateOutletContext]="{ kind: 'example', node: example }"
                       />
                     </div>
+                    <app-editorial-decorations class="annotation-preview" [markers]="formArrayAt(example, 'markers')" [crossReferences]="formArrayAt(example, 'crossReferences')" [vocabularies]="vocabularies()" [readonly]="true" />
                     <div class="example-side">
                       <textarea
                         class="form-control"
@@ -955,7 +950,7 @@
 
         @if (canEditFields() || entryForm.controls.markers.length || entryForm.controls.crossReferences.length) {
           <details class="entry-settings" [open]="!canEditFields()">
-            <summary>Entry options · 词目设置</summary>
+            <summary title="სტატიის საერთო Style, Domain და ბმულები">სტატიის ნიშნები · 词目标记</summary>
           <app-editorial-decorations
             [markers]="entryForm.controls.markers"
             [crossReferences]="entryForm.controls.crossReferences"
@@ -1004,11 +999,11 @@
               <article class="scope structure-node structure-node--homonym" [formGroup]="homonym">
                 <div class="scope-head" [class.tool-row-active]="!readerPreview() && activeEditorNode() === homonym">
                   @if (canEditFields()) {
-                    <input #homographName class="hom-name-input" [formControl]="$any(homographNameControl(homonym))"
+                    <span class="hom-name-badge"><input #homographName class="hom-name-input" [formControl]="$any(homographNameControl(homonym))"
                       aria-label="Homograph name · 同形词名称" placeholder="Homograph · 同形词"
                       (focus)="activateEditorNode(homonym)" (input)="markContentChanged()"
                       (blur)="normalizeHomograph(homonym)" (keydown.enter)="$event.preventDefault(); homographName.blur()" />
-                    @if (homographParts(h).number) { <span class="homograph-edit-number">{{ homographParts(h).number }}</span> }
+                    @if (homographParts(h).number) { <span class="homograph-edit-number">{{ homographParts(h).number }}</span> }</span>
                   } @else {
                     <button type="button" class="chip hom-index" [disabled]="!canEdit() || readerPreview()"
                       (click)="editHomographName(h, homonym)">{{ homographLabel(h) }}</button>

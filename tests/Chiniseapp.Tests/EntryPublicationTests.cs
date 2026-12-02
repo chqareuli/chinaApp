@@ -26,6 +26,26 @@ public class EntryPublicationTests
         Assert.Throws<EntryValidationException>(() => EntryPublicationValidator.Validate(Content(new(1, "", [new("你好", "გამარჯობა")])), new([new(1, "cè", 0)], [])));
 
     [Fact]
+    public void ReviewIgnoresEmptyEditorPlaceholdersButPublicationStillRejectsThem()
+    {
+        var content = Content(new(1, "განმარტება", [])) with {
+            GramGroups = [new() { Pos = "素", Senses = [new(1, "", [])] }],
+            Homonyms = [new([]) { Text = "chǎng", DirectSenses = [] }]
+        };
+        EntryPublicationValidator.Validate(content, new([], []), false);
+        Assert.Throws<EntryValidationException>(() => EntryPublicationValidator.Validate(content, new([new(1, "chǎng", 0)], [])));
+        Assert.Single(content.GramGroups[0].Senses);
+        Assert.Single(content.Homonyms);
+    }
+
+    [Fact]
+    public void ReviewStillRejectsEmptyArticlesAndExampleOnlySenses()
+    {
+        Assert.Throws<EntryValidationException>(() => EntryPublicationValidator.Validate(Content(new(1, "", [])), new([], []), false));
+        Assert.Throws<EntryValidationException>(() => EntryPublicationValidator.Validate(Content(new(1, "", [new("例句", "მაგალითი")])), new([], []), false));
+    }
+
+    [Fact]
     public void SixPronunciationsAreValidButSevenAndDuplicatesAreRejected()
     {
         var forms = new LexicalForms(Enumerable.Range(1, 6).Select(i => new FormItemDto(i, $"pinyin{i}", i - 1)).ToList(), []);

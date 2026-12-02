@@ -9,6 +9,7 @@
         @if (!marker.get('textField')?.value || !readonly) {
           <span
             class="chip"
+            [class.positioned-annotation]="!!marker.get('textField')?.value"
             [class.marker-style]="marker.get('category')?.value === 'Style'"
             [class.marker-domain]="marker.get('category')?.value === 'Domain'"
             >{{ markerText(i) }}
@@ -32,19 +33,18 @@
       @for (xr of crossReferences.controls; track xr.get('id')?.value ?? $index; let i = $index) {
         @if (!readonly || !xr.get('textField')?.value) {
           <span class="chip xr">
-            @if (readonly) {
               <app-cross-reference-text
                 [reference]="xr.getRawValue()"
                 route="/adminpanel/entries"
               />
-            } @else {
+            @if (!readonly) {
               <button
                 type="button"
                 (click)="openXrEdit(i)"
                 [title]="xrText(i)"
                 aria-label="Edit link · 编辑链接"
               >
-                Link · 链接
+                ✎
               </button>
             }
             @if (!readonly) {

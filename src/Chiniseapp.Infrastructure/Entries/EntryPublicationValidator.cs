@@ -13,6 +13,24 @@ public static class EntryPublicationValidator
         if (requirePinyin && (forms.Pinyins.Count > 6 || forms.Pinyins.Any(p => string.IsNullOrWhiteSpace(p.Value)) ||
             forms.Pinyins.Select(p => p.Value.Trim().Normalize()).Distinct(StringComparer.OrdinalIgnoreCase).Count() != forms.Pinyins.Count))
             throw new EntryValidationException("Pinyin values must be nonempty, distinct and limited to six. · 拼音须非空且唯一，最多六项。");
+        if (!requirePinyin)
+        {
+            // Review permits unused editor placeholders; publication still checks every node.
+            bool HasContent(SenseDto s) => !string.IsNullOrWhiteSpace(s.Definition) || s.CrossReferences.Count > 0 ||
+                s.Examples.Any(e => !string.IsNullOrWhiteSpace(e.Zh) || !string.IsNullOrWhiteSpace(e.Ka));
+            List<GramGroupDto> ReviewGroups(IEnumerable<GramGroupDto> values) => values
+                .Select(g => g with { Senses = g.Senses.Where(HasContent).ToList() })
+                .Where(g => g.Senses.Count > 0).ToList();
+            tree = tree with {
+                Senses = tree.Senses.Where(HasContent).ToList(),
+                GramGroups = ReviewGroups(tree.GramGroups),
+                DirectPoses = tree.DirectPoses.Select(p => p with { Senses = p.Senses.Where(HasContent).ToList() })
+                    .Where(p => p.Senses.Count > 0).ToList(),
+                Homonyms = tree.Homonyms.Select(h => h with {
+                    GramGroups = ReviewGroups(h.GramGroups ?? []), DirectSenses = h.DirectSenses.Where(HasContent).ToList()
+                }).Where(h => h.GramGroups!.Count > 0 || h.DirectSenses.Count > 0).ToList()
+            };
+        }
         var groups = tree.GramGroups.Concat(tree.Homonyms.SelectMany(h => h.GramGroups ?? [])).ToList();
         var senses = tree.Senses.Concat(tree.Homonyms.SelectMany(h => h.DirectSenses))
             .Concat(groups.SelectMany(g => g.Senses)).Concat(tree.DirectPoses.SelectMany(p => p.Senses)).ToList();

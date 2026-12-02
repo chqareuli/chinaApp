@@ -2010,3 +2010,44 @@ select .status-published { color: #1a1c1f; }
   .homograph-edit-number { color:#ff7c16; font-weight:700; }
   .grammar-editor:not(.direct-pos) > .add-row { display:none !important; }
 }
+/* DISAIN_90: annotations belong to their article row, controls only to an open editor. */
+.handoff-ui #cx-entry-v2 #entry-content-form {
+  .hom-name-badge { display:inline-flex; align-items:center; gap:5px; background:#ff7c16; color:#fff; border-radius:7px; padding:2px 9px; }
+  .hom-name-badge .hom-name-input { min-width:2em; padding:0; border:0; border-radius:0; background:transparent; color:#fff; }
+  .hom-name-input::placeholder { color:#fff; opacity:1; }
+  .hom-name-badge .homograph-edit-number { color:#fff; font:650 17px/1.4 system-ui,sans-serif; }
+  .scope-head > .scope-tools { width:auto; flex:1 1 auto; margin:0 0 0 7px; }
+  .scope-head, .grammar-row { display:flex; align-items:baseline; flex-wrap:wrap; }
+  .grammar-row .grammar-tools { flex:1 1 auto; margin:0; }
+  .scope-head:not(.tool-row-active) .chips button,
+  .grammar-row:not(.tool-row-active) .chips button { display:none !important; }
+  .scope-head:not(.tool-row-active) .chips .positioned-annotation,
+  .grammar-row:not(.tool-row-active) .chips .positioned-annotation { display:none !important; }
+  .chips { display:inline-flex; align-items:baseline; gap:7px; }
+  .chips > .chip { background:transparent; border:0; border-radius:0; padding:0; min-height:0; line-height:inherit; font-size:inherit; }
+  .definition-tools .chips, .example > app-editorial-decorations.tools .chips { display:none !important; }
+  .sense.tool-row-active > .definition-line > .definition-tools .chips,
+  .example.tool-row-active > app-editorial-decorations.tools .chips { display:flex !important; }
+  .definition-line > .field { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; }
+  .definition-line > .field > .formatted-editor-text { flex:1; min-width:0; }
+  .annotation-preview { display:inline-flex; flex:0 0 auto; }
+  .annotation-preview:not(:has(.chip)) { display:none; }
+  .example .example-grid { display:flex !important; flex-wrap:wrap; align-items:baseline; gap:0 7px; }
+  .example .example-side { flex:0 1 auto; min-width:0; }
+  .example .example-side:last-child { flex:1 1 auto; }
+  .example .example-side:nth-child(2)::before { content:none; }
+  .example .example-side > .formatted-editor-text { display:inline !important; }
+  .example .annotation-preview { order:0; }
+  .definition-number::before { content:none !important; }
+}
+.handoff-ui #cx-entry-v2.reader-preview #entry-content-form {
+  .grammar-row { justify-content:flex-start; }
+  .grammar-row .grammar-tools { flex:0 1 auto; }
+  .pos-read { display:inline-flex !important; position:static !important; margin:0; }
+  .definition-tools .chips { display:none !important; }
+}
+.handoff-ui #cx-entry-v2 #entry-content-form {
+  .grammar-row > .grammar-tools { order:0 !important; display:inline-flex !important; flex:0 1 auto !important; width:auto !important; margin:0 0 0 4px !important; }
+  .grammar-row > .grammar-mark, .grammar-row > .pos-symbol { order:0 !important; }
+  .chips .chip:not(.marker-style):not(.marker-domain):not(.xr) { color:#5a6373; font-weight:700; font-style:italic; }
+}

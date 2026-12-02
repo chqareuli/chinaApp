@@ -4,6 +4,27 @@ import { InlineEntryText } from './inline-entry-text';
 import { EntrySearchHighlight } from './entry-search-highlight';
 
 describe('InlineEntryText', () => {
+  it('does not add a second break before circled points already starting a saved line', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    const body = 'განმარტება\n① პირველი\n② მეორე';
+    fixture.componentRef.setInput('body', body);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toBe(body);
+    expect(fixture.nativeElement.querySelectorAll('.definition-number').length).toBe(2);
+    expect(fixture.nativeElement.querySelectorAll('.definition-number-break').length).toBe(0);
+  });
+
+  it('gives legacy circled points a visual break without adding characters to the content', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    const body = 'განმარტება① პირველი② მეორე';
+    fixture.componentRef.setInput('body', body);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toBe(body);
+    expect(fixture.nativeElement.querySelectorAll('.definition-number-break').length).toBe(2);
+  });
+
   it('renders one shared label and separately clickable grouped targets in source order', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(InlineEntryText);
