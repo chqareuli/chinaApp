@@ -45,7 +45,7 @@ export class AccountingPage implements OnInit {
     month: '2-digit',
     day: '2-digit',
   }).format(new Date());
-  exportFile(format: 'xml' | 'json' | 'helper'): void {
+  exportFile(format: 'xml' | 'json' | 'helper' | 'reference'): void {
     if (this.exporting() || !this.canExport()) return;
     this.exportError.set(null);
     if (
@@ -76,9 +76,11 @@ export class AccountingPage implements OnInit {
           link.download =
             format === 'xml'
               ? 'chinese-ge.xml'
-              : format === 'helper'
-                ? 'chinese-ge-helper-materials.json'
-                : 'chinese-ge.json';
+              : format === 'reference'
+                ? 'chinese-ge-reference-materials.json'
+                : format === 'helper'
+                  ? 'chinese-ge-helper-materials.json'
+                  : 'chinese-ge.json';
           link.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         },

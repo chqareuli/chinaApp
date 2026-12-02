@@ -145,6 +145,9 @@
           <button class="btn" [disabled]="exporting()" (click)="exportFile('helper')">
             ↓ Helper Materials · 辅助资料
           </button>
+          <button class="btn" [disabled]="exporting()" (click)="exportFile('reference')">
+            ↓ R1–R5 JSON · 参考资料
+          </button>
         </div>
         <p class="text-small text-center">Last modified · 最后修改时间 (UTC)</p>
         @if (exportError()) {
