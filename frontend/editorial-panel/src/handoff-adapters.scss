@@ -2081,3 +2081,22 @@ select .status-published { color: #1a1c1f; }
 .handoff-ui #cx-entry-v2 #entry-content-form .inline-tools [data-category='Lang'] { order:3; }
 .handoff-ui #cx-entry-v2 #entry-content-form .inline-tools .row-extra-tools > .font-control { order:7; }
 .handoff-ui #cx-entry-v2 #entry-content-form .inline-tools .row-extra-tools > .row-delete { order:9; }
+/* Keep both empty language fields visible while an example is being edited. */
+.handoff-ui #cx-entry-v2:not(.reader-preview) #entry-content-form .example.tool-row-active {
+  > .example-grid { display:grid !important; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) !important; align-items:start; gap:8px; }
+  .example-side-zh { grid-column:1; grid-row:1; }
+  .annotation-preview { grid-column:2; grid-row:1; align-self:center; }
+  .example-side-ka { grid-column:3; grid-row:1; }
+  .example-side { display:block !important; min-width:0; width:100%; }
+  .example-side > .formatted-editor-text { display:block !important; width:100%; min-width:0; }
+  app-inline-rich-field > [contenteditable] { display:block !important; box-sizing:border-box; width:100%; min-height:32px !important; padding:4px 6px; border-radius:4px; background:#fff; box-shadow:inset 0 0 0 1px #cbdcdd; }
+  app-inline-rich-field > [contenteditable][data-empty='true']::before { display:block !important; position:static; color:#6b7e83; content:attr(data-placeholder); }
+}
+@media (max-width:700px) {
+  .handoff-ui #cx-entry-v2:not(.reader-preview) #entry-content-form .example.tool-row-active {
+    > .example-grid { grid-template-columns:minmax(0,1fr) !important; }
+    .example-side-zh { grid-column:1; grid-row:1; }
+    .annotation-preview { grid-column:1; grid-row:2; }
+    .example-side-ka { grid-column:1; grid-row:3; }
+  }
+}

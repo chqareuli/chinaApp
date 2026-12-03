@@ -617,6 +617,18 @@ describe('EntryDetailPage status confirmation', () => {
     expect(component.structureLines()).toEqual(['Entry → ∅ H → ∅ POS → S1 → E (1)']);
   });
 
+  it('opens a newly added example with both language controls available', () => {
+    component.startStructure('sense');
+    component.startEditing();
+    const examples = component.formArrayAt(component.rootSenses.at(0), 'examples');
+    component.addExampleTo(examples);
+    const example = examples.at(0);
+    expect(example.get('zh')?.value).toBe('');
+    expect(example.get('ka')?.value).toBe('');
+    expect(component.activeEditorNode()).toBe(example);
+    expect(component.canEditFields()).toBe(true);
+  });
+
   it('opens the embedded notes panel on reference material by default', () => {
     expect(component.notesTab()).toBe('reference');
 

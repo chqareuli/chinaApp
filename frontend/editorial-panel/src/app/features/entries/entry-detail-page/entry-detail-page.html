@@ -679,7 +679,7 @@
                   </div>
                   @if (canEditFields()) { <button type="button" class="row-menu-trigger" aria-label="Example tools · 例句工具" [attr.aria-expanded]="activeEditorNode() === example" (click)="toggleEditorTools(example, $event)">⋯</button> }
                   <div class="example-grid">
-                    <div class="example-side">
+                    <div class="example-side example-side-zh">
                       <textarea
                         class="form-control"
                         #exampleChinese
@@ -723,7 +723,7 @@
                       />
                     </div>
                     <app-editorial-decorations class="annotation-preview" [markers]="formArrayAt(example, 'markers')" [crossReferences]="formArrayAt(example, 'crossReferences')" [vocabularies]="vocabularies()" [readonly]="true" />
-                    <div class="example-side">
+                    <div class="example-side example-side-ka">
                       <textarea
                         class="form-control"
                         #exampleGeorgian

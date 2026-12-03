@@ -1154,8 +1154,13 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   addExampleTo(examples: FormArray<FormGroup>): void {
-    examples.push(this.createExample());
+    const example = this.createExample();
+    examples.push(example);
     this.entryForm.markAsDirty();
+    if (this.canEditFields()) {
+      this.activeEditorNode.set(example);
+      afterNextRender(() => this.richFields?.find(field => field.control() === example.get('zh'))?.focusEditor(), { injector: this.injector });
+    }
   }
 
   removeExampleFrom(examples: FormArray<FormGroup>, index: number): void {
