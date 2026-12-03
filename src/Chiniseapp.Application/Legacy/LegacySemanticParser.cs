@@ -95,6 +95,7 @@ public static class LegacySemanticParser
         // Roman labels precede POS, and never establish homograph identity.
         var roman = Rx(@"(?<!\S)(?:VIII|VII|III|VI|IV|IX|II|V|X|I)(?=\s+[名动形副代量数介连助叹象缀素音]\s)");
         var firstPos = Pos.Match(text);
+        var leadingPosReferences = new List<CrossReferenceDto>();
         if (complex && firstPos.Success)
         {
             var firstRoman = roman.Match(text);
@@ -104,7 +105,9 @@ public static class LegacySemanticParser
             if (string.IsNullOrWhiteSpace(Decorations(text[..prefixEnd], leadingMarkers, leadingReferences, issues, complex: true)))
             {
                 scopeMarkers.AddRange(leadingMarkers);
-                scopeReferences.AddRange(leadingReferences);
+                // A link preceding the first POS in the legacy display belongs
+                // beside that POS in the compact editor, rather than Entry markers.
+                leadingPosReferences.AddRange(leadingReferences);
                 text = text[prefixEnd..];
             }
         }
@@ -133,6 +136,7 @@ public static class LegacySemanticParser
             }
             var prefix = block[..matches[0].Index];
             var prefixReferences = new List<CrossReferenceDto>();
+            if (groups.Count == 0) prefixReferences.AddRange(leadingPosReferences);
             var prefixMarkers = new List<MarkerDto>();
             var remainingPrefix = Decorations(prefix, prefixMarkers, prefixReferences, issues, complex: complex);
             if (!string.IsNullOrWhiteSpace(remainingPrefix))

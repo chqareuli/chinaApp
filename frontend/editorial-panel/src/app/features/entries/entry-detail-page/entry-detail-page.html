@@ -502,6 +502,7 @@
             class="sense-editor sense structure-node structure-node--sense"
  [class.preview-empty]="!sense.get('definition')?.value?.trim() && !formArrayAt(sense, 'examples').length && !formArrayAt(sense, 'markers').length && !formArrayAt(sense, 'crossReferences').length && !nodeMedia('sense', sense).length && !inlineNodeMedia('sense', sense, 'definition').length"
  [class.tool-row-active]="!readerPreview() && activeEditorNode() === sense"
+ [class.reading-active]="!canEditFields() && activeReadingNode() === sense"
  (focusin)="activateEditorFromFocus(sense, $event)"
             [id]="sense.get('id')?.value ? 'segment-' + sense.get('id')?.value : null"
             [formGroup]="sense"
@@ -658,6 +659,7 @@
                   class="example-editor-wrap example structure-node structure-node--example"
  (click)="$event.stopPropagation(); activateEditorNode(example)"
  [class.tool-row-active]="!readerPreview() && activeEditorNode() === example"
+ [class.reading-active]="!canEditFields() && activeReadingNode() === example"
  (focusin)="activateEditorFromFocus(example, $event)"
                   [id]="example.get('id')?.value ? 'segment-' + example.get('id')?.value : null"
                   [formGroup]="example"
@@ -867,7 +869,7 @@
                 [attr.disabled]="!canEditFields() ? true : null"
                 aria-label="POS · 词性"
               >
-                <option value="">Select part of speech (POS) · 请选择词性</option>
+                <option value="">POS · 词性</option>
                 @for (pos of posOptions(); track pos.id) {
                   <option [value]="pos.code">{{ pos.code }}</option>
                 }
@@ -940,7 +942,7 @@
         }
         @if (structureKind() === null) {
           <section class="scope initial-scope">
-            <div class="mode">
+            <div class="mode" [hidden]="!canEditFields()">
               <span class="text-small text-muted">Start structure · 选择结构</span>
               @if (canEditFields()) {
                 <button
@@ -1064,7 +1066,7 @@
 
         @if (structureKind() === 'grammar') {
           <section class="scope direct-structure">
-            <div class="mode">
+            <div class="mode" [hidden]="!canEditFields()">
               <span class="text-small text-muted">Start structure · 选择结构</span>
               <button
                 class="btn structure-choice add-homograph"
@@ -1153,7 +1155,7 @@
 
         @if (structureKind() === 'sense') {
           <section class="scope direct-structure">
-            <div class="mode">
+            <div class="mode" [hidden]="!canEditFields()">
               <span class="text-small text-muted">Start structure · 选择结构</span>
               <button
                 class="btn structure-choice add-homograph"

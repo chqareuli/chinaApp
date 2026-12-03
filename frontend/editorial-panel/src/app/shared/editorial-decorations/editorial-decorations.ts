@@ -215,8 +215,8 @@ export class EditorialDecorations implements OnChanges {
   ];
   readonly xrTypes = [
     { value: 'see', label: 'იხ.' },
-    { value: 'seeAlso', label: 'ასევე.' },
-    { value: 'equivalent', label: 'იგივეა,რაც' },
+    { value: 'seeAlso', label: 'ასევე' },
+    { value: 'equivalent', label: 'იგივეა, რაც' },
     { value: 'antonym', label: 'იხ. ანტ.' },
     { value: 'illustration', label: 'იხ. სურ.' },
   ];

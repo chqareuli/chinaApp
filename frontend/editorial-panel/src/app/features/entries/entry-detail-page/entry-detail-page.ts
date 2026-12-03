@@ -147,6 +147,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly structureVisible = signal(false);
   readonly editingHomograph = signal<number | null>(null);
   readonly activeEditorNode = signal<FormGroup | null>(null);
+  readonly activeReadingNode = signal<FormGroup | null>(null);
   @ViewChildren('homographName') private homographNames?: QueryList<ElementRef<HTMLInputElement>>;
   homographNameControl(node: FormGroup) {
     if (node.get('labelMode')?.value !== 'labelWithPinyin') {
@@ -172,7 +173,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     else this.activateEditorNode(node);
   }
   activateEditorNode(node: FormGroup, target?: HTMLElement): void {
-    if (!this.canEditFields()) return;
+    if (!this.canEditFields()) { this.activeReadingNode.set(node); return; }
     const changed = this.activeEditorNode() !== node;
     this.activeEditorNode.set(node);
     if (changed && target) afterNextRender(() => {

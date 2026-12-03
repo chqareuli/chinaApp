@@ -4,6 +4,20 @@ import { InlineEntryText } from './inline-entry-text';
 import { EntrySearchHighlight } from './entry-search-highlight';
 
 describe('InlineEntryText', () => {
+  it.each(['იხ. 贵', '(იხ. 贵)', 'ტექსტიიხ. 贵ბოლო'])('adds one visual pair of parentheses without changing editable source offsets: %s', body => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    const token = body.startsWith('(') ? '(იხ. 贵)' : 'იხ. 贵';
+    fixture.componentRef.setInput('body', body);
+    fixture.componentRef.setInput('references', [{ placement:'Inline', textField:'definition',
+      textOffset:body.indexOf(token), displayText:token, targetEntryId:588,
+      targets:[{displayText:'贵',textOffset:token.indexOf('贵'),targetEntryId:588}] }]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.reference-start').length).toBe(body.startsWith('(') ? 0 : 1);
+    expect(fixture.nativeElement.querySelectorAll('.reference-end').length).toBe(body.startsWith('(') ? 0 : 1);
+    expect(fixture.nativeElement.textContent).toBe(body);
+    expect(fixture.nativeElement.querySelector('a').textContent).toBe('贵');
+  });
   it('colors the full reference but makes only its destination text clickable', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(InlineEntryText);

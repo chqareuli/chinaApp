@@ -41,7 +41,7 @@
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   }
 }
-:host .cge-state.cge-blocked {
+:host #cge-editorial-team-refined .cge-state.cge-blocked {
   color: #a62c2b;
 }
 [data-account-status='active'] { color: #23743f; }

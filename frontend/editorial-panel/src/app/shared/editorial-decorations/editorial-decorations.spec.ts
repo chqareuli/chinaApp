@@ -103,7 +103,7 @@ describe('EditorialDecorations XR linking', () => {
     const xr = component.crossReferences.at(0).getRawValue();
     expect(component.crossReferences.length).toBe(1);
     expect(xr.targets.map((t: { displayText: string }) => t.displayText)).toEqual(words);
-    expect(component.textControl.value).toBe('ასევე. ' + words.join(', ') + ' ');
+    expect(component.textControl.value).toBe('ასევე ' + words.join(', ') + ' ');
     for (const target of xr.targets)
       expect(
         xr.displayText.slice(target.textOffset, target.textOffset + target.displayText.length),

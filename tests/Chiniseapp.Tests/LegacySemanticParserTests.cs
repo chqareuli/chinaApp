@@ -19,13 +19,27 @@ public class LegacySemanticParserTests
     }
 
     [Fact]
-    public void SharedLinksBelongToTheRootAndLinkInternalStyleIsOmitted()
+    public void LeadingLinksBelongToTheFirstPosAndLinkInternalStyleIsOmitted()
     {
         var tree = LegacySemanticParser.Parse(new("review", "鸦片",
             "(ასევე 雅片 〈旧〉) 名 განმარტება:."), true).ProposedContent!;
         Assert.Empty(tree.GramGroups.Single().Markers);
-        Assert.Equal("雅片", Assert.Single(tree.CrossReferences).Target);
-        Assert.Empty(tree.GramGroups.Single().CrossReferences);
+        Assert.Empty(tree.CrossReferences);
+        Assert.Equal("雅片", Assert.Single(tree.GramGroups.Single().CrossReferences).Target);
+    }
+
+    [Theory]
+    [InlineData("漂木", "(ასევე 浮木) 名 ნაპირზე გამორიყული ხეები:.", "浮木")]
+    [InlineData("枳", "(ასევე 枸橘) 名 【植】 ტრიფოლიატა:.", "枸橘")]
+    [InlineData("出界", "(ასევე 出线) 动 【体】 მოედნიდან გასვლა:.", "出线")]
+    public void ImportedPrefixLinkFollowsItsPosWithoutChangingTheSource(string word, string text, string target)
+    {
+        var source = new LegacyArticle("tester", word, text);
+        var parsed = LegacySemanticParser.Parse(source, true);
+        var tree = parsed.ProposedContent!;
+        Assert.Equal(text, parsed.Source.Translation);
+        Assert.Empty(tree.CrossReferences);
+        Assert.Equal(target, Assert.Single(Assert.Single(tree.GramGroups).CrossReferences).Target);
     }
 
     [Fact]

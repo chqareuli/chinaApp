@@ -2100,3 +2100,20 @@ select .status-published { color: #1a1c1f; }
     .example-side-ka { grid-column:1; grid-row:3; }
   }
 }
+
+/* Review notes: reading tools stay separate from editing and never open on hover. */
+.handoff-ui #cx-entry-v2 #entry-content-form {
+  .mode[hidden] { display:none !important; }
+  .annotation-preview .chips { gap:4px !important; }
+  .annotation-preview .chip { margin:0 !important; }
+  .reading-row-tools { display:none !important; }
+  .sense.reading-active > .definition-line > .reading-row-tools,
+  .example.reading-active > .reading-row-tools { display:flex !important; }
+}
+.handoff-ui #cx-entry-v2.show-structure #entry-content-form {
+  .scope, .pos, .sense, .example { outline:none !important; border-style:solid !important; border-width:1px !important; border-radius:10px; padding:8px !important; margin:6px 0 !important; }
+  .scope { border-color:#eeb684 !important; background:#fffaf5; }
+  .pos { border-color:#dd9693 !important; background:#fffafa; }
+  .sense { border-color:#aca2ee !important; background:#fcfbff; }
+  .example { border-color:#85cee1 !important; background:#f7fcff; }
+}
