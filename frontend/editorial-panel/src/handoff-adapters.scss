@@ -2117,3 +2117,16 @@ select .status-published { color: #1a1c1f; }
   .sense { border-color:#aca2ee !important; background:#fcfbff; }
   .example { border-color:#85cee1 !important; background:#f7fcff; }
 }
+/* 92A: align the lexical header and indent the whole sense/example block. */
+.handoff-ui #cx-entry-v2.is-readonly #entry-content-form .entry-lexical-header .headword-input {
+  padding-inline:0;
+  border-inline-width:0;
+}
+.handoff-ui #cx-entry-v2 #entry-content-form .grammar-editor {
+  --pos-marker-width:28px;
+  --pos-marker-offset:32px;
+  > .grammar-row { column-gap:8px; }
+  > .grammar-row:not(:has(.grammar-mark)) { padding-inline-start:var(--pos-marker-offset) !important; }
+  > .grammar-row > .pos-read { box-sizing:border-box; width:var(--pos-marker-width); min-width:var(--pos-marker-width); justify-content:center; }
+  > .nested-senses { margin-inline-start:calc(var(--pos-marker-offset) + var(--pos-marker-width)) !important; }
+}
