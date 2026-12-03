@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   EventEmitter,
@@ -51,6 +52,7 @@ export class EditorialDecorations implements OnChanges {
   private readonly fb = new FormBuilder();
   private readonly entries = inject(EntriesService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly targetQueries = new Subject<string>();
 
   @Input({ required: true }) markers!: FormArray<FormGroup>;
@@ -65,7 +67,22 @@ export class EditorialDecorations implements OnChanges {
   private insertionRange: { start: number; end: number } | null = null;
   private observedControl: AbstractControl | null = null;
   private textSubscription?: Subscription;
+  private observedAnnotations: FormArray<FormGroup>[] = [];
+  private annotationSubscription?: Subscription;
   ngOnChanges(): void {
+    // Editor and readonly preview share mutable form arrays, so OnPush needs
+    // notification even when the input array identity stays the same.
+    const annotations = [this.markers, this.crossReferences];
+    if (annotations.some((array, index) => array !== this.observedAnnotations[index])) {
+      this.annotationSubscription?.unsubscribe();
+      this.observedAnnotations = annotations;
+      this.annotationSubscription = new Subscription();
+      for (const array of annotations) {
+        this.annotationSubscription.add(array?.valueChanges
+          .pipe(takeUntilDestroyed(this.destroyRef))
+          .subscribe(() => this.changeDetector.markForCheck()));
+      }
+    }
     if (this.observedControl === this.textControl) return;
     this.textSubscription?.unsubscribe();
     this.observedControl = this.textControl;

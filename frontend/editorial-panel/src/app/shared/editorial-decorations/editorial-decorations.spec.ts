@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { By } from '@angular/platform-browser';
 import { FormArray, FormBuilder, FormGroup, FormControl } from '@angular/forms';
 import { of } from 'rxjs';
 import { EntriesService } from '../../core/services/entries.service';
@@ -22,6 +24,65 @@ class EntriesServiceStub {
     ]);
   }
 }
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.Default,
+  imports: [EditorialDecorations],
+  template: `
+    <app-editorial-decorations class="preview" [markers]="markers" [crossReferences]="references" [readonly]="true" />
+    <app-editorial-decorations class="editor" [markers]="markers" [crossReferences]="references" [vocabularies]="vocabulary" />
+  `,
+})
+class LiveMarkersHost {
+  markers = new FormArray<FormGroup>([]);
+  references = new FormArray<FormGroup>([]);
+  vocabulary = [
+    { id: 1, category: 'style' as const, code: '文', label: '文言', sortOrder: 1 },
+    { id: 2, category: 'domain' as const, code: '法', label: '法律', sortOrder: 1 },
+  ];
+}
+
+describe('EditorialDecorations live preview', () => {
+  it('updates a separate readonly preview on add, edit, remove and form replacement before Save', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: EntriesService, useClass: EntriesServiceStub }] });
+    const fixture = TestBed.createComponent(LiveMarkersHost);
+    fixture.detectChanges();
+    const editor = fixture.debugElement.queryAll(By.directive(EditorialDecorations))[1].componentInstance as EditorialDecorations;
+    const preview = () => fixture.nativeElement.querySelector('.preview').textContent as string;
+    const select = (category: 'Style' | 'Domain', value: string) =>
+      editor.selectMarker(category, { target: { value } } as unknown as Event);
+
+    select('Style', '文');
+    select('Domain', '法');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(preview()).toContain('〈文〉');
+    expect(preview()).toContain('【法】');
+
+    editor.openMarkerEdit(0);
+    editor.markerDraft.patchValue({ value: '口' });
+    editor.saveMarker();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(preview()).toContain('〈口〉');
+    expect(preview()).not.toContain('〈文〉');
+
+    editor.removeMarker(1);
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(preview()).not.toContain('【法】');
+
+    // Cancel/reloading an article replaces the form arrays. Observe the new arrays too.
+    fixture.componentInstance.markers = new FormArray<FormGroup>([]);
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(preview()).not.toContain('〈口〉');
+    select('Domain', '法');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(preview()).toContain('【法】');
+  });
+});
 
 describe('EditorialDecorations XR linking', () => {
   let component: EditorialDecorations;
@@ -227,7 +288,10 @@ describe('EditorialDecorations XR linking', () => {
   beforeEach(() => {
     entries = new EntriesServiceStub();
     TestBed.configureTestingModule({
-      providers: [{ provide: EntriesService, useValue: entries }],
+      providers: [
+        { provide: EntriesService, useValue: entries },
+        { provide: ChangeDetectorRef, useValue: { markForCheck: () => {} } },
+      ],
     });
     component = TestBed.runInInjectionContext(() => new EditorialDecorations());
     component.markers = new FormArray<FormGroup>([]);
