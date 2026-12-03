@@ -119,6 +119,11 @@ describe('EntryDetailPage status confirmation', () => {
     component.startStructure('sense');
     const node = component.rootSenses.at(0);
     const original = component.entryForm.getRawValue();
+    component.editing.set(false);
+    component.activateEditorNode(node);
+    expect(component.editing()).toBe(false);
+    expect(component.activeEditorNode()).toBeNull();
+    component.startEditing();
     component.activateEditorNode(node);
     expect(component.editing()).toBe(true);
     expect(component.activeEditorNode()).toBe(node);
@@ -711,6 +716,7 @@ describe('EntryDetailPage status confirmation', () => {
   });
 
   it('does not activate a row when its ellipsis receives focus', () => {
+    component.startEditing();
     component.startStructure('homonym');
     const node = component.homonyms.at(0);
     const button = document.createElement('button');

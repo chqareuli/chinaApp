@@ -103,28 +103,6 @@
         >
 
           <button
-            id="frame-toggle"
-            class="btn"
-            type="button"
-            [attr.aria-pressed]="framesVisible()"
-            title="Show or hide hierarchy frames · 显示或隐藏层级边框"
-            (click)="toggleFrames()"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M3 9h18M9 9v12" />
-            </svg>
-            Frames · 边框
-          </button>
-          <button
             class="btn"
             type="button"
             [attr.aria-pressed]="readerPreview()"
@@ -505,7 +483,7 @@
               <span>{{ line }}</span>
             }
             <span>H — ჰომოგრაფი · POS — მეტყველების ნაწილი · S — მნიშვნელობა · E — მაგალითი</span>
-            <span>∅ — გამოტოვებული დონე; ჩარჩოები ირთვება Frames ღილაკით.</span>
+            <span>Omitted levels are shown with ∅ · 省略层级以 ∅ 表示</span>
           </div>
         }
         @if (vocabularyError()) {
@@ -808,6 +786,7 @@
                         [readonly]="!canEditFields()"
                         (contentChanged)="markContentChanged()"
                       >
+                        <button definition-point type="button" class="btn btn-ghost" title="Add numbered line · 添加带圈编号行" (click)="addDefinitionPoint(exampleGeorgian, example, 'ka')">①</button>
                         <button
                           media-tool
                           class="btn btn-ghost"
@@ -886,7 +865,7 @@
                 [class.has-value]="group.get('pos')?.value"
                 formControlName="pos"
                 [attr.disabled]="!canEditFields() ? true : null"
-                aria-label="Select part of speech (POS) · 请选择词性"
+                aria-label="POS · 词性"
               >
                 <option value="">Select part of speech (POS) · 请选择词性</option>
                 @for (pos of posOptions(); track pos.id) {
@@ -950,7 +929,7 @@
 
         @if (canEditFields() || entryForm.controls.markers.length || entryForm.controls.crossReferences.length) {
           <details class="entry-settings" [open]="!canEditFields()">
-            <summary title="სტატიის საერთო Style, Domain და ბმულები">სტატიის ნიშნები · 词目标记</summary>
+            <summary title="Entry-wide Style, Domain and links · 词目级语体、领域和链接">Entry markers · 词目标记</summary>
           <app-editorial-decorations
             [markers]="entryForm.controls.markers"
             [crossReferences]="entryForm.controls.crossReferences"

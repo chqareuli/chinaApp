@@ -172,13 +172,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     else this.activateEditorNode(node);
   }
   activateEditorNode(node: FormGroup, target?: HTMLElement): void {
-    if (this.readerPreview()) return;
-    if (!this.canEdit()) { this.activeEditorNode.set(node); return; }
-    const starting = !this.editing();
-    if (starting) this.startEditing();
+    if (!this.canEditFields()) return;
     const changed = this.activeEditorNode() !== node;
     this.activeEditorNode.set(node);
-    if (changed && (target || starting)) afterNextRender(() => {
+    if (changed && target) afterNextRender(() => {
       if (target instanceof HTMLTextAreaElement) this.richFields?.find(field => field.bridge() === target)?.focusEditor();
       else if (target) target.focus();
       else this.richFields?.find(field => field.control() === (node.get('definition') ?? node.get('ka')))?.focusEditor();
@@ -745,7 +742,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       field.style.height = field.scrollHeight + 'px';
     }
   }
-  addDefinitionPoint(field: HTMLTextAreaElement, sense: FormGroup): void {
+  addDefinitionPoint(field: HTMLTextAreaElement, sense: FormGroup, fieldName = 'definition'): void {
     const value = field.value;
     const count = (value.match(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/g) ?? []).length;
     if (count >= 20) return;
@@ -755,7 +752,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       String.fromCodePoint(0x2460 + count) +
       ' ';
     sense
-      .get('definition')
+      .get(fieldName)
       ?.setValue(value.slice(0, position) + token + value.slice(field.selectionEnd ?? position));
     this.markContentChanged();
     field.focus();

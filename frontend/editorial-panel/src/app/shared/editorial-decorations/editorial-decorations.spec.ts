@@ -42,7 +42,7 @@ describe('EditorialDecorations XR linking', () => {
     const xr = component.crossReferences.at(0).getRawValue();
     expect(component.crossReferences.length).toBe(1);
     expect(xr.targets.map((t: { displayText: string }) => t.displayText)).toEqual(words);
-    expect(component.textControl.value).toBe('ასევე. ' + words.join(', '));
+    expect(component.textControl.value).toBe('ასევე. ' + words.join(', ') + ' ');
     for (const target of xr.targets)
       expect(
         xr.displayText.slice(target.textOffset, target.textOffset + target.displayText.length),
@@ -191,14 +191,14 @@ describe('EditorialDecorations XR linking', () => {
   });
   it('inserts an abbreviation into the selected Georgian text and preserves formatting metadata', () => {
     component.vocabularies = [
-      { id: 9, category: 'abbr', code: 'usual', label: 'ჩვეულ.', sortOrder: 1 },
+      { id: 9, category: 'abbr', code: 'ჩვეულ.', label: 'ჩვეულ.', sortOrder: 1 },
     ];
     component.textField = document.createElement('textarea');
     component.textField.value = 'წინ შემდეგ';
     component.textField.setSelectionRange(4, 4);
     component.textControl = fb.control('წინ შემდეგ');
     component.fieldName = 'ka';
-    component.selectMarker('Abbr', { target: { value: 'usual' } } as unknown as Event);
+    component.selectMarker('Abbr', { target: { value: 'ჩვეულ.' } } as unknown as Event);
     expect(component.textControl.value).toBe('წინ ჩვეულ. შემდეგ');
     expect(component.markers.at(0).getRawValue()).toMatchObject({
       textField: 'ka',

@@ -1022,13 +1022,6 @@
     "sortOrder": 2
   },
   {
-    "id": 38,
-    "category": "abbr",
-    "code": "ა.შ.",
-    "label": "ა.შ.",
-    "sortOrder": 3
-  },
-  {
     "id": 39,
     "category": "abbr",
     "code": "გადატ.",
@@ -1181,5 +1174,117 @@
     "code": "ებრ.",
     "label": "ებრ.",
     "sortOrder": 23
+  },
+  {
+    "id": 212,
+    "category": "abbr",
+    "code": "ინგ.",
+    "label": "ინგ.",
+    "sortOrder": 13
+  },
+  {
+    "id": 213,
+    "category": "abbr",
+    "code": "ფრან.",
+    "label": "ფრან.",
+    "sortOrder": 14
+  },
+  {
+    "id": 214,
+    "category": "abbr",
+    "code": "ესპ.",
+    "label": "ესპ.",
+    "sortOrder": 15
+  },
+  {
+    "id": 215,
+    "category": "abbr",
+    "code": "რუს.",
+    "label": "რუს.",
+    "sortOrder": 16
+  },
+  {
+    "id": 216,
+    "category": "abbr",
+    "code": "გერმ.",
+    "label": "გერმ.",
+    "sortOrder": 17
+  },
+  {
+    "id": 217,
+    "category": "abbr",
+    "code": "იტალ.",
+    "label": "იტალ.",
+    "sortOrder": 18
+  },
+  {
+    "id": 218,
+    "category": "abbr",
+    "code": "სანსკრ.",
+    "label": "სანსკრ.",
+    "sortOrder": 19
+  },
+  {
+    "id": 219,
+    "category": "abbr",
+    "code": "ბერძ.",
+    "label": "ბერძ.",
+    "sortOrder": 20
+  },
+  {
+    "id": 220,
+    "category": "abbr",
+    "code": "ლათ.",
+    "label": "ლათ.",
+    "sortOrder": 21
+  },
+  {
+    "id": 221,
+    "category": "abbr",
+    "code": "არაბ.",
+    "label": "არაბ.",
+    "sortOrder": 22
+  },
+  {
+    "id": 222,
+    "category": "abbr",
+    "code": "ებრ.",
+    "label": "ებრ.",
+    "sortOrder": 23
+  },
+  {
+    "id": 223,
+    "category": "abbr",
+    "code": "იაპ.",
+    "label": "იაპ.",
+    "sortOrder": 24
+  },
+  {
+    "id": 224,
+    "category": "abbr",
+    "code": "მონღ.",
+    "label": "მონღ.",
+    "sortOrder": 25
+  },
+  {
+    "id": 225,
+    "category": "abbr",
+    "code": "მანჯურ.",
+    "label": "მანჯურ.",
+    "sortOrder": 26
+  },
+  {
+    "id": 226,
+    "category": "abbr",
+    "code": "ტიბეტ.",
+    "label": "ტიბეტ.",
+    "sortOrder": 27
+  },
+  {
+    "id": 227,
+    "category": "abbr",
+    "code": "კორ.",
+    "label": "კორ.",
+    "sortOrder": 28
   }
 ]

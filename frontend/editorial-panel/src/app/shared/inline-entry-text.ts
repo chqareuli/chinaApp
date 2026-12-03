@@ -37,6 +37,8 @@ export type InlineEntryImage = {
   template: `@for (part of parts(); track $index) {
       @if (part.image) {
         <span class="inline-image" contenteditable="false"
+          [class.image-space-before]="imageNeedsSpace(part.image, false)"
+          [class.image-space-after]="imageNeedsSpace(part.image, true)"
           ><button
             [attr.data-image-url]="part.image.url"
             [attr.data-image-alt]="part.image.alt"
@@ -94,7 +96,7 @@ export type InlineEntryImage = {
           }
         </em>
       } @else {
-        <span [class.definition-number]="part.numbered" [class.definition-number-break]="part.breakBefore">
+        <span [class.inline-reference-label]="part.referenceText" [class.definition-number]="part.numbered" [class.definition-number-break]="part.breakBefore">
           @if (part.highlighted) {
             <mark>{{ part.text }}</mark>
           } @else {
@@ -124,10 +126,15 @@ export type InlineEntryImage = {
       }
     </dialog>`,
   styles: [
-    ':host{white-space:pre-wrap}a{color:#286fac;text-decoration:underline;font-weight:700}em{font-style:italic;font-weight:700;color:#5a6373}.definition-number-break::before{content:"\\a";white-space:pre}em.inline-domain{font-style:normal;color:#6495ed}em.inline-style{font-style:normal;color:#8a2be2}.definition-number{color:#5b59eb;font-style:normal;font-weight:500}.image-thumbnail{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;padding:2px;margin:0 4px;border:0;border-radius:4px;background:transparent;color:#3685b5;cursor:zoom-in;line-height:inherit;gap:4px;font:inherit;text-decoration:underline}.inline-image{display:inline-flex;align-items:center}.image-remove{border:0;background:transparent;color:#a24b4b;cursor:pointer;padding:0 3px;font-size:16px}.image-thumbnail:hover{border-color:#86bde9;box-shadow:0 2px 8px #00000015}.image-thumbnail img{display:block;width:auto;height:auto;max-width:min(160px,100%);max-height:120px;object-fit:contain}.image-viewer{padding:40px 16px 16px;border:0;border-radius:14px;max-width:94vw;max-height:94vh;background:#fff;box-shadow:0 12px 50px #0004}.image-viewer::backdrop{background:#14202bc4}.image-viewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}.image-close{position:absolute;top:5px;right:8px;border:0;background:transparent;font-size:28px;cursor:pointer;line-height:1}',
+    ':host{white-space:pre-wrap}a{color:#286fac;text-decoration:underline;font-weight:700}em{font-style:italic;font-weight:400;color:#5a6373}.inline-reference-label{color:#286fac;font-weight:700}.definition-number-break::before{content:"\\a";white-space:pre}em.inline-domain{font-style:normal;color:#6495ed}em.inline-style{font-style:normal;color:#8a2be2}.definition-number{color:#5b59eb;font-style:normal;font-weight:500}.image-thumbnail{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;padding:2px;margin:0;border:0;border-radius:4px;background:transparent;color:#3685b5;cursor:zoom-in;line-height:inherit;gap:4px;font:inherit;text-decoration:underline}.inline-image{display:inline-flex;align-items:center}.image-space-before{margin-left:.25em}.image-space-after{margin-right:.25em}.image-remove{border:0;background:transparent;color:#a24b4b;cursor:pointer;padding:0 3px;font-size:16px}.image-thumbnail:hover{border-color:#86bde9;box-shadow:0 2px 8px #00000015}.image-thumbnail img{display:block;width:auto;height:auto;max-width:min(160px,100%);max-height:120px;object-fit:contain}.image-viewer{padding:40px 16px 16px;border:0;border-radius:14px;max-width:94vw;max-height:94vh;background:#fff;box-shadow:0 12px 50px #0004}.image-viewer::backdrop{background:#14202bc4}.image-viewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}.image-close{position:absolute;top:5px;right:8px;border:0;background:transparent;font-size:28px;cursor:pointer;line-height:1}',
   ],
 })
 export class InlineEntryText {
+  imageNeedsSpace(image: InlineEntryImage, after: boolean): boolean {
+    const offset = image.offset + (after ? image.text?.length ?? 0 : -1);
+    const character = this.body()[offset];
+    return !!character && !/\s/u.test(character);
+  }
   readonly searchHighlight = inject(EntrySearchHighlight);
   readonly expandedImage = signal<{ url: string; alt: string; label?: string; id?: number } | null>(
     null,
@@ -209,6 +216,7 @@ export class InlineEntryText {
       category?: string;
       numbered?: boolean;
       breakBefore?: boolean;
+      referenceText?: boolean;
       image?: InlineEntryImage;
     }[] = [];
     let cursor = 0;
@@ -240,8 +248,30 @@ export class InlineEntryText {
       if (local < part.text.length) result.push({ ...part, text: part.text.slice(local) });
       position += part.text.length;
     }
-    if (this.field() !== 'definition') return highlightRuns(result, this.searchHighlight.query());
-    const numbered = result.flatMap((part) => part.image || part.target || part.italic ? [part] : part.text
+    // Color labels with their links, while only targets receive clickable underlines.
+    const referenceRanges = this.references().flatMap(reference => {
+      if (reference.placement !== 'Inline' || reference.textField !== this.field() || !reference.displayText) return [];
+      let start = reference.textOffset ?? -1;
+      if (body.slice(start, start + reference.displayText.length) !== reference.displayText) {
+        start = body.indexOf(reference.displayText);
+        if (start < 0 || body.indexOf(reference.displayText, start + 1) >= 0) return [];
+      }
+      return [{start, end: start + reference.displayText.length}];
+    });
+    const formatted: typeof parts = [];
+    let sourceOffset = 0;
+    for (const part of result) {
+      if (part.image) { formatted.push(part); sourceOffset += part.text.length; continue; }
+      const end = sourceOffset + part.text.length;
+      const cuts = [...new Set([sourceOffset, end, ...referenceRanges.flatMap(r => [r.start, r.end]).filter(p => p > sourceOffset && p < end)])].sort((a,b) => a-b);
+      for (let i = 0; i < cuts.length - 1; i++) formatted.push({...part,
+        text: part.text.slice(cuts[i]-sourceOffset, cuts[i+1]-sourceOffset),
+        referenceText: referenceRanges.some(r => cuts[i] >= r.start && cuts[i+1] <= r.end)});
+      sourceOffset = end;
+    }
+    if (this.field() === 'zh') return highlightRuns(formatted, this.searchHighlight.query());
+
+    const numbered = formatted.flatMap((part) => part.image || part.target || part.italic ? [part] : part.text
       .split(/([①-⑳])/u).filter(Boolean).map(text => ({...part, text, numbered: /^[①-⑳]$/u.test(text)})));
     let offset = 0;
     return highlightRuns(numbered.map(part => {

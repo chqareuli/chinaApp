@@ -171,7 +171,7 @@
                   />
                 </td>
                 <td class="role-text">
-                  <span class="cge-role"
+                  <span class="cge-role" [attr.data-role]="roleCodes[roleFor(editor)]"
                     >{{ roleNames[roleFor(editor)].en
                     }}<span class="text-small">{{ roleNames[roleFor(editor)].zh }}</span></span
                   >
@@ -270,22 +270,22 @@
           <div>{{ editor.displayName }} · Edit editor · 修改编辑</div>
           <div class="cge-fields">
             <label class="form-label"
-              >Role · 角色<select class="form-select" formControlName="role">
+              >Role · 角色<select class="form-select" formControlName="role" [attr.data-role]="editForm.controls.role.value ? roleCodes[editForm.controls.role.value] : null">
                 @if (roleFor(editor) === 'SuperAdmin') {
                   <option value="SuperAdmin">Supervisor · 主管</option>
                 }
                 @for (role of roles; track role) {
-                  <option [value]="role">
+                  <option [value]="role" [attr.data-role]="roleCodes[role]">
                     {{ roleNames[role].en }} · {{ roleNames[role].zh }}
                   </option>
                 }
               </select></label
             >
             <label class="form-label"
-              >Account status · 账户状态<select class="form-select" formControlName="accountStatus">
-                <option value="active">Active · 启用</option>
-                <option value="blocked">Blocked · 已封锁</option>
-                <option value="cancelled">Cancelled · 已注销</option>
+              >Account status · 账户状态<select class="form-select" formControlName="accountStatus" [attr.data-account-status]="editForm.controls.accountStatus.value">
+                <option value="active" data-account-status="active">Active · 启用</option>
+                <option value="blocked" data-account-status="blocked">Blocked · 已封锁</option>
+                <option value="cancelled" data-account-status="cancelled">Cancelled · 已注销</option>
               </select></label
             >
           </div>

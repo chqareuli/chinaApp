@@ -4,6 +4,36 @@ import { InlineEntryText } from './inline-entry-text';
 import { EntrySearchHighlight } from './entry-search-highlight';
 
 describe('InlineEntryText', () => {
+  it('colors the full reference but makes only its destination text clickable', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    const body = 'იგივეა, რაც 贵';
+    fixture.componentRef.setInput('body', body);
+    fixture.componentRef.setInput('references', [{ placement:'Inline', textField:'definition',
+      textOffset:0, displayText:body, targetEntryId:588,
+      targets:[{displayText:'贵',textOffset:body.indexOf('贵'),targetEntryId:588}] }]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.inline-reference-label').textContent).toBe('იგივეა, რაც ');
+    expect(fixture.nativeElement.querySelector('a').textContent).toBe('贵');
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/word/588');
+    expect(fixture.nativeElement.textContent).toBe(body);
+  });
+
+  it('adds visual image spacing only where the saved text has no whitespace', () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    fixture.componentRef.setInput('body', '左右');
+    fixture.componentRef.setInput('images', [{offset:1,url:'blob:test',alt:'图'}]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.inline-image').classList.contains('image-space-before')).toBe(true);
+    expect(fixture.nativeElement.querySelector('.inline-image').classList.contains('image-space-after')).toBe(true);
+    fixture.componentRef.setInput('body', '左 右');
+    fixture.componentRef.setInput('images', [{offset:2,url:'blob:test',alt:'图'}]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.inline-image').classList.contains('image-space-before')).toBe(false);
+    expect(fixture.nativeElement.textContent).toBe('左 右');
+  });
+
   it('does not add a second break before circled points already starting a saved line', () => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(InlineEntryText);

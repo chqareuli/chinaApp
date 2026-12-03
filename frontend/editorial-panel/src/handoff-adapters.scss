@@ -2038,7 +2038,6 @@ select .status-published { color: #1a1c1f; }
   .example .example-side:nth-child(2)::before { content:none; }
   .example .example-side > .formatted-editor-text { display:inline !important; }
   .example .annotation-preview { order:0; }
-  .definition-number::before { content:none !important; }
 }
 .handoff-ui #cx-entry-v2.reader-preview #entry-content-form {
   .grammar-row { justify-content:flex-start; }
@@ -2051,3 +2050,34 @@ select .status-published { color: #1a1c1f; }
   .grammar-row > .grammar-mark, .grammar-row > .pos-symbol { order:0 !important; }
   .chips .chip:not(.marker-style):not(.marker-domain):not(.xr) { color:#5a6373; font-weight:700; font-style:italic; }
 }
+/* December editorial notes: consistent positions and controls in every edit state. */
+.handoff-ui #cx-entry-v2 #entry-content-form {
+  .scope-head > .scope-tools, .scope-head > .scope-tools > app-editorial-decorations,
+  .scope-head > .scope-tools .decorations { display:contents !important; }
+  .scope-head .chips { flex:0 1 auto; margin-left:7px; }
+  .scope-head .inline-tools { flex-basis:100%; }
+  .scope-head.tool-row-active { background:#eaf5f5; border-radius:5px; }
+  .grammar-row.tool-row-active .pos-select { flex:0 0 auto !important; width:auto !important; min-width:45px; max-width:100px; color:#fff; background-color:#13b963; }
+  .grammar-row .pos-read { color:#fff !important; }
+  .chips .chip:not(.marker-style):not(.marker-domain):not(.xr) { font-weight:400 !important; font-style:italic; }
+  .inline-tools { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+  .inline-tools .row-extra-tools { display:contents; }
+  .inline-tools [data-category='Style'] { order:0; }
+  .inline-tools [data-category='Domain'] { order:1; }
+  .inline-tools .xr-trigger { order:2; }
+  .inline-tools [data-category='Abbr'] { order:3; }
+  .inline-tools [definition-point] { order:4; }
+  .inline-tools [media-tool] { order:5; }
+  .inline-tools .row-extra-tools > button { order:6; }
+  .inline-tools .font-control { order:7; }
+  .inline-tools .row-delete { order:9; }
+  .entry-settings { margin-top:5px; }
+}
+.handoff-ui #cx-entry-v2.reader-preview #entry-content-form .grammar-row .pos-read { color:#13b963 !important; }
+.handoff-ui #cx-entry-v2 #entry-content-form .entry-settings > summary { color:#365c62; }
+.handoff-ui #cx-entry-v2.reader-preview #entry-content-form .grammar-row .pos-read {
+  color:#fff !important; background:#13b963 !important; border-radius:4px; padding:1px 4px;
+}
+.handoff-ui #cx-entry-v2 #entry-content-form .inline-tools [data-category='Lang'] { order:3; }
+.handoff-ui #cx-entry-v2 #entry-content-form .inline-tools .row-extra-tools > .font-control { order:7; }
+.handoff-ui #cx-entry-v2 #entry-content-form .inline-tools .row-extra-tools > .row-delete { order:9; }

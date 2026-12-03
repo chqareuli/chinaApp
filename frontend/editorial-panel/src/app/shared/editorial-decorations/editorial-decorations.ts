@@ -35,6 +35,7 @@ import {
   VocabularyItem,
 } from '../../core/models/entry.models';
 import { CrossReferenceText } from '../cross-reference-text';
+import { spacedInsertion } from '../inline-spacing';
 import { EntriesService } from '../../core/services/entries.service';
 
 type MarkerCategory = EditorialMarker['category'];
@@ -106,6 +107,8 @@ export class EditorialDecorations implements OnChanges {
       start: this.textField.selectionStart,
       end: this.textField.selectionEnd,
     };
+    const insertion = spacedInsertion(value, range.start, range.end, text);
+    text = insertion.text;
     const shift = text.length - (range.end - range.start);
     for (const annotation of this.observedControl === this.textControl
       ? []
@@ -120,7 +123,7 @@ export class EditorialDecorations implements OnChanges {
     this.textField.focus();
     this.textField.setSelectionRange(range.start + text.length, range.start + text.length);
     this.insertionRange = null;
-    return range.start;
+    return insertion.tokenOffset;
   }
   @Input() layout: 'default' | 'definition' | 'example' = 'default';
   selectMarker(category: MarkerCategory, event: Event): void {
@@ -561,6 +564,7 @@ export class EditorialDecorations implements OnChanges {
   }
 
   private markerValueLabel(category: MarkerCategory, value: string): string {
+    if (category === 'Abbr' || category === 'Lang') return value;
     return (
       this.vocabularies.find(
         (item) => item.category === category.toLowerCase() && item.code === value,
