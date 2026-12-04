@@ -39,7 +39,7 @@ public class EditorialNotesMigrationPostgresTests
             var editor = new Editor { Email = "notes@example.test", DisplayName = "Notes", Role = EditorRole.SuperAdmin, CreatedAtUtc = DateTime.UtcNow };
             db.Editors.Add(editor);
             await db.SaveChangesAsync();
-            foreach (var (id, lemma) in new[] { (2, "标测"), (3, "控"), (588, "贵") })
+            foreach (var (id, lemma) in new[] { (2, "标测"), (3, "控"), (588, "贵"), (220,"弥勒"), (222,"马铃薯"), (268,"分米") })
                 db.Entries.Add(new Entry { Id = id, Lemma = lemma, SearchNormalizedTitle = lemma,
                     CreatedByEditorId = editor.Id, LastEditorEditorId = editor.Id,
                     CreatedAtUtc = DateTime.UtcNow, UpdatedAtUtc = DateTime.UtcNow });
@@ -47,9 +47,38 @@ public class EditorialNotesMigrationPostgresTests
             const string attributes = """{"type":"antonym","label":"იხ. ანტ.","target":"贵","targetEntryId":2,"targetEntryLemma":"贵","placement":"Inline","textField":"definition","textOffset":34,"displayText":"იხ. ანტ. 贵"}""";
             db.Segments.Add(new Segment { Id = 624, EntryId = 3, SegmentType = SegmentType.Xr, Value = "贵", Attributes = attributes });
             db.Segments.Add(new Segment { Id = 625, EntryId = 3, SegmentType = SegmentType.Xr, Value = "别", Attributes = """{"target":"别","targetEntryId":2,"targetEntryLemma":"别"}""" });
+            var scopeRepairs = new[] { (Entry:220, Group:4291, Xr:4294, Target:"弥勒佛"), (Entry:222, Group:4302, Xr:4304, Target:"土豆儿"), (Entry:268, Group:5343, Xr:5346, Target:"公寸") };
+            foreach (var row in scopeRepairs)
+            {
+                db.Segments.Add(new Segment { Id=row.Group, EntryId=row.Entry, SegmentType=SegmentType.GramGrp });
+                db.Segments.Add(new Segment { Id=row.Group+1, EntryId=row.Entry, ParentSegmentId=row.Group, SegmentType=SegmentType.Pos, Value="名" });
+                db.Segments.Add(new Segment { Id=row.Xr, EntryId=row.Entry, SegmentType=SegmentType.Xr, Placement=Placement.Attached, OrderIndex=1,
+                    Attributes=JsonSerializer.Serialize(new { type="seeAlso", target=row.Target, displayText=$"(ასევე {row.Target})", targets=new[] { new { id="stable-target", target=row.Target, textOffset=7, displayText=row.Target, targetEntryId=588 } } }) });
+            }
+            db.Segments.Add(new Segment { Id=6000, EntryId=220, SegmentType=SegmentType.Xr, Placement=Placement.Attached,
+                Attributes="""{"type":"seeAlso","target":"弥勒佛"}""" });
             await db.SaveChangesAsync();
+            var referenceBefore = await db.Segments.AsNoTracking().Where(s=>scopeRepairs.Select(r=>r.Xr).Contains(s.Id)).ToDictionaryAsync(s=>s.Id);
+            var entryBefore = await db.Entries.AsNoTracking().Where(e=>scopeRepairs.Select(r=>r.Entry).Contains(e.Id))
+                .Select(e=>new { e.Id,e.UpdatedAtUtc,Version=EF.Property<uint>(e,"xmin") }).ToDictionaryAsync(e=>e.Id);
             await db.Database.MigrateAsync();
             db.ChangeTracker.Clear();
+            foreach (var row in scopeRepairs)
+            {
+                var referenceAfter=await db.Segments.SingleAsync(s=>s.Id==row.Xr);
+                Assert.Equal(row.Group,referenceAfter.ParentSegmentId);
+                Assert.Equal(referenceBefore[row.Xr].Attributes,referenceAfter.Attributes);
+                Assert.Equal(referenceBefore[row.Xr].OrderIndex,referenceAfter.OrderIndex);
+                var entryAfter=await db.Entries.SingleAsync(e=>e.Id==row.Entry);
+                Assert.Equal(entryBefore[row.Entry].UpdatedAtUtc,entryAfter.UpdatedAtUtc);
+                Assert.NotEqual(entryBefore[row.Entry].Version,db.Entry(entryAfter).Property<uint>("xmin").CurrentValue);
+            }
+            Assert.Null((await db.Segments.SingleAsync(s=>s.Id==6000)).ParentSegmentId);
+            Assert.Equal(3,await db.AuditLogEntries.CountAsync(a=>a.EntityType=="LegacyReferenceScopeRepair"));
+            var scopeMigration=new Chiniseapp.Infrastructure.Persistence.Migrations.RepairVerifiedImportedPosReferences();
+            foreach (var operation in scopeMigration.UpOperations.OfType<Microsoft.EntityFrameworkCore.Migrations.Operations.SqlOperation>())
+                await db.Database.ExecuteSqlRawAsync(operation.Sql);
+            Assert.Equal(3,await db.AuditLogEntries.CountAsync(a=>a.EntityType=="LegacyReferenceScopeRepair"));
             var repaired = await db.Segments.SingleAsync(s => s.Id == 624);
             using var original = JsonDocument.Parse(attributes);
             using var updated = JsonDocument.Parse(repaired.Attributes!);

@@ -32,6 +32,9 @@ public class LegacySemanticParserTests
     [InlineData("漂木", "(ასევე 浮木) 名 ნაპირზე გამორიყული ხეები:.", "浮木")]
     [InlineData("枳", "(ასევე 枸橘) 名 【植】 ტრიფოლიატა:.", "枸橘")]
     [InlineData("出界", "(ასევე 出线) 动 【体】 მოედნიდან გასვლა:.", "出线")]
+    [InlineData("弥勒", "(ასევე 弥勒佛 ) 名 【佛】 მაიტრეა:.", "弥勒佛")]
+    [InlineData("马铃薯", "(ასევე 土豆儿 , 洋芋 , 山药蛋) 名 კარტოფილი:.", "土豆儿")]
+    [InlineData("分米", "(ასევე 公寸 〈旧〉) 量 დეციმეტრი (dm):.", "公寸")]
     public void ImportedPrefixLinkFollowsItsPosWithoutChangingTheSource(string word, string text, string target)
     {
         var source = new LegacyArticle("tester", word, text);
