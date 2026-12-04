@@ -24,6 +24,7 @@ import {
   debounceTime,
   distinctUntilChanged,
   finalize,
+  map,
   of,
   Subject,
   switchMap,
@@ -223,7 +224,8 @@ export class EditorialDecorations implements OnChanges {
   constructor() {
     this.targetQueries
       .pipe(
-        debounceTime(250),
+        map(query => query.trim()),
+        debounceTime(150),
         distinctUntilChanged(),
         switchMap((query) => {
           const term = query.trim();
@@ -360,8 +362,12 @@ export class EditorialDecorations implements OnChanges {
     this.xrEditorOpen.set(true);
   }
 
-  targetChanged(): void {
-    const target = this.xrDraft.controls.target.value ?? '';
+  targetChanged(inputValue?: string): void {
+    // Read the visible IME input: Angular buffers formControlName until the
+    // composition is committed (often by Space), but lookup must not wait.
+    const target = inputValue ?? this.xrDraft.controls.target.value ?? '';
+    if (inputValue !== undefined)
+      this.xrDraft.controls.target.setValue(inputValue, { emitEvent:false, emitModelToViewChange:false });
     this.xrDraft.patchValue({ targetEntryId: null, targetEntryLemma: null }, { emitEvent: false });
     this.targetQueries.next(target);
   }

@@ -23,3 +23,9 @@ Validation: 394 backend tests passed, zero skipped, with PostgreSQL enabled. Reg
 Verification: 156 frontend tests and production build passed, including legacy abbreviation text/link offset preservation, reading toggle behavior, image-name offset preservation and legacy illustration compatibility. Browser checks used a long Chinese/Georgian example and verified wrapping, the cyan outline, italic abbreviations and open/close reading tools. No real article text was edited during UI checks.
 
 Production repair c35d456 completed: exactly 3 corrected parents and 3 audit records. Before/after hashes of all entries, all segments (excluding only the three permitted parent fields), and immutable import-source audits matched.
+## Preview inset and IME link lookup follow-up
+
+Preview + structure frames reduces the hidden-E-badge gutter from 32px to 8px. Reading/editing spacing stays unchanged.
+Link lookup reads the visible input value during Chinese IME composition instead of waiting for Angular form-control composition buffering to end. Form state is updated without writing back into the composing DOM input. Lookup is debounced 150ms; whitespace is normalized before deduplication so committing with Space does not repeat the search.
+
+Validation: 157 frontend tests and production build passed. A rendered-component regression dispatches compositionstart/input for 弥 then 弥勒, verifies both searches occur before compositionend/Space, and checks no duplicate request on commit. Browser checks confirmed the 8px preview inset and first-character suggestions.

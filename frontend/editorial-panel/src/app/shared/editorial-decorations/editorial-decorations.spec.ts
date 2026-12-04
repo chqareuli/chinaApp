@@ -43,6 +43,31 @@ class LiveMarkersHost {
 }
 
 describe('EditorialDecorations live preview', () => {
+  it('looks up the first Chinese character during IME composition without waiting for Space', async () => {
+    const entries=new EntriesServiceStub();
+    TestBed.configureTestingModule({providers:[{provide:EntriesService,useValue:entries}]});
+    const fixture=TestBed.createComponent(EditorialDecorations);
+    fixture.componentRef.setInput('markers',new FormArray<FormGroup>([]));
+    fixture.componentRef.setInput('crossReferences',new FormArray<FormGroup>([]));
+    fixture.detectChanges();
+    fixture.componentInstance.openXrAdd();
+    fixture.detectChanges();
+    const input=fixture.nativeElement.querySelector('input[formControlName="target"]') as HTMLInputElement;
+    input.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+    input.value='弥';
+    input.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+    await new Promise(resolve=>setTimeout(resolve,200));
+    expect(entries.queries).toEqual(['弥']);
+    input.value='弥勒';
+    input.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+    await new Promise(resolve=>setTimeout(resolve,200));
+    expect(entries.queries).toEqual(['弥','弥勒']);
+    input.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+    input.value='弥勒 ';
+    input.dispatchEvent(new InputEvent('input',{bubbles:true}));
+    await new Promise(resolve=>setTimeout(resolve,200));
+    expect(entries.queries).toEqual(['弥','弥勒']);
+  });
   it('updates a separate readonly preview on add, edit, remove and form replacement before Save', async () => {
     TestBed.configureTestingModule({ providers: [{ provide: EntriesService, useClass: EntriesServiceStub }] });
     const fixture = TestBed.createComponent(LiveMarkersHost);

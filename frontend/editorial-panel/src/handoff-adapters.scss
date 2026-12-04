@@ -2146,3 +2146,9 @@ select .status-published { color: #1a1c1f; }
 .handoff-ui #cx-entry-v2.reader-preview #entry-content-form .example {
   padding-inline-start:32px !important;
 }
+/* Preview hides E badges, so it must not reserve their editing gutter. */
+.handoff-ui #cx-entry-v2.reader-preview.show-structure #entry-content-form .example {
+  padding-inline-start:8px !important;
+  padding-block:1px !important;
+  min-height:24px;
+}

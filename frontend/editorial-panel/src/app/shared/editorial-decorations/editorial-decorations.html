@@ -197,7 +197,8 @@
           lang="zh"
           placeholder="e.g. 学习 · 例如 学习"
           autocomplete="off"
-          (input)="targetChanged()"
+          (input)="targetChanged($any($event.target).value)"
+          (compositionend)="targetChanged($any($event.target).value)"
         />
         @if (xrSearching()) {
           <small class="lookup-note">Searching… · 正在查找…</small>
