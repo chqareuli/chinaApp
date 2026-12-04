@@ -29,3 +29,8 @@ Preview + structure frames reduces the hidden-E-badge gutter from 32px to 8px. R
 Link lookup reads the visible input value during Chinese IME composition instead of waiting for Angular form-control composition buffering to end. Form state is updated without writing back into the composing DOM input. Lookup is debounced 150ms; whitespace is normalized before deduplication so committing with Space does not repeat the search.
 
 Validation: 157 frontend tests and production build passed. A rendered-component regression dispatches compositionstart/input for 弥 then 弥勒, verifies both searches occur before compositionend/Space, and checks no duplicate request on commit. Browser checks confirmed the 8px preview inset and first-character suggestions.
+## Unsaved example collapse follow-up
+
+Replaced example focus-within layout selectors with the explicit tool-row-active state. The ellipsis button may retain keyboard focus after closing without keeping a two-field editing layout or background. Closed rows explicitly restore inline rich-text fields and hide the annotation toolbar host, including its otherwise empty spacing. Visible scope markers remain in the separate inline preview.
+
+Verification: production build passed. In an isolated browser added Domain 工 and an inline reference, then closed the row without saving the article. Confirmed active=false with focus still inside the example, both editable fields display:inline, toolbar display:none, and immediate unsaved annotations retained. Backend and stored data are unchanged.

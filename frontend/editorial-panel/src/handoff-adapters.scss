@@ -1801,10 +1801,10 @@ select .status-published { color: #1a1c1f; }
   .example-side .formatted-editor-text app-inline-entry-text { display:inline; }
   .example-grid > .font-controls { display:none; }
   .example-side > .tools { position:absolute; right:-27px; top:0; }
-  &:not(.reader-preview) .example:focus-within { background:#eaf5f5; }
-  &:not(.reader-preview) .example:focus-within .example-grid { display:grid; grid-template-columns:minmax(0,35fr) minmax(0,65fr); gap:8px; }
-  &:not(.reader-preview) .example:focus-within .example-side, .example:focus-within .example-side > .formatted-editor-text { display:block !important; }
-  &:not(.reader-preview) .example:focus-within .example-side:nth-child(2)::before { content:none; }
+  &:not(.reader-preview) .example.tool-row-active { background:#eaf5f5; }
+  &:not(.reader-preview) .example.tool-row-active .example-grid { display:grid; grid-template-columns:minmax(0,35fr) minmax(0,65fr); gap:8px; }
+  &:not(.reader-preview) .example.tool-row-active .example-side, .example.tool-row-active .example-side > .formatted-editor-text { display:block !important; }
+  &:not(.reader-preview) .example.tool-row-active .example-side:nth-child(2)::before { content:none; }
   app-inline-rich-field:not(:focus-within) [contenteditable][data-empty='true']::before { display:none; }
   .add-row, .mode { margin:0 !important; padding:0 !important; min-height:0; }
   .mode:not(:focus-within):not(:hover), .add-row:not(:focus-visible):not(:hover) { opacity:0; height:0; overflow:hidden; }
@@ -1818,8 +1818,8 @@ select .status-published { color: #1a1c1f; }
   .scope-head + .grammar-list { margin-top:0 !important; }
 }
 .handoff-ui #cx-entry-v2 {
-  .example:not(:focus-within) app-inline-rich-field > [contenteditable] { display:inline !important; min-height:0 !important; }
-  &:not(.reader-preview) .example:focus-within app-inline-rich-field > [contenteditable] { display:block !important; min-height:24px !important; }
+  .example:not(.tool-row-active) app-inline-rich-field > [contenteditable] { display:inline !important; min-height:0 !important; }
+  &:not(.reader-preview) .example.tool-row-active app-inline-rich-field > [contenteditable] { display:block !important; min-height:24px !important; }
   .example > .row { display:flex; flex-direction:row; flex-wrap:nowrap; height:24px; min-height:24px; }
   .example > .row > button { position:absolute; left:-24px; top:0; }
   .example-side:has(> .tools) { position:static; }
@@ -1855,8 +1855,8 @@ select .status-published { color: #1a1c1f; }
   .row-extra-tools { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
   .row-extra-tools .row-delete { color:#bc3030; }
   .sense-head > .danger, .example > .row > button { display:none !important; }
-  .example:not(:focus-within) app-inline-rich-field > [contenteditable] { display:inline !important; }
-  &:not(.reader-preview) .example:focus-within .example-grid { grid-template-columns:minmax(0,35fr) minmax(0,65fr); }
+  .example:not(.tool-row-active) app-inline-rich-field > [contenteditable] { display:inline !important; }
+  &:not(.reader-preview) .example.tool-row-active .example-grid { grid-template-columns:minmax(0,35fr) minmax(0,65fr); }
   .scope-head > .hom-label { width:auto; min-width:5em; max-width:18em; font-size:17px; }
 }
 .handoff-ui #cx-entry-v2 {
@@ -1866,7 +1866,7 @@ select .status-published { color: #1a1c1f; }
   .pronunciation-settings label { display:flex; align-items:center; gap:6px; margin-top:6px; }
   .reading-row-tools { display:none; gap:5px; margin-top:4px; }
   .definition-line:hover > .reading-row-tools, .definition-line:focus-within > .reading-row-tools,
-  .example.tool-row-active > .reading-row-tools, .example:focus-within > .reading-row-tools { display:flex; }
+  .example.tool-row-active > .reading-row-tools, .example.tool-row-active > .reading-row-tools { display:flex; }
   .reading-row-tools .btn { padding:3px 7px; background:white; border:1px solid #d6e1e1; font-size:12px; }
   &.reader-preview .reading-row-tools { display:none; }
 }
@@ -2151,4 +2151,18 @@ select .status-published { color: #1a1c1f; }
   padding-inline-start:8px !important;
   padding-block:1px !important;
   min-height:24px;
+}
+/* Closing the ellipsis must restore the reading row even while its button keeps focus. */
+.handoff-ui #cx-entry-v2 #entry-content-form .example:not(.tool-row-active) {
+  background:transparent !important;
+  > app-editorial-decorations.tools { display:none !important; }
+  app-inline-rich-field > [contenteditable] {
+    display:inline !important;
+    min-height:0 !important;
+    width:auto;
+    padding:0;
+    border:0;
+    box-shadow:none;
+    background:transparent;
+  }
 }
