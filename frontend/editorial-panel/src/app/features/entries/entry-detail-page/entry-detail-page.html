@@ -312,7 +312,7 @@
                   maxlength="200"
                   [value]="mediaDisplayName()"
                   (input)="mediaDisplayName.set($any($event.target).value)"
-                  placeholder="სურათის დასახელება"
+                  placeholder="სურათის სათაური"
               /></label>
               <span>{{ selectedMedia()?.name || 'No image selected · 未选择图片' }}</span>
               @if (selectedMediaPreview(); as url) {
@@ -577,7 +577,7 @@
               </div>
 
 @if (!canEditFields()) {
- <div class="reading-row-tools">
+ <div class="reading-row-tools" (click)="$event.stopPropagation()">
   <button class="btn" type="button" title="Decrease text size · 缩小字号" (click)="resizeEditorText([definitionField], -1)">A−</button>
   <button class="btn" type="button" title="Increase text size · 放大字号" (click)="resizeEditorText([definitionField], 1)">A+</button>
   <button class="btn" type="button" [disabled]="!sense.get('id')?.value" (click)="commentOn(sense)">Comment · 评论</button>
@@ -825,7 +825,7 @@
                         Comment · 评论
                       </button>
                     <button class="btn row-delete" type="button" (click)="removeExampleFrom(examples, e)">Delete · 删除</button></div></app-editorial-decorations>@if (!canEditFields()) {
- <div class="reading-row-tools">
+ <div class="reading-row-tools" (click)="$event.stopPropagation()">
   <button class="btn" type="button" title="Decrease text size · 缩小字号" (click)="resizeEditorText([exampleChinese, exampleGeorgian], -1)">A−</button>
   <button class="btn" type="button" title="Increase text size · 放大字号" (click)="resizeEditorText([exampleChinese, exampleGeorgian], 1)">A+</button>
   <button class="btn" type="button" [disabled]="!example.get('id')?.value" (click)="commentOn(example)">Comment · 评论</button>
@@ -1800,7 +1800,7 @@
                     maxlength="200"
                     [value]="mediaDisplayName()"
                     (input)="mediaDisplayName.set($any($event.target).value)"
-                    placeholder="სურათის დასახელება"
+                    placeholder="სურათის სათაური"
                 /></label>
                 <label for="media-placement">განთავსება</label>
                 <select

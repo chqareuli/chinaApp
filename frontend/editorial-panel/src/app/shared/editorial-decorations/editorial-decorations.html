@@ -144,6 +144,9 @@
       <label class="xr-type-field"
         >Reference type · 参照类型
         <select formControlName="type">
+          @if (xrEditingIndex() !== null && xrDraft.controls.type.value === 'illustration') {
+            <option value="illustration">იხ. სურ.</option>
+          }
           @for (type of xrTypes; track type.value) {
             <option [value]="type.value">{{ type.label }}</option>
           }

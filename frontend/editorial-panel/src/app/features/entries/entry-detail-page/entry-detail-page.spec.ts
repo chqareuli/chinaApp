@@ -61,6 +61,16 @@ class CollaborationServiceStub {
 }
 
 describe('EntryDetailPage status confirmation', () => {
+  it('toggles reading tools on a second click without entering edit mode', () => {
+    const node=new FormGroup({definition:new FormControl('ტექსტი')});
+    component.activateEditorNode(node);
+    expect(component.activeReadingNode()).toBe(node);
+    component.activateEditorFromFocus(node,new Event('focusin'));
+    expect(component.activeReadingNode()).toBe(node);
+    component.activateEditorNode(node);
+    expect(component.activeReadingNode()).toBe(null);
+    expect(component.canEditFields()).toBe(false);
+  });
   let component: EntryDetailPage;
   let entriesService: EntriesServiceStub;
   let collaborationService: CollaborationServiceStub;

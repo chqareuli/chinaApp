@@ -11,3 +11,15 @@ The complex parser already attaches prefix references after POS for new imports 
 Migration 20261204070000 changes only the parent of these three verified attached seeAlso references. Guards require exact entry IDs/headwords, reference IDs/targets, root placement, the original single root grammar group and a POS child. Inline references, manually added root references, target lists and source audit snapshots are untouched. Entry xmin is invalidated without changing editorial dates/authorship; an automated repair audit is recorded using migration operator ID 1. Rollback preserves the repaired data.
 
 Validation: 394 backend tests passed, zero skipped, with PostgreSQL enabled. Regression cases cover these three source forms, persisted parent repair, preserved reference attributes and sibling order, untouched unrelated root reference, unchanged dates, stale-editor version invalidation and idempotent re-execution.
+## Remaining screenshot notes
+
+- Inactive example text now uses natural inline flow. A long Georgian translation wraps under the example text column instead of dropping the entire field onto a new row. Active editing retains distinct Chinese/Georgian fields.
+- Example left outlines use the example badge cyan; Preview reserves the text inset even when badges are hidden.
+- Reading tools toggle closed on a second row click, on another row, or on the background. Font/comment tool clicks do not themselves toggle the row.
+- Recognized canonical Georgian abbreviations (including all language abbreviations) are thin italic in raw legacy text and newly typed text, with no saved-text or annotation-offset changes. Already annotated abbreviations and reference/image text are not double-formatted.
+- New illustration references are inserted through the image tool, shown visually as `(იხ. სურ. title [image icon])`. The title placeholder is `სურათის სათაური`. CSS-generated labels do not enter stored text or caret offsets; existing text-linked images keep their original prefix.
+- `იხ. სურ.` is removed from new link choices. Existing illustration links remain editable and keep their type/label.
+
+Verification: 156 frontend tests and production build passed, including legacy abbreviation text/link offset preservation, reading toggle behavior, image-name offset preservation and legacy illustration compatibility. Browser checks used a long Chinese/Georgian example and verified wrapping, the cyan outline, italic abbreviations and open/close reading tools. No real article text was edited during UI checks.
+
+Production repair c35d456 completed: exactly 3 corrected parents and 3 audit records. Before/after hashes of all entries, all segments (excluding only the three permitted parent fields), and immutable import-source audits matched.

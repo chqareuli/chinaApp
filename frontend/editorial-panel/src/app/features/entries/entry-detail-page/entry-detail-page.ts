@@ -163,6 +163,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
   activateEditorFromFocus(node: FormGroup, event: Event): void {
     event.stopPropagation();
+    if (!this.canEditFields()) return;
     if (event.target instanceof Element && event.target.closest('.row-menu-trigger')) return;
     this.activateEditorNode(node);
   }
@@ -173,7 +174,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     else this.activateEditorNode(node);
   }
   activateEditorNode(node: FormGroup, target?: HTMLElement): void {
-    if (!this.canEditFields()) { this.activeReadingNode.set(node); return; }
+    if (!this.canEditFields()) {
+      if (!target) this.activeReadingNode.update(current => current === node ? null : node);
+      return;
+    }
     const changed = this.activeEditorNode() !== node;
     this.activeEditorNode.set(node);
     if (changed && target) afterNextRender(() => {
@@ -186,6 +190,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     const target = event.target;
     if (target instanceof Element && target.closest('.definition-line, .sense-head, .example, .scope-head, .grammar-row, .add-row, .mode, .row-menu-trigger, .pronunciation-settings')) return;
     this.activeEditorNode.set(null);
+    this.activeReadingNode.set(null);
   }
   homographLabel(index: number): string {
     const label = this.homographParts(index);

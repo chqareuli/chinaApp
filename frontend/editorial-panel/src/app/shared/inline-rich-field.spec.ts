@@ -13,6 +13,7 @@ describe('formatted lexical text editing', () => {
     fixture.detectChanges();await fixture.whenStable();
     const editor=fixture.nativeElement.querySelector('[contenteditable="true"]') as HTMLElement;
     expect(editor.querySelector('.inline-image')?.textContent).toContain('სურათის სახელი');
+    expect(editor.querySelector('.image-thumbnail')?.classList.contains('image-reference')).toBe(true);
     const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let last:Node | null=null;let candidate:Node | null;while((candidate=walker.nextNode())){if(candidate.textContent==='b') last=candidate;}
     const range=document.createRange();range.setStart(last!,0);range.collapse(true);
     window.getSelection()!.removeAllRanges();window.getSelection()!.addRange(range);

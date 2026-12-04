@@ -1,7 +1,7 @@
 {
   "description": "Source catalogue for editorial English-Chinese review. Interface/dynamic literals and backend message candidates; some dynamic entries include technical text and require human review. Article content and secrets are excluded.",
   "generated": "2026-12-03",
-  "total": 956,
+  "total": 984,
   "items": [
     {
       "id": "UI-0001",
@@ -3709,7 +3709,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 569
+          "line": 568
         }
       ]
     },
@@ -3723,7 +3723,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 577
+          "line": 576
         }
       ]
     },
@@ -3737,7 +3737,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 570
+          "line": 569
         }
       ]
     },
@@ -3751,7 +3751,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 579
+          "line": 578
         }
       ]
     },
@@ -3765,7 +3765,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1014
+          "line": 1019
         }
       ]
     },
@@ -3779,7 +3779,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1034
+          "line": 1039
         }
       ]
     },
@@ -3793,7 +3793,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1035
+          "line": 1040
         }
       ]
     },
@@ -3807,7 +3807,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1027
+          "line": 1032
         }
       ]
     },
@@ -3821,7 +3821,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1014
+          "line": 1019
         }
       ]
     },
@@ -3835,7 +3835,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1020
+          "line": 1025
         }
       ]
     },
@@ -3849,7 +3849,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1014
+          "line": 1019
         }
       ]
     },
@@ -3863,7 +3863,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 594
+          "line": 593
         }
       ]
     },
@@ -3877,7 +3877,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 192
+          "line": 197
         }
       ]
     },
@@ -3905,7 +3905,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1720
+          "line": 1725
         }
       ]
     },
@@ -3997,7 +3997,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 434
+          "line": 433
         }
       ]
     },
@@ -4025,7 +4025,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 288
+          "line": 293
         }
       ]
     },
@@ -4111,11 +4111,11 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2226
+          "line": 2231
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2246
+          "line": 2251
         },
         {
           "file": "frontend/editorial-panel/src/app/features/users/users-page/users-page.ts",
@@ -4165,7 +4165,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2157
+          "line": 2162
         }
       ]
     },
@@ -4179,11 +4179,11 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2181
+          "line": 2186
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2190
+          "line": 2195
         }
       ]
     },
@@ -4281,7 +4281,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 333
+          "line": 338
         }
       ]
     },
@@ -4323,7 +4323,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 285
+          "line": 290
         }
       ]
     },
@@ -4337,7 +4337,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 284
+          "line": 289
         }
       ]
     },
@@ -4351,7 +4351,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 286
+          "line": 291
         }
       ]
     },
@@ -4447,11 +4447,11 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1729
+          "line": 1734
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1730
+          "line": 1735
         }
       ]
     },
@@ -4757,7 +4757,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 332
+          "line": 337
         }
       ]
     },
@@ -4873,7 +4873,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 331
+          "line": 336
         }
       ]
     },
@@ -4921,11 +4921,11 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2216
+          "line": 2221
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2229
+          "line": 2234
         },
         {
           "file": "frontend/editorial-panel/src/app/features/users/users-page/users-page.ts",
@@ -4993,11 +4993,11 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 447
+          "line": 452
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1732
+          "line": 1737
         }
       ]
     },
@@ -5011,11 +5011,11 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1037
+          "line": 1042
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1038
+          "line": 1043
         }
       ]
     },
@@ -5029,7 +5029,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1039
+          "line": 1044
         }
       ]
     },
@@ -5043,7 +5043,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1040
+          "line": 1045
         }
       ]
     },
@@ -5057,7 +5057,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1030
+          "line": 1035
         }
       ]
     },
@@ -5071,7 +5071,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1724
+          "line": 1729
         }
       ]
     },
@@ -5085,7 +5085,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1708
+          "line": 1713
         }
       ]
     },
@@ -5099,7 +5099,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 907
+          "line": 912
         }
       ]
     },
@@ -5141,7 +5141,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2174
+          "line": 2179
         }
       ]
     },
@@ -5155,7 +5155,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2165
+          "line": 2170
         }
       ]
     },
@@ -5169,7 +5169,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2203
+          "line": 2208
         }
       ]
     },
@@ -5215,7 +5215,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 382
+          "line": 381
         }
       ]
     },
@@ -5229,7 +5229,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 334
+          "line": 339
         }
       ]
     },
@@ -5317,7 +5317,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 222
+          "line": 227
         }
       ]
     },
@@ -5331,7 +5331,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2154
+          "line": 2159
         }
       ]
     },
@@ -5363,7 +5363,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 645
+          "line": 650
         }
       ]
     },
@@ -5377,7 +5377,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1256
+          "line": 1261
         }
       ]
     },
@@ -5433,7 +5433,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 494
+          "line": 493
         }
       ]
     },
@@ -5497,11 +5497,11 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1228
+          "line": 1233
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1564
+          "line": 1569
         }
       ]
     },
@@ -5529,7 +5529,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 287
+          "line": 292
         }
       ]
     },
@@ -5649,15 +5649,15 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2151
+          "line": 2156
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2226
+          "line": 2231
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2245
+          "line": 2250
         },
         {
           "file": "frontend/editorial-panel/src/app/features/profile/profile-page/profile-page.ts",
@@ -5751,19 +5751,19 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2226
+          "line": 2231
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2230
+          "line": 2235
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2233
+          "line": 2238
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 2244
+          "line": 2249
         },
         {
           "file": "frontend/editorial-panel/src/app/features/profile/profile-page/profile-page.ts",
@@ -5821,7 +5821,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1731
+          "line": 1736
         }
       ]
     },
@@ -5907,7 +5907,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1354
+          "line": 1359
         }
       ]
     },
@@ -5921,7 +5921,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 611
+          "line": 616
         }
       ]
     },
@@ -5935,7 +5935,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 623
+          "line": 628
         }
       ]
     },
@@ -6073,7 +6073,7 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1728
+          "line": 1733
         }
       ]
     },
@@ -6087,7 +6087,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1707
+          "line": 1712
         }
       ]
     },
@@ -6157,7 +6157,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 330
+          "line": 335
         }
       ]
     },
@@ -6171,7 +6171,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 604
+          "line": 609
         }
       ]
     },
@@ -6185,7 +6185,7 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 322
+          "line": 327
         }
       ]
     },
@@ -6326,6 +6326,20 @@
     {
       "id": "UI-0425",
       "kind": "dynamic",
+      "current": "ა.შ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0426",
+      "kind": "dynamic",
       "current": "ავტორი არ არის დაფიქსირებული",
       "english": "",
       "chinese": "",
@@ -6338,7 +6352,7 @@
       ]
     },
     {
-      "id": "UI-0426",
+      "id": "UI-0427",
       "kind": "dynamic",
       "current": "არ არის არჩეული",
       "english": "",
@@ -6347,12 +6361,26 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1023
+          "line": 1028
         }
       ]
     },
     {
-      "id": "UI-0427",
+      "id": "UI-0428",
+      "kind": "dynamic",
+      "current": "არაბ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0429",
       "kind": "dynamic",
       "current": "ასევე",
       "english": "",
@@ -6366,7 +6394,7 @@
       ]
     },
     {
-      "id": "UI-0428",
+      "id": "UI-0430",
       "kind": "dynamic",
       "current": "ატვირთვა ნებადართულია",
       "english": "",
@@ -6380,7 +6408,7 @@
       ]
     },
     {
-      "id": "UI-0429",
+      "id": "UI-0431",
       "kind": "dynamic",
       "current": "აღრიცხვა — სარედაქციო პანელი",
       "english": "",
@@ -6394,7 +6422,7 @@
       ]
     },
     {
-      "id": "UI-0430",
+      "id": "UI-0432",
       "kind": "dynamic",
       "current": "აღრიცხვის მონაცემები ვერ ჩაიტვირთა.",
       "english": "",
@@ -6408,7 +6436,21 @@
       ]
     },
     {
-      "id": "UI-0431",
+      "id": "UI-0433",
+      "kind": "dynamic",
+      "current": "ახ. წ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0434",
       "kind": "dynamic",
       "current": "ახალი მნიშვნელობა",
       "english": "",
@@ -6422,7 +6464,7 @@
       ]
     },
     {
-      "id": "UI-0432",
+      "id": "UI-0435",
       "kind": "dynamic",
       "current": "ახალი სტატია — სარედაქციო პანელი",
       "english": "",
@@ -6436,7 +6478,21 @@
       ]
     },
     {
-      "id": "UI-0433",
+      "id": "UI-0436",
+      "kind": "dynamic",
+      "current": "ბერძ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0437",
       "kind": "dynamic",
       "current": "გადაამოწმეთ პინინი და ტრადიციული ფორმები — მნიშვნელობები არ უნდა მეორდებოდეს.",
       "english": "",
@@ -6449,12 +6505,26 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1214
+          "line": 1219
         }
       ]
     },
     {
-      "id": "UI-0434",
+      "id": "UI-0438",
+      "kind": "dynamic",
+      "current": "გადატ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-0439",
       "kind": "dynamic",
       "current": "განთავსება არ არის მითითებული",
       "english": "",
@@ -6468,7 +6538,49 @@
       ]
     },
     {
-      "id": "UI-0435",
+      "id": "UI-0440",
+      "kind": "dynamic",
+      "current": "გერმ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0441",
+      "kind": "dynamic",
+      "current": "და ა.შ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-0442",
+      "kind": "dynamic",
+      "current": "და მისთ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-0443",
       "kind": "dynamic",
       "current": "დაარქივდა",
       "english": "",
@@ -6477,12 +6589,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1710
+          "line": 1715
         }
       ]
     },
     {
-      "id": "UI-0436",
+      "id": "UI-0444",
       "kind": "dynamic",
       "current": "დალინკებულია: ${item.targetEntryLemma || item.target}",
       "english": "დალინკებულია: ${item.targetEntryLemma || item.target}",
@@ -6491,12 +6603,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 605
+          "line": 604
         }
       ]
     },
     {
-      "id": "UI-0437",
+      "id": "UI-0445",
       "kind": "dynamic",
       "current": "დამატება",
       "english": "",
@@ -6510,7 +6622,7 @@
       ]
     },
     {
-      "id": "UI-0438",
+      "id": "UI-0446",
       "kind": "dynamic",
       "current": "დამხმარე მასალის დამატება ვერ მოხერხდა.",
       "english": "",
@@ -6519,12 +6631,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1512
+          "line": 1517
         }
       ]
     },
     {
-      "id": "UI-0439",
+      "id": "UI-0447",
       "kind": "dynamic",
       "current": "დამხმარე მასალის ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -6533,12 +6645,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1802
+          "line": 1807
         }
       ]
     },
     {
-      "id": "UI-0440",
+      "id": "UI-0448",
       "kind": "dynamic",
       "current": "დამხმარე მასალის წაშლა ვერ მოხერხდა.",
       "english": "",
@@ -6547,12 +6659,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1539
+          "line": 1544
         }
       ]
     },
     {
-      "id": "UI-0441",
+      "id": "UI-0449",
       "kind": "dynamic",
       "current": "დამხმარე რედაქტორი",
       "english": "",
@@ -6566,7 +6678,7 @@
       ]
     },
     {
-      "id": "UI-0442",
+      "id": "UI-0450",
       "kind": "dynamic",
       "current": "დასაშვებია მხოლოდ JPEG, PNG ან WebP სურათი.",
       "english": "დასაშვებია მხოლოდ JPEG, PNG ან WebP სურათი.",
@@ -6575,12 +6687,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1606
+          "line": 1611
         }
       ]
     },
     {
-      "id": "UI-0443",
+      "id": "UI-0451",
       "kind": "dynamic",
       "current": "დიახ",
       "english": "",
@@ -6602,7 +6714,21 @@
       ]
     },
     {
-      "id": "UI-0444",
+      "id": "UI-0452",
+      "kind": "dynamic",
+      "current": "ებრ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0453",
       "kind": "dynamic",
       "current": "ელფოსტა ან პაროლი არასწორია.",
       "english": "",
@@ -6616,7 +6742,7 @@
       ]
     },
     {
-      "id": "UI-0445",
+      "id": "UI-0454",
       "kind": "dynamic",
       "current": "ემატება…",
       "english": "",
@@ -6630,7 +6756,7 @@
       ]
     },
     {
-      "id": "UI-0446",
+      "id": "UI-0455",
       "kind": "dynamic",
       "current": "ერთი მშობლის ქვეშ ერთი და იგივე POS არ უნდა მეორდებოდეს — მნიშვნელობები ერთ POS ჯგუფში დაამატეთ.",
       "english": "ერთი მშობლის ქვეშ ერთი და იგივე POS არ უნდა მეორდებოდეს — მნიშვნელობები ერთ POS ჯგუფში დაამატეთ.",
@@ -6639,12 +6765,26 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1245
+          "line": 1250
         }
       ]
     },
     {
-      "id": "UI-0447",
+      "id": "UI-0456",
+      "kind": "dynamic",
+      "current": "ესპ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0457",
       "kind": "dynamic",
       "current": "ვერ დალინკდა",
       "english": "",
@@ -6653,12 +6793,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 606
+          "line": 605
         }
       ]
     },
     {
-      "id": "UI-0448",
+      "id": "UI-0458",
       "kind": "dynamic",
       "current": "თქვენი ანგარიში დაბლოკილია.",
       "english": "",
@@ -6672,7 +6812,7 @@
       ]
     },
     {
-      "id": "UI-0449",
+      "id": "UI-0459",
       "kind": "dynamic",
       "current": "თქვენს როლს ახალი სტატიის შექმნის უფლება არ აქვს.",
       "english": "",
@@ -6686,7 +6826,21 @@
       ]
     },
     {
-      "id": "UI-0450",
+      "id": "UI-0460",
+      "kind": "dynamic",
+      "current": "იაპ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0461",
       "kind": "dynamic",
       "current": "იგივეა, რაც",
       "english": "",
@@ -6700,7 +6854,35 @@
       ]
     },
     {
-      "id": "UI-0451",
+      "id": "UI-0462",
+      "kind": "dynamic",
+      "current": "ითქმ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-0463",
+      "kind": "dynamic",
+      "current": "ინგ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0464",
       "kind": "dynamic",
       "current": "ინგლისური",
       "english": "",
@@ -6709,12 +6891,26 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1546
+          "line": 1551
         }
       ]
     },
     {
-      "id": "UI-0452",
+      "id": "UI-0465",
+      "kind": "dynamic",
+      "current": "იტალ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0466",
       "kind": "dynamic",
       "current": "იქმნება…",
       "english": "",
@@ -6728,7 +6924,7 @@
       ]
     },
     {
-      "id": "UI-0453",
+      "id": "UI-0467",
       "kind": "dynamic",
       "current": "იშლება…",
       "english": "",
@@ -6750,7 +6946,7 @@
       ]
     },
     {
-      "id": "UI-0454",
+      "id": "UI-0468",
       "kind": "dynamic",
       "current": "იხ.",
       "english": "",
@@ -6763,12 +6959,12 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 445
+          "line": 444
         }
       ]
     },
     {
-      "id": "UI-0455",
+      "id": "UI-0469",
       "kind": "dynamic",
       "current": "იხ. ანტ.",
       "english": "",
@@ -6776,13 +6972,17 @@
       "correction": "",
       "occurrences": [
         {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        },
+        {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
           "line": 220
         }
       ]
     },
     {
-      "id": "UI-0456",
+      "id": "UI-0470",
       "kind": "dynamic",
       "current": "იხ. სურ.",
       "english": "",
@@ -6791,16 +6991,16 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 697
+          "line": 702
         },
         {
-          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 221
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
         }
       ]
     },
     {
-      "id": "UI-0457",
+      "id": "UI-0471",
       "kind": "dynamic",
       "current": "კომენტარების ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -6809,12 +7009,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1786
+          "line": 1791
         }
       ]
     },
     {
-      "id": "UI-0458",
+      "id": "UI-0472",
       "kind": "dynamic",
       "current": "კომენტარი დაემატა",
       "english": "",
@@ -6823,12 +7023,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1709
+          "line": 1714
         }
       ]
     },
     {
-      "id": "UI-0459",
+      "id": "UI-0473",
       "kind": "dynamic",
       "current": "კომენტარის დამატება ვერ მოხერხდა.",
       "english": "",
@@ -6837,12 +7037,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1427
+          "line": 1432
         }
       ]
     },
     {
-      "id": "UI-0460",
+      "id": "UI-0474",
       "kind": "dynamic",
       "current": "კომენტარის შეცვლა ვერ მოხერხდა.",
       "english": "",
@@ -6851,12 +7051,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1453
+          "line": 1458
         }
       ]
     },
     {
-      "id": "UI-0461",
+      "id": "UI-0475",
       "kind": "dynamic",
       "current": "კომენტარის წაშლა ვერ მოხერხდა.",
       "english": "",
@@ -6865,12 +7065,68 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1478
+          "line": 1483
         }
       ]
     },
     {
-      "id": "UI-0462",
+      "id": "UI-0476",
+      "kind": "dynamic",
+      "current": "კორ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0477",
+      "kind": "dynamic",
+      "current": "ლათ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0478",
+      "kind": "dynamic",
+      "current": "მაგ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-0479",
+      "kind": "dynamic",
+      "current": "მანჯურ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0480",
       "kind": "dynamic",
       "current": "მასალის დამატება",
       "english": "",
@@ -6884,7 +7140,7 @@
       ]
     },
     {
-      "id": "UI-0463",
+      "id": "UI-0481",
       "kind": "dynamic",
       "current": "მთავარი — სარედაქციო პანელი",
       "english": "",
@@ -6898,7 +7154,7 @@
       ]
     },
     {
-      "id": "UI-0464",
+      "id": "UI-0482",
       "kind": "dynamic",
       "current": "მთავარი რედაქტორი",
       "english": "",
@@ -6912,7 +7168,7 @@
       ]
     },
     {
-      "id": "UI-0465",
+      "id": "UI-0483",
       "kind": "dynamic",
       "current": "მთავარი რედაქტორის მოადგილე",
       "english": "",
@@ -6926,7 +7182,7 @@
       ]
     },
     {
-      "id": "UI-0466",
+      "id": "UI-0484",
       "kind": "dynamic",
       "current": "მნიშვნელობა",
       "english": "",
@@ -6940,7 +7196,7 @@
       ]
     },
     {
-      "id": "UI-0467",
+      "id": "UI-0485",
       "kind": "dynamic",
       "current": "მომხმარებლები — სარედაქციო პანელი",
       "english": "",
@@ -6954,7 +7210,21 @@
       ]
     },
     {
-      "id": "UI-0468",
+      "id": "UI-0486",
+      "kind": "dynamic",
+      "current": "მონღ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0487",
       "kind": "dynamic",
       "current": "მოძებნეთ სტატიის მთელ ტექსტში",
       "english": "",
@@ -6968,7 +7238,7 @@
       ]
     },
     {
-      "id": "UI-0469",
+      "id": "UI-0488",
       "kind": "dynamic",
       "current": "მხოლოდ ნახვა",
       "english": "",
@@ -6986,7 +7256,7 @@
       ]
     },
     {
-      "id": "UI-0470",
+      "id": "UI-0489",
       "kind": "dynamic",
       "current": "ნოტიფიკაციები — სარედაქციო პანელი",
       "english": "",
@@ -7000,7 +7270,7 @@
       ]
     },
     {
-      "id": "UI-0471",
+      "id": "UI-0490",
       "kind": "dynamic",
       "current": "პირდაპირი Sense · 义项",
       "english": "პირდაპირი Sense",
@@ -7014,7 +7284,7 @@
       ]
     },
     {
-      "id": "UI-0472",
+      "id": "UI-0491",
       "kind": "dynamic",
       "current": "რედაქტირება",
       "english": "",
@@ -7028,7 +7298,7 @@
       ]
     },
     {
-      "id": "UI-0473",
+      "id": "UI-0492",
       "kind": "dynamic",
       "current": "რედაქტირებადი",
       "english": "",
@@ -7042,7 +7312,7 @@
       ]
     },
     {
-      "id": "UI-0474",
+      "id": "UI-0493",
       "kind": "dynamic",
       "current": "რედაქტორი",
       "english": "",
@@ -7056,7 +7326,7 @@
       ]
     },
     {
-      "id": "UI-0475",
+      "id": "UI-0494",
       "kind": "dynamic",
       "current": "რედაქტორო",
       "english": "",
@@ -7070,7 +7340,21 @@
       ]
     },
     {
-      "id": "UI-0476",
+      "id": "UI-0495",
+      "kind": "dynamic",
+      "current": "რუს.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0496",
       "kind": "dynamic",
       "current": "რუსული",
       "english": "",
@@ -7079,12 +7363,26 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1548
+          "line": 1553
         }
       ]
     },
     {
-      "id": "UI-0477",
+      "id": "UI-0497",
+      "kind": "dynamic",
+      "current": "სანსკრ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0498",
       "kind": "dynamic",
       "current": "საცნობარო მასალის შენახვა",
       "english": "",
@@ -7098,7 +7396,7 @@
       ]
     },
     {
-      "id": "UI-0478",
+      "id": "UI-0499",
       "kind": "dynamic",
       "current": "საცნობარო მასალის შენახვა ვერ მოხერხდა.",
       "english": "",
@@ -7107,12 +7405,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1592
+          "line": 1597
         }
       ]
     },
     {
-      "id": "UI-0479",
+      "id": "UI-0500",
       "kind": "dynamic",
       "current": "საცნობარო მასალის ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7121,12 +7419,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1815
+          "line": 1820
         }
       ]
     },
     {
-      "id": "UI-0480",
+      "id": "UI-0501",
       "kind": "dynamic",
       "current": "სელექტების მნიშვნელობები ვერ ჩაიტვირთა.",
       "english": "",
@@ -7135,12 +7433,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1771
+          "line": 1776
         }
       ]
     },
     {
-      "id": "UI-0481",
+      "id": "UI-0502",
       "kind": "dynamic",
       "current": "სერვერთან დაკავშირება ვერ მოხერხდა. სცადეთ ხელახლა.",
       "english": "",
@@ -7154,7 +7452,7 @@
       ]
     },
     {
-      "id": "UI-0482",
+      "id": "UI-0503",
       "kind": "dynamic",
       "current": "სიტყვა — ჩინურ-ქართული ლექსიკონი",
       "english": "",
@@ -7168,7 +7466,7 @@
       ]
     },
     {
-      "id": "UI-0483",
+      "id": "UI-0504",
       "kind": "dynamic",
       "current": "სტატია — სარედაქციო პანელი",
       "english": "",
@@ -7182,37 +7480,9 @@
       ]
     },
     {
-      "id": "UI-0484",
+      "id": "UI-0505",
       "kind": "dynamic",
       "current": "სტატია ამ სათაურით უკვე არსებობს.",
-      "english": "",
-      "chinese": "",
-      "correction": "",
-      "occurrences": [
-        {
-          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1329
-        }
-      ]
-    },
-    {
-      "id": "UI-0485",
-      "kind": "dynamic",
-      "current": "სტატია ვერ მოიძებნა.",
-      "english": "",
-      "chinese": "",
-      "correction": "",
-      "occurrences": [
-        {
-          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1753
-        }
-      ]
-    },
-    {
-      "id": "UI-0486",
-      "kind": "dynamic",
-      "current": "სტატია სხვამ შეცვალა. განაახლეთ მონაცემები და შემდეგ შეინახეთ.",
       "english": "",
       "chinese": "",
       "correction": "",
@@ -7224,7 +7494,35 @@
       ]
     },
     {
-      "id": "UI-0487",
+      "id": "UI-0506",
+      "kind": "dynamic",
+      "current": "სტატია ვერ მოიძებნა.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1758
+        }
+      ]
+    },
+    {
+      "id": "UI-0507",
+      "kind": "dynamic",
+      "current": "სტატია სხვამ შეცვალა. განაახლეთ მონაცემები და შემდეგ შეინახეთ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1339
+        }
+      ]
+    },
+    {
+      "id": "UI-0508",
       "kind": "dynamic",
       "current": "სტატია შეინახა, მაგრამ R1–R5 ვერ შეინახა. ხელახლა დააჭირეთ Save-ს.",
       "english": "სტატია შეინახა, მაგრამ R1–R5 ვერ შეინახა. ხელახლა დააჭირეთ Save-ს.",
@@ -7233,12 +7531,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1305
+          "line": 1310
         }
       ]
     },
     {
-      "id": "UI-0488",
+      "id": "UI-0509",
       "kind": "dynamic",
       "current": "სტატია შეიქმნა",
       "english": "",
@@ -7247,12 +7545,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1706
+          "line": 1711
         }
       ]
     },
     {
-      "id": "UI-0489",
+      "id": "UI-0510",
       "kind": "dynamic",
       "current": "სტატიები — სარედაქციო პანელი",
       "english": "",
@@ -7266,7 +7564,7 @@
       ]
     },
     {
-      "id": "UI-0490",
+      "id": "UI-0511",
       "kind": "dynamic",
       "current": "სტატიების სრული სიის ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7280,7 +7578,7 @@
       ]
     },
     {
-      "id": "UI-0491",
+      "id": "UI-0512",
       "kind": "dynamic",
       "current": "სტატიების ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7294,7 +7592,7 @@
       ]
     },
     {
-      "id": "UI-0492",
+      "id": "UI-0513",
       "kind": "dynamic",
       "current": "სტატიის შენახვა ვერ მოხერხდა.",
       "english": "",
@@ -7303,12 +7601,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1338
+          "line": 1343
         }
       ]
     },
     {
-      "id": "UI-0493",
+      "id": "UI-0514",
       "kind": "dynamic",
       "current": "სტატიის შექმნა ვერ მოხერხდა.",
       "english": "",
@@ -7322,7 +7620,7 @@
       ]
     },
     {
-      "id": "UI-0494",
+      "id": "UI-0515",
       "kind": "dynamic",
       "current": "სტატიის ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7331,12 +7629,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1753
+          "line": 1758
         }
       ]
     },
     {
-      "id": "UI-0495",
+      "id": "UI-0516",
       "kind": "dynamic",
       "current": "სტატუსის შეცვლა ვერ მოხერხდა.",
       "english": "",
@@ -7345,12 +7643,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1390
+          "line": 1395
         }
       ]
     },
     {
-      "id": "UI-0496",
+      "id": "UI-0517",
       "kind": "dynamic",
       "current": "სუპერვიზორი",
       "english": "",
@@ -7364,7 +7662,7 @@
       ]
     },
     {
-      "id": "UI-0497",
+      "id": "UI-0518",
       "kind": "dynamic",
       "current": "სურათები — სარედაქციო პანელი",
       "english": "",
@@ -7378,7 +7676,7 @@
       ]
     },
     {
-      "id": "UI-0498",
+      "id": "UI-0519",
       "kind": "dynamic",
       "current": "სურათების ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7387,11 +7685,11 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 551
+          "line": 556
         },
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1857
+          "line": 1862
         },
         {
           "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
@@ -7400,7 +7698,7 @@
       ]
     },
     {
-      "id": "UI-0499",
+      "id": "UI-0520",
       "kind": "dynamic",
       "current": "სურათი „${item.originalFilename}“ ვერ ჩაიტვირთა.",
       "english": "სურათი „${item.originalFilename}“ ვერ ჩაიტვირთა.",
@@ -7409,12 +7707,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1872
+          "line": 1877
         }
       ]
     },
     {
-      "id": "UI-0500",
+      "id": "UI-0521",
       "kind": "dynamic",
       "current": "სურათი ვერ გაიხსნა.",
       "english": "",
@@ -7428,7 +7726,7 @@
       ]
     },
     {
-      "id": "UI-0501",
+      "id": "UI-0522",
       "kind": "dynamic",
       "current": "სურათის ატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7437,12 +7735,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1650
+          "line": 1655
         }
       ]
     },
     {
-      "id": "UI-0502",
+      "id": "UI-0523",
       "kind": "dynamic",
       "current": "სურათის ზომა უნდა იყოს 5 MB-მდე.",
       "english": "სურათის ზომა უნდა იყოს 5 MB-მდე.",
@@ -7451,12 +7749,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1611
+          "line": 1616
         }
       ]
     },
     {
-      "id": "UI-0503",
+      "id": "UI-0524",
       "kind": "dynamic",
       "current": "სურათის ჩასმა ვერ მოხერხდა.",
       "english": "",
@@ -7465,12 +7763,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 579
+          "line": 584
         }
       ]
     },
     {
-      "id": "UI-0504",
+      "id": "UI-0525",
       "kind": "dynamic",
       "current": "სურათის წაშლა ვერ მოხერხდა.",
       "english": "",
@@ -7479,12 +7777,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1683
+          "line": 1688
         }
       ]
     },
     {
-      "id": "UI-0505",
+      "id": "UI-0526",
       "kind": "dynamic",
       "current": "სხვა",
       "english": "",
@@ -7493,12 +7791,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1549
+          "line": 1554
         }
       ]
     },
     {
-      "id": "UI-0506",
+      "id": "UI-0527",
       "kind": "dynamic",
       "current": "სხვა ცვლილება",
       "english": "",
@@ -7507,12 +7805,26 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1711
+          "line": 1716
         }
       ]
     },
     {
-      "id": "UI-0507",
+      "id": "UI-0528",
+      "kind": "dynamic",
+      "current": "ტიბეტ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "UI-0529",
       "kind": "dynamic",
       "current": "უცნობი",
       "english": "",
@@ -7526,7 +7838,21 @@
       ]
     },
     {
-      "id": "UI-0508",
+      "id": "UI-0530",
+      "kind": "dynamic",
+      "current": "ფრან.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0531",
       "kind": "dynamic",
       "current": "ქართული ენის რედაქტორი",
       "english": "",
@@ -7540,7 +7866,7 @@
       ]
     },
     {
-      "id": "UI-0509",
+      "id": "UI-0532",
       "kind": "dynamic",
       "current": "შეავსეთ სტატიის სათაური და გადაამოწმეთ ფორმა.",
       "english": "",
@@ -7549,12 +7875,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1251
+          "line": 1256
         }
       ]
     },
     {
-      "id": "UI-0510",
+      "id": "UI-0533",
       "kind": "dynamic",
       "current": "შეიყვანეთ სურათის სახელი.",
       "english": "",
@@ -7563,12 +7889,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1628
+          "line": 1633
         }
       ]
     },
     {
-      "id": "UI-0511",
+      "id": "UI-0534",
       "kind": "dynamic",
       "current": "შეიყვანეთ ჩინური სიტყვა ან პინინი",
       "english": "",
@@ -7582,7 +7908,7 @@
       ]
     },
     {
-      "id": "UI-0512",
+      "id": "UI-0535",
       "kind": "dynamic",
       "current": "შენახვისას შემოწმდება",
       "english": "",
@@ -7591,12 +7917,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
-          "line": 606
+          "line": 605
         }
       ]
     },
     {
-      "id": "UI-0513",
+      "id": "UI-0536",
       "kind": "dynamic",
       "current": "შესვლა — სარედაქციო პანელი",
       "english": "",
@@ -7610,7 +7936,7 @@
       ]
     },
     {
-      "id": "UI-0514",
+      "id": "UI-0537",
       "kind": "dynamic",
       "current": "შექმნა და გაგრძელება",
       "english": "",
@@ -7624,7 +7950,7 @@
       ]
     },
     {
-      "id": "UI-0515",
+      "id": "UI-0538",
       "kind": "dynamic",
       "current": "ჩამოტვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7638,7 +7964,7 @@
       ]
     },
     {
-      "id": "UI-0516",
+      "id": "UI-0539",
       "kind": "dynamic",
       "current": "ჩემი პროფილი — სარედაქციო პანელი",
       "english": "",
@@ -7652,7 +7978,21 @@
       ]
     },
     {
-      "id": "UI-0517",
+      "id": "UI-0540",
+      "kind": "dynamic",
+      "current": "ჩვეულ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "UI-0541",
       "kind": "dynamic",
       "current": "ჩინურ-ქართული ლექსიკონი — Chinese.ge",
       "english": "ჩინურ-ქართული ლექსიკონი — Chinese.ge",
@@ -7666,7 +8006,7 @@
       ]
     },
     {
-      "id": "UI-0518",
+      "id": "UI-0542",
       "kind": "dynamic",
       "current": "ჩინური",
       "english": "",
@@ -7675,12 +8015,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1547
+          "line": 1552
         }
       ]
     },
     {
-      "id": "UI-0519",
+      "id": "UI-0543",
       "kind": "dynamic",
       "current": "ცვლილებების ისტორიის ჩატვირთვა ვერ მოხერხდა.",
       "english": "",
@@ -7689,12 +8029,26 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 1837
+          "line": 1842
         }
       ]
     },
     {
-      "id": "UI-0520",
+      "id": "UI-0544",
+      "kind": "dynamic",
+      "current": "ძვ. წ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0545",
       "kind": "dynamic",
       "current": "ძიება ვერ შესრულდა. სცადეთ ხელახლა.",
       "english": "",
@@ -7708,7 +8062,21 @@
       ]
     },
     {
-      "id": "UI-0521",
+      "id": "UI-0546",
+      "kind": "dynamic",
+      "current": "წ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0547",
       "kind": "dynamic",
       "current": "წერილები — სარედაქციო პანელი",
       "english": "",
@@ -7722,7 +8090,21 @@
       ]
     },
     {
-      "id": "UI-0522",
+      "id": "UI-0548",
+      "kind": "dynamic",
+      "current": "წწ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-abbreviations.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "UI-0549",
       "kind": "dynamic",
       "current": "主管",
       "english": "",
@@ -7736,7 +8118,7 @@
       ]
     },
     {
-      "id": "UI-0523",
+      "id": "UI-0550",
       "kind": "dynamic",
       "current": "主编",
       "english": "",
@@ -7750,7 +8132,7 @@
       ]
     },
     {
-      "id": "UI-0524",
+      "id": "UI-0551",
       "kind": "dynamic",
       "current": "副主编",
       "english": "",
@@ -7764,7 +8146,7 @@
       ]
     },
     {
-      "id": "UI-0525",
+      "id": "UI-0552",
       "kind": "dynamic",
       "current": "助理编辑",
       "english": "",
@@ -7778,7 +8160,7 @@
       ]
     },
     {
-      "id": "UI-0526",
+      "id": "UI-0553",
       "kind": "dynamic",
       "current": "格文编辑",
       "english": "",
@@ -7792,7 +8174,7 @@
       ]
     },
     {
-      "id": "UI-0527",
+      "id": "UI-0554",
       "kind": "dynamic",
       "current": "汉俄词典",
       "english": "",
@@ -7801,12 +8183,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 286
+          "line": 291
         }
       ]
     },
     {
-      "id": "UI-0528",
+      "id": "UI-0555",
       "kind": "dynamic",
       "current": "汉外翻译编辑",
       "english": "",
@@ -7820,7 +8202,7 @@
       ]
     },
     {
-      "id": "UI-0529",
+      "id": "UI-0556",
       "kind": "dynamic",
       "current": "汉英词典",
       "english": "",
@@ -7829,12 +8211,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 284
+          "line": 289
         }
       ]
     },
     {
-      "id": "UI-0530",
+      "id": "UI-0557",
       "kind": "dynamic",
       "current": "现代汉语词典",
       "english": "",
@@ -7843,12 +8225,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
-          "line": 285
+          "line": 290
         }
       ]
     },
     {
-      "id": "UI-0531",
+      "id": "UI-0558",
       "kind": "interface",
       "current": "— გრამატიკული ჯგუფები",
       "english": "",
@@ -7862,7 +8244,7 @@
       ]
     },
     {
-      "id": "UI-0532",
+      "id": "UI-0559",
       "kind": "interface",
       "current": "— პირდაპირი POS",
       "english": "— პირდაპირი POS",
@@ -7876,7 +8258,7 @@
       ]
     },
     {
-      "id": "UI-0533",
+      "id": "UI-0560",
       "kind": "interface",
       "current": "— პირდაპირი მნიშვნელობები",
       "english": "",
@@ -7890,7 +8272,7 @@
       ]
     },
     {
-      "id": "UI-0534",
+      "id": "UI-0561",
       "kind": "interface",
       "current": "© 2013–2026 Chinese.ge",
       "english": "© 2013–2026 Chinese.ge",
@@ -7904,7 +8286,7 @@
       ]
     },
     {
-      "id": "UI-0535",
+      "id": "UI-0562",
       "kind": "interface",
       "current": "← ლექსიკონში დაბრუნება",
       "english": "",
@@ -7918,7 +8300,7 @@
       ]
     },
     {
-      "id": "UI-0536",
+      "id": "UI-0563",
       "kind": "interface",
       "current": "← მთავარ გვერდზე",
       "english": "",
@@ -7932,7 +8314,7 @@
       ]
     },
     {
-      "id": "UI-0537",
+      "id": "UI-0564",
       "kind": "interface",
       "current": "↓ Helper Materials · 辅助资料",
       "english": "↓ Helper Materials",
@@ -7946,7 +8328,7 @@
       ]
     },
     {
-      "id": "UI-0538",
+      "id": "UI-0565",
       "kind": "interface",
       "current": "↓ JSON",
       "english": "↓ JSON",
@@ -7960,7 +8342,7 @@
       ]
     },
     {
-      "id": "UI-0539",
+      "id": "UI-0566",
       "kind": "interface",
       "current": "↓ R1–R5 JSON · 参考资料",
       "english": "↓ R1–R5 JSON",
@@ -7974,7 +8356,7 @@
       ]
     },
     {
-      "id": "UI-0540",
+      "id": "UI-0567",
       "kind": "interface",
       "current": "↓ TEI/XML",
       "english": "↓ TEI/XML",
@@ -7988,7 +8370,7 @@
       ]
     },
     {
-      "id": "UI-0541",
+      "id": "UI-0568",
       "kind": "interface",
       "current": "+ Example · 添加例句",
       "english": "+ Example",
@@ -8002,7 +8384,7 @@
       ]
     },
     {
-      "id": "UI-0542",
+      "id": "UI-0569",
       "kind": "interface",
       "current": "+ Homograph · 添加同形词",
       "english": "+ Homograph",
@@ -8020,7 +8402,7 @@
       ]
     },
     {
-      "id": "UI-0543",
+      "id": "UI-0570",
       "kind": "interface",
       "current": "+ POS · 添加词性",
       "english": "+ POS",
@@ -8038,7 +8420,7 @@
       ]
     },
     {
-      "id": "UI-0544",
+      "id": "UI-0571",
       "kind": "interface",
       "current": "＋ POS · 词性",
       "english": "＋ POS",
@@ -8052,7 +8434,7 @@
       ]
     },
     {
-      "id": "UI-0545",
+      "id": "UI-0572",
       "kind": "interface",
       "current": "+ Sense · 添加义项",
       "english": "+ Sense",
@@ -8074,7 +8456,7 @@
       ]
     },
     {
-      "id": "UI-0546",
+      "id": "UI-0573",
       "kind": "interface",
       "current": "+H",
       "english": "+H",
@@ -8096,7 +8478,7 @@
       ]
     },
     {
-      "id": "UI-0547",
+      "id": "UI-0574",
       "kind": "interface",
       "current": "+POS",
       "english": "+POS",
@@ -8118,7 +8500,7 @@
       ]
     },
     {
-      "id": "UI-0548",
+      "id": "UI-0575",
       "kind": "interface",
       "current": "+S",
       "english": "+S",
@@ -8140,7 +8522,7 @@
       ]
     },
     {
-      "id": "UI-0549",
+      "id": "UI-0576",
       "kind": "interface",
       "current": "● CHT-review · 中文审核",
       "english": "● CHT-review",
@@ -8154,7 +8536,7 @@
       ]
     },
     {
-      "id": "UI-0550",
+      "id": "UI-0577",
       "kind": "interface",
       "current": "● GEL-review · 格文审核",
       "english": "● GEL-review",
@@ -8168,7 +8550,7 @@
       ]
     },
     {
-      "id": "UI-0551",
+      "id": "UI-0578",
       "kind": "interface",
       "current": "● Published · 已发布",
       "english": "● Published",
@@ -8182,7 +8564,7 @@
       ]
     },
     {
-      "id": "UI-0552",
+      "id": "UI-0579",
       "kind": "interface",
       "current": "● Ready · 待发布",
       "english": "● Ready",
@@ -8196,7 +8578,7 @@
       ]
     },
     {
-      "id": "UI-0553",
+      "id": "UI-0580",
       "kind": "interface",
       "current": "8–1024 characters · 8–1024 位字符",
       "english": "8–1024 characters",
@@ -8210,7 +8592,7 @@
       ]
     },
     {
-      "id": "UI-0554",
+      "id": "UI-0581",
       "kind": "interface",
       "current": "A+",
       "english": "A+",
@@ -8244,7 +8626,7 @@
       ]
     },
     {
-      "id": "UI-0555",
+      "id": "UI-0582",
       "kind": "interface",
       "current": "A−",
       "english": "A−",
@@ -8278,7 +8660,7 @@
       ]
     },
     {
-      "id": "UI-0556",
+      "id": "UI-0583",
       "kind": "interface",
       "current": "Access issues? Contact your supervisor · 无法登录？请联系主管",
       "english": "Access issues? Contact your supervisor",
@@ -8292,7 +8674,7 @@
       ]
     },
     {
-      "id": "UI-0557",
+      "id": "UI-0584",
       "kind": "interface",
       "current": "Account status · 账户状态",
       "english": "Account status",
@@ -8314,7 +8696,7 @@
       ]
     },
     {
-      "id": "UI-0558",
+      "id": "UI-0585",
       "kind": "interface",
       "current": "Action · 操作",
       "english": "Action",
@@ -8328,7 +8710,7 @@
       ]
     },
     {
-      "id": "UI-0559",
+      "id": "UI-0586",
       "kind": "interface",
       "current": "Actions",
       "english": "Actions",
@@ -8342,7 +8724,7 @@
       ]
     },
     {
-      "id": "UI-0560",
+      "id": "UI-0587",
       "kind": "interface",
       "current": "Active · 启用",
       "english": "Active",
@@ -8360,7 +8742,7 @@
       ]
     },
     {
-      "id": "UI-0561",
+      "id": "UI-0588",
       "kind": "interface",
       "current": "Add · 添加",
       "english": "Add",
@@ -8374,7 +8756,7 @@
       ]
     },
     {
-      "id": "UI-0562",
+      "id": "UI-0589",
       "kind": "interface",
       "current": "Add editor · 添加编辑",
       "english": "Add editor",
@@ -8396,7 +8778,7 @@
       ]
     },
     {
-      "id": "UI-0563",
+      "id": "UI-0590",
       "kind": "interface",
       "current": "Add media · 添加媒体",
       "english": "Add media",
@@ -8418,7 +8800,7 @@
       ]
     },
     {
-      "id": "UI-0564",
+      "id": "UI-0591",
       "kind": "interface",
       "current": "Add numbered line · 添加带圈编号行",
       "english": "Add numbered line",
@@ -8436,7 +8818,7 @@
       ]
     },
     {
-      "id": "UI-0565",
+      "id": "UI-0592",
       "kind": "interface",
       "current": "Add sense media · 添加义项媒体",
       "english": "Add sense media",
@@ -8450,7 +8832,7 @@
       ]
     },
     {
-      "id": "UI-0566",
+      "id": "UI-0593",
       "kind": "interface",
       "current": "Add target · 添加目标",
       "english": "Add target",
@@ -8459,12 +8841,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 229
+          "line": 232
         }
       ]
     },
     {
-      "id": "UI-0567",
+      "id": "UI-0594",
       "kind": "interface",
       "current": "Additional score",
       "english": "Additional score",
@@ -8482,7 +8864,7 @@
       ]
     },
     {
-      "id": "UI-0568",
+      "id": "UI-0595",
       "kind": "interface",
       "current": "Additional score · 附加分",
       "english": "Additional score",
@@ -8496,7 +8878,7 @@
       ]
     },
     {
-      "id": "UI-0569",
+      "id": "UI-0596",
       "kind": "interface",
       "current": "All editors · 全体编辑",
       "english": "All editors",
@@ -8514,7 +8896,7 @@
       ]
     },
     {
-      "id": "UI-0570",
+      "id": "UI-0597",
       "kind": "interface",
       "current": "All editors · 全部编辑",
       "english": "All editors",
@@ -8528,7 +8910,7 @@
       ]
     },
     {
-      "id": "UI-0571",
+      "id": "UI-0598",
       "kind": "interface",
       "current": "All eligible · 全部可导出",
       "english": "All eligible",
@@ -8542,7 +8924,7 @@
       ]
     },
     {
-      "id": "UI-0572",
+      "id": "UI-0599",
       "kind": "interface",
       "current": "ALL ENTRIES",
       "english": "ALL ENTRIES",
@@ -8556,7 +8938,7 @@
       ]
     },
     {
-      "id": "UI-0573",
+      "id": "UI-0600",
       "kind": "interface",
       "current": "At least 8 characters · 至少 8 个字符",
       "english": "At least 8 characters",
@@ -8570,7 +8952,7 @@
       ]
     },
     {
-      "id": "UI-0574",
+      "id": "UI-0601",
       "kind": "interface",
       "current": "Audit trail",
       "english": "Audit trail",
@@ -8584,7 +8966,7 @@
       ]
     },
     {
-      "id": "UI-0575",
+      "id": "UI-0602",
       "kind": "interface",
       "current": "Author · 上传者",
       "english": "Author",
@@ -8598,7 +8980,7 @@
       ]
     },
     {
-      "id": "UI-0576",
+      "id": "UI-0603",
       "kind": "interface",
       "current": "Author · 作者",
       "english": "Author",
@@ -8616,7 +8998,7 @@
       ]
     },
     {
-      "id": "UI-0577",
+      "id": "UI-0604",
       "kind": "interface",
       "current": "Author · 作者:",
       "english": "Author",
@@ -8630,7 +9012,7 @@
       ]
     },
     {
-      "id": "UI-0578",
+      "id": "UI-0605",
       "kind": "interface",
       "current": "Blocked · 已封锁",
       "english": "Blocked",
@@ -8648,7 +9030,7 @@
       ]
     },
     {
-      "id": "UI-0579",
+      "id": "UI-0606",
       "kind": "interface",
       "current": "Cancel · 取消",
       "english": "Cancel",
@@ -8693,12 +9075,12 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 244
+          "line": 247
         }
       ]
     },
     {
-      "id": "UI-0580",
+      "id": "UI-0607",
       "kind": "interface",
       "current": "Cancelled · 已注销",
       "english": "Cancelled",
@@ -8716,7 +9098,7 @@
       ]
     },
     {
-      "id": "UI-0581",
+      "id": "UI-0608",
       "kind": "interface",
       "current": "Change stage · 更改状态",
       "english": "Change stage",
@@ -8730,7 +9112,7 @@
       ]
     },
     {
-      "id": "UI-0582",
+      "id": "UI-0609",
       "kind": "interface",
       "current": "Change the entry stage?",
       "english": "Change the entry stage?",
@@ -8744,7 +9126,7 @@
       ]
     },
     {
-      "id": "UI-0583",
+      "id": "UI-0610",
       "kind": "interface",
       "current": "Changes apply to every linked entry. · 更改将应用于所有关联词目。",
       "english": "Changes apply to every linked entry.",
@@ -8758,7 +9140,7 @@
       ]
     },
     {
-      "id": "UI-0584",
+      "id": "UI-0611",
       "kind": "interface",
       "current": "Chinese example · 中文例句",
       "english": "Chinese example",
@@ -8780,7 +9162,7 @@
       ]
     },
     {
-      "id": "UI-0585",
+      "id": "UI-0612",
       "kind": "interface",
       "current": "Chinese name · 中文姓名",
       "english": "Chinese name",
@@ -8802,7 +9184,7 @@
       ]
     },
     {
-      "id": "UI-0586",
+      "id": "UI-0613",
       "kind": "interface",
       "current": "Chinese word · 中文词语",
       "english": "Chinese word",
@@ -8811,12 +9193,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 191
+          "line": 194
         }
       ]
     },
     {
-      "id": "UI-0587",
+      "id": "UI-0614",
       "kind": "interface",
       "current": "Chinese.ge",
       "english": "Chinese.ge",
@@ -8842,7 +9224,7 @@
       ]
     },
     {
-      "id": "UI-0588",
+      "id": "UI-0615",
       "kind": "interface",
       "current": "Choose image · 选择图片",
       "english": "Choose image",
@@ -8864,7 +9246,7 @@
       ]
     },
     {
-      "id": "UI-0589",
+      "id": "UI-0616",
       "kind": "interface",
       "current": "Clear filters · 清除筛选",
       "english": "Clear filters",
@@ -8882,7 +9264,7 @@
       ]
     },
     {
-      "id": "UI-0590",
+      "id": "UI-0617",
       "kind": "interface",
       "current": "Close · 关闭",
       "english": "Close",
@@ -8907,7 +9289,7 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/shared/inline-entry-text.ts",
-          "line": 120
+          "line": 122
         },
         {
           "file": "frontend/editorial-panel/src/app/shared/inline-rich-field.ts",
@@ -8916,7 +9298,7 @@
       ]
     },
     {
-      "id": "UI-0591",
+      "id": "UI-0618",
       "kind": "interface",
       "current": "Comment · 评论",
       "english": "Comment",
@@ -8942,7 +9324,7 @@
       ]
     },
     {
-      "id": "UI-0592",
+      "id": "UI-0619",
       "kind": "interface",
       "current": "Comment on this definition · 评论此释义",
       "english": "Comment on this definition",
@@ -8956,7 +9338,7 @@
       ]
     },
     {
-      "id": "UI-0593",
+      "id": "UI-0620",
       "kind": "interface",
       "current": "Comment on this example · 评论此例句",
       "english": "Comment on this example",
@@ -8970,7 +9352,7 @@
       ]
     },
     {
-      "id": "UI-0594",
+      "id": "UI-0621",
       "kind": "interface",
       "current": "Comments · 评论",
       "english": "Comments",
@@ -8984,7 +9366,7 @@
       ]
     },
     {
-      "id": "UI-0595",
+      "id": "UI-0622",
       "kind": "interface",
       "current": "Comments · 评论 იტვირთება…",
       "english": "Comments",
@@ -8998,7 +9380,7 @@
       ]
     },
     {
-      "id": "UI-0596",
+      "id": "UI-0623",
       "kind": "interface",
       "current": "Comments · 评论 ჯერ არ არის.",
       "english": "Comments",
@@ -9012,7 +9394,7 @@
       ]
     },
     {
-      "id": "UI-0597",
+      "id": "UI-0624",
       "kind": "interface",
       "current": "Confirm · 确认",
       "english": "Confirm",
@@ -9026,7 +9408,7 @@
       ]
     },
     {
-      "id": "UI-0598",
+      "id": "UI-0625",
       "kind": "interface",
       "current": "Confirm new password · 确认新密码",
       "english": "Confirm new password",
@@ -9040,7 +9422,7 @@
       ]
     },
     {
-      "id": "UI-0599",
+      "id": "UI-0626",
       "kind": "interface",
       "current": "Conversations · 会话列表",
       "english": "Conversations",
@@ -9054,7 +9436,7 @@
       ]
     },
     {
-      "id": "UI-0600",
+      "id": "UI-0627",
       "kind": "interface",
       "current": "Cover image · 封面图片",
       "english": "Cover image",
@@ -9068,7 +9450,7 @@
       ]
     },
     {
-      "id": "UI-0601",
+      "id": "UI-0628",
       "kind": "interface",
       "current": "Created",
       "english": "Created",
@@ -9082,7 +9464,7 @@
       ]
     },
     {
-      "id": "UI-0602",
+      "id": "UI-0629",
       "kind": "interface",
       "current": "Current password · 当前密码",
       "english": "Current password",
@@ -9096,7 +9478,7 @@
       ]
     },
     {
-      "id": "UI-0603",
+      "id": "UI-0630",
       "kind": "interface",
       "current": "DATABASE DOWNLOAD",
       "english": "DATABASE DOWNLOAD",
@@ -9110,7 +9492,7 @@
       ]
     },
     {
-      "id": "UI-0604",
+      "id": "UI-0631",
       "kind": "interface",
       "current": "Database download · 数据库下载",
       "english": "Database download",
@@ -9124,7 +9506,7 @@
       ]
     },
     {
-      "id": "UI-0605",
+      "id": "UI-0632",
       "kind": "interface",
       "current": "Date",
       "english": "Date",
@@ -9142,7 +9524,7 @@
       ]
     },
     {
-      "id": "UI-0606",
+      "id": "UI-0633",
       "kind": "interface",
       "current": "Date · 日期",
       "english": "Date",
@@ -9156,7 +9538,7 @@
       ]
     },
     {
-      "id": "UI-0607",
+      "id": "UI-0634",
       "kind": "interface",
       "current": "Date and time · 日期和时间",
       "english": "Date and time",
@@ -9170,7 +9552,7 @@
       ]
     },
     {
-      "id": "UI-0608",
+      "id": "UI-0635",
       "kind": "interface",
       "current": "Decrease font · 缩小字体",
       "english": "Decrease font",
@@ -9184,7 +9566,7 @@
       ]
     },
     {
-      "id": "UI-0609",
+      "id": "UI-0636",
       "kind": "interface",
       "current": "Decrease text size · 缩小字号",
       "english": "Decrease text size",
@@ -9210,7 +9592,7 @@
       ]
     },
     {
-      "id": "UI-0610",
+      "id": "UI-0637",
       "kind": "interface",
       "current": "Definition · 释义",
       "english": "Definition",
@@ -9224,7 +9606,7 @@
       ]
     },
     {
-      "id": "UI-0611",
+      "id": "UI-0638",
       "kind": "interface",
       "current": "e.g. 学习 · 例如 学习",
       "english": "e.g. 学习",
@@ -9233,12 +9615,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 195
+          "line": 198
         }
       ]
     },
     {
-      "id": "UI-0612",
+      "id": "UI-0639",
       "kind": "interface",
       "current": "Edit · 修改",
       "english": "Edit",
@@ -9252,7 +9634,7 @@
       ]
     },
     {
-      "id": "UI-0613",
+      "id": "UI-0640",
       "kind": "interface",
       "current": "Edit · 编辑",
       "english": "Edit",
@@ -9274,7 +9656,7 @@
       ]
     },
     {
-      "id": "UI-0614",
+      "id": "UI-0641",
       "kind": "interface",
       "current": "Edit editor · 修改编辑",
       "english": "Edit editor",
@@ -9288,7 +9670,7 @@
       ]
     },
     {
-      "id": "UI-0615",
+      "id": "UI-0642",
       "kind": "interface",
       "current": "Edit link · 编辑链接",
       "english": "Edit link",
@@ -9302,7 +9684,7 @@
       ]
     },
     {
-      "id": "UI-0616",
+      "id": "UI-0643",
       "kind": "interface",
       "current": "Edit marker · 编辑标记",
       "english": "Edit marker",
@@ -9316,7 +9698,7 @@
       ]
     },
     {
-      "id": "UI-0617",
+      "id": "UI-0644",
       "kind": "interface",
       "current": "Edit target · 编辑目标",
       "english": "Edit target",
@@ -9325,12 +9707,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 160
+          "line": 163
         }
       ]
     },
     {
-      "id": "UI-0618",
+      "id": "UI-0645",
       "kind": "interface",
       "current": "Editor",
       "english": "Editor",
@@ -9356,7 +9738,7 @@
       ]
     },
     {
-      "id": "UI-0619",
+      "id": "UI-0646",
       "kind": "interface",
       "current": "Editor · 编辑",
       "english": "Editor",
@@ -9386,7 +9768,7 @@
       ]
     },
     {
-      "id": "UI-0620",
+      "id": "UI-0647",
       "kind": "interface",
       "current": "Editor · 编辑:",
       "english": "Editor",
@@ -9400,7 +9782,7 @@
       ]
     },
     {
-      "id": "UI-0621",
+      "id": "UI-0648",
       "kind": "interface",
       "current": "Editor login · 编辑登录",
       "english": "Editor login",
@@ -9414,7 +9796,7 @@
       ]
     },
     {
-      "id": "UI-0622",
+      "id": "UI-0649",
       "kind": "interface",
       "current": "Editor profile · 编辑资料",
       "english": "Editor profile",
@@ -9428,7 +9810,7 @@
       ]
     },
     {
-      "id": "UI-0623",
+      "id": "UI-0650",
       "kind": "interface",
       "current": "EDITORIAL PANEL · 编辑平台",
       "english": "EDITORIAL PANEL",
@@ -9442,7 +9824,7 @@
       ]
     },
     {
-      "id": "UI-0624",
+      "id": "UI-0651",
       "kind": "interface",
       "current": "EDITORIAL TEAM",
       "english": "EDITORIAL TEAM",
@@ -9456,7 +9838,7 @@
       ]
     },
     {
-      "id": "UI-0625",
+      "id": "UI-0652",
       "kind": "interface",
       "current": "Editorial team · 编辑团队",
       "english": "Editorial team",
@@ -9474,7 +9856,7 @@
       ]
     },
     {
-      "id": "UI-0626",
+      "id": "UI-0653",
       "kind": "interface",
       "current": "EDITORIAL WORK",
       "english": "EDITORIAL WORK",
@@ -9488,7 +9870,7 @@
       ]
     },
     {
-      "id": "UI-0627",
+      "id": "UI-0654",
       "kind": "interface",
       "current": "Email · 邮箱",
       "english": "Email",
@@ -9502,7 +9884,7 @@
       ]
     },
     {
-      "id": "UI-0628",
+      "id": "UI-0655",
       "kind": "interface",
       "current": "Email address · 电子邮箱",
       "english": "Email address",
@@ -9520,7 +9902,7 @@
       ]
     },
     {
-      "id": "UI-0629",
+      "id": "UI-0656",
       "kind": "interface",
       "current": "Email address · 电子邮箱 *",
       "english": "Email address",
@@ -9534,7 +9916,7 @@
       ]
     },
     {
-      "id": "UI-0630",
+      "id": "UI-0657",
       "kind": "interface",
       "current": "Enter definition · 请输入释义",
       "english": "Enter definition",
@@ -9552,7 +9934,7 @@
       ]
     },
     {
-      "id": "UI-0631",
+      "id": "UI-0658",
       "kind": "interface",
       "current": "Entries",
       "english": "Entries",
@@ -9574,7 +9956,7 @@
       ]
     },
     {
-      "id": "UI-0632",
+      "id": "UI-0659",
       "kind": "interface",
       "current": "Entries · 词目",
       "english": "Entries",
@@ -9588,7 +9970,7 @@
       ]
     },
     {
-      "id": "UI-0633",
+      "id": "UI-0660",
       "kind": "interface",
       "current": "Entries · 词目数量",
       "english": "Entries",
@@ -9602,7 +9984,7 @@
       ]
     },
     {
-      "id": "UI-0634",
+      "id": "UI-0661",
       "kind": "interface",
       "current": "Entry",
       "english": "Entry",
@@ -9616,7 +9998,7 @@
       ]
     },
     {
-      "id": "UI-0635",
+      "id": "UI-0662",
       "kind": "interface",
       "current": "Entry · 词目",
       "english": "Entry",
@@ -9634,7 +10016,7 @@
       ]
     },
     {
-      "id": "UI-0636",
+      "id": "UI-0663",
       "kind": "interface",
       "current": "Entry · 词目:",
       "english": "Entry",
@@ -9648,7 +10030,7 @@
       ]
     },
     {
-      "id": "UI-0637",
+      "id": "UI-0664",
       "kind": "interface",
       "current": "Entry → gramGrp",
       "english": "Entry → gramGrp",
@@ -9662,7 +10044,7 @@
       ]
     },
     {
-      "id": "UI-0638",
+      "id": "UI-0665",
       "kind": "interface",
       "current": "Entry → pos",
       "english": "Entry → pos",
@@ -9676,7 +10058,7 @@
       ]
     },
     {
-      "id": "UI-0639",
+      "id": "UI-0666",
       "kind": "interface",
       "current": "Entry → sense",
       "english": "Entry → sense",
@@ -9690,7 +10072,7 @@
       ]
     },
     {
-      "id": "UI-0640",
+      "id": "UI-0667",
       "kind": "interface",
       "current": "Entry content search · 词目全文检索",
       "english": "Entry content search",
@@ -9704,7 +10086,7 @@
       ]
     },
     {
-      "id": "UI-0641",
+      "id": "UI-0668",
       "kind": "interface",
       "current": "ENTRY EDITOR · 词目编辑",
       "english": "ENTRY EDITOR",
@@ -9718,7 +10100,7 @@
       ]
     },
     {
-      "id": "UI-0642",
+      "id": "UI-0669",
       "kind": "interface",
       "current": "Entry markers · 词目标记",
       "english": "Entry markers",
@@ -9732,7 +10114,7 @@
       ]
     },
     {
-      "id": "UI-0643",
+      "id": "UI-0670",
       "kind": "interface",
       "current": "Entry media",
       "english": "Entry media",
@@ -9746,7 +10128,7 @@
       ]
     },
     {
-      "id": "UI-0644",
+      "id": "UI-0671",
       "kind": "interface",
       "current": "Entry-wide Style, Domain and links · 词目级语体、领域和链接",
       "english": "Entry-wide Style, Domain and links",
@@ -9760,7 +10142,7 @@
       ]
     },
     {
-      "id": "UI-0645",
+      "id": "UI-0672",
       "kind": "interface",
       "current": "Example tools · 例句工具",
       "english": "Example tools",
@@ -9774,7 +10156,7 @@
       ]
     },
     {
-      "id": "UI-0646",
+      "id": "UI-0673",
       "kind": "interface",
       "current": "Find and select the target entry · 查找并选择目标词目",
       "english": "Find and select the target entry",
@@ -9783,12 +10165,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 215
+          "line": 218
         }
       ]
     },
     {
-      "id": "UI-0647",
+      "id": "UI-0674",
       "kind": "interface",
       "current": "First name · 名",
       "english": "First name",
@@ -9806,7 +10188,7 @@
       ]
     },
     {
-      "id": "UI-0648",
+      "id": "UI-0675",
       "kind": "interface",
       "current": "First name · 名 *",
       "english": "First name",
@@ -9820,7 +10202,7 @@
       ]
     },
     {
-      "id": "UI-0649",
+      "id": "UI-0676",
       "kind": "interface",
       "current": "First page · 首页",
       "english": "First page",
@@ -9834,7 +10216,7 @@
       ]
     },
     {
-      "id": "UI-0650",
+      "id": "UI-0677",
       "kind": "interface",
       "current": "Font size · 字号",
       "english": "Font size",
@@ -9852,7 +10234,7 @@
       ]
     },
     {
-      "id": "UI-0651",
+      "id": "UI-0678",
       "kind": "interface",
       "current": "From · 起始日期",
       "english": "From",
@@ -9866,7 +10248,7 @@
       ]
     },
     {
-      "id": "UI-0652",
+      "id": "UI-0679",
       "kind": "interface",
       "current": "Georgian translation · 格文译文",
       "english": "Georgian translation",
@@ -9888,7 +10270,7 @@
       ]
     },
     {
-      "id": "UI-0653",
+      "id": "UI-0680",
       "kind": "interface",
       "current": "gramGrp",
       "english": "gramGrp",
@@ -9902,7 +10284,7 @@
       ]
     },
     {
-      "id": "UI-0654",
+      "id": "UI-0681",
       "kind": "interface",
       "current": "H — ჰომოგრაფი · POS — მეტყველების ნაწილი · S — მნიშვნელობა · E — მაგალითი",
       "english": "H — ჰომოგრაფი",
@@ -9916,7 +10298,7 @@
       ]
     },
     {
-      "id": "UI-0655",
+      "id": "UI-0682",
       "kind": "interface",
       "current": "Headword · 词目",
       "english": "Headword",
@@ -9934,7 +10316,7 @@
       ]
     },
     {
-      "id": "UI-0656",
+      "id": "UI-0683",
       "kind": "interface",
       "current": "Helper materials · 辅助资料 იტვირთება…",
       "english": "Helper materials",
@@ -9948,7 +10330,7 @@
       ]
     },
     {
-      "id": "UI-0657",
+      "id": "UI-0684",
       "kind": "interface",
       "current": "Helper materials · 辅助资料 ჯერ არ არის.",
       "english": "Helper materials",
@@ -9962,7 +10344,7 @@
       ]
     },
     {
-      "id": "UI-0658",
+      "id": "UI-0685",
       "kind": "interface",
       "current": "History · 历史",
       "english": "History",
@@ -9976,7 +10358,7 @@
       ]
     },
     {
-      "id": "UI-0659",
+      "id": "UI-0686",
       "kind": "interface",
       "current": "History · 历史 იტვირთება…",
       "english": "History",
@@ -9990,7 +10372,7 @@
       ]
     },
     {
-      "id": "UI-0660",
+      "id": "UI-0687",
       "kind": "interface",
       "current": "Home · 主页",
       "english": "Home",
@@ -10008,7 +10390,7 @@
       ]
     },
     {
-      "id": "UI-0661",
+      "id": "UI-0688",
       "kind": "interface",
       "current": "Homograph · 同形词",
       "english": "Homograph",
@@ -10022,7 +10404,7 @@
       ]
     },
     {
-      "id": "UI-0662",
+      "id": "UI-0689",
       "kind": "interface",
       "current": "Homograph name · 同形词名称",
       "english": "Homograph name",
@@ -10036,7 +10418,7 @@
       ]
     },
     {
-      "id": "UI-0663",
+      "id": "UI-0690",
       "kind": "interface",
       "current": "Homograph tools · 同形词工具",
       "english": "Homograph tools",
@@ -10050,7 +10432,7 @@
       ]
     },
     {
-      "id": "UI-0664",
+      "id": "UI-0691",
       "kind": "interface",
       "current": "Image · 图片",
       "english": "Image",
@@ -10064,7 +10446,7 @@
       ]
     },
     {
-      "id": "UI-0665",
+      "id": "UI-0692",
       "kind": "interface",
       "current": "Image name · 图片名称",
       "english": "Image name",
@@ -10086,7 +10468,7 @@
       ]
     },
     {
-      "id": "UI-0666",
+      "id": "UI-0693",
       "kind": "interface",
       "current": "Image preview · 图片预览",
       "english": "Image preview",
@@ -10103,7 +10485,7 @@
         },
         {
           "file": "frontend/editorial-panel/src/app/shared/inline-entry-text.ts",
-          "line": 111
+          "line": 113
         },
         {
           "file": "frontend/editorial-panel/src/app/shared/inline-rich-field.ts",
@@ -10112,7 +10494,7 @@
       ]
     },
     {
-      "id": "UI-0667",
+      "id": "UI-0694",
       "kind": "interface",
       "current": "Increase font · 放大字体",
       "english": "Increase font",
@@ -10126,7 +10508,7 @@
       ]
     },
     {
-      "id": "UI-0668",
+      "id": "UI-0695",
       "kind": "interface",
       "current": "Increase text size · 放大字号",
       "english": "Increase text size",
@@ -10152,7 +10534,7 @@
       ]
     },
     {
-      "id": "UI-0669",
+      "id": "UI-0696",
       "kind": "interface",
       "current": "Internal editorial material · 仅供编辑使用",
       "english": "Internal editorial material",
@@ -10166,7 +10548,7 @@
       ]
     },
     {
-      "id": "UI-0670",
+      "id": "UI-0697",
       "kind": "interface",
       "current": "Its definitions and examples will also be removed. Changes apply only after Save. · 同时删除其释义和例句；保存后生效。",
       "english": "Its definitions and examples will also be removed. Changes apply only after Save.",
@@ -10180,7 +10562,7 @@
       ]
     },
     {
-      "id": "UI-0671",
+      "id": "UI-0698",
       "kind": "interface",
       "current": "JPEG, PNG, WebP · Max. · 最大 5 MB",
       "english": "JPEG, PNG, WebP",
@@ -10194,7 +10576,7 @@
       ]
     },
     {
-      "id": "UI-0672",
+      "id": "UI-0699",
       "kind": "interface",
       "current": "JPEG, PNG, WebP · მაქს. 5 MB",
       "english": "JPEG, PNG, WebP",
@@ -10208,7 +10590,7 @@
       ]
     },
     {
-      "id": "UI-0673",
+      "id": "UI-0700",
       "kind": "interface",
       "current": "Last modified",
       "english": "Last modified",
@@ -10222,7 +10604,7 @@
       ]
     },
     {
-      "id": "UI-0674",
+      "id": "UI-0701",
       "kind": "interface",
       "current": "Last modified · 最后修改时间 (UTC)",
       "english": "Last modified",
@@ -10236,7 +10618,7 @@
       ]
     },
     {
-      "id": "UI-0675",
+      "id": "UI-0702",
       "kind": "interface",
       "current": "Last name · 姓",
       "english": "Last name",
@@ -10254,7 +10636,7 @@
       ]
     },
     {
-      "id": "UI-0676",
+      "id": "UI-0703",
       "kind": "interface",
       "current": "Last name · 姓 *",
       "english": "Last name",
@@ -10268,7 +10650,7 @@
       ]
     },
     {
-      "id": "UI-0677",
+      "id": "UI-0704",
       "kind": "interface",
       "current": "Last page · 末页",
       "english": "Last page",
@@ -10282,7 +10664,7 @@
       ]
     },
     {
-      "id": "UI-0678",
+      "id": "UI-0705",
       "kind": "interface",
       "current": "Link · 链接",
       "english": "Link",
@@ -10296,7 +10678,7 @@
       ]
     },
     {
-      "id": "UI-0679",
+      "id": "UI-0706",
       "kind": "interface",
       "current": "Link targets · 链接目标",
       "english": "Link targets",
@@ -10305,12 +10687,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 153
+          "line": 156
         }
       ]
     },
     {
-      "id": "UI-0680",
+      "id": "UI-0707",
       "kind": "interface",
       "current": "Loading… · 加载中",
       "english": "Loading…",
@@ -10360,7 +10742,7 @@
       ]
     },
     {
-      "id": "UI-0681",
+      "id": "UI-0708",
       "kind": "interface",
       "current": "LOG IN",
       "english": "LOG IN",
@@ -10374,7 +10756,7 @@
       ]
     },
     {
-      "id": "UI-0682",
+      "id": "UI-0709",
       "kind": "interface",
       "current": "Log out · 退出登录",
       "english": "Log out",
@@ -10392,7 +10774,7 @@
       ]
     },
     {
-      "id": "UI-0683",
+      "id": "UI-0710",
       "kind": "interface",
       "current": "Main navigation · 主导航",
       "english": "Main navigation",
@@ -10406,7 +10788,7 @@
       ]
     },
     {
-      "id": "UI-0684",
+      "id": "UI-0711",
       "kind": "interface",
       "current": "Main score",
       "english": "Main score",
@@ -10424,7 +10806,7 @@
       ]
     },
     {
-      "id": "UI-0685",
+      "id": "UI-0712",
       "kind": "interface",
       "current": "Main score · 主分",
       "english": "Main score",
@@ -10438,7 +10820,7 @@
       ]
     },
     {
-      "id": "UI-0686",
+      "id": "UI-0713",
       "kind": "interface",
       "current": "Manage · 管理",
       "english": "Manage",
@@ -10452,7 +10834,7 @@
       ]
     },
     {
-      "id": "UI-0687",
+      "id": "UI-0714",
       "kind": "interface",
       "current": "Manage image · 管理图片",
       "english": "Manage image",
@@ -10470,7 +10852,7 @@
       ]
     },
     {
-      "id": "UI-0688",
+      "id": "UI-0715",
       "kind": "interface",
       "current": "Media · 图片库",
       "english": "Media",
@@ -10488,7 +10870,7 @@
       ]
     },
     {
-      "id": "UI-0689",
+      "id": "UI-0716",
       "kind": "interface",
       "current": "Media · 媒体",
       "english": "Media",
@@ -10502,7 +10884,7 @@
       ]
     },
     {
-      "id": "UI-0690",
+      "id": "UI-0717",
       "kind": "interface",
       "current": "Media · 媒体 იტვირთება…",
       "english": "Media",
@@ -10516,7 +10898,7 @@
       ]
     },
     {
-      "id": "UI-0691",
+      "id": "UI-0718",
       "kind": "interface",
       "current": "Media · 媒体 ჯერ არ არის",
       "english": "Media",
@@ -10530,7 +10912,7 @@
       ]
     },
     {
-      "id": "UI-0692",
+      "id": "UI-0719",
       "kind": "interface",
       "current": "MEDIA LIBRARY",
       "english": "MEDIA LIBRARY",
@@ -10544,7 +10926,7 @@
       ]
     },
     {
-      "id": "UI-0693",
+      "id": "UI-0720",
       "kind": "interface",
       "current": "Message · 消息",
       "english": "Message",
@@ -10558,7 +10940,7 @@
       ]
     },
     {
-      "id": "UI-0694",
+      "id": "UI-0721",
       "kind": "interface",
       "current": "MESSAGES",
       "english": "MESSAGES",
@@ -10572,7 +10954,7 @@
       ]
     },
     {
-      "id": "UI-0695",
+      "id": "UI-0722",
       "kind": "interface",
       "current": "Messages · 站内消息",
       "english": "Messages",
@@ -10590,7 +10972,7 @@
       ]
     },
     {
-      "id": "UI-0696",
+      "id": "UI-0723",
       "kind": "interface",
       "current": "Move / reattach · 移动或重新关联",
       "english": "Move / reattach",
@@ -10604,7 +10986,7 @@
       ]
     },
     {
-      "id": "UI-0697",
+      "id": "UI-0724",
       "kind": "interface",
       "current": "Move image · 移动图片",
       "english": "Move image",
@@ -10618,7 +11000,7 @@
       ]
     },
     {
-      "id": "UI-0698",
+      "id": "UI-0725",
       "kind": "interface",
       "current": "Move target down · 下移目标",
       "english": "Move target down",
@@ -10627,12 +11009,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 175
+          "line": 178
         }
       ]
     },
     {
-      "id": "UI-0699",
+      "id": "UI-0726",
       "kind": "interface",
       "current": "Move target up · 上移目标",
       "english": "Move target up",
@@ -10641,12 +11023,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 167
+          "line": 170
         }
       ]
     },
     {
-      "id": "UI-0700",
+      "id": "UI-0727",
       "kind": "interface",
       "current": "Move this image to the selected cursor position? · 将此图片移动到所选光标位置？",
       "english": "Move this image to the selected cursor position?",
@@ -10660,7 +11042,7 @@
       ]
     },
     {
-      "id": "UI-0701",
+      "id": "UI-0728",
       "kind": "interface",
       "current": "My account · 我的账户",
       "english": "My account",
@@ -10678,7 +11060,7 @@
       ]
     },
     {
-      "id": "UI-0702",
+      "id": "UI-0729",
       "kind": "interface",
       "current": "MY WORK",
       "english": "MY WORK",
@@ -10692,7 +11074,7 @@
       ]
     },
     {
-      "id": "UI-0703",
+      "id": "UI-0730",
       "kind": "interface",
       "current": "MY WORK · 我的工作",
       "english": "MY WORK",
@@ -10706,7 +11088,7 @@
       ]
     },
     {
-      "id": "UI-0704",
+      "id": "UI-0731",
       "kind": "interface",
       "current": "Name · 名称",
       "english": "Name",
@@ -10720,7 +11102,7 @@
       ]
     },
     {
-      "id": "UI-0705",
+      "id": "UI-0732",
       "kind": "interface",
       "current": "New · 新消息",
       "english": "New",
@@ -10734,7 +11116,7 @@
       ]
     },
     {
-      "id": "UI-0706",
+      "id": "UI-0733",
       "kind": "interface",
       "current": "New Entry · 新建词条",
       "english": "New Entry",
@@ -10752,7 +11134,7 @@
       ]
     },
     {
-      "id": "UI-0707",
+      "id": "UI-0734",
       "kind": "interface",
       "current": "New password · 新密码",
       "english": "New password",
@@ -10770,7 +11152,7 @@
       ]
     },
     {
-      "id": "UI-0708",
+      "id": "UI-0735",
       "kind": "interface",
       "current": "No conversations · 暂无会话",
       "english": "No conversations",
@@ -10784,7 +11166,7 @@
       ]
     },
     {
-      "id": "UI-0709",
+      "id": "UI-0736",
       "kind": "interface",
       "current": "No editors · 暂无编辑",
       "english": "No editors",
@@ -10798,7 +11180,7 @@
       ]
     },
     {
-      "id": "UI-0710",
+      "id": "UI-0737",
       "kind": "interface",
       "current": "No entries found · 未找到词目",
       "english": "No entries found",
@@ -10812,7 +11194,7 @@
       ]
     },
     {
-      "id": "UI-0711",
+      "id": "UI-0738",
       "kind": "interface",
       "current": "No history · 暂无历史",
       "english": "No history",
@@ -10826,7 +11208,7 @@
       ]
     },
     {
-      "id": "UI-0712",
+      "id": "UI-0739",
       "kind": "interface",
       "current": "No notifications · 暂无通知",
       "english": "No notifications",
@@ -10840,7 +11222,7 @@
       ]
     },
     {
-      "id": "UI-0713",
+      "id": "UI-0740",
       "kind": "interface",
       "current": "NOTIFICATIONS",
       "english": "NOTIFICATIONS",
@@ -10854,7 +11236,7 @@
       ]
     },
     {
-      "id": "UI-0714",
+      "id": "UI-0741",
       "kind": "interface",
       "current": "Notifications · 通知",
       "english": "Notifications",
@@ -10872,7 +11254,7 @@
       ]
     },
     {
-      "id": "UI-0715",
+      "id": "UI-0742",
       "kind": "interface",
       "current": "Notifications list · 通知列表",
       "english": "Notifications list",
@@ -10886,7 +11268,7 @@
       ]
     },
     {
-      "id": "UI-0716",
+      "id": "UI-0743",
       "kind": "interface",
       "current": "OK · 确定",
       "english": "OK",
@@ -10900,7 +11282,7 @@
       ]
     },
     {
-      "id": "UI-0717",
+      "id": "UI-0744",
       "kind": "interface",
       "current": "Omitted levels are shown with ∅ · 省略层级以 ∅ 表示",
       "english": "Omitted levels are shown with ∅",
@@ -10914,7 +11296,7 @@
       ]
     },
     {
-      "id": "UI-0718",
+      "id": "UI-0745",
       "kind": "interface",
       "current": "Only unread · 仅未读",
       "english": "Only unread",
@@ -10932,7 +11314,7 @@
       ]
     },
     {
-      "id": "UI-0719",
+      "id": "UI-0746",
       "kind": "interface",
       "current": "Optional · 选填",
       "english": "Optional",
@@ -10958,7 +11340,7 @@
       ]
     },
     {
-      "id": "UI-0720",
+      "id": "UI-0747",
       "kind": "interface",
       "current": "Password · 密码",
       "english": "Password",
@@ -10972,7 +11354,7 @@
       ]
     },
     {
-      "id": "UI-0721",
+      "id": "UI-0748",
       "kind": "interface",
       "current": "PERSONAL INFORMATION",
       "english": "PERSONAL INFORMATION",
@@ -10986,7 +11368,7 @@
       ]
     },
     {
-      "id": "UI-0722",
+      "id": "UI-0749",
       "kind": "interface",
       "current": "Personal information · 个人信息",
       "english": "Personal information",
@@ -11000,7 +11382,7 @@
       ]
     },
     {
-      "id": "UI-0723",
+      "id": "UI-0750",
       "kind": "interface",
       "current": "Pin · 固定",
       "english": "Pin",
@@ -11014,7 +11396,7 @@
       ]
     },
     {
-      "id": "UI-0724",
+      "id": "UI-0751",
       "kind": "interface",
       "current": "Pinyin · 拼音",
       "english": "Pinyin",
@@ -11028,7 +11410,7 @@
       ]
     },
     {
-      "id": "UI-0725",
+      "id": "UI-0752",
       "kind": "interface",
       "current": "Pinyin · 拼音 (1–6)",
       "english": "Pinyin",
@@ -11042,7 +11424,7 @@
       ]
     },
     {
-      "id": "UI-0726",
+      "id": "UI-0753",
       "kind": "interface",
       "current": "Place the cursor in Chinese or Georgian text, then insert an image · 先定位光标，再插入图片",
       "english": "Place the cursor in Chinese or Georgian text, then insert an image",
@@ -11056,7 +11438,7 @@
       ]
     },
     {
-      "id": "UI-0727",
+      "id": "UI-0754",
       "kind": "interface",
       "current": "pos",
       "english": "pos",
@@ -11070,7 +11452,7 @@
       ]
     },
     {
-      "id": "UI-0728",
+      "id": "UI-0755",
       "kind": "interface",
       "current": "POS · 词性",
       "english": "POS",
@@ -11088,7 +11470,7 @@
       ]
     },
     {
-      "id": "UI-0729",
+      "id": "UI-0756",
       "kind": "interface",
       "current": "POS tools · 词性工具",
       "english": "POS tools",
@@ -11102,7 +11484,7 @@
       ]
     },
     {
-      "id": "UI-0730",
+      "id": "UI-0757",
       "kind": "interface",
       "current": "Preview · 预览",
       "english": "Preview",
@@ -11116,7 +11498,7 @@
       ]
     },
     {
-      "id": "UI-0731",
+      "id": "UI-0758",
       "kind": "interface",
       "current": "Private message · 私人消息",
       "english": "Private message",
@@ -11142,7 +11524,7 @@
       ]
     },
     {
-      "id": "UI-0732",
+      "id": "UI-0759",
       "kind": "interface",
       "current": "QUICK VIEW",
       "english": "QUICK VIEW",
@@ -11156,7 +11538,7 @@
       ]
     },
     {
-      "id": "UI-0733",
+      "id": "UI-0760",
       "kind": "interface",
       "current": "Quick view · 快速查看",
       "english": "Quick view",
@@ -11170,7 +11552,7 @@
       ]
     },
     {
-      "id": "UI-0734",
+      "id": "UI-0761",
       "kind": "interface",
       "current": "R1–R5",
       "english": "R1–R5",
@@ -11184,7 +11566,7 @@
       ]
     },
     {
-      "id": "UI-0735",
+      "id": "UI-0762",
       "kind": "interface",
       "current": "R1–R5 შეინახება სტატიის Save ღილაკით. კომენტარებისა და დამხმარე მასალებისთვის ჯერ შეინახეთ სტატია.",
       "english": "R1–R5 შეინახება სტატიის Save ღილაკით. კომენტარებისა და დამხმარე მასალებისთვის ჯერ შეინახეთ სტატია.",
@@ -11198,7 +11580,7 @@
       ]
     },
     {
-      "id": "UI-0736",
+      "id": "UI-0763",
       "kind": "interface",
       "current": "R1–R5 შენახულია · 已保存",
       "english": "R1–R5 შენახულია",
@@ -11212,7 +11594,7 @@
       ]
     },
     {
-      "id": "UI-0737",
+      "id": "UI-0764",
       "kind": "interface",
       "current": "Reference material · 参考资料",
       "english": "Reference material",
@@ -11226,7 +11608,7 @@
       ]
     },
     {
-      "id": "UI-0738",
+      "id": "UI-0765",
       "kind": "interface",
       "current": "Reference materials · 参考资料",
       "english": "Reference materials",
@@ -11240,7 +11622,7 @@
       ]
     },
     {
-      "id": "UI-0739",
+      "id": "UI-0766",
       "kind": "interface",
       "current": "Reference type · 参照类型",
       "english": "Reference type",
@@ -11254,7 +11636,7 @@
       ]
     },
     {
-      "id": "UI-0740",
+      "id": "UI-0767",
       "kind": "interface",
       "current": "Remember me · 记住我",
       "english": "Remember me",
@@ -11268,7 +11650,7 @@
       ]
     },
     {
-      "id": "UI-0741",
+      "id": "UI-0768",
       "kind": "interface",
       "current": "Remove block · 删除区块",
       "english": "Remove block",
@@ -11282,7 +11664,7 @@
       ]
     },
     {
-      "id": "UI-0742",
+      "id": "UI-0769",
       "kind": "interface",
       "current": "Remove example · 删除例句",
       "english": "Remove example",
@@ -11296,7 +11678,7 @@
       ]
     },
     {
-      "id": "UI-0743",
+      "id": "UI-0770",
       "kind": "interface",
       "current": "Remove homograph · 删除同形词",
       "english": "Remove homograph",
@@ -11314,7 +11696,7 @@
       ]
     },
     {
-      "id": "UI-0744",
+      "id": "UI-0771",
       "kind": "interface",
       "current": "Remove image · 删除图片",
       "english": "Remove image",
@@ -11328,7 +11710,7 @@
       ]
     },
     {
-      "id": "UI-0745",
+      "id": "UI-0772",
       "kind": "interface",
       "current": "Remove marker · 删除标记",
       "english": "Remove marker",
@@ -11342,7 +11724,7 @@
       ]
     },
     {
-      "id": "UI-0746",
+      "id": "UI-0773",
       "kind": "interface",
       "current": "Remove obsolete link; keep image · 移除失效链接并保留图片",
       "english": "Remove obsolete link; keep image",
@@ -11356,7 +11738,7 @@
       ]
     },
     {
-      "id": "UI-0747",
+      "id": "UI-0774",
       "kind": "interface",
       "current": "Remove POS · 删除词性",
       "english": "Remove POS",
@@ -11370,7 +11752,7 @@
       ]
     },
     {
-      "id": "UI-0748",
+      "id": "UI-0775",
       "kind": "interface",
       "current": "Remove target · 移除目标",
       "english": "Remove target",
@@ -11379,12 +11761,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 182
+          "line": 185
         }
       ]
     },
     {
-      "id": "UI-0749",
+      "id": "UI-0776",
       "kind": "interface",
       "current": "Remove this homograph? · 删除此同形词？",
       "english": "Remove this homograph?",
@@ -11398,7 +11780,7 @@
       ]
     },
     {
-      "id": "UI-0750",
+      "id": "UI-0777",
       "kind": "interface",
       "current": "Remove this obsolete link and keep the image in the library? · 移除此失效链接并将图片保留在媒体库中？",
       "english": "Remove this obsolete link and keep the image in the library?",
@@ -11412,7 +11794,7 @@
       ]
     },
     {
-      "id": "UI-0751",
+      "id": "UI-0778",
       "kind": "interface",
       "current": "Replace image · 替换图片",
       "english": "Replace image",
@@ -11426,7 +11808,7 @@
       ]
     },
     {
-      "id": "UI-0752",
+      "id": "UI-0779",
       "kind": "interface",
       "current": "Replace in all entries · 替换所有关联图片",
       "english": "Replace in all entries",
@@ -11440,7 +11822,7 @@
       ]
     },
     {
-      "id": "UI-0753",
+      "id": "UI-0780",
       "kind": "interface",
       "current": "Reply · 回复",
       "english": "Reply",
@@ -11454,7 +11836,7 @@
       ]
     },
     {
-      "id": "UI-0754",
+      "id": "UI-0781",
       "kind": "interface",
       "current": "Retry · 重试",
       "english": "Retry",
@@ -11468,7 +11850,7 @@
       ]
     },
     {
-      "id": "UI-0755",
+      "id": "UI-0782",
       "kind": "interface",
       "current": "Role · 角色",
       "english": "Role",
@@ -11490,7 +11872,7 @@
       ]
     },
     {
-      "id": "UI-0756",
+      "id": "UI-0783",
       "kind": "interface",
       "current": "Role · 角色 *",
       "english": "Role",
@@ -11504,7 +11886,7 @@
       ]
     },
     {
-      "id": "UI-0757",
+      "id": "UI-0784",
       "kind": "interface",
       "current": "Save · 保存",
       "english": "Save",
@@ -11522,7 +11904,7 @@
       ]
     },
     {
-      "id": "UI-0758",
+      "id": "UI-0785",
       "kind": "interface",
       "current": "Save link · 保存链接",
       "english": "Save link",
@@ -11531,12 +11913,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 243
+          "line": 246
         }
       ]
     },
     {
-      "id": "UI-0759",
+      "id": "UI-0786",
       "kind": "interface",
       "current": "Save name · 保存名称",
       "english": "Save name",
@@ -11550,7 +11932,7 @@
       ]
     },
     {
-      "id": "UI-0760",
+      "id": "UI-0787",
       "kind": "interface",
       "current": "Save reference materials · 保存参考资料",
       "english": "Save reference materials",
@@ -11564,7 +11946,7 @@
       ]
     },
     {
-      "id": "UI-0761",
+      "id": "UI-0788",
       "kind": "interface",
       "current": "Search · 搜索",
       "english": "Search",
@@ -11582,7 +11964,7 @@
       ]
     },
     {
-      "id": "UI-0762",
+      "id": "UI-0789",
       "kind": "interface",
       "current": "Search · 查找",
       "english": "Search",
@@ -11600,7 +11982,7 @@
       ]
     },
     {
-      "id": "UI-0763",
+      "id": "UI-0790",
       "kind": "interface",
       "current": "Search images · 搜索图片",
       "english": "Search images",
@@ -11614,7 +11996,7 @@
       ]
     },
     {
-      "id": "UI-0764",
+      "id": "UI-0791",
       "kind": "interface",
       "current": "Search results · 搜索结果",
       "english": "Search results",
@@ -11628,7 +12010,7 @@
       ]
     },
     {
-      "id": "UI-0765",
+      "id": "UI-0792",
       "kind": "interface",
       "current": "Search within reference materials · 在参考资料中查找",
       "english": "Search within reference materials",
@@ -11642,7 +12024,7 @@
       ]
     },
     {
-      "id": "UI-0766",
+      "id": "UI-0793",
       "kind": "interface",
       "current": "Searching… · 正在查找…",
       "english": "Searching…",
@@ -11651,12 +12033,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 200
+          "line": 203
         }
       ]
     },
     {
-      "id": "UI-0767",
+      "id": "UI-0794",
       "kind": "interface",
       "current": "Section · 区域",
       "english": "Section",
@@ -11670,7 +12052,7 @@
       ]
     },
     {
-      "id": "UI-0768",
+      "id": "UI-0795",
       "kind": "interface",
       "current": "SECURITY",
       "english": "SECURITY",
@@ -11684,7 +12066,7 @@
       ]
     },
     {
-      "id": "UI-0769",
+      "id": "UI-0796",
       "kind": "interface",
       "current": "Security · 安全",
       "english": "Security",
@@ -11698,7 +12080,7 @@
       ]
     },
     {
-      "id": "UI-0770",
+      "id": "UI-0797",
       "kind": "interface",
       "current": "Selected conversation · 当前会话",
       "english": "Selected conversation",
@@ -11712,7 +12094,7 @@
       ]
     },
     {
-      "id": "UI-0771",
+      "id": "UI-0798",
       "kind": "interface",
       "current": "Selected image · 已选图片",
       "english": "Selected image",
@@ -11726,7 +12108,7 @@
       ]
     },
     {
-      "id": "UI-0772",
+      "id": "UI-0799",
       "kind": "interface",
       "current": "Send · 发送",
       "english": "Send",
@@ -11740,7 +12122,7 @@
       ]
     },
     {
-      "id": "UI-0773",
+      "id": "UI-0800",
       "kind": "interface",
       "current": "sense",
       "english": "sense",
@@ -11754,7 +12136,7 @@
       ]
     },
     {
-      "id": "UI-0774",
+      "id": "UI-0801",
       "kind": "interface",
       "current": "Sense · 义项",
       "english": "Sense",
@@ -11768,7 +12150,7 @@
       ]
     },
     {
-      "id": "UI-0775",
+      "id": "UI-0802",
       "kind": "interface",
       "current": "Sense tools · 义项工具",
       "english": "Sense tools",
@@ -11782,7 +12164,7 @@
       ]
     },
     {
-      "id": "UI-0776",
+      "id": "UI-0803",
       "kind": "interface",
       "current": "Show structure · 显示结构",
       "english": "Show structure",
@@ -11796,7 +12178,7 @@
       ]
     },
     {
-      "id": "UI-0777",
+      "id": "UI-0804",
       "kind": "interface",
       "current": "Stage",
       "english": "Stage",
@@ -11814,7 +12196,7 @@
       ]
     },
     {
-      "id": "UI-0778",
+      "id": "UI-0805",
       "kind": "interface",
       "current": "Stage · 状态",
       "english": "Stage",
@@ -11836,7 +12218,7 @@
       ]
     },
     {
-      "id": "UI-0779",
+      "id": "UI-0806",
       "kind": "interface",
       "current": "Stage change · 状态更改",
       "english": "Stage change",
@@ -11850,7 +12232,7 @@
       ]
     },
     {
-      "id": "UI-0780",
+      "id": "UI-0807",
       "kind": "interface",
       "current": "STAGE CHANGE · 阶段变更",
       "english": "STAGE CHANGE",
@@ -11864,7 +12246,7 @@
       ]
     },
     {
-      "id": "UI-0781",
+      "id": "UI-0808",
       "kind": "interface",
       "current": "Start a conversation · 开始会话",
       "english": "Start a conversation",
@@ -11878,7 +12260,7 @@
       ]
     },
     {
-      "id": "UI-0782",
+      "id": "UI-0809",
       "kind": "interface",
       "current": "Start structure · 选择结构",
       "english": "Start structure",
@@ -11900,7 +12282,7 @@
       ]
     },
     {
-      "id": "UI-0783",
+      "id": "UI-0810",
       "kind": "interface",
       "current": "STATISTICS",
       "english": "STATISTICS",
@@ -11914,7 +12296,7 @@
       ]
     },
     {
-      "id": "UI-0784",
+      "id": "UI-0811",
       "kind": "interface",
       "current": "Statistics · 统计",
       "english": "Statistics",
@@ -11932,7 +12314,7 @@
       ]
     },
     {
-      "id": "UI-0785",
+      "id": "UI-0812",
       "kind": "interface",
       "current": "Supervisor · 主管",
       "english": "Supervisor",
@@ -11958,7 +12340,7 @@
       ]
     },
     {
-      "id": "UI-0786",
+      "id": "UI-0813",
       "kind": "interface",
       "current": "SV",
       "english": "SV",
@@ -11976,7 +12358,7 @@
       ]
     },
     {
-      "id": "UI-0787",
+      "id": "UI-0814",
       "kind": "interface",
       "current": "Temporary password · 临时密码 *",
       "english": "Temporary password",
@@ -11990,7 +12372,7 @@
       ]
     },
     {
-      "id": "UI-0788",
+      "id": "UI-0815",
       "kind": "interface",
       "current": "Temporary password must be changed after first sign-in · 首次登录后须修改临时密码",
       "english": "Temporary password must be changed after first sign-in",
@@ -12004,7 +12386,7 @@
       ]
     },
     {
-      "id": "UI-0789",
+      "id": "UI-0816",
       "kind": "interface",
       "current": "The original text block is missing. · 原文本块不存在。",
       "english": "The original text block is missing.",
@@ -12018,7 +12400,7 @@
       ]
     },
     {
-      "id": "UI-0790",
+      "id": "UI-0817",
       "kind": "interface",
       "current": "This action will be recorded in History · 此操作将记录在历史中",
       "english": "This action will be recorded in History",
@@ -12032,7 +12414,7 @@
       ]
     },
     {
-      "id": "UI-0791",
+      "id": "UI-0818",
       "kind": "interface",
       "current": "To · 截止日期",
       "english": "To",
@@ -12046,7 +12428,7 @@
       ]
     },
     {
-      "id": "UI-0792",
+      "id": "UI-0819",
       "kind": "interface",
       "current": "Total · 合计",
       "english": "Total",
@@ -12060,7 +12442,7 @@
       ]
     },
     {
-      "id": "UI-0793",
+      "id": "UI-0820",
       "kind": "interface",
       "current": "Total · 总计",
       "english": "Total",
@@ -12078,7 +12460,7 @@
       ]
     },
     {
-      "id": "UI-0794",
+      "id": "UI-0821",
       "kind": "interface",
       "current": "Traditional form · 繁体",
       "english": "Traditional form",
@@ -12092,7 +12474,7 @@
       ]
     },
     {
-      "id": "UI-0795",
+      "id": "UI-0822",
       "kind": "interface",
       "current": "Traditional form · 繁体字 (0–3)",
       "english": "Traditional form",
@@ -12106,7 +12488,7 @@
       ]
     },
     {
-      "id": "UI-0796",
+      "id": "UI-0823",
       "kind": "interface",
       "current": "Unread",
       "english": "Unread",
@@ -12120,7 +12502,7 @@
       ]
     },
     {
-      "id": "UI-0797",
+      "id": "UI-0824",
       "kind": "interface",
       "current": "Unread · 未读",
       "english": "Unread",
@@ -12134,7 +12516,7 @@
       ]
     },
     {
-      "id": "UI-0798",
+      "id": "UI-0825",
       "kind": "interface",
       "current": "Unresolved target · 未解析目标",
       "english": "Unresolved target",
@@ -12143,12 +12525,12 @@
       "occurrences": [
         {
           "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
-          "line": 158
+          "line": 161
         }
       ]
     },
     {
-      "id": "UI-0799",
+      "id": "UI-0826",
       "kind": "interface",
       "current": "Upload new · 上传新图",
       "english": "Upload new",
@@ -12162,7 +12544,7 @@
       ]
     },
     {
-      "id": "UI-0800",
+      "id": "UI-0827",
       "kind": "interface",
       "current": "Use existing · 使用已有图片",
       "english": "Use existing",
@@ -12176,7 +12558,7 @@
       ]
     },
     {
-      "id": "UI-0801",
+      "id": "UI-0828",
       "kind": "interface",
       "current": "Value · 值",
       "english": "Value",
@@ -12190,7 +12572,7 @@
       ]
     },
     {
-      "id": "UI-0802",
+      "id": "UI-0829",
       "kind": "interface",
       "current": "WeChat · 微信",
       "english": "WeChat",
@@ -12204,7 +12586,7 @@
       ]
     },
     {
-      "id": "UI-0803",
+      "id": "UI-0830",
       "kind": "interface",
       "current": "WeChat account · 微信账号",
       "english": "WeChat account",
@@ -12222,7 +12604,7 @@
       ]
     },
     {
-      "id": "UI-0804",
+      "id": "UI-0831",
       "kind": "interface",
       "current": "Word · 词语",
       "english": "Word",
@@ -12236,7 +12618,7 @@
       ]
     },
     {
-      "id": "UI-0805",
+      "id": "UI-0832",
       "kind": "interface",
       "current": "Write a comment · 撰写评论",
       "english": "Write a comment",
@@ -12258,7 +12640,7 @@
       ]
     },
     {
-      "id": "UI-0806",
+      "id": "UI-0833",
       "kind": "interface",
       "current": "Write a message · 输入消息",
       "english": "Write a message",
@@ -12276,7 +12658,7 @@
       ]
     },
     {
-      "id": "UI-0807",
+      "id": "UI-0834",
       "kind": "interface",
       "current": "ავტომატურად დალაგებულია სტატუსითა და თარიღით",
       "english": "",
@@ -12290,7 +12672,7 @@
       ]
     },
     {
-      "id": "UI-0808",
+      "id": "UI-0835",
       "kind": "interface",
       "current": "ავტორი / ბოლო რედაქტორი",
       "english": "",
@@ -12304,7 +12686,7 @@
       ]
     },
     {
-      "id": "UI-0809",
+      "id": "UI-0836",
       "kind": "interface",
       "current": "არა",
       "english": "",
@@ -12326,7 +12708,7 @@
       ]
     },
     {
-      "id": "UI-0810",
+      "id": "UI-0837",
       "kind": "interface",
       "current": "არჩევის გაუქმება",
       "english": "",
@@ -12340,7 +12722,7 @@
       ]
     },
     {
-      "id": "UI-0811",
+      "id": "UI-0838",
       "kind": "interface",
       "current": "ატვირთული სურათები არ მოიძებნა.",
       "english": "",
@@ -12354,7 +12736,7 @@
       ]
     },
     {
-      "id": "UI-0812",
+      "id": "UI-0839",
       "kind": "interface",
       "current": "აქ ჩანს ყველა განახლებული სტატია, გარდა ახალი სტატიის სტატუსისა.",
       "english": "",
@@ -12368,7 +12750,7 @@
       ]
     },
     {
-      "id": "UI-0813",
+      "id": "UI-0840",
       "kind": "interface",
       "current": "ახალი სტატია",
       "english": "",
@@ -12386,7 +12768,7 @@
       ]
     },
     {
-      "id": "UI-0814",
+      "id": "UI-0841",
       "kind": "interface",
       "current": "ახალი სტატიებიც შედის",
       "english": "",
@@ -12400,7 +12782,7 @@
       ]
     },
     {
-      "id": "UI-0815",
+      "id": "UI-0842",
       "kind": "interface",
       "current": "ახალი სტატიის სტატუსის შეცვლის შემდეგ ის აქ გამოჩნდება.",
       "english": "",
@@ -12414,7 +12796,7 @@
       ]
     },
     {
-      "id": "UI-0816",
+      "id": "UI-0843",
       "kind": "interface",
       "current": "ახალი სტატიის შექმნა",
       "english": "",
@@ -12428,7 +12810,7 @@
       ]
     },
     {
-      "id": "UI-0817",
+      "id": "UI-0844",
       "kind": "interface",
       "current": "ახალი ჩანაწერი",
       "english": "",
@@ -12442,7 +12824,7 @@
       ]
     },
     {
-      "id": "UI-0818",
+      "id": "UI-0845",
       "kind": "interface",
       "current": "ბოლო ცვლილებები",
       "english": "",
@@ -12456,7 +12838,7 @@
       ]
     },
     {
-      "id": "UI-0819",
+      "id": "UI-0846",
       "kind": "interface",
       "current": "ბოლოს განახლდა",
       "english": "",
@@ -12470,7 +12852,7 @@
       ]
     },
     {
-      "id": "UI-0820",
+      "id": "UI-0847",
       "kind": "interface",
       "current": "გამოსაქვეყნებელი",
       "english": "",
@@ -12484,7 +12866,7 @@
       ]
     },
     {
-      "id": "UI-0821",
+      "id": "UI-0848",
       "kind": "interface",
       "current": "განთავსება",
       "english": "",
@@ -12498,7 +12880,7 @@
       ]
     },
     {
-      "id": "UI-0822",
+      "id": "UI-0849",
       "kind": "interface",
       "current": "განმარტებებსა და მაგალითებში დამთხვევის ძიება",
       "english": "",
@@ -12512,7 +12894,7 @@
       ]
     },
     {
-      "id": "UI-0823",
+      "id": "UI-0850",
       "kind": "interface",
       "current": "გაუქმება",
       "english": "",
@@ -12534,7 +12916,7 @@
       ]
     },
     {
-      "id": "UI-0824",
+      "id": "UI-0851",
       "kind": "interface",
       "current": "გაუქმება · 取消",
       "english": "",
@@ -12548,7 +12930,7 @@
       ]
     },
     {
-      "id": "UI-0825",
+      "id": "UI-0852",
       "kind": "interface",
       "current": "გახსნა",
       "english": "",
@@ -12562,7 +12944,7 @@
       ]
     },
     {
-      "id": "UI-0826",
+      "id": "UI-0853",
       "kind": "interface",
       "current": "გუნდი",
       "english": "",
@@ -12576,7 +12958,7 @@
       ]
     },
     {
-      "id": "UI-0827",
+      "id": "UI-0854",
       "kind": "interface",
       "current": "დანართი",
       "english": "",
@@ -12590,7 +12972,7 @@
       ]
     },
     {
-      "id": "UI-0828",
+      "id": "UI-0855",
       "kind": "interface",
       "current": "დახურვა",
       "english": "",
@@ -12604,7 +12986,7 @@
       ]
     },
     {
-      "id": "UI-0829",
+      "id": "UI-0856",
       "kind": "interface",
       "current": "დიდი ჩინურ-ქართული ლექსიკონი",
       "english": "",
@@ -12618,7 +13000,7 @@
       ]
     },
     {
-      "id": "UI-0830",
+      "id": "UI-0857",
       "kind": "interface",
       "current": "დიდი ჩინურ-ქართული ონლაინლექსიკონი",
       "english": "",
@@ -12632,7 +13014,7 @@
       ]
     },
     {
-      "id": "UI-0831",
+      "id": "UI-0858",
       "kind": "interface",
       "current": "ელოდება რედაქტორს",
       "english": "",
@@ -12646,7 +13028,7 @@
       ]
     },
     {
-      "id": "UI-0832",
+      "id": "UI-0859",
       "kind": "interface",
       "current": "ენა",
       "english": "",
@@ -12660,7 +13042,7 @@
       ]
     },
     {
-      "id": "UI-0833",
+      "id": "UI-0860",
       "kind": "interface",
       "current": "ეს მნიშვნელობა უკვე დამატებულია.",
       "english": "",
@@ -12678,7 +13060,7 @@
       ]
     },
     {
-      "id": "UI-0834",
+      "id": "UI-0861",
       "kind": "interface",
       "current": "ზუსტად და გასაგებად.",
       "english": "",
@@ -12692,7 +13074,7 @@
       ]
     },
     {
-      "id": "UI-0835",
+      "id": "UI-0862",
       "kind": "interface",
       "current": "ინგლისური",
       "english": "",
@@ -12706,7 +13088,7 @@
       ]
     },
     {
-      "id": "UI-0836",
+      "id": "UI-0863",
       "kind": "interface",
       "current": "ინლაინ ნიშნები",
       "english": "",
@@ -12720,7 +13102,7 @@
       ]
     },
     {
-      "id": "UI-0837",
+      "id": "UI-0864",
       "kind": "interface",
       "current": "იტვირთება…",
       "english": "",
@@ -12734,7 +13116,7 @@
       ]
     },
     {
-      "id": "UI-0838",
+      "id": "UI-0865",
       "kind": "interface",
       "current": "იძებნება…",
       "english": "",
@@ -12752,7 +13134,21 @@
       ]
     },
     {
-      "id": "UI-0839",
+      "id": "UI-0866",
+      "kind": "interface",
+      "current": "იხ. სურ.",
+      "english": "",
+      "chinese": "",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "id": "UI-0867",
       "kind": "interface",
       "current": "კონფლიქტი დაფიქსირდა",
       "english": "",
@@ -12766,7 +13162,7 @@
       ]
     },
     {
-      "id": "UI-0840",
+      "id": "UI-0868",
       "kind": "interface",
       "current": "ლექსიკონი",
       "english": "",
@@ -12780,7 +13176,7 @@
       ]
     },
     {
-      "id": "UI-0841",
+      "id": "UI-0869",
       "kind": "interface",
       "current": "ლექსიკონში ძიება",
       "english": "",
@@ -12794,7 +13190,7 @@
       ]
     },
     {
-      "id": "UI-0842",
+      "id": "UI-0870",
       "kind": "interface",
       "current": "მაგ. 为",
       "english": "",
@@ -12808,7 +13204,7 @@
       ]
     },
     {
-      "id": "UI-0843",
+      "id": "UI-0871",
       "kind": "interface",
       "current": "მასალა იტვირთება…",
       "english": "",
@@ -12822,7 +13218,7 @@
       ]
     },
     {
-      "id": "UI-0844",
+      "id": "UI-0872",
       "kind": "interface",
       "current": "მდგომარეობა",
       "english": "",
@@ -12836,7 +13232,7 @@
       ]
     },
     {
-      "id": "UI-0845",
+      "id": "UI-0873",
       "kind": "interface",
       "current": "მედიის მისაბმელად ჯერ შეინახეთ სტატია და ეს ბლოკი, შემდეგ გახსენით მედიის ღილაკი.",
       "english": "",
@@ -12850,7 +13246,7 @@
       ]
     },
     {
-      "id": "UI-0846",
+      "id": "UI-0874",
       "kind": "interface",
       "current": "მზადაა",
       "english": "",
@@ -12864,7 +13260,7 @@
       ]
     },
     {
-      "id": "UI-0847",
+      "id": "UI-0875",
       "kind": "interface",
       "current": "მთავარ გვერდზე დაბრუნება",
       "english": "",
@@ -12878,7 +13274,7 @@
       ]
     },
     {
-      "id": "UI-0848",
+      "id": "UI-0876",
       "kind": "interface",
       "current": "მისია",
       "english": "",
@@ -12892,7 +13288,7 @@
       ]
     },
     {
-      "id": "UI-0849",
+      "id": "UI-0877",
       "kind": "interface",
       "current": "მიუთითეთ სწორი ელფოსტა.",
       "english": "",
@@ -12906,7 +13302,7 @@
       ]
     },
     {
-      "id": "UI-0850",
+      "id": "UI-0878",
       "kind": "interface",
       "current": "მოდული მზადდება",
       "english": "",
@@ -12920,7 +13316,7 @@
       ]
     },
     {
-      "id": "UI-0851",
+      "id": "UI-0879",
       "kind": "interface",
       "current": "მომხმარებლის ხედი",
       "english": "",
@@ -12934,7 +13330,7 @@
       ]
     },
     {
-      "id": "UI-0852",
+      "id": "UI-0880",
       "kind": "interface",
       "current": "მოძებნეთ სიტყვა სათაურით ან იპოვეთ სასურველი ფრაზა ლექსიკონის მთელ ტექსტში.",
       "english": "",
@@ -12948,7 +13344,7 @@
       ]
     },
     {
-      "id": "UI-0853",
+      "id": "UI-0881",
       "kind": "interface",
       "current": "მოძებნეთ ჩინური სიტყვა…",
       "english": "",
@@ -12962,7 +13358,7 @@
       ]
     },
     {
-      "id": "UI-0854",
+      "id": "UI-0882",
       "kind": "interface",
       "current": "ნამდვილად წავშალოთ Helper materials · 辅助资料?",
       "english": "ნამდვილად წავშალოთ Helper materials",
@@ -12976,7 +13372,7 @@
       ]
     },
     {
-      "id": "UI-0855",
+      "id": "UI-0883",
       "kind": "interface",
       "current": "ნამდვილად წავშალოთ კომენტარი?",
       "english": "",
@@ -12990,7 +13386,7 @@
       ]
     },
     {
-      "id": "UI-0856",
+      "id": "UI-0884",
       "kind": "interface",
       "current": "პაროლი აუცილებელია.",
       "english": "",
@@ -13004,7 +13400,7 @@
       ]
     },
     {
-      "id": "UI-0857",
+      "id": "UI-0885",
       "kind": "interface",
       "current": "რედაქტირება",
       "english": "",
@@ -13018,7 +13414,7 @@
       ]
     },
     {
-      "id": "UI-0858",
+      "id": "UI-0886",
       "kind": "interface",
       "current": "რთული დაწერილობა",
       "english": "",
@@ -13032,7 +13428,7 @@
       ]
     },
     {
-      "id": "UI-0859",
+      "id": "UI-0887",
       "kind": "interface",
       "current": "რუსული",
       "english": "",
@@ -13046,7 +13442,7 @@
       ]
     },
     {
-      "id": "UI-0860",
+      "id": "UI-0888",
       "kind": "interface",
       "current": "სათაურით ძიება",
       "english": "",
@@ -13060,7 +13456,7 @@
       ]
     },
     {
-      "id": "UI-0861",
+      "id": "UI-0889",
       "kind": "interface",
       "current": "სათაურისა და პინინის დასაწყისით ძიება",
       "english": "",
@@ -13074,7 +13470,7 @@
       ]
     },
     {
-      "id": "UI-0862",
+      "id": "UI-0890",
       "kind": "interface",
       "current": "სამუშაო დაფა",
       "english": "",
@@ -13088,7 +13484,7 @@
       ]
     },
     {
-      "id": "UI-0863",
+      "id": "UI-0891",
       "kind": "interface",
       "current": "სამუშაო პროცესში",
       "english": "",
@@ -13102,7 +13498,7 @@
       ]
     },
     {
-      "id": "UI-0864",
+      "id": "UI-0892",
       "kind": "interface",
       "current": "საწყის ეტაპზე აუცილებელია მხოლოდ ჩინური სიტყვა. სტატია შეიქმნება ნაცრისფერი სტატუსით.",
       "english": "",
@@ -13116,7 +13512,7 @@
       ]
     },
     {
-      "id": "UI-0865",
+      "id": "UI-0893",
       "kind": "interface",
       "current": "სიტყვა",
       "english": "",
@@ -13134,7 +13530,7 @@
       ]
     },
     {
-      "id": "UI-0866",
+      "id": "UI-0894",
       "kind": "interface",
       "current": "სიტყვით ძიება",
       "english": "",
@@ -13148,7 +13544,7 @@
       ]
     },
     {
-      "id": "UI-0867",
+      "id": "UI-0895",
       "kind": "interface",
       "current": "სიტყვის მითითება აუცილებელია.",
       "english": "",
@@ -13162,7 +13558,7 @@
       ]
     },
     {
-      "id": "UI-0868",
+      "id": "UI-0896",
       "kind": "interface",
       "current": "სტატია არ არსებობს ან ჯერ არ არის გამოქვეყნებული.",
       "english": "",
@@ -13176,7 +13572,7 @@
       ]
     },
     {
-      "id": "UI-0869",
+      "id": "UI-0897",
       "kind": "interface",
       "current": "სტატია ვერ მოიძებნა",
       "english": "",
@@ -13190,7 +13586,7 @@
       ]
     },
     {
-      "id": "UI-0870",
+      "id": "UI-0898",
       "kind": "interface",
       "current": "სტატია იტვირთება…",
       "english": "",
@@ -13208,7 +13604,7 @@
       ]
     },
     {
-      "id": "UI-0871",
+      "id": "UI-0899",
       "kind": "interface",
       "current": "სტატიას დაურთეთ პირველი ილუსტრაცია.",
       "english": "",
@@ -13222,7 +13618,7 @@
       ]
     },
     {
-      "id": "UI-0872",
+      "id": "UI-0900",
       "kind": "interface",
       "current": "სტატიები გადის ჩინური და ქართული ენის რედაქტორების მრავალსაფეხურიან შემოწმებას.",
       "english": "",
@@ -13236,7 +13632,7 @@
       ]
     },
     {
-      "id": "UI-0873",
+      "id": "UI-0901",
       "kind": "interface",
       "current": "სტატიები იტვირთება",
       "english": "",
@@ -13250,7 +13646,7 @@
       ]
     },
     {
-      "id": "UI-0874",
+      "id": "UI-0902",
       "kind": "interface",
       "current": "სტატიების სტატისტიკა",
       "english": "",
@@ -13264,7 +13660,7 @@
       ]
     },
     {
-      "id": "UI-0875",
+      "id": "UI-0903",
       "kind": "interface",
       "current": "სტატიის Media · 媒体",
       "english": "სტატიის Media",
@@ -13278,7 +13674,7 @@
       ]
     },
     {
-      "id": "UI-0876",
+      "id": "UI-0904",
       "kind": "interface",
       "current": "სტატიის განმარტება ჯერ არ არის დამატებული.",
       "english": "",
@@ -13292,7 +13688,7 @@
       ]
     },
     {
-      "id": "UI-0877",
+      "id": "UI-0905",
       "kind": "interface",
       "current": "სტატიის გახსნა",
       "english": "",
@@ -13306,7 +13702,7 @@
       ]
     },
     {
-      "id": "UI-0878",
+      "id": "UI-0906",
       "kind": "interface",
       "current": "სტატიის სექციები",
       "english": "",
@@ -13320,7 +13716,7 @@
       ]
     },
     {
-      "id": "UI-0879",
+      "id": "UI-0907",
       "kind": "interface",
       "current": "სტატიის სტრუქტურა",
       "english": "",
@@ -13334,7 +13730,7 @@
       ]
     },
     {
-      "id": "UI-0880",
+      "id": "UI-0908",
       "kind": "interface",
       "current": "სტატიის სტრუქტურა · Structure",
       "english": "",
@@ -13348,7 +13744,7 @@
       ]
     },
     {
-      "id": "UI-0881",
+      "id": "UI-0909",
       "kind": "interface",
       "current": "სტატიის ჩანაწერები",
       "english": "",
@@ -13362,7 +13758,7 @@
       ]
     },
     {
-      "id": "UI-0882",
+      "id": "UI-0910",
       "kind": "interface",
       "current": "სტატიის ძიება",
       "english": "",
@@ -13376,7 +13772,7 @@
       ]
     },
     {
-      "id": "UI-0883",
+      "id": "UI-0911",
       "kind": "interface",
       "current": "სტატიის წინასწარი ნახვა",
       "english": "",
@@ -13390,7 +13786,7 @@
       ]
     },
     {
-      "id": "UI-0884",
+      "id": "UI-0912",
       "kind": "interface",
       "current": "სტატუსის შეცვლა · Stage · 状态",
       "english": "",
@@ -13404,7 +13800,7 @@
       ]
     },
     {
-      "id": "UI-0885",
+      "id": "UI-0913",
       "kind": "interface",
       "current": "სულ ბაზაში",
       "english": "",
@@ -13418,7 +13814,7 @@
       ]
     },
     {
-      "id": "UI-0886",
+      "id": "UI-0914",
       "kind": "interface",
       "current": "სურათი ამ სტატიიდან ამოვშალოთ? სხვა გამოყენების ადგილებში დარჩება.",
       "english": "",
@@ -13432,7 +13828,7 @@
       ]
     },
     {
-      "id": "UI-0887",
+      "id": "UI-0915",
       "kind": "interface",
       "current": "სურათი არ მოიძებნა.",
       "english": "",
@@ -13446,9 +13842,23 @@
       ]
     },
     {
-      "id": "UI-0888",
+      "id": "UI-0916",
       "kind": "interface",
-      "current": "სურათის დასახელება",
+      "current": "სურათის დასახელება · 图片名称",
+      "english": "",
+      "chinese": "图片名称",
+      "correction": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "UI-0917",
+      "kind": "interface",
+      "current": "სურათის სათაური",
       "english": "",
       "chinese": "",
       "correction": "",
@@ -13464,21 +13874,7 @@
       ]
     },
     {
-      "id": "UI-0889",
-      "kind": "interface",
-      "current": "სურათის დასახელება · 图片名称",
-      "english": "",
-      "chinese": "图片名称",
-      "correction": "",
-      "occurrences": [
-        {
-          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
-          "line": 22
-        }
-      ]
-    },
-    {
-      "id": "UI-0890",
+      "id": "UI-0918",
       "kind": "interface",
       "current": "სურათის სახელით ძებნა · 搜索图片",
       "english": "",
@@ -13492,7 +13888,7 @@
       ]
     },
     {
-      "id": "UI-0891",
+      "id": "UI-0919",
       "kind": "interface",
       "current": "სცადეთ სხვა სიტყვა ან გადართეთ ძიების რეჟიმი.",
       "english": "",
@@ -13506,7 +13902,7 @@
       ]
     },
     {
-      "id": "UI-0892",
+      "id": "UI-0920",
       "kind": "interface",
       "current": "სხვა",
       "english": "",
@@ -13520,7 +13916,7 @@
       ]
     },
     {
-      "id": "UI-0893",
+      "id": "UI-0921",
       "kind": "interface",
       "current": "სხვა რედაქტორმა სტატია თქვენ შემდეგ შეცვალა.",
       "english": "",
@@ -13534,7 +13930,7 @@
       ]
     },
     {
-      "id": "UI-0894",
+      "id": "UI-0922",
       "kind": "interface",
       "current": "ტექსტით ძიება",
       "english": "",
@@ -13548,7 +13944,7 @@
       ]
     },
     {
-      "id": "UI-0895",
+      "id": "UI-0923",
       "kind": "interface",
       "current": "ტიპი",
       "english": "",
@@ -13562,7 +13958,7 @@
       ]
     },
     {
-      "id": "UI-0896",
+      "id": "UI-0924",
       "kind": "interface",
       "current": "უახლესი ვერსიის ჩატვირთვა",
       "english": "",
@@ -13576,7 +13972,7 @@
       ]
     },
     {
-      "id": "UI-0897",
+      "id": "UI-0925",
       "kind": "interface",
       "current": "უწყვეტად განახლებადი ჩინურ-ქართული ლექსიკონი სიტყვებით, განმარტებებითა და ცოცხალი მაგალითებით.",
       "english": "",
@@ -13590,7 +13986,7 @@
       ]
     },
     {
-      "id": "UI-0898",
+      "id": "UI-0926",
       "kind": "interface",
       "current": "ქართული სინოლოგიის ციფრული სივრცე",
       "english": "",
@@ -13604,7 +14000,7 @@
       ]
     },
     {
-      "id": "UI-0899",
+      "id": "UI-0927",
       "kind": "interface",
       "current": "ქართული შემოწმება",
       "english": "",
@@ -13618,7 +14014,7 @@
       ]
     },
     {
-      "id": "UI-0900",
+      "id": "UI-0928",
       "kind": "interface",
       "current": "ყველა სტატუსი",
       "english": "",
@@ -13632,7 +14028,7 @@
       ]
     },
     {
-      "id": "UI-0901",
+      "id": "UI-0929",
       "kind": "interface",
       "current": "შედეგი ვერ მოიძებნა",
       "english": "",
@@ -13646,7 +14042,7 @@
       ]
     },
     {
-      "id": "UI-0902",
+      "id": "UI-0930",
       "kind": "interface",
       "current": "შემდეგი ეტაპი",
       "english": "",
@@ -13660,7 +14056,7 @@
       ]
     },
     {
-      "id": "UI-0903",
+      "id": "UI-0931",
       "kind": "interface",
       "current": "შენახვა",
       "english": "",
@@ -13678,7 +14074,7 @@
       ]
     },
     {
-      "id": "UI-0904",
+      "id": "UI-0932",
       "kind": "interface",
       "current": "შეუნახავი ცვლილებები გაქვთ",
       "english": "",
@@ -13692,7 +14088,7 @@
       ]
     },
     {
-      "id": "UI-0905",
+      "id": "UI-0933",
       "kind": "interface",
       "current": "შეცვლა",
       "english": "",
@@ -13706,7 +14102,7 @@
       ]
     },
     {
-      "id": "UI-0906",
+      "id": "UI-0934",
       "kind": "interface",
       "current": "შინაარსში",
       "english": "",
@@ -13720,7 +14116,7 @@
       ]
     },
     {
-      "id": "UI-0907",
+      "id": "UI-0935",
       "kind": "interface",
       "current": "ჩაწერეთ Helper materials · 辅助资料…",
       "english": "ჩაწერეთ Helper materials",
@@ -13734,7 +14130,7 @@
       ]
     },
     {
-      "id": "UI-0908",
+      "id": "UI-0936",
       "kind": "interface",
       "current": "ჩინურ-ქართული სიტყვა-სტატია",
       "english": "",
@@ -13748,7 +14144,7 @@
       ]
     },
     {
-      "id": "UI-0909",
+      "id": "UI-0937",
       "kind": "interface",
       "current": "ჩინური",
       "english": "",
@@ -13762,7 +14158,7 @@
       ]
     },
     {
-      "id": "UI-0910",
+      "id": "UI-0938",
       "kind": "interface",
       "current": "ჩინური ენითა და კულტურით დაინტერესებულ ადამიანებს გავუმარტივოთ სწავლისა და თარგმნის პროცესი.",
       "english": "",
@@ -13776,7 +14172,7 @@
       ]
     },
     {
-      "id": "UI-0911",
+      "id": "UI-0939",
       "kind": "interface",
       "current": "ჩინური სათაური ან სიტყვათშეთანხმება",
       "english": "",
@@ -13790,7 +14186,7 @@
       ]
     },
     {
-      "id": "UI-0912",
+      "id": "UI-0940",
       "kind": "interface",
       "current": "ჩინური სიტყვა — ქართულად,",
       "english": "",
@@ -13804,7 +14200,7 @@
       ]
     },
     {
-      "id": "UI-0913",
+      "id": "UI-0941",
       "kind": "interface",
       "current": "ჩინური შემოწმება",
       "english": "",
@@ -13818,7 +14214,7 @@
       ]
     },
     {
-      "id": "UI-0914",
+      "id": "UI-0942",
       "kind": "interface",
       "current": "ცვლილებები შენახულია.",
       "english": "",
@@ -13832,7 +14228,7 @@
       ]
     },
     {
-      "id": "UI-0915",
+      "id": "UI-0943",
       "kind": "interface",
       "current": "ცვლილებების History · 历史",
       "english": "ცვლილებების History",
@@ -13846,7 +14242,7 @@
       ]
     },
     {
-      "id": "UI-0916",
+      "id": "UI-0944",
       "kind": "interface",
       "current": "ცვლილების თარიღი",
       "english": "",
@@ -13860,7 +14256,7 @@
       ]
     },
     {
-      "id": "UI-0917",
+      "id": "UI-0945",
       "kind": "interface",
       "current": "ცვლილებული სტატიები ჯერ არ არის",
       "english": "",
@@ -13874,7 +14270,7 @@
       ]
     },
     {
-      "id": "UI-0918",
+      "id": "UI-0946",
       "kind": "interface",
       "current": "ძიება",
       "english": "",
@@ -13888,7 +14284,7 @@
       ]
     },
     {
-      "id": "UI-0919",
+      "id": "UI-0947",
       "kind": "interface",
       "current": "ძიებაზე დაბრუნება",
       "english": "",
@@ -13902,7 +14298,7 @@
       ]
     },
     {
-      "id": "UI-0920",
+      "id": "UI-0948",
       "kind": "interface",
       "current": "ძიების გასუფთავება",
       "english": "",
@@ -13916,7 +14312,7 @@
       ]
     },
     {
-      "id": "UI-0921",
+      "id": "UI-0949",
       "kind": "interface",
       "current": "ძიების რეჟიმი",
       "english": "",
@@ -13930,7 +14326,7 @@
       ]
     },
     {
-      "id": "UI-0922",
+      "id": "UI-0950",
       "kind": "interface",
       "current": "ძიების შედეგები",
       "english": "",
@@ -13948,7 +14344,7 @@
       ]
     },
     {
-      "id": "UI-0923",
+      "id": "UI-0951",
       "kind": "interface",
       "current": "წავშალოთ?",
       "english": "",
@@ -13962,7 +14358,7 @@
       ]
     },
     {
-      "id": "UI-0924",
+      "id": "UI-0952",
       "kind": "interface",
       "current": "წაშლა",
       "english": "",
@@ -13980,7 +14376,7 @@
       ]
     },
     {
-      "id": "UI-0925",
+      "id": "UI-0953",
       "kind": "interface",
       "current": "წაშლა · 删除",
       "english": "",
@@ -13994,7 +14390,7 @@
       ]
     },
     {
-      "id": "UI-0926",
+      "id": "UI-0954",
       "kind": "interface",
       "current": "წინასწარი ნახვის დახურვა",
       "english": "",
@@ -14008,7 +14404,7 @@
       ]
     },
     {
-      "id": "UI-0927",
+      "id": "UI-0955",
       "kind": "interface",
       "current": "ხელახლა ცდა",
       "english": "",
@@ -14022,7 +14418,7 @@
       ]
     },
     {
-      "id": "UI-0928",
+      "id": "UI-0956",
       "kind": "interface",
       "current": "ჯერ არ გამოჩნდება მთავარ სიაში",
       "english": "",
@@ -14036,7 +14432,7 @@
       ]
     },
     {
-      "id": "UI-0929",
+      "id": "UI-0957",
       "kind": "interface",
       "current": "个人信息",
       "english": "",
@@ -14050,7 +14446,7 @@
       ]
     },
     {
-      "id": "UI-0930",
+      "id": "UI-0958",
       "kind": "interface",
       "current": "主分",
       "english": "",
@@ -14068,7 +14464,7 @@
       ]
     },
     {
-      "id": "UI-0931",
+      "id": "UI-0959",
       "kind": "interface",
       "current": "全部词目",
       "english": "",
@@ -14082,7 +14478,7 @@
       ]
     },
     {
-      "id": "UI-0932",
+      "id": "UI-0960",
       "kind": "interface",
       "current": "最后修改时间",
       "english": "",
@@ -14096,7 +14492,7 @@
       ]
     },
     {
-      "id": "UI-0933",
+      "id": "UI-0961",
       "kind": "interface",
       "current": "创建时间",
       "english": "",
@@ -14110,7 +14506,7 @@
       ]
     },
     {
-      "id": "UI-0934",
+      "id": "UI-0962",
       "kind": "interface",
       "current": "媒体库",
       "english": "",
@@ -14124,7 +14520,7 @@
       ]
     },
     {
-      "id": "UI-0935",
+      "id": "UI-0963",
       "kind": "interface",
       "current": "安全",
       "english": "",
@@ -14138,7 +14534,7 @@
       ]
     },
     {
-      "id": "UI-0936",
+      "id": "UI-0964",
       "kind": "interface",
       "current": "快速查看",
       "english": "",
@@ -14152,7 +14548,7 @@
       ]
     },
     {
-      "id": "UI-0937",
+      "id": "UI-0965",
       "kind": "interface",
       "current": "我的工作",
       "english": "",
@@ -14166,7 +14562,7 @@
       ]
     },
     {
-      "id": "UI-0938",
+      "id": "UI-0966",
       "kind": "interface",
       "current": "操作",
       "english": "",
@@ -14180,7 +14576,7 @@
       ]
     },
     {
-      "id": "UI-0939",
+      "id": "UI-0967",
       "kind": "interface",
       "current": "数据库下载",
       "english": "",
@@ -14194,7 +14590,7 @@
       ]
     },
     {
-      "id": "UI-0940",
+      "id": "UI-0968",
       "kind": "interface",
       "current": "日期",
       "english": "",
@@ -14212,7 +14608,7 @@
       ]
     },
     {
-      "id": "UI-0941",
+      "id": "UI-0969",
       "kind": "interface",
       "current": "未读",
       "english": "",
@@ -14226,7 +14622,7 @@
       ]
     },
     {
-      "id": "UI-0942",
+      "id": "UI-0970",
       "kind": "interface",
       "current": "水",
       "english": "",
@@ -14240,7 +14636,7 @@
       ]
     },
     {
-      "id": "UI-0943",
+      "id": "UI-0971",
       "kind": "interface",
       "current": "汉",
       "english": "",
@@ -14258,7 +14654,7 @@
       ]
     },
     {
-      "id": "UI-0944",
+      "id": "UI-0972",
       "kind": "interface",
       "current": "状态",
       "english": "",
@@ -14276,7 +14672,7 @@
       ]
     },
     {
-      "id": "UI-0945",
+      "id": "UI-0973",
       "kind": "interface",
       "current": "登录",
       "english": "",
@@ -14290,7 +14686,7 @@
       ]
     },
     {
-      "id": "UI-0946",
+      "id": "UI-0974",
       "kind": "interface",
       "current": "确定要更改词条阶段吗？",
       "english": "",
@@ -14304,7 +14700,7 @@
       ]
     },
     {
-      "id": "UI-0947",
+      "id": "UI-0975",
       "kind": "interface",
       "current": "站内消息",
       "english": "",
@@ -14318,7 +14714,7 @@
       ]
     },
     {
-      "id": "UI-0948",
+      "id": "UI-0976",
       "kind": "interface",
       "current": "竹",
       "english": "",
@@ -14332,7 +14728,7 @@
       ]
     },
     {
-      "id": "UI-0949",
+      "id": "UI-0977",
       "kind": "interface",
       "current": "统计",
       "english": "",
@@ -14346,7 +14742,7 @@
       ]
     },
     {
-      "id": "UI-0950",
+      "id": "UI-0978",
       "kind": "interface",
       "current": "编辑",
       "english": "",
@@ -14372,7 +14768,7 @@
       ]
     },
     {
-      "id": "UI-0951",
+      "id": "UI-0979",
       "kind": "interface",
       "current": "编辑团队",
       "english": "",
@@ -14386,7 +14782,7 @@
       ]
     },
     {
-      "id": "UI-0952",
+      "id": "UI-0980",
       "kind": "interface",
       "current": "编辑工作",
       "english": "",
@@ -14400,7 +14796,7 @@
       ]
     },
     {
-      "id": "UI-0953",
+      "id": "UI-0981",
       "kind": "interface",
       "current": "词目",
       "english": "",
@@ -14414,7 +14810,7 @@
       ]
     },
     {
-      "id": "UI-0954",
+      "id": "UI-0982",
       "kind": "interface",
       "current": "词目数量",
       "english": "",
@@ -14436,7 +14832,7 @@
       ]
     },
     {
-      "id": "UI-0955",
+      "id": "UI-0983",
       "kind": "interface",
       "current": "通知",
       "english": "",
@@ -14450,7 +14846,7 @@
       ]
     },
     {
-      "id": "UI-0956",
+      "id": "UI-0984",
       "kind": "interface",
       "current": "附加分",
       "english": "",

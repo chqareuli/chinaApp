@@ -218,7 +218,6 @@ export class EditorialDecorations implements OnChanges {
     { value: 'seeAlso', label: 'ასევე' },
     { value: 'equivalent', label: 'იგივეა, რაც' },
     { value: 'antonym', label: 'იხ. ანტ.' },
-    { value: 'illustration', label: 'იხ. სურ.' },
   ];
 
   constructor() {

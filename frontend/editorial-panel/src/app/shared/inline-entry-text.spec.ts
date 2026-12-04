@@ -4,6 +4,18 @@ import { InlineEntryText } from './inline-entry-text';
 import { EntrySearchHighlight } from './entry-search-highlight';
 
 describe('InlineEntryText', () => {
+  it('formats typed and legacy abbreviations without changing text or link offsets', () => {
+    TestBed.configureTestingModule({providers:[provideRouter([])]});
+    const fixture=TestBed.createComponent(InlineEntryText);
+    const body='სანსკრ. ლათ. ბერძ. ფრან. და ა.შ. ტექსტი იხ. 贵';
+    fixture.componentRef.setInput('body',body);
+    fixture.componentRef.setInput('references',[{placement:'Inline',textField:'definition',textOffset:body.indexOf('იხ. 贵'),displayText:'იხ. 贵',targetEntryId:588,
+      targets:[{displayText:'贵',textOffset:4,targetEntryId:588}]}]);
+    fixture.detectChanges();
+    expect([...fixture.nativeElement.querySelectorAll('em')].map((e:any)=>e.textContent)).toEqual(['სანსკრ.','ლათ.','ბერძ.','ფრან.','და ა.შ.']);
+    expect(fixture.nativeElement.textContent).toBe(body);
+    expect(fixture.nativeElement.querySelector('a').textContent).toBe('贵');
+  });
   it.each(['იხ. 贵', '(იხ. 贵)', 'ტექსტიიხ. 贵ბოლო'])('adds one visual pair of parentheses without changing editable source offsets: %s', body => {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(InlineEntryText);

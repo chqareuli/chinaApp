@@ -2134,3 +2134,15 @@ select .status-published { color: #1a1c1f; }
 
 /* Compact framed nesting has its own inset; unframed 92A alignment stays intact. */
 .handoff-ui #cx-entry-v2.show-structure #entry-content-form .grammar-editor > .nested-senses { margin-inline-start:24px !important; }
+
+/* Long examples flow naturally across lines; editing retains two explicit fields. */
+.handoff-ui #cx-entry-v2 #entry-content-form .example:not(.tool-row-active) {
+  > .example-grid { display:block !important; }
+  .example-side { display:inline !important; }
+  .example-side-ka::before { content:' '; white-space:pre; }
+  .annotation-preview { display:inline-flex; vertical-align:baseline; margin-inline:4px; }
+}
+.handoff-ui #cx-entry-v2.show-structure #entry-content-form .example { border-left-color:#0ea5c6 !important; }
+.handoff-ui #cx-entry-v2.reader-preview #entry-content-form .example {
+  padding-inline-start:32px !important;
+}

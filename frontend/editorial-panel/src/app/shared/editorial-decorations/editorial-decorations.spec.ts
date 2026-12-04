@@ -85,6 +85,14 @@ describe('EditorialDecorations live preview', () => {
 });
 
 describe('EditorialDecorations XR linking', () => {
+  it('keeps legacy illustration links editable while omitting the type from new links', () => {
+    expect(component.xrTypes.some(type=>type.value==='illustration')).toBe(false);
+    component.crossReferences.push(fb.group({id:[71],type:['illustration'],label:['იხ. სურ.'],target:['中国'],targetEntryId:[4],targetEntryLemma:['中国'],displayText:['იხ. სურ. 中国'],placement:['Attached']}));
+    component.openXrEdit(0);
+    component.saveXr();
+    expect(component.crossReferences.at(0).get('type')?.value).toBe('illustration');
+    expect(component.crossReferences.at(0).get('label')?.value).toBe('იხ. სურ.');
+  });
   let component: EditorialDecorations;
   let entries: EntriesServiceStub;
   const fb = new FormBuilder();
