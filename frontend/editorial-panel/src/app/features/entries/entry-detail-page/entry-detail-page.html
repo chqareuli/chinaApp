@@ -929,7 +929,7 @@
           </section>
         </ng-template>
 
-        @if (canEditFields() || entryForm.controls.markers.length || entryForm.controls.crossReferences.length) {
+        @if (canEditFields() || (structureKind() !== 'sense' && (entryForm.controls.markers.length || entryForm.controls.crossReferences.length))) {
           <details class="entry-settings" [open]="!canEditFields()">
             <summary title="Entry-wide Style, Domain and links · 词目级语体、领域和链接">Entry markers · 词目标记</summary>
           <app-editorial-decorations
@@ -1155,6 +1155,16 @@
 
         @if (structureKind() === 'sense') {
           <section class="scope direct-structure">
+            @if (!canEditFields() && (entryForm.controls.markers.length || entryForm.controls.crossReferences.length)) {
+              <div class="direct-sense-markers">
+                <app-editorial-decorations
+                  [markers]="entryForm.controls.markers"
+                  [crossReferences]="entryForm.controls.crossReferences"
+                  [vocabularies]="vocabularies()"
+                  [readonly]="true"
+                />
+              </div>
+            }
             <div class="mode" [hidden]="!canEditFields()">
               <span class="text-small text-muted">Start structure · 选择结构</span>
               <button
