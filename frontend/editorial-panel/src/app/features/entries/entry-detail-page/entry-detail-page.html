@@ -931,8 +931,9 @@
 
         @if (canEditFields() || (structureKind() !== 'sense' && (entryForm.controls.markers.length || entryForm.controls.crossReferences.length))) {
           <details class="entry-settings" [open]="!canEditFields()">
-            <summary title="Entry-wide Style, Domain and links · 词目级语体、领域和链接">Entry markers · 词目标记</summary>
+            <summary title="Entry-wide Style, Domain and links · 词目级语体、领域和链接">Entry Markers · 词目标记</summary>
           <app-editorial-decorations
+            [scopeOnly]="true"
             [markers]="entryForm.controls.markers"
             [crossReferences]="entryForm.controls.crossReferences"
             [vocabularies]="vocabularies()" [readonly]="!canEditFields()"

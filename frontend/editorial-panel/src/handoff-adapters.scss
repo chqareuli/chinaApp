@@ -2182,3 +2182,24 @@ select .status-published { color: #1a1c1f; }
 .handoff-ui #cx-entry-v2.is-readonly.show-structure #entry-content-form .scope.direct-structure:has(> .direct-sense-markers) {
   border-color:#8b47a1 !important;
 }
+
+/* Make entry-level settings discoverable while retaining native disclosure behavior. */
+.handoff-ui #cx-entry-v2:not(.is-readonly) #entry-content-form .entry-settings > summary {
+  box-sizing:border-box;
+  width:fit-content;
+  min-height:35px;
+  padding:6px 12px;
+  border:1px solid #4d8096;
+  border-radius:6px;
+  background:#edf8fc;
+  color:#3c677a;
+  font-size:14px;
+  font-weight:700;
+  line-height:21px;
+  cursor:pointer;
+  &::marker { color:#194c63; }
+  &:focus-visible { outline:2px solid #194c63; outline-offset:2px; }
+}
+.handoff-ui #cx-entry-v2:not(.is-readonly) #entry-content-form .entry-settings[open] > summary {
+  margin-bottom:6px;
+}
