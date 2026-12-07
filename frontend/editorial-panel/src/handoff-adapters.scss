@@ -2174,7 +2174,7 @@ select .status-published { color: #1a1c1f; }
 /* Entry → sense: shared annotations belong inside the whole sense block. */
 .handoff-ui #cx-entry-v2.is-readonly #entry-content-form .direct-sense-markers {
   margin:0 0 6px;
-  font-size:17px;
+  font-size:inherit;
   line-height:1.5;
   .chips { margin:0; }
   .chip { font-size:inherit; }
@@ -2202,4 +2202,12 @@ select .status-published { color: #1a1c1f; }
 }
 .handoff-ui #cx-entry-v2:not(.is-readonly) #entry-content-form .entry-settings[open] > summary {
   margin-bottom:6px;
+}
+
+/* Entry annotations use the same type size as inline sense annotations. */
+.handoff-ui #cx-entry-v2:not(.reader-preview) #entry-content-form .entry-settings,
+.handoff-ui #cx-entry-v2.reader-preview #entry-content-form .entry-settings,
+.handoff-ui #cx-entry-v2 #entry-content-form .entry-settings > app-editorial-decorations {
+  font-size:inherit;
+  line-height:1.5;
 }
