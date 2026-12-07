@@ -33,6 +33,7 @@ const entry: EntryDetail = {
 };
 
 class EntriesServiceStub {
+  historyRequests = 0;
   readonly statusRequests: Array<{ id: number; targetStatus: string }> = [];
 
   changeStatus(id: number, targetStatus: string) {
@@ -41,6 +42,7 @@ class EntriesServiceStub {
   }
 
   getHistory() {
+    this.historyRequests++;
     return of([]);
   }
 }
@@ -194,6 +196,16 @@ describe('EntryDetailPage status confirmation', () => {
 
     expect(component.statusConfirmation()).toBe('ZhReview');
     expect(entriesService.statusRequests).toHaveLength(0);
+  });
+  it('refreshes the entry history each time it opens and labels status transitions', () => {
+    component.setTab('history');
+    component.setTab('content');
+    component.setTab('history');
+    expect(entriesService.historyRequests).toBe(2);
+    expect(component.historyActionLabel('CommentAdded')).toBe('Comment added · 已添加评论');
+    expect(component.historyDetail({ action: 'StatusChanged', oldValue: '{"status":"ZhReview"}',
+      newValue: '{"status":"KaReview"}', notes: null } as any)).toBe(
+        component.statusLabel('ZhReview') + ' → ' + component.statusLabel('KaReview'));
   });
   it('keeps a Chinese homograph label when its linked pronunciation changes', () => {
     component.startStructure('homonym');

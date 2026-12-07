@@ -1951,54 +1951,33 @@
     }
 
     @if (activeTab() === 'history') {
-      <section class="panel-card history-panel">
+      <section class="panel-card history-panel is-open">
         <div class="section-head">
           <div>
-            <p class="page-kicker">Audit trail</p>
-            <h2>ცვლილებების History · 历史</h2>
+            <p class="page-kicker">History · 历史</p>
+            <h2>{{ item.lemma }}</h2>
           </div>
         </div>
         @if (historyError()) {
-          <div class="error-banner">{{ historyError() }}</div>
+          <div class="error-banner" role="alert">{{ historyError() }}</div>
         }
         @if (historyLoading()) {
-          <div class="empty-state">History · 历史 იტვირთება…</div>
-        } @else {
-          <div class="table-responsive">
-            <table class="table table-sm history-table">
-              <thead class="cge-header">
-                <tr>
-                  <th>Date and time · 日期和时间</th>
-                  <th>Editor · 编辑</th>
-                  <th>Section · 区域</th>
-                  <th>Action · 操作</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (item of history(); track item.id) {
-                  <tr class="cge-row">
-                    <td>{{ item.performedAtUtc | date: 'yyyy-MM-dd HH:mm' : '+0400' }}</td>
-                    <td>
-                      {{ item.performedByDisplayName }}
-                      @if (item.performedByRole) {
-                        <span class="viz-badge" [attr.data-role]="commentRole(item.performedByRole)">{{ commentRole(item.performedByRole) }}</span>
-                      }
-                    </td>
-                    <td>{{ historySection(item) }}</td>
-                    <td>
-                      {{ historyActionLabel(item.action) }}
-                      @if (historyDetail(item)) {
-                        <small class="history-summary">{{ historyDetail(item) }}</small>
-                      }
-                    </td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="4">No history · 暂无历史</td>
-                  </tr>
+          <div class="empty-state">Loading history… · 正在加载历史…</div>
+        } @else if (!historyError()) {
+          <div class="history-list" aria-label="Entry history · 词目历史">
+            @for (event of history(); track event.id) {
+              <article>
+                <time [attr.datetime]="event.performedAtUtc">{{ event.performedAtUtc | date: 'yyyy-MM-dd HH:mm' : '+0400' }}</time>
+                <strong class="history-editor">{{ event.performedByDisplayName }}</strong>
+                <div>{{ historyActionLabel(event.action) }}</div>
+                <small>{{ historySection(event) }}</small>
+                @if (historyDetail(event)) {
+                  <p class="history-detail">{{ historyDetail(event) }}</p>
                 }
-              </tbody>
-            </table>
+              </article>
+            } @empty {
+              <p class="empty-state">No recorded actions for this entry yet. · 此词目暂无操作记录。</p>
+            }
           </div>
         }
       </section>

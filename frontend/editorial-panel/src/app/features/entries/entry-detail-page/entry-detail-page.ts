@@ -933,6 +933,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
   setTab(tab: EntryTab): void {
     this.activeTab.set(tab);
+    if (tab === 'history' && !this.isNew()) this.loadHistory();
   }
 
   setNotesTab(tab: EntryNotesTab): void {
@@ -1708,12 +1709,12 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   historyActionLabel(action: string): string {
     return (
       {
-        Created: 'სტატია შეიქმნა',
-        StatusChanged: 'Stage changed · 阶段更改',
+        Created: 'Entry created · 词目已创建',
+        StatusChanged: 'Status changed · 状态已更改',
         ContentEdited: 'Entry edited · 编辑词目',
-        CommentAdded: 'კომენტარი დაემატა',
-        Archived: 'დაარქივდა',
-        Other: 'სხვა ცვლილება',
+        CommentAdded: 'Comment added · 已添加评论',
+        Archived: 'Archived · 已归档',
+        Other: 'Other change · 其他更改',
       }[action] ?? action
     );
   }
