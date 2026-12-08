@@ -1,3 +1,4 @@
+import { uiText, siteLanguage } from '../../core/i18n/ui-text';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { InlineEntryText } from '../inline-entry-text';
@@ -12,6 +13,9 @@ import { PublicDictionaryEntry } from '../../core/models/public-dictionary.model
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicEntryArticle {
+  readonly uiText = uiText;
+  readonly language = siteLanguage;
+
   readonly entry = input.required<PublicDictionaryEntry>();
 
   toRoman(value: number): string {

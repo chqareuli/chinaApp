@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { EditorIdentity } from '../../../shared/editor-identity';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -29,6 +30,8 @@ import { StatusBadge } from '../../../shared/status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountingPage implements OnInit {
+  readonly uiText = uiText;
+
   readonly roleCodes = editorRoleCodes;
   private readonly http = inject(HttpClient);
   private readonly apiUrl = inject(API_BASE_URL);
@@ -53,7 +56,7 @@ export class AccountingPage implements OnInit {
       this.exportTo > this.today ||
       (this.exportFrom && this.exportTo && this.exportFrom > this.exportTo)
     ) {
-      this.exportError.set('Check dates · 请检查日期');
+      this.exportError.set(uiText('text_a2dc23cd5f9f'));
       return;
     }
     let params = new HttpParams().set('format', format);
@@ -85,7 +88,7 @@ export class AccountingPage implements OnInit {
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         },
         error: async (error) => {
-          let message = 'ჩამოტვირთვა ვერ მოხერხდა.';
+          let message = uiText('text_361993758b57');
           if (error.error instanceof Blob) {
             try {
               message = JSON.parse(await error.error.text()).message || message;
@@ -157,7 +160,7 @@ export class AccountingPage implements OnInit {
           this.personal.set(data.personal);
           this.editors.set(data.editors);
         },
-        error: () => this.error.set('აღრიცხვის მონაცემები ვერ ჩაიტვირთა.'),
+        error: () => this.error.set(uiText('text_9bf8c1009b85')),
       });
   }
   statusCount(status: string): number {

@@ -27,7 +27,7 @@
     />
   }
   @if (duplicateError()) {
-    <small class="error">ეს მნიშვნელობა უკვე დამატებულია.</small>
+    <small class="error"> {{ uiText('text_ff79a3fcb0d8') }} </small>
   }
   @if (items.length) {
     <div class="saved-items" role="list">
@@ -52,8 +52,8 @@
               <button
                 type="button"
                 (click)="openEdit(i)"
-                [attr.aria-label]="itemValue(i) + ' — რედაქტირება'"
-                title="რედაქტირება"
+                [attr.aria-label]="itemValue(i) + uiText('text_3a42c173f26a')"
+                [title]="uiText('text_8eb5da15dbd4')"
               >
                 ✎
               </button>
@@ -61,8 +61,8 @@
                 type="button"
                 class="danger"
                 (click)="remove(i)"
-                [attr.aria-label]="itemValue(i) + ' — წაშლა'"
-                title="წაშლა"
+                [attr.aria-label]="itemValue(i) + uiText('text_06b8ea054840')"
+                [title]="uiText('text_5af54b19252c')"
               >
                 ×
               </button>
@@ -84,10 +84,10 @@
       >
         <div class="modal-head">
           <div>
-            <small>{{ editingIndex() === null ? 'ახალი მნიშვნელობა' : 'რედაქტირება' }}</small>
+            <small>{{ editingIndex() === null ? uiText('text_330ae63ec1d4') : uiText('text_8eb5da15dbd4') }}</small>
             <h2 [id]="'repeatable-title-' + label">{{ dialogTitle || label }}</h2>
           </div>
-          <button type="button" class="modal-close" (click)="cancel()" aria-label="დახურვა">
+          <button type="button" class="modal-close" (click)="cancel()" [attr.aria-label]="uiText('text_4861d6986580')">
             ×
           </button>
         </div>
@@ -102,11 +102,11 @@
           (keydown.escape)="$event.preventDefault(); cancel()"
         />
         @if (duplicateError()) {
-          <small class="error">ეს მნიშვნელობა უკვე დამატებულია.</small>
+          <small class="error"> {{ uiText('text_ff79a3fcb0d8') }} </small>
         }
         <div class="editor-actions">
-          <button type="button" (click)="cancel()">გაუქმება</button>
-          <button type="button" class="save" (click)="save()">შენახვა</button>
+          <button type="button" (click)="cancel()"> {{ uiText('text_7612db2097fd') }} </button>
+          <button type="button" class="save" (click)="save()"> {{ uiText('text_482514692fb6') }} </button>
         </div>
       </section>
     </div>

@@ -18,12 +18,12 @@
                 <button
                   type="button"
                   (click)="openMarkerEdit(i)"
-                  aria-label="Edit marker · 编辑标记"
+                  [attr.aria-label]="uiText('text_2004c566b1d4')"
                 >
                   ✎
                 </button>
               }
-              <button type="button" (click)="removeMarker(i)" aria-label="Remove marker · 删除标记">
+              <button type="button" (click)="removeMarker(i)" [attr.aria-label]="uiText('text_fcfc94107a7d')">
                 ×
               </button>
             }
@@ -42,7 +42,7 @@
                 type="button"
                 (click)="openXrEdit(i)"
                 [title]="xrText(i)"
-                aria-label="Edit link · 编辑链接"
+                [attr.aria-label]="uiText('text_1e0f17606aaf')"
               >
                 ✎
               </button>
@@ -57,7 +57,7 @@
               </small>
             }
             @if (!readonly) {
-              <button type="button" (click)="removeXr(i)" aria-label="წაშლა">×</button>
+              <button type="button" (click)="removeXr(i)" [attr.aria-label]="uiText('text_5af54b19252c')">×</button>
             }
           </span>
         }
@@ -81,12 +81,12 @@
             [attr.data-category]="category.value"
             [attr.aria-label]="
               category.value === 'Style'
-                ? 'Style · 语体'
+                ? uiText('text_8e47c0adfae9')
                 : category.value === 'Domain'
-                  ? 'Domain · 领域'
+                  ? uiText('text_3b8bb9057150')
                   : category.value === 'Abbr'
-                    ? 'Abbr. · 缩略语'
-                    : 'Lang. · 语言'
+                    ? uiText('text_69516ddfb2df')
+                    : uiText('text_a39aedd96d61')
             "
             [disabled]="markerLimit(category.value)"
             (change)="selectMarker(category.value, $event)"
@@ -94,12 +94,12 @@
             <option value="">
               {{
                 category.value === 'Style'
-                  ? 'Style · 语体'
+                  ? uiText('text_8e47c0adfae9')
                   : category.value === 'Domain'
-                    ? 'Domain · 领域'
+                    ? uiText('text_3b8bb9057150')
                     : category.value === 'Abbr'
-                      ? 'Abbr. · 缩略语'
-                      : 'Lang. · 语言'
+                      ? uiText('text_69516ddfb2df')
+                      : uiText('text_a39aedd96d61')
               }}
             </option>
             @for (item of valuesFor(category.value); track item.id) {
@@ -111,30 +111,29 @@
       <ng-content select="[definition-point]" />
       <ng-content select="[media-tool]" />
       <button class="btn btn-ghost xr-trigger" type="button" (click)="openXrAdd()">
-        Link · 链接
-      </button>
+         {{ uiText('text_ca113f78cc95') }} </button>
       <ng-content select="[toolbar-tools]" />
     </div>
   }
   @if (!readonly && markerEditorOpen()) {
     <div class="mini-form marker-form" [formGroup]="markerDraft">
       <label
-        >ტიპი<select formControlName="category" (change)="markerCategoryChanged()">
+        > {{ uiText('text_2bb6b822e6c3') }} <select formControlName="category" (change)="markerCategoryChanged()">
           @for (category of categories; track category.value) {
             <option [value]="category.value">{{ category.label }}</option>
           }
         </select></label
       >
       <label
-        >Value · 值<select formControlName="value">
+        > {{ uiText('text_ed063c1e39d2') }} <select formControlName="value">
           @for (item of valuesFor(); track item.id) {
             <option [value]="item.code">{{ item.code }} · {{ item.label }}</option>
           }
         </select></label
       >
       <div class="mini-actions">
-        <button class="primary" type="button" (click)="saveMarker()">Add · 添加</button
-        ><button type="button" (click)="markerEditorOpen.set(false)">Cancel · 取消</button>
+        <button class="primary" type="button" (click)="saveMarker()"> {{ uiText('text_6b2acdef03dc') }} </button
+        ><button type="button" (click)="markerEditorOpen.set(false)"> {{ uiText('text_d8b09277345a') }} </button>
       </div>
     </div>
   }
@@ -142,10 +141,9 @@
   @if (!readonly && xrEditorOpen()) {
     <div class="mini-form xr-form" [formGroup]="xrDraft">
       <label class="xr-type-field"
-        >Reference type · 参照类型
-        <select formControlName="type">
+        > {{ uiText('text_956c265ea7c0') }} <select formControlName="type">
           @if (xrEditingIndex() !== null && xrDraft.controls.type.value === 'illustration') {
-            <option value="illustration">იხ. სურ.</option>
+            <option value="illustration"> {{ uiText('text_3ee050bdc884') }} </option>
           }
           @for (type of xrTypes; track type.value) {
             <option [value]="type.value">{{ type.label }}</option>
@@ -153,21 +151,21 @@
         </select>
       </label>
       @if (xrTargets().length) {
-        <ol class="xr-target-list" aria-label="Link targets · 链接目标">
+        <ol class="xr-target-list" [attr.aria-label]="uiText('text_45b8d1047019')">
           @for (target of xrTargets(); track target.id ?? $index; let i = $index) {
             <li>
               <span lang="zh">{{ target.displayText }}</span>
               @if (!target.targetEntryId) {
-                <small>Unresolved target · 未解析目标</small>
+                <small> {{ uiText('text_f7814c0cdb27') }} </small>
               }
-              <button type="button" (click)="editXrTarget(i)" aria-label="Edit target · 编辑目标">
+              <button type="button" (click)="editXrTarget(i)" [attr.aria-label]="uiText('text_4e8078120f2a')">
                 ✎
               </button>
               <button
                 type="button"
                 (click)="moveXrTarget(i, -1)"
                 [disabled]="i === 0"
-                aria-label="Move target up · 上移目标"
+                [attr.aria-label]="uiText('text_4bff2d9d6673')"
               >
                 ↑
               </button>
@@ -175,14 +173,14 @@
                 type="button"
                 (click)="moveXrTarget(i, 1)"
                 [disabled]="i === xrTargets().length - 1"
-                aria-label="Move target down · 下移目标"
+                [attr.aria-label]="uiText('text_2b87832dc712')"
               >
                 ↓
               </button>
               <button
                 type="button"
                 (click)="removeXrTarget(i)"
-                aria-label="Remove target · 移除目标"
+                [attr.aria-label]="uiText('text_5c8d21e62e8b')"
               >
                 ×
               </button>
@@ -191,17 +189,16 @@
         </ol>
       }
       <label class="target-field"
-        >Chinese word · 中文词语
-        <input
+        > {{ uiText('text_d89b7bdb6cd2') }} <input
           formControlName="target"
           lang="zh"
-          placeholder="e.g. 学习 · 例如 学习"
+          [placeholder]="uiText('text_47a35ad2acf9')"
           autocomplete="off"
           (input)="targetChanged($any($event.target).value)"
           (compositionend)="targetChanged($any($event.target).value)"
         />
         @if (xrSearching()) {
-          <small class="lookup-note">Searching… · 正在查找…</small>
+          <small class="lookup-note"> {{ uiText('text_21763e0d0914') }} </small>
         }
         @if (xrSuggestions().length) {
           <span class="xr-suggestions">
@@ -216,12 +213,12 @@
           xrDraft.controls.target.value && !xrSearching() && !xrDraft.controls.targetEntryId.value
         ) {
           <small class="lookup-note unresolved"
-            >Find and select the target entry · 查找并选择目标词目</small
+            > {{ uiText('text_8cef311e1f0e') }} </small
           >
         }
         @if (xrDraft.controls.targetEntryId.value) {
           <small class="lookup-note linked"
-            >Link target · 链接目标: {{ xrDraft.controls.targetEntryLemma.value }}</small
+            > {{ uiText('text_042f13568e85', { p0: (xrDraft.controls.targetEntryLemma.value) }) }} </small
           >
         }
       </label>
@@ -230,8 +227,7 @@
         (click)="addXrTarget()"
         [disabled]="!xrDraft.controls.targetEntryId.value"
       >
-        Add target · 添加目标
-      </button>
+         {{ uiText('text_d798554be22b') }} </button>
       @if (xrError()) {
         <p role="alert">{{ xrError() }}</p>
       }
@@ -244,8 +240,8 @@
             xrDraft.invalid || (!xrTargets().length && !xrDraft.controls.targetEntryId.value)
           "
         >
-          Save link · 保存链接</button
-        ><button type="button" (click)="xrEditorOpen.set(false)">Cancel · 取消</button>
+           {{ uiText('text_6d457728c526') }} </button
+        ><button type="button" (click)="xrEditorOpen.set(false)"> {{ uiText('text_d8b09277345a') }} </button>
       </div>
     </div>
   }

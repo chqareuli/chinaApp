@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { Component, ChangeDetectionStrategy, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -16,6 +17,8 @@ import { AccountingService } from '../../../core/services/accounting.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfilePage implements OnInit {
+  readonly uiText = uiText;
+
   private readonly auth = inject(AuthService);
   private readonly editors = inject(EditorsService);
   private readonly accounting = inject(AccountingService);
@@ -32,11 +35,11 @@ export class ProfilePage implements OnInit {
   readonly passwordMessage = signal<string | null>(null);
   readonly passwordError = signal<string | null>(null);
   readonly stages = [
-    { key: 'NewEntry', label: 'New Entry · 新建', color: 'cge-gray' },
-    { key: 'ZhReview', label: 'CHT-review · 中文审核', color: 'cge-red' },
-    { key: 'KaReview', label: 'GEL-review · 格鲁吉亚语审核', color: 'cge-blue' },
-    { key: 'Ready', label: 'Ready · 待发布', color: 'cge-green' },
-    { key: 'Published', label: 'Published · 已发布', color: 'cge-neutral' },
+    { key: 'NewEntry', get label() { return uiText('text_7133a5b745e8'); }, color: 'cge-gray' },
+    { key: 'ZhReview', get label() { return uiText('text_9a5cdf1c4f93'); }, color: 'cge-red' },
+    { key: 'KaReview', get label() { return uiText('text_977f1a9de1ca'); }, color: 'cge-blue' },
+    { key: 'Ready', get label() { return uiText('text_65a74f18e134'); }, color: 'cge-green' },
+    { key: 'Published', get label() { return uiText('text_ad90361e2179'); }, color: 'cge-neutral' },
   ];
   readonly profileForm = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)]],
@@ -62,7 +65,7 @@ export class ProfilePage implements OnInit {
           weChatAccount: e.weChatAccount ?? '',
         });
       },
-      error: () => this.profileError.set('Could not load profile. · 无法加载个人信息。'),
+      error: () => this.profileError.set(uiText('text_cc3cc33e8d5d')),
     });
     const id = this.auth.editor()?.id;
     if (!id) {
@@ -74,7 +77,7 @@ export class ProfilePage implements OnInit {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (d) => this.detail.set(d),
-        error: () => this.error.set('Could not load work statistics. · 无法加载工作统计。'),
+        error: () => this.error.set(uiText('text_207a38dca451')),
       });
   }
   count(kind: string, status: string): number {
@@ -108,7 +111,7 @@ export class ProfilePage implements OnInit {
     this.profileMessage.set(null);
     if (this.profileForm.invalid) {
       this.profileError.set(
-        'Complete the required names and valid email. · 请填写姓名和有效邮箱。',
+        uiText('text_8ebbdeeacf40'),
       );
       return;
     }
@@ -128,13 +131,13 @@ export class ProfilePage implements OnInit {
             role: e.role,
           });
           this.profileForm.markAsPristine();
-          this.profileMessage.set('Saved · 已保存');
+          this.profileMessage.set(uiText('text_e15b2f7d3609'));
         },
         error: (e) =>
           this.profileError.set(
             e.status === 409
-              ? 'Email already exists · 邮箱已存在'
-              : 'Could not save profile · 无法保存个人信息',
+              ? uiText('text_96d96ee72efe')
+              : uiText('text_4137914b47ba'),
           ),
       });
   }
@@ -145,12 +148,12 @@ export class ProfilePage implements OnInit {
     const v = this.passwordForm.getRawValue();
     if (this.passwordForm.invalid) {
       this.passwordError.set(
-        'Complete all fields; use at least 8 characters. · 请填写所有字段，密码至少8位。',
+        uiText('text_f589ec6188a6'),
       );
       return;
     }
     if (v.newPassword !== v.confirmPassword) {
-      this.passwordError.set('Passwords do not match · 两次密码不一致');
+      this.passwordError.set(uiText('text_db1c327234a2'));
       return;
     }
     if (this.passwordSaving()) return;
@@ -161,11 +164,11 @@ export class ProfilePage implements OnInit {
       .subscribe({
         next: () => {
           this.passwordForm.reset();
-          this.passwordMessage.set('Saved · 已保存');
+          this.passwordMessage.set(uiText('text_e15b2f7d3609'));
         },
         error: () =>
           this.passwordError.set(
-            'Could not change password. Check the current password. · 无法修改密码，请检查当前密码。',
+            uiText('text_82e08cf3d992'),
           ),
       });
   }

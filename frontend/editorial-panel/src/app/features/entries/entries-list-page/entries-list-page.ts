@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { getStatusMeta } from '../../../shared/status-badge/status-badge';
 import { EditorIdentity } from '../../../shared/editor-identity';
 import { PanelFontControl } from '../../../shared/panel-font-control';
@@ -40,6 +41,8 @@ import { editorRoleCodes } from '../../../core/models/auth.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EntriesListPage implements OnInit {
+  readonly uiText = uiText;
+
   personRole(id?: number | null): string {
     const editor = this.editors().find((item) => item.id === id);
     return editor ? editorRoleCodes[editor.editorialRole || editor.role] : '';
@@ -78,13 +81,13 @@ export class EntriesListPage implements OnInit {
   readonly editorControl = new FormControl('', { nonNullable: true });
 
   readonly statuses = [
-    { value: '', label: 'Stage · 状态' },
-    { value: 'NewEntry', label: 'New Entry · 新建' },
-    { value: 'ZhReview', label: 'CHT-review · 中文审核' },
-    { value: 'KaReview', label: 'GEL-review · 格文审核' },
-    { value: 'Ready', label: 'Ready · 待发布' },
-    { value: 'Published', label: 'Published · 已发布' },
-    { value: 'Archived', label: 'Archived · 已归档' },
+    { value: '', get label() { return uiText('text_c5365987d8ac'); } },
+    { value: 'NewEntry', get label() { return uiText('text_7133a5b745e8'); } },
+    { value: 'ZhReview', get label() { return uiText('text_9a5cdf1c4f93'); } },
+    { value: 'KaReview', get label() { return uiText('text_5aa99b331675'); } },
+    { value: 'Ready', get label() { return uiText('text_65a74f18e134'); } },
+    { value: 'Published', get label() { return uiText('text_ad90361e2179'); } },
+    { value: 'Archived', get label() { return uiText('text_5a86d5e5dac6'); } },
   ];
   readonly rangeStart = computed(() =>
     this.totalCount() === 0 ? 0 : (this.page() - 1) * this.pageSize + 1,
@@ -185,7 +188,7 @@ export class EntriesListPage implements OnInit {
       this.entries.set([]);
       this.totalCount.set(0);
       this.loading.set(false);
-      this.error.set('Enter at least 1 Chinese character or 2 letters · 至少输入1个汉字或2个字母');
+      this.error.set(uiText('text_535abb3068c7'));
       return;
     }
 
@@ -218,8 +221,8 @@ export class EntriesListPage implements OnInit {
           this.totalCount.set(0);
           this.error.set(
             error.status === 0
-              ? 'API სერვერთან კავშირი ვერ დამყარდა.'
-              : 'სტატიების სრული სიის ჩატვირთვა ვერ მოხერხდა.',
+              ? uiText('text_b504cc81f978')
+              : uiText('text_1159184cbea0'),
           );
         },
       });

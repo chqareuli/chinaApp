@@ -1,0 +1,1666 @@
+{
+  "description": "ადმინპანელის მოქმედ კოდში არსებული ქართული ტექსტები ინგლისურ–ჩინურად სათარგმნად. ეს არის წყაროს სტატიკური ამონაწერი; პირობითი შეტყობინებებიც შედის და ყველა ტექსტი ერთდროულად არ ჩანს ეკრანზე.",
+  "instructions": "შეავსეთ მხოლოდ translation ველი სრული სასურველი ტექსტით ფორმატში English · 中文. currentText, id და occurrences უცვლელი დატოვეთ. შეინარჩუნეთ ცვლადები (${...}, {0} და სხვ.), რიცხვები, R1–R5 და ტექნიკური კოდები. სალექსიკონო სტატიები, აბრევიატურების ლექსიკონი და საჯარო საიტის გვერდები გამორიცხულია. პროგრამა ამ ფაილს პირდაპირ არ კითხულობს; თარგმანები შემდეგ კოდში უნდა შევიტანოთ.",
+  "generated": "2026-12-07T06:23:03.785Z",
+  "sourceRevision": "5dff97c379d8c3a4e5d2c2daa56eec16eb7764ef",
+  "total": 143,
+  "items": [
+    {
+      "id": "KA-0c43f972fc8e",
+      "currentText": "— გრამატიკული ჯგუფები",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1100
+        }
+      ]
+    },
+    {
+      "id": "KA-90fe1ca8cfa4",
+      "currentText": "— პირდაპირი მნიშვნელობები",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1199
+        }
+      ]
+    },
+    {
+      "id": "KA-bd77ef10588c",
+      "currentText": "— პირდაპირი POS",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1134
+        }
+      ]
+    },
+    {
+      "id": "KA-b834004f72e5",
+      "currentText": "— რედაქტირება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "KA-171c62f988f7",
+      "currentText": "— წაშლა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "KA-e4cf315a1455",
+      "currentText": "არ არის არჩეული",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1028
+        }
+      ]
+    },
+    {
+      "id": "KA-d2473944f5da",
+      "currentText": "არა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1548
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1644
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1928
+        }
+      ]
+    },
+    {
+      "id": "KA-90fcdde09b38",
+      "currentText": "არჩევის გაუქმება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1833
+        }
+      ]
+    },
+    {
+      "id": "KA-4ed493e67ee5",
+      "currentText": "ატვირთვა ნებადართულია",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1782
+        }
+      ]
+    },
+    {
+      "id": "KA-fea24abd0e0e",
+      "currentText": "ატვირთული სურათები არ მოიძებნა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "id": "KA-9b1caf5ae1e9",
+      "currentText": "აღრიცხვა — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "KA-9bf8c1009b85",
+      "currentText": "აღრიცხვის მონაცემები ვერ ჩაიტვირთა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/accounting/accounting-page/accounting-page.ts",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "id": "KA-330ae63ec1d4",
+      "currentText": "ახალი მნიშვნელობა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "id": "KA-22fd9eeacc61",
+      "currentText": "ახალი სტატია — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "KA-2e3d984c4f59",
+      "currentText": "გადაამოწმეთ პინინი და ტრადიციული ფორმები — მნიშვნელობები არ უნდა მეორდებოდეს.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 121
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1219
+        }
+      ]
+    },
+    {
+      "id": "KA-061b102c548f",
+      "currentText": "განთავსება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1816
+        }
+      ]
+    },
+    {
+      "id": "KA-2817876f5b9e",
+      "currentText": "განთავსება არ არის მითითებული",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1870
+        }
+      ]
+    },
+    {
+      "id": "KA-7612db2097fd",
+      "currentText": "გაუქმება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1501
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "KA-2cd1b85c1462",
+      "currentText": "გაუქმება · 取消",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "id": "KA-96764767d3ed",
+      "currentText": "დაარქივდა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1715
+        }
+      ]
+    },
+    {
+      "id": "KA-05ac970557a7",
+      "currentText": "დალინკებულია: ${item.targetEntryLemma || item.target}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 610
+        }
+      ]
+    },
+    {
+      "id": "KA-6f08ebbbd1b0",
+      "currentText": "დამატება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.ts",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "KA-2cd0c65e962c",
+      "currentText": "დამხმარე მასალის დამატება ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1517
+        }
+      ]
+    },
+    {
+      "id": "KA-82a1869fa0bb",
+      "currentText": "დამხმარე მასალის ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1807
+        }
+      ]
+    },
+    {
+      "id": "KA-dfb3af713d64",
+      "currentText": "დამხმარე მასალის წაშლა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1544
+        }
+      ]
+    },
+    {
+      "id": "KA-9e9152987902",
+      "currentText": "დამხმარე რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "KA-6331e143abac",
+      "currentText": "დანართი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1824
+        }
+      ]
+    },
+    {
+      "id": "KA-a183ed5ea5ac",
+      "currentText": "დასაშვებია მხოლოდ JPEG, PNG ან WebP სურათი.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1611
+        }
+      ]
+    },
+    {
+      "id": "KA-4861d6986580",
+      "currentText": "დახურვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "KA-266936590d8d",
+      "currentText": "დიახ",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1539
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1635
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1921
+        }
+      ]
+    },
+    {
+      "id": "KA-ecc1ec6376e1",
+      "currentText": "ელფოსტა ან პაროლი არასწორია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/auth/login-page/login-page.ts",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "KA-c1533a488410",
+      "currentText": "ემატება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1692
+        }
+      ]
+    },
+    {
+      "id": "KA-8525dce496bb",
+      "currentText": "ენა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1668
+        }
+      ]
+    },
+    {
+      "id": "KA-ed4535e326c7",
+      "currentText": "ერთი მშობლის ქვეშ ერთი და იგივე POS არ უნდა მეორდებოდეს — მნიშვნელობები ერთ POS ჯგუფში დაამატეთ.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1250
+        }
+      ]
+    },
+    {
+      "id": "KA-ff79a3fcb0d8",
+      "currentText": "ეს მნიშვნელობა უკვე დამატებულია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 30
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "id": "KA-1dc44c65e24d",
+      "currentText": "ვერ დალინკდა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 611
+        }
+      ]
+    },
+    {
+      "id": "KA-efe8b798f0c6",
+      "currentText": "თქვენი ანგარიში დაბლოკილია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/auth/login-page/login-page.ts",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "KA-f7d5e41d6b8f",
+      "currentText": "ინგლისური",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1551
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1671
+        }
+      ]
+    },
+    {
+      "id": "KA-6e0be23e1493",
+      "currentText": "იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1861
+        }
+      ]
+    },
+    {
+      "id": "KA-d6f008b31431",
+      "currentText": "იშლება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1539
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1635
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1921
+        }
+      ]
+    },
+    {
+      "id": "KA-abf81398f393",
+      "currentText": "კომენტარების ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1791
+        }
+      ]
+    },
+    {
+      "id": "KA-0def6f7787a3",
+      "currentText": "კომენტარი დაემატა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1714
+        }
+      ]
+    },
+    {
+      "id": "KA-936b96a2366a",
+      "currentText": "კომენტარის დამატება ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1432
+        }
+      ]
+    },
+    {
+      "id": "KA-1f71f83b18df",
+      "currentText": "კომენტარის შეცვლა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1458
+        }
+      ]
+    },
+    {
+      "id": "KA-94f2b616c598",
+      "currentText": "კომენტარის წაშლა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1483
+        }
+      ]
+    },
+    {
+      "id": "KA-baaaccc07c2e",
+      "currentText": "კონფლიქტი დაფიქსირდა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1722
+        }
+      ]
+    },
+    {
+      "id": "KA-061cd9b0d265",
+      "currentText": "მასალა იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1744
+        }
+      ]
+    },
+    {
+      "id": "KA-cbd3bfb27755",
+      "currentText": "მასალის დამატება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1692
+        }
+      ]
+    },
+    {
+      "id": "KA-3106cb17b4eb",
+      "currentText": "მედიის მისაბმელად ჯერ შეინახეთ სტატია და ეს ბლოკი, შემდეგ გახსენით მედიის ღილაკი.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "id": "KA-a8143b3bbc4b",
+      "currentText": "მთავარი — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "KA-6ace52efed0c",
+      "currentText": "მთავარი რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "KA-bf39d57a3f37",
+      "currentText": "მთავარი რედაქტორის მოადგილე",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "KA-e8dc882963ae",
+      "currentText": "მიუთითეთ სწორი ელფოსტა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/auth/login-page/login-page.html",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "KA-40f794ff26e0",
+      "currentText": "მნიშვნელობა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.ts",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "KA-b0c897d35d36",
+      "currentText": "მომხმარებლები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "id": "KA-67e33904522a",
+      "currentText": "მხოლოდ ნახვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1739
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1782
+        }
+      ]
+    },
+    {
+      "id": "KA-20e8dc9ce25b",
+      "currentText": "ნამდვილად წავშალოთ კომენტარი?",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1532
+        }
+      ]
+    },
+    {
+      "id": "KA-f38204fe93dc",
+      "currentText": "ნამდვილად წავშალოთ Helper materials · 辅助资料?",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1628
+        }
+      ]
+    },
+    {
+      "id": "KA-85b8fde7fc33",
+      "currentText": "ნოტიფიკაციები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "KA-56d5f72471fc",
+      "currentText": "პაროლი აუცილებელია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/auth/login-page/login-page.html",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "KA-783b5751045d",
+      "currentText": "პირდაპირი Sense · 义项",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 516
+        }
+      ]
+    },
+    {
+      "id": "KA-8eb5da15dbd4",
+      "currentText": "რედაქტირება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 87
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 56
+        }
+      ]
+    },
+    {
+      "id": "KA-70c608f5b12b",
+      "currentText": "რედაქტირებადი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1739
+        }
+      ]
+    },
+    {
+      "id": "KA-a2e98f3e8b73",
+      "currentText": "რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "KA-515d93b29ee2",
+      "currentText": "რუსული",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1553
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1672
+        }
+      ]
+    },
+    {
+      "id": "KA-3e298325105d",
+      "currentText": "საცნობარო მასალის შენახვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1767
+        }
+      ]
+    },
+    {
+      "id": "KA-933056b045e3",
+      "currentText": "საცნობარო მასალის შენახვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1597
+        }
+      ]
+    },
+    {
+      "id": "KA-5991c499d176",
+      "currentText": "საცნობარო მასალის ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1820
+        }
+      ]
+    },
+    {
+      "id": "KA-08fdadfc6b18",
+      "currentText": "სახელი უკვე გამოყენებულია. · 图片名称已被使用。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "src/Chiniseapp.Api/Controllers/MediaController.cs",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "id": "KA-db6673824fd8",
+      "currentText": "სახელი უკვე გამოყენებულია. აირჩიეთ სხვა სახელი ან გამოიყენეთ არსებული სურათი.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "src/Chiniseapp.Api/Controllers/MediaController.cs",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "id": "KA-30fb26365b59",
+      "currentText": "სელექტების მნიშვნელობები ვერ ჩაიტვირთა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1776
+        }
+      ]
+    },
+    {
+      "id": "KA-f48c290db0cd",
+      "currentText": "სერვერთან დაკავშირება ვერ მოხერხდა. სცადეთ ხელახლა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/auth/login-page/login-page.ts",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "KA-3e61e3c41a9a",
+      "currentText": "სტატია — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "id": "KA-7b9b5e25502c",
+      "currentText": "სტატია ამ სათაურით უკვე არსებობს.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1334
+        }
+      ]
+    },
+    {
+      "id": "KA-d5a55bb10c11",
+      "currentText": "სტატია ვერ მოიძებნა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1758
+        }
+      ]
+    },
+    {
+      "id": "KA-6cad5bbc53a0",
+      "currentText": "სტატია იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "KA-f57d0e33bc99",
+      "currentText": "სტატია სხვამ შეცვალა. განაახლეთ მონაცემები და შემდეგ შეინახეთ.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1339
+        }
+      ]
+    },
+    {
+      "id": "KA-f41acc5c3bf3",
+      "currentText": "სტატია შეინახა, მაგრამ R1–R5 ვერ შეინახა. ხელახლა დააჭირეთ Save-ს.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1310
+        }
+      ]
+    },
+    {
+      "id": "KA-ce8b2aed0313",
+      "currentText": "სტატია შეიქმნა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1711
+        }
+      ]
+    },
+    {
+      "id": "KA-f6a40f431009",
+      "currentText": "სტატიას დაურთეთ პირველი ილუსტრაცია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1945
+        }
+      ]
+    },
+    {
+      "id": "KA-247ba9ea3d6f",
+      "currentText": "სტატიები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "id": "KA-1159184cbea0",
+      "currentText": "სტატიების სრული სიის ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 222
+        }
+      ]
+    },
+    {
+      "id": "KA-3b4422cb77ef",
+      "currentText": "სტატიის სექციები",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 415
+        }
+      ]
+    },
+    {
+      "id": "KA-fcd53215ed44",
+      "currentText": "სტატიის სტრუქტურა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 480
+        }
+      ]
+    },
+    {
+      "id": "KA-4e3534665a05",
+      "currentText": "სტატიის სტრუქტურა · Structure",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 481
+        }
+      ]
+    },
+    {
+      "id": "KA-fb5856eb02e0",
+      "currentText": "სტატიის შენახვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1343
+        }
+      ]
+    },
+    {
+      "id": "KA-46f6e6102350",
+      "currentText": "სტატიის ჩანაწერები",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1240
+        }
+      ]
+    },
+    {
+      "id": "KA-af4bd847d879",
+      "currentText": "სტატიის ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1758
+        }
+      ]
+    },
+    {
+      "id": "KA-f7b0b7e6b59a",
+      "currentText": "სტატიის Media · 媒体",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1780
+        }
+      ]
+    },
+    {
+      "id": "KA-0a3b1c161478",
+      "currentText": "სტატუსის შეცვლა · Stage · 状态",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "KA-ee9603e9c9fa",
+      "currentText": "სტატუსის შეცვლა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1395
+        }
+      ]
+    },
+    {
+      "id": "KA-23ade95ef81e",
+      "currentText": "სუპერვიზორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "KA-a039f6795438",
+      "currentText": "სურათები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "KA-740c7a592185",
+      "currentText": "სურათების ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 556
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1862
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 379
+        }
+      ]
+    },
+    {
+      "id": "KA-82c0240f8d8c",
+      "currentText": "სურათი „${item.originalFilename}“ ვერ ჩაიტვირთა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1877
+        }
+      ]
+    },
+    {
+      "id": "KA-c4764bf5d3ae",
+      "currentText": "სურათი ამ სტატიიდან ამოვშალოთ? სხვა გამოყენების ადგილებში დარჩება.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "id": "KA-3341477e6120",
+      "currentText": "სურათი არ მოიძებნა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 273
+        }
+      ]
+    },
+    {
+      "id": "KA-9ffec9751266",
+      "currentText": "სურათი ვერ გაიხსნა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 392
+        }
+      ]
+    },
+    {
+      "id": "KA-f3cc0ba262e5",
+      "currentText": "სურათის ატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1655
+        }
+      ]
+    },
+    {
+      "id": "KA-3063ba7c4dba",
+      "currentText": "სურათის დასახელება · 图片名称",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "KA-225ea322ac0e",
+      "currentText": "სურათის ზომა უნდა იყოს 5 MB-მდე.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1616
+        }
+      ]
+    },
+    {
+      "id": "KA-2441c26261b8",
+      "currentText": "სურათის სათაური",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 315
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1814
+        }
+      ]
+    },
+    {
+      "id": "KA-b2341ff54e51",
+      "currentText": "სურათის სახელით ძებნა · 搜索图片",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 249
+        }
+      ]
+    },
+    {
+      "id": "KA-6fcdfe03092b",
+      "currentText": "სურათის ჩასმა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 584
+        }
+      ]
+    },
+    {
+      "id": "KA-aa9e5999ceb3",
+      "currentText": "სურათის წაშლა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1688
+        }
+      ]
+    },
+    {
+      "id": "KA-cbad27f70cd5",
+      "currentText": "სხვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1554
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1673
+        }
+      ]
+    },
+    {
+      "id": "KA-7e2357f14942",
+      "currentText": "სხვა რედაქტორმა სტატია თქვენ შემდეგ შეცვალა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1723
+        }
+      ]
+    },
+    {
+      "id": "KA-b6f28e9303db",
+      "currentText": "სხვა ცვლილება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1716
+        }
+      ]
+    },
+    {
+      "id": "KA-2bb6b822e6c3",
+      "currentText": "ტიპი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "id": "KA-e07b04ad6453",
+      "currentText": "უახლესი ვერსიის ჩატვირთვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1725
+        }
+      ]
+    },
+    {
+      "id": "KA-be790d2ba128",
+      "currentText": "უცნობი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "KA-28f349acb511",
+      "currentText": "ქართული ენის რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "KA-3531a48c52a4",
+      "currentText": "შეავსეთ სტატიის სათაური და გადაამოწმეთ ფორმა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1256
+        }
+      ]
+    },
+    {
+      "id": "KA-5f10060fae31",
+      "currentText": "შეიყვანეთ სურათის სახელი.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "src/Chiniseapp.Api/Controllers/MediaController.cs",
+          "line": 171
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1633
+        }
+      ]
+    },
+    {
+      "id": "KA-482514692fb6",
+      "currentText": "შენახვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1494
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "id": "KA-e89c3841c7b1",
+      "currentText": "შენახვისას შემოწმდება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 611
+        }
+      ]
+    },
+    {
+      "id": "KA-d70df5dc34a0",
+      "currentText": "შესვლა — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "KA-c21fd6a5242d",
+      "currentText": "შეუნახავი ცვლილებები გაქვთ",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1708
+        }
+      ]
+    },
+    {
+      "id": "KA-794de81438c3",
+      "currentText": "შეცვლა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1529
+        }
+      ]
+    },
+    {
+      "id": "KA-2852a04528ee",
+      "currentText": "შინაარსში",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1823
+        }
+      ]
+    },
+    {
+      "id": "KA-361993758b57",
+      "currentText": "ჩამოტვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/accounting/accounting-page/accounting-page.ts",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "KA-0cdc6ebe3621",
+      "currentText": "ჩაწერეთ Helper materials · 辅助资料…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1683
+        }
+      ]
+    },
+    {
+      "id": "KA-aab761035ed9",
+      "currentText": "ჩემი პროფილი — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "id": "KA-3924099cc57a",
+      "currentText": "ჩინური",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1552
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1670
+        }
+      ]
+    },
+    {
+      "id": "KA-d69ce7baee60",
+      "currentText": "ცვლილებები შენახულია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1706
+        }
+      ]
+    },
+    {
+      "id": "KA-0bb8e56dda4a",
+      "currentText": "ცვლილებების ისტორიის ჩატვირთვა ვერ მოხერხდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1842
+        }
+      ]
+    },
+    {
+      "id": "KA-6f1704f72519",
+      "currentText": "ცვლილებების History · 历史",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1958
+        }
+      ]
+    },
+    {
+      "id": "KA-abc1a68bcd00",
+      "currentText": "წავშალოთ?",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1914
+        }
+      ]
+    },
+    {
+      "id": "KA-5af54b19252c",
+      "currentText": "წაშლა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 60
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "id": "KA-3e3953c56463",
+      "currentText": "წაშლა · 删除",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "id": "KA-2d7ad172c59a",
+      "currentText": "წერილები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "KA-b504cc81f978",
+      "currentText": "API სერვერთან კავშირი ვერ დამყარდა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 221
+        }
+      ]
+    },
+    {
+      "id": "KA-865cfb19dfcf",
+      "currentText": "Comments · 评论 იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1427
+        }
+      ]
+    },
+    {
+      "id": "KA-37844f5c330d",
+      "currentText": "Comments · 评论 ჯერ არ არის.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1567
+        }
+      ]
+    },
+    {
+      "id": "KA-9f11f998c1ad",
+      "currentText": "H — ჰომოგრაფი · POS — მეტყველების ნაწილი · S — მნიშვნელობა · E — მაგალითი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 485
+        }
+      ]
+    },
+    {
+      "id": "KA-b8ca4158b40f",
+      "currentText": "Helper materials · 辅助资料 იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1611
+        }
+      ]
+    },
+    {
+      "id": "KA-0cdb1571338c",
+      "currentText": "Helper materials · 辅助资料 ჯერ არ არის.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1659
+        }
+      ]
+    },
+    {
+      "id": "KA-6857d4d8c8b9",
+      "currentText": "History · 历史 იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1965
+        }
+      ]
+    },
+    {
+      "id": "KA-fbb96d6cd9dc",
+      "currentText": "JPEG, PNG, WebP · მაქს. 5 MB",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1795
+        }
+      ]
+    },
+    {
+      "id": "KA-a9050ff1b308",
+      "currentText": "Media · 媒体 იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1852
+        }
+      ]
+    },
+    {
+      "id": "KA-00571538ae37",
+      "currentText": "Media · 媒体 ჯერ არ არის",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1944
+        }
+      ]
+    },
+    {
+      "id": "KA-b746daf65c30",
+      "currentText": "R1–R5 შეინახება სტატიის Save ღილაკით. კომენტარებისა და დამხმარე მასალებისთვის ჯერ შეინახეთ სტატია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1235
+        }
+      ]
+    },
+    {
+      "id": "KA-533b830923f1",
+      "currentText": "R1–R5 შენახულია · 已保存",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1270
+        }
+      ]
+    }
+  ]
+}

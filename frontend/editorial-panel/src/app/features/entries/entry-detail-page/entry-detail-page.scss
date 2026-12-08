@@ -1,6 +1,24 @@
 :host {
   display: block;
 }
+.editor-meta .history-toggle {
+  padding: 5px 10px;
+  border: 1px solid #c6deda;
+  border-radius: 10px;
+  background: #eaf4f2;
+  color: #2f6663;
+  font-size: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.editor-meta .history-toggle:hover,
+.editor-meta .history-toggle[aria-expanded='true'] {
+  background: #dcece8;
+}
+.editor-meta .history-toggle:focus-visible {
+  outline: 2px solid #2f6663;
+  outline-offset: 2px;
+}
 .entry-page {
   width: 100%;
   margin: 0;

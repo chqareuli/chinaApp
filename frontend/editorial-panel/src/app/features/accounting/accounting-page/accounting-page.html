@@ -1,20 +1,20 @@
 <section id="cge-editorial-statistics-final">
   <div class="cge-heading">
-    <h2>STATISTICS<br />统计</h2>
+    <h2> {{ uiText('text_3397886a301e') }} <br /> {{ uiText('text_89abe8c6ac13') }} </h2>
   </div>
   @if (error()) {
     <div class="error-banner">{{ error() }}</div>
   }
   @if (loading()) {
-    <div class="empty-state">Loading… · 加载中</div>
+    <div class="empty-state"> {{ uiText('text_8a3fc87b6341') }} </div>
   } @else {
     <div class="cge-table-area">
       <div class="table-responsive">
         <table class="table table-sm">
           <thead class="cge-header">
             <tr>
-              <th>Stage<br /><span class="text-small">状态</span></th>
-              <th class="text-end">Entries<br /><span class="text-small">词目数量</span></th>
+              <th> {{ uiText('text_de838855e4a6') }} <br /><span class="text-small"> {{ uiText('text_6320b4a8722a') }} </span></th>
+              <th class="text-end"> {{ uiText('text_7cb76b4af12a') }} <br /><span class="text-small"> {{ uiText('text_2129336d810d') }} </span></th>
             </tr>
           </thead>
           <tbody>
@@ -29,7 +29,7 @@
               </tr>
             }
             <tr class="cge-row totals-row">
-              <td>Total · 总计</td>
+              <td> {{ uiText('text_917ccc286d6b') }} </td>
               <td class="text-end">
                 <a [routerLink]="['/adminpanel/entries']">{{ totals()?.total ?? 0 }}</a>
               </td>
@@ -41,16 +41,16 @@
     </div>
     @if (canViewGlobal()) {
       <div class="cge-heading">
-        <h2>EDITORIAL WORK<br />编辑工作</h2>
+        <h2> {{ uiText('text_5f7a6c240e8e') }} <br /> {{ uiText('text_b17fbb8ff820') }} </h2>
       </div>
       <div class="table-responsive">
         <table class="table table-sm">
           <thead class="cge-header">
             <tr>
-              <th>Editor<br /><span class="text-small">编辑</span></th>
-              <th class="text-end">Main score<br /><span class="text-small">主分</span></th>
-              <th class="text-end">Additional score<br /><span class="text-small">附加分</span></th>
-              <th class="text-end">Entries<br /><span class="text-small">词目数量</span></th>
+              <th> {{ uiText('text_936a161c3931') }} <br /><span class="text-small"> {{ uiText('text_051836569928') }} </span></th>
+              <th class="text-end"> {{ uiText('text_3cdd926dfa93') }} <br /><span class="text-small"> {{ uiText('text_fc77714a1095') }} </span></th>
+              <th class="text-end"> {{ uiText('text_67bbd0623caa') }} <br /><span class="text-small"> {{ uiText('text_3c36e981ca50') }} </span></th>
+              <th class="text-end"> {{ uiText('text_7cb76b4af12a') }} <br /><span class="text-small"> {{ uiText('text_2129336d810d') }} </span></th>
             </tr>
           </thead>
           <tbody>
@@ -91,40 +91,39 @@
       </div>
     }
     @if (canExport()) {
-      <section class="cge-download" aria-label="Database download · 数据库下载">
+      <section class="cge-download" [attr.aria-label]="uiText('text_c25a84a9ed50')">
         <div class="cge-heading">
-          <h2>DATABASE DOWNLOAD<br />数据库下载</h2>
+          <h2> {{ uiText('text_f554b3e103fe') }} <br /> {{ uiText('text_56bb91505fbd') }} </h2>
         </div>
         <div class="cge-supervisor text-small">
-          <span class="viz-badge" data-role="SV">SV</span> Supervisor · 主管
-        </div>
+          <span class="viz-badge" data-role="SV"> {{ uiText('text_a4cd8b4d9855') }} </span>  {{ uiText('text_a24127ff2d75') }} </div>
         <div class="cge-filter-grid">
           <label class="form-label"
-            >Stage · 状态<select class="form-select" [(ngModel)]="exportStatus" [attr.data-stage]="exportStatus">
-              <option value="">All eligible · 全部可导出</option>
-              <option value="ZhReview">● CHT-review · 中文审核</option>
-              <option value="KaReview">● GEL-review · 格文审核</option>
-              <option value="Ready">● Ready · 待发布</option>
-              <option value="Published">● Published · 已发布</option>
+            > {{ uiText('text_c5365987d8ac') }} <select class="form-select" [(ngModel)]="exportStatus" [attr.data-stage]="exportStatus">
+              <option value=""> {{ uiText('text_a90693bf98f4') }} </option>
+              <option value="ZhReview"> {{ uiText('text_1da983a4c833') }} </option>
+              <option value="KaReview"> {{ uiText('text_832a881ffc04') }} </option>
+              <option value="Ready"> {{ uiText('text_f4ef76450880') }} </option>
+              <option value="Published"> {{ uiText('text_d3b2b39ddfc7') }} </option>
             </select></label
           >
           <label class="form-label"
-            >Editor · 编辑<select class="form-select" [(ngModel)]="exportEditor">
-              <option value="">All editors · 全部编辑</option>
+            > {{ uiText('text_e94476b24655') }} <select class="form-select" [(ngModel)]="exportEditor">
+              <option value=""> {{ uiText('text_dd95aa616553') }} </option>
               @for (editor of editors(); track editor.editorId) {
                 <option [value]="editor.editorId">{{ editor.displayName }}</option>
               }
             </select></label
           >
           <label class="form-label"
-            >From · 起始日期<input
+            > {{ uiText('text_1d8723f00918') }} <input
               class="form-control"
               type="date"
               [max]="today"
               [(ngModel)]="exportFrom"
           /></label>
           <label class="form-label"
-            >To · 截止日期<input
+            > {{ uiText('text_317cf21073d9') }} <input
               class="form-control"
               type="date"
               [max]="today"
@@ -137,19 +136,15 @@
             [disabled]="exporting()"
             (click)="exportFile('xml')"
           >
-            ↓ TEI/XML
-          </button>
+             {{ uiText('text_fdd41c9ca33a') }} </button>
           <button class="btn export-format" [disabled]="exporting()" (click)="exportFile('json')">
-            ↓ JSON
-          </button>
+             {{ uiText('text_c1e44a5abf7c') }} </button>
           <button class="btn" [disabled]="exporting()" (click)="exportFile('helper')">
-            ↓ Helper Materials · 辅助资料
-          </button>
+             {{ uiText('text_31efe0299af1') }} </button>
           <button class="btn" [disabled]="exporting()" (click)="exportFile('reference')">
-            ↓ R1–R5 JSON · 参考资料
-          </button>
+             {{ uiText('text_76355bf500c1') }} </button>
         </div>
-        <p class="text-small text-center">Last modified · 最后修改时间 (UTC)</p>
+        <p class="text-small text-center"> {{ uiText('text_7b2d71e9e2d6') }} </p>
         @if (exportError()) {
           <p class="error-banner" role="alert">{{ exportError() }}</p>
         }

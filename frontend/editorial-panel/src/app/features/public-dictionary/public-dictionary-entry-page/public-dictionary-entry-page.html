@@ -1,17 +1,18 @@
 <div class="entry-page">
   <header>
-    <a class="brand" routerLink="/"><span>汉</span><strong>Chinese.ge</strong></a>
-    <a class="back" routerLink="/">← ლექსიკონში დაბრუნება</a>
+    <a class="brand" routerLink="/"><span> {{ uiText('text_80fa989e6884') }} </span><strong>Chinese.ge</strong></a>
+    <app-site-language-control />
+    <a class="back" routerLink="/"> {{ uiText('text_20e179fce54f') }} </a>
   </header>
 
   <main>
     @if (loading()) {
-      <div class="state">სტატია იტვირთება…</div>
+      <div class="state"> {{ uiText('text_6cad5bbc53a0') }} </div>
     } @else if (notFound()) {
       <div class="state">
-        <strong>სტატია ვერ მოიძებნა</strong>
-        <span>სტატია არ არსებობს ან ჯერ არ არის გამოქვეყნებული.</span>
-        <a routerLink="/">ძიებაზე დაბრუნება</a>
+        <strong> {{ uiText('text_044cd4ee3f36') }} </strong>
+        <span> {{ uiText('text_93e2eab73020') }} </span>
+        <a routerLink="/"> {{ uiText('text_d8d65b5c7597') }} </a>
       </div>
     } @else if (entry(); as article) {
       <app-public-entry-article [entry]="article" />

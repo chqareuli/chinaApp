@@ -1,3 +1,4 @@
+import { uiText, serverUiText } from '../../../core/i18n/ui-text';
 import { EditorIdentity } from '../../../shared/editor-identity';
 import { PanelFontControl } from '../../../shared/panel-font-control';
 import { editorRoleCodes } from '../../../core/models/auth.models';
@@ -27,6 +28,8 @@ import { UnreadActivityService } from '../../../core/services/unread-activity.se
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotificationsPage implements OnInit {
+  readonly uiText = uiText;
+
   private readonly search = inject(PanelSearchService);
   readonly visibleNotifications = computed(() =>
     this.notifications().filter((n) =>
@@ -41,7 +44,7 @@ export class NotificationsPage implements OnInit {
           .split(' → ')
           .map((s) => getStatusMeta(s).label)
           .join(' → ')
-      : (item.detail ?? '');
+      : serverUiText(item.detail ?? '');
   }
   stageClass(status = ''): string {
     return (
@@ -98,7 +101,7 @@ export class NotificationsPage implements OnInit {
             this.selected.set({ ...notification, isRead: true });
         },
         error: () =>
-          this.error.set('Could not mark notification as read. · 无法将通知标记为已读。'),
+          this.error.set(uiText('text_321ef9de2e61')),
       });
   }
 
@@ -106,12 +109,12 @@ export class NotificationsPage implements OnInit {
     return (
       (
         {
-          ContentEdited: 'Entry text updated · 词目内容已修改',
-          StatusChanged: 'Status changed · 状态已更改',
-          CommentAdded: 'Comment added · 已添加评论',
-          ReferenceMaterialUpdated: 'Reference material updated · 参考资料已修改',
+          get ContentEdited() { return uiText('text_db09ba52274b'); },
+          get StatusChanged() { return uiText('text_5a02c560603a'); },
+          get CommentAdded() { return uiText('text_1748497a6e9a'); },
+          get ReferenceMaterialUpdated() { return uiText('text_ab7ad90caae7'); },
         } as Record<string, string>
-      )[type] ?? 'Entry updated · 词目已更新'
+      )[type] ?? uiText('text_adb60fb9e9f0')
     );
   }
 
@@ -134,7 +137,7 @@ export class NotificationsPage implements OnInit {
             this.selected.set(null);
         },
         error: (_: HttpErrorResponse) =>
-          this.error.set('Could not load notifications. · 无法加载通知。'),
+          this.error.set(uiText('text_c61ea8576676')),
       });
   }
 }

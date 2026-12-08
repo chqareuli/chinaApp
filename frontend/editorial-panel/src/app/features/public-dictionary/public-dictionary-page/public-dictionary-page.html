@@ -1,24 +1,24 @@
 <div class="public-page">
-  <div class="ink ink-one" aria-hidden="true">竹</div>
-  <div class="ink ink-two" aria-hidden="true">水</div>
+  <div class="ink ink-one" aria-hidden="true"> {{ uiText('text_0ede0734dd4a') }} </div>
+  <div class="ink ink-two" aria-hidden="true"> {{ uiText('text_327b54d04f71') }} </div>
 
   <header class="public-header">
     <a class="public-brand" routerLink="/">
-      <span class="brand-mark" aria-hidden="true">汉</span>
-      <span><strong>Chinese.ge</strong><small>დიდი ჩინურ-ქართული ლექსიკონი</small></span>
+      <span class="brand-mark" aria-hidden="true"> {{ uiText('text_80fa989e6884') }} </span>
+      <span><strong>Chinese.ge</strong><small> {{ uiText('text_98bf373ed64c') }} </small></span>
     </a>
+    <app-site-language-control />
   </header>
 
   <main>
     <section class="hero">
-      <p class="eyebrow">ქართული სინოლოგიის ციფრული სივრცე</p>
-      <h1>ჩინური სიტყვა — ქართულად,<br /><span>ზუსტად და გასაგებად.</span></h1>
+      <p class="eyebrow"> {{ uiText('text_dd0c0397ca90') }} </p>
+      <h1> {{ uiText('text_8c93b119ad54') }} <br /><span> {{ uiText('text_b8a2e7e54190') }} </span></h1>
       <p class="hero-copy">
-        მოძებნეთ სიტყვა სათაურით ან იპოვეთ სასურველი ფრაზა ლექსიკონის მთელ ტექსტში.
-      </p>
+         {{ uiText('text_c9793068b0b0') }} </p>
 
       <div class="search-card">
-        <div class="search-modes" role="tablist" aria-label="ძიების რეჟიმი">
+        <div class="search-modes" role="tablist" [attr.aria-label]="uiText('text_1714c5559e4d')">
           <button
             type="button"
             role="tab"
@@ -30,8 +30,7 @@
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m20 20-4-4"></path>
             </svg>
-            სიტყვით ძიება
-          </button>
+             {{ uiText('text_21ce50543132') }} </button>
           <button
             type="button"
             role="tab"
@@ -43,8 +42,7 @@
               <path d="M6 3h9l3 3v15H6z"></path>
               <path d="M9 11h6M9 15h6"></path>
             </svg>
-            ტექსტით ძიება
-          </button>
+             {{ uiText('text_31189e6f2c78') }} </button>
         </div>
 
         <div class="search-field">
@@ -58,20 +56,20 @@
             [value]="query()"
             (input)="updateQuery($event)"
             (keydown.enter)="searchNow()"
-            aria-label="ლექსიკონში ძიება"
+            [attr.aria-label]="uiText('text_18ea9f220c18')"
             lang="zh"
           />
-          <button type="button" (click)="searchNow()" [disabled]="!query().trim()">ძიება</button>
+          <button type="button" (click)="searchNow()" [disabled]="!query().trim()"> {{ uiText('text_9650e6a2c4e1') }} </button>
         </div>
 
         <div class="search-hint">
           @if (mode() === 'word') {
-            <span>სათაურისა და პინინის დასაწყისით ძიება</span>
+            <span> {{ uiText('text_037c0f3804ed') }} </span>
           } @else {
-            <span>განმარტებებსა და მაგალითებში დამთხვევის ძიება</span>
+            <span> {{ uiText('text_a0987f355d0b') }} </span>
           }
           @if (publishedEntries()) {
-            <strong>{{ publishedEntries() | number }} გამოქვეყნებული სიტყვა-სტატია</strong>
+            <strong> {{ uiText('text_c1347469a01d', { p0: (publishedEntries() | number) }) }} </strong>
           }
         </div>
       </div>
@@ -81,13 +79,13 @@
       <section class="results" aria-live="polite">
         <div class="results-head">
           <div>
-            <p class="eyebrow">ძიების შედეგები</p>
+            <p class="eyebrow"> {{ uiText('text_283336b92f95') }} </p>
             <h2>„{{ query() }}“</h2>
           </div>
           @if (searching()) {
-            <span class="loading">იძებნება…</span>
+            <span class="loading"> {{ uiText('text_76c159378744') }} </span>
           } @else if (searched()) {
-            <span>{{ results().length }} შედეგი</span>
+            <span> {{ uiText('text_9c3bc8243895', { p0: (results().length) }) }} </span>
           }
         </div>
 
@@ -112,8 +110,8 @@
             } @empty {
               @if (searched()) {
                 <div class="search-message">
-                  <strong>შედეგი ვერ მოიძებნა</strong>
-                  <span>სცადეთ სხვა სიტყვა ან გადართეთ ძიების რეჟიმი.</span>
+                  <strong> {{ uiText('text_abfbc2a30960') }} </strong>
+                  <span> {{ uiText('text_7e0f1312620b') }} </span>
                 </div>
               }
             }
@@ -124,31 +122,27 @@
       <section class="about-grid">
         <article>
           <span>01</span>
-          <h2>ლექსიკონი</h2>
+          <h2> {{ uiText('text_aea802f7483d') }} </h2>
           <p>
-            უწყვეტად განახლებადი ჩინურ-ქართული ლექსიკონი სიტყვებით, განმარტებებითა და ცოცხალი
-            მაგალითებით.
-          </p>
+             {{ uiText('text_0b6a8dc3aa64') }} </p>
         </article>
         <article>
           <span>02</span>
-          <h2>მისია</h2>
+          <h2> {{ uiText('text_7859752ecf00') }} </h2>
           <p>
-            ჩინური ენითა და კულტურით დაინტერესებულ ადამიანებს გავუმარტივოთ სწავლისა და თარგმნის
-            პროცესი.
-          </p>
+             {{ uiText('text_66b3cae9ffca') }} </p>
         </article>
         <article>
           <span>03</span>
-          <h2>გუნდი</h2>
-          <p>სტატიები გადის ჩინური და ქართული ენის რედაქტორების მრავალსაფეხურიან შემოწმებას.</p>
+          <h2> {{ uiText('text_902a82221f30') }} </h2>
+          <p> {{ uiText('text_a18c675ff177') }} </p>
         </article>
       </section>
     }
   </main>
 
   <footer>
-    <span>© 2013–2026 Chinese.ge</span>
-    <span>დიდი ჩინურ-ქართული ონლაინლექსიკონი</span>
+    <span> {{ uiText('text_48354d989c07') }} </span>
+    <span> {{ uiText('text_f07b4ad0e223') }} </span>
   </footer>
 </div>

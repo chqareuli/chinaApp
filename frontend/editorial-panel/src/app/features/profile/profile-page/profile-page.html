@@ -4,7 +4,7 @@
       <div class="cge-owner-name">
         <span class="viz-badge" [attr.data-role]="roleCodes[current.editorialRole || current.role]">{{ roleCodes[current.editorialRole || current.role] }}</span>
         @if (current.isSupervisor && current.editorialRole) {
-          <span class="viz-badge" data-role="SV">SV</span>
+          <span class="viz-badge" data-role="SV"> {{ uiText('text_a4cd8b4d9855') }} </span>
         }
         <span>{{ current.displayName }}</span
         ><span class="text-small">{{ current.chineseName }}</span>
@@ -13,7 +13,7 @@
     </div>
   }
   <div class="cge-heading">
-    <h2>MY WORK<br />我的工作</h2>
+    <h2> {{ uiText('text_4e9c0f640a08') }} <br /> {{ uiText('text_1107bd0f3e75') }} </h2>
   </div>
   @if (error()) {
     <div class="error-banner" role="alert">{{ error() }}</div>
@@ -23,16 +23,16 @@
       <table class="table table-sm">
         <thead class="cge-header">
           <tr>
-            <th>Stage<br /><span class="text-small">状态</span></th>
-            <th class="text-end">Entries<br /><span class="text-small">词目数量</span></th>
-            <th class="text-end">Main score<br /><span class="text-small">主分</span></th>
-            <th class="text-end">Additional score<br /><span class="text-small">附加分</span></th>
+            <th> {{ uiText('text_de838855e4a6') }} <br /><span class="text-small"> {{ uiText('text_6320b4a8722a') }} </span></th>
+            <th class="text-end"> {{ uiText('text_7cb76b4af12a') }} <br /><span class="text-small"> {{ uiText('text_2129336d810d') }} </span></th>
+            <th class="text-end"> {{ uiText('text_3cdd926dfa93') }} <br /><span class="text-small"> {{ uiText('text_fc77714a1095') }} </span></th>
+            <th class="text-end"> {{ uiText('text_67bbd0623caa') }} <br /><span class="text-small"> {{ uiText('text_3c36e981ca50') }} </span></th>
           </tr>
         </thead>
         <tbody>
           @if (loading()) {
             <tr>
-              <td colspan="4">Loading… · 加载中</td>
+              <td colspan="4"> {{ uiText('text_8a3fc87b6341') }} </td>
             </tr>
           } @else {
             @for (stage of stages; track stage.key) {
@@ -58,7 +58,7 @@
         </tbody>
         <tfoot class="cge-total">
           <tr>
-            <th>Total · 合计</th>
+            <th> {{ uiText('text_871f1620d0be') }} </th>
             @for (kind of ['entries', 'main', 'additional']; track kind) {
               <th class="text-end">
                 <a routerLink="/adminpanel/entries" [queryParams]="workParams(kind)">{{
@@ -73,45 +73,45 @@
     <app-panel-font-control />
   </div>
   <div class="cge-sections">
-    <section class="cge-section" aria-label="Personal information · 个人信息">
+    <section class="cge-section" [attr.aria-label]="uiText('text_79efa9dd3ffc')">
       <div class="cge-heading">
-        <h2>PERSONAL INFORMATION<br />个人信息</h2>
+        <h2> {{ uiText('text_c04a7124035a') }} <br /> {{ uiText('text_640803d89773') }} </h2>
       </div>
       <form class="cge-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
         <label class="form-label"
-          >First name · 名<input
+          > {{ uiText('text_5e15872e6097') }} <input
             class="form-control"
             formControlName="firstName"
             autocomplete="given-name"
         /></label>
         <label class="form-label"
-          >Last name · 姓<input
+          > {{ uiText('text_21ed41a43de9') }} <input
             class="form-control"
             formControlName="lastName"
             autocomplete="family-name"
         /></label>
         <label class="form-label"
-          >Chinese name · 中文姓名<input
+          > {{ uiText('text_0228c75c6b95') }} <input
             class="form-control"
             formControlName="chineseName"
-            placeholder="Optional · 选填"
+            [placeholder]="uiText('text_c55627023dec')"
         /></label>
         <label class="form-label"
-          >Email address · 电子邮箱<input
+          > {{ uiText('text_1a2d3b638598') }} <input
             class="form-control"
             formControlName="email"
             type="email"
             autocomplete="email"
         /></label>
         <label class="form-label"
-          >WeChat account · 微信账号<input
+          > {{ uiText('text_0a3a73961ea6') }} <input
             class="form-control"
             formControlName="weChatAccount"
-            placeholder="Optional · 选填"
+            [placeholder]="uiText('text_c55627023dec')"
         /></label>
         <div>
           <button class="btn btn-primary" type="submit" [disabled]="!editor() || profileSaving()">
-            {{ profileSaving() ? 'Saving… · 保存中' : 'Save · 保存' }}
+            {{ profileSaving() ? uiText('text_a5d0db6f946a') : uiText('text_59e58b573212') }}
           </button>
         </div>
         @if (profileError()) {
@@ -122,28 +122,28 @@
         }
       </form>
     </section>
-    <section class="cge-section" aria-label="Security · 安全">
+    <section class="cge-section" [attr.aria-label]="uiText('text_43e49f8625a9')">
       <div class="cge-heading">
-        <h2>SECURITY<br />安全</h2>
+        <h2> {{ uiText('text_c3a409ae6f7e') }} <br /> {{ uiText('text_afb63a620bdc') }} </h2>
       </div>
       <form class="cge-form" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
         <label class="form-label"
-          >Current password · 当前密码<input
+          > {{ uiText('text_dfdddc4c9f87') }} <input
             class="form-control"
             type="password"
             formControlName="currentPassword"
             autocomplete="current-password"
         /></label>
         <label class="form-label"
-          >New password · 新密码<input
+          > {{ uiText('text_6ec90696b32f') }} <input
             class="form-control"
             type="password"
             formControlName="newPassword"
             autocomplete="new-password"
-            placeholder="At least 8 characters · 至少 8 个字符"
+            [placeholder]="uiText('text_311b1e3bcf02')"
         /></label>
         <label class="form-label"
-          >Confirm new password · 确认新密码<input
+          > {{ uiText('text_0306a1740565') }} <input
             class="form-control"
             type="password"
             formControlName="confirmPassword"
@@ -151,7 +151,7 @@
         /></label>
         <div>
           <button class="btn btn-primary" type="submit" [disabled]="passwordSaving()">
-            {{ passwordSaving() ? 'Saving… · 保存中' : 'Save · 保存' }}
+            {{ passwordSaving() ? uiText('text_a5d0db6f946a') : uiText('text_59e58b573212') }}
           </button>
         </div>
         @if (passwordError()) {

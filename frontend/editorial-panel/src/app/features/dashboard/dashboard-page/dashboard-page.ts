@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
@@ -34,6 +35,8 @@ import { StatusBadge } from '../../../shared/status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardPage implements OnInit {
+  readonly uiText = uiText;
+
   private readonly entriesService = inject(EntriesService);
   private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
@@ -148,8 +151,8 @@ export class DashboardPage implements OnInit {
         error: (error: HttpErrorResponse) => {
           this.error.set(
             error.status === 0
-              ? 'API სერვერთან კავშირი ვერ დამყარდა.'
-              : 'სტატიების ჩატვირთვა ვერ მოხერხდა.',
+              ? uiText('text_b504cc81f978')
+              : uiText('text_eb85c2fcecc6'),
           );
         },
       });

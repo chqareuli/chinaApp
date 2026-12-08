@@ -1,3 +1,4 @@
+import { uiText, serverUiText } from '../../../core/i18n/ui-text';
 import { EntrySearchHighlight } from '../../../shared/entry-search-highlight';
 import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -93,6 +94,8 @@ type EntryNotesTab = 'reference' | 'comments' | 'support';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EntryDetailPage implements OnInit, OnDestroy {
+  readonly uiText = uiText;
+
   private readonly searchHighlight = inject(EntrySearchHighlight);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -118,7 +121,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly canEditFields = computed(() => this.canEdit() && this.editing() && !this.readerPreview());
   toggleReaderPreview(): void {
     if (this.writtenForms?.some(list => !list.flushInline())) {
-      this.saveError.set('გადაამოწმეთ პინინი და ტრადიციული ფორმები — მნიშვნელობები არ უნდა მეორდებოდეს.');
+      this.saveError.set(uiText('text_2e3d984c4f59'));
       return;
     }
     this.activeEditorNode.set(null);
@@ -131,7 +134,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     this.editing.set(true);
   }
   cancelEditing(): void {
-    if (this.saving() || !window.confirm('Discard unsaved changes? · 放弃未保存的更改吗？')) return;
+    if (this.saving() || !window.confirm(uiText('text_1ccc59bada2e'))) return;
     const item = this.entry();
     if (item) this.populateEntryForm(item);
     this.referenceForm.reset(this.referenceBaseline);
@@ -286,11 +289,11 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly activeTab = signal<EntryTab>('content');
   readonly notesTab = signal<EntryNotesTab>('reference');
   readonly referenceGroups = [
-    { key: 'g1', title: 'Chinese–English · 汉英', source: '汉英词典' },
-    { key: 'g2', title: 'Chinese explanatory · 汉语释义', source: '现代汉语词典' },
-    { key: 'g3', title: 'Chinese–Russian · 汉俄', source: '汉俄词典' },
-    { key: 'g4', title: 'Other reference material · 其他参考资料', source: '' },
-    { key: 'g5', title: 'Additional information · 补充资料', source: '' },
+    { key: 'g1', get title() { return uiText('text_41e96ca6b829'); }, get source() { return uiText('text_e6bbdf8c73b5'); } },
+    { key: 'g2', get title() { return uiText('text_288ed8d88089'); }, get source() { return uiText('text_22effe388775'); } },
+    { key: 'g3', get title() { return uiText('text_d77c8262b12f'); }, get source() { return uiText('text_9325ca134149'); } },
+    { key: 'g4', get title() { return uiText('text_a7dfe0118637'); }, source: '' },
+    { key: 'g5', get title() { return uiText('text_53b8dd260361'); }, source: '' },
   ];
   readonly collapsedReferenceGroups = signal<string[]>([]);
   toggleReferenceGroup(group: string): void {
@@ -324,7 +327,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         next: () => this.privateMessageRecipient.set(null),
         error: (error) =>
           this.privateMessageError.set(
-            this.problemMessage(error, 'Unable to send message · 无法发送消息'),
+            this.problemMessage(error, uiText('text_73fdbccdb31d')),
           ),
       });
   }
@@ -332,11 +335,11 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     return (
       (
         {
-          SuperAdmin: 'SV · 主管',
-          ChiefEditor: 'EC · 主编',
-          DeputyChiefEditor: 'DE · 副主编',
-          Editor: 'CE · 汉外翻译编辑',
-          KaEditor: 'GE · 格文编辑',
+          get SuperAdmin() { return uiText('text_0b829efb4864'); },
+          get ChiefEditor() { return uiText('text_0d538ec6462b'); },
+          get DeputyChiefEditor() { return uiText('text_f0bea07bdfdb'); },
+          get Editor() { return uiText('text_d8381051e29b'); },
+          get KaEditor() { return uiText('text_596cfc024d2d'); },
         } as Record<string, string>
       )[role || ''] ||
       role ||
@@ -449,7 +452,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       }
       return null;
     };
-    return visit(this.entryForm) ?? 'Entry · 词目';
+    return visit(this.entryForm) ?? uiText('text_3660db45f50e');
   }
   resizeNotes(kind: 'comments' | 'reference', delta: number): void {
     const size = kind === 'comments' ? this.commentFontSize : this.referenceFontSize;
@@ -553,7 +556,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         error: () => {
           if (request === this.mediaLibraryRequest) {
             this.mediaLibraryLoading.set(false);
-            this.mediaError.set('სურათების ჩატვირთვა ვერ მოხერხდა.');
+            this.mediaError.set(uiText('text_740c7a592185'));
           }
         },
       });
@@ -581,7 +584,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.mediaTarget.set(null);
         },
         error: (error: HttpErrorResponse) =>
-          this.mediaError.set(this.problemMessage(error, 'სურათის ჩასმა ვერ მოხერხდა.')),
+          this.mediaError.set(this.problemMessage(error, uiText('text_6fcdfe03092b'))),
       });
   }
   readonly exampleMediaFields = signal(new Map<FormGroup, 'zh' | 'ka'>());
@@ -606,14 +609,14 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.mediaError.set(
             this.problemMessage(
               error,
-              'The obsolete link could not be removed. · 无法移除失效链接。',
+              uiText('text_7aeff633a731'),
             ),
           ),
       });
   }
   startMediaReattachment(asset: MediaAssetItem): void {
     if (!this.canEdit() || this.entryForm.dirty || this.referenceForm.dirty || this.saving()) {
-      this.mediaError.set('Save your changes before moving the image. · 移动图片前请先保存修改。');
+      this.mediaError.set(uiText('text_66352e40d882'));
       return;
     }
     this.startEditing();
@@ -625,7 +628,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     if (!asset || !this.mediaTarget() || this.mediaSaving()) return;
     if (this.entryForm.dirty || this.referenceForm.dirty) {
       this.mediaError.set(
-        'Save your text changes before moving the image. · 移动图片前请先保存文本修改。',
+        uiText('text_84f858b2c8b4'),
       );
       return;
     }
@@ -647,7 +650,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         },
         error: (error) =>
           this.mediaError.set(
-            this.problemMessage(error, 'Image could not be moved. · 无法移动图片。'),
+            this.problemMessage(error, uiText('text_524186078640')),
           ),
       });
   }
@@ -699,7 +702,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   private legacyImageLink(asset: MediaAssetItem, body: string) {
     const name = asset.displayName || asset.originalFilename?.replace(/\.[^.]+$/, '');
     if (!name) return null;
-    const prefix = 'იხ. სურ. ';
+    const prefix = uiText('text_ea43aee6a1c7');
     const phrase = prefix + name;
     const offset = body.indexOf(phrase);
     if (offset < 0 || body.indexOf(phrase, offset + 1) >= 0) return null;
@@ -909,7 +912,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         this.entryForm.markAsPristine();
         this.searchHighlight.query.set(this.route.snapshot.queryParamMap.get('q') ?? '');
         if (!Number.isInteger(id) || id < 1) {
-          this.error.set('Entry number is invalid. · 词目编号无效。');
+          this.error.set(uiText('text_28026d93c7ab'));
           this.loading.set(false);
           return;
         }
@@ -1026,24 +1029,24 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           ' → POS ' +
           this.toRoman(i + 1) +
           ' [' +
-          (group.get('pos')?.value || 'არ არის არჩეული') +
+          (group.get('pos')?.value || uiText('text_e4cf315a1455')) +
           ']';
         const children = this.formArrayAt(group, 'senses');
         if (children.length) senses(children, label);
         else lines.push(label + ' → ∅ S');
       });
     this.homonyms.controls.forEach((h, i) => {
-      const prefix = 'Entry → H' + (i + 1);
+      const prefix = uiText('text_c03395868fa8') + (i + 1);
       const children = this.formArrayAt(h, 'gramGroups');
       const direct = this.formArrayAt(h, 'directSenses');
       groups(children, prefix);
       senses(direct, prefix + ' → ∅ POS');
       if (!children.length && !direct.length) lines.push(prefix + ' → ∅ POS → ∅ S');
     });
-    groups(this.rootGramGroups, 'Entry → ∅ H');
-    groups(this.directPoses, 'Entry → ∅ H');
-    senses(this.rootSenses, 'Entry → ∅ H → ∅ POS');
-    return lines.length ? lines : ['Entry → ∅ H → ∅ POS → ∅ S'];
+    groups(this.rootGramGroups, uiText('text_9f9837e1d41d'));
+    groups(this.directPoses, uiText('text_9f9837e1d41d'));
+    senses(this.rootSenses, uiText('text_aa94b63db0aa'));
+    return lines.length ? lines : [uiText('text_5d89e8060cf9')];
   }
 
   structureKind(): 'homonym' | 'grammar' | 'pos' | 'sense' | null {
@@ -1217,7 +1220,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
     if (this.writtenForms?.some((list) => !list.flushInline())) {
       this.saveError.set(
-        'გადაამოწმეთ პინინი და ტრადიციული ფორმები — მნიშვნელობები არ უნდა მეორდებოდეს.',
+        uiText('text_2e3d984c4f59'),
       );
       return;
     }
@@ -1231,7 +1234,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       this.referenceForm.markAsPristine();
       this.saveSuccess.set(false);
       this.saveError.set(null);
-      this.saveNotice.set('No changes to save. · 内容未更改，无需保存。');
+      this.saveNotice.set(uiText('text_6f09093e69d7'));
       return;
     }
 
@@ -1248,18 +1251,18 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     });
     if (duplicatePos && !isDraft) {
       this.saveError.set(
-        'ერთი მშობლის ქვეშ ერთი და იგივე POS არ უნდა მეორდებოდეს — მნიშვნელობები ერთ POS ჯგუფში დაამატეთ.',
+        uiText('text_ed4535e326c7'),
       );
       return;
     }
     this.entryForm.markAllAsTouched();
     if (this.entryForm.controls.lemma.invalid || (this.entryForm.invalid && !isDraft)) {
-      this.saveError.set('შეავსეთ სტატიის სათაური და გადაამოწმეთ ფორმა.');
+      this.saveError.set(uiText('text_3531a48c52a4'));
       return;
     }
     this.draftWarning.set(
       isDraft && (this.entryForm.invalid || duplicatePos)
-        ? 'Incomplete draft; complete its structure before review · 草稿尚未完成，请在送审前补全结构'
+        ? uiText('text_0edefdf0aeae')
         : null,
     );
 
@@ -1308,7 +1311,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
               switchMap(() => of(updated)),
               catchError((error) => {
                 this.referenceError.set(
-                  'სტატია შეინახა, მაგრამ R1–R5 ვერ შეინახა. ხელახლა დააჭირეთ Save-ს.',
+                  uiText('text_f41acc5c3bf3'),
                 );
                 throw error;
               }),
@@ -1332,16 +1335,16 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         error: (error: HttpErrorResponse) => {
           if (error.status === 409 && error.error?.code === 'duplicate_title') {
             this.concurrencyConflict.set(false);
-            this.saveError.set(this.problemMessage(error, 'სტატია ამ სათაურით უკვე არსებობს.'));
+            this.saveError.set(this.problemMessage(error, uiText('text_7b9b5e25502c')));
             return;
           }
           if (error.status === 409) {
             this.concurrencyConflict.set(true);
-            this.saveError.set('სტატია სხვამ შეცვალა. განაახლეთ მონაცემები და შემდეგ შეინახეთ.');
+            this.saveError.set(uiText('text_f57d0e33bc99'));
             return;
           }
           this.saveError.set(
-            this.referenceError() ?? this.problemMessage(error, 'სტატიის შენახვა ვერ მოხერხდა.'),
+            this.referenceError() ?? this.problemMessage(error, uiText('text_fb5856eb02e0')),
           );
         },
       });
@@ -1357,7 +1360,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     if (!item || !item.id || this.changingStatus()) return;
     if (this.entryForm.dirty || this.referenceForm.dirty) {
       this.statusError.set(
-        'Save your changes before changing the stage. · 更改阶段前，请先保存修改。',
+        uiText('text_e0067535c54f'),
       );
       return;
     }
@@ -1393,7 +1396,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.loadHistory();
         },
         error: (error: HttpErrorResponse) =>
-          this.statusError.set(this.problemMessage(error, 'სტატუსის შეცვლა ვერ მოხერხდა.')),
+          this.statusError.set(this.problemMessage(error, uiText('text_ee9603e9c9fa'))),
       });
   }
 
@@ -1430,7 +1433,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.loadHistory();
         },
         error: (error: HttpErrorResponse) =>
-          this.commentError.set(this.problemMessage(error, 'კომენტარის დამატება ვერ მოხერხდა.')),
+          this.commentError.set(this.problemMessage(error, uiText('text_936b96a2366a'))),
       });
   }
 
@@ -1456,7 +1459,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         this.editingCommentId.set(null);
       },
       error: (error: HttpErrorResponse) =>
-        this.commentError.set(this.problemMessage(error, 'კომენტარის შეცვლა ვერ მოხერხდა.')),
+        this.commentError.set(this.problemMessage(error, uiText('text_1f71f83b18df'))),
     });
   }
 
@@ -1481,7 +1484,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.pendingCommentDeleteId.set(null);
         },
         error: (error: HttpErrorResponse) =>
-          this.commentError.set(this.problemMessage(error, 'კომენტარის წაშლა ვერ მოხერხდა.')),
+          this.commentError.set(this.problemMessage(error, uiText('text_94f2b616c598'))),
       });
   }
 
@@ -1515,7 +1518,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         },
         error: (error: HttpErrorResponse) =>
           this.supportMaterialError.set(
-            this.problemMessage(error, 'დამხმარე მასალის დამატება ვერ მოხერხდა.'),
+            this.problemMessage(error, uiText('text_2cd0c65e962c')),
           ),
       });
   }
@@ -1542,17 +1545,17 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         },
         error: (error: HttpErrorResponse) =>
           this.supportMaterialError.set(
-            this.problemMessage(error, 'დამხმარე მასალის წაშლა ვერ მოხერხდა.'),
+            this.problemMessage(error, uiText('text_dfb3af713d64')),
           ),
       });
   }
 
   supportLanguageLabel(language: SupportMaterialLanguage): string {
     return {
-      English: 'ინგლისური',
-      Chinese: 'ჩინური',
-      Russian: 'რუსული',
-      Other: 'სხვა',
+      get English() { return uiText('text_f7d5e41d6b8f'); },
+      get Chinese() { return uiText('text_3924099cc57a'); },
+      get Russian() { return uiText('text_515d93b29ee2'); },
+      get Other() { return uiText('text_cbad27f70cd5'); },
     }[language];
   }
 
@@ -1567,7 +1570,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     this.saveNotice.set(null);
     if (!this.referenceChanged()) {
       this.referenceForm.markAsPristine();
-      this.saveNotice.set('No changes to save. · 内容未更改，无需保存。');
+      this.saveNotice.set(uiText('text_6f09093e69d7'));
       return;
     }
     this.referenceSaving.set(true);
@@ -1595,7 +1598,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         },
         error: (error: HttpErrorResponse) =>
           this.referenceError.set(
-            this.problemMessage(error, 'საცნობარო მასალის შენახვა ვერ მოხერხდა.'),
+            this.problemMessage(error, uiText('text_933056b045e3')),
           ),
       });
   }
@@ -1609,12 +1612,12 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
     const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
     if (!allowedTypes.includes(file.type)) {
-      this.mediaError.set('დასაშვებია მხოლოდ JPEG, PNG ან WebP სურათი.');
+      this.mediaError.set(uiText('text_a183ed5ea5ac'));
       input.value = '';
       return;
     }
     if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
-      this.mediaError.set('სურათის ზომა უნდა იყოს 5 MB-მდე.');
+      this.mediaError.set(uiText('text_225ea322ac0e'));
       input.value = '';
       return;
     }
@@ -1631,7 +1634,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     const file = this.selectedMedia();
     if (!file || !this.canEditFields() || !this.entryId || this.mediaSaving()) return;
     if (!this.mediaDisplayName().trim()) {
-      this.mediaError.set('შეიყვანეთ სურათის სახელი.');
+      this.mediaError.set(uiText('text_5f10060fae31'));
       return;
     }
     if (this.mediaTarget() && !this.mediaTarget()!.node.get('id')?.value) return;
@@ -1653,7 +1656,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.loadHistory();
         },
         error: (error: HttpErrorResponse) =>
-          this.mediaError.set(this.problemMessage(error, 'სურათის ატვირთვა ვერ მოხერხდა.')),
+          this.mediaError.set(this.problemMessage(error, uiText('text_f3cc0ba262e5'))),
       });
   }
 
@@ -1686,7 +1689,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.loadHistory();
         },
         error: (error: HttpErrorResponse) =>
-          this.mediaError.set(this.problemMessage(error, 'სურათის წაშლა ვერ მოხერხდა.')),
+          this.mediaError.set(this.problemMessage(error, uiText('text_aa9e5999ceb3'))),
       });
   }
 
@@ -1709,12 +1712,12 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   historyActionLabel(action: string): string {
     return (
       {
-        Created: 'Entry created · 词目已创建',
-        StatusChanged: 'Status changed · 状态已更改',
-        ContentEdited: 'Entry edited · 编辑词目',
-        CommentAdded: 'Comment added · 已添加评论',
-        Archived: 'Archived · 已归档',
-        Other: 'Other change · 其他更改',
+        get Created() { return uiText('text_94f698be8d6c'); },
+        get StatusChanged() { return uiText('text_5a02c560603a'); },
+        get ContentEdited() { return uiText('text_395894a909c3'); },
+        get CommentAdded() { return uiText('text_1748497a6e9a'); },
+        get Archived() { return uiText('text_5a86d5e5dac6'); },
+        get Other() { return uiText('text_703bfb9fc127'); },
       }[action] ?? action
     );
   }
@@ -1726,16 +1729,16 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       if (before && after) return `${this.statusLabel(before)} → ${this.statusLabel(after)}`;
     }
     return (
-      item.notes ||
-      (item.action === 'ContentEdited' ? 'Entry content updated · 词目内容已更新' : null)
+      (item.notes ? item.notes.split('; ').map(serverUiText).join('; ') : null) ||
+      (item.action === 'ContentEdited' ? uiText('text_7c5d47355a1b') : null)
     );
   }
   historySection(item: EntryHistoryItem): string {
-    if (item.action === 'StatusChanged') return 'Stage · 状态';
-    if (item.action === 'CommentAdded') return 'Comments · 评论';
-    if (/comment/i.test(item.notes || '')) return 'Comments · 评论';
-    if (/reference/i.test(item.notes || '')) return 'Reference materials · 参考资料';
-    return 'Entry · 词目';
+    if (item.action === 'StatusChanged') return uiText('text_c5365987d8ac');
+    if (item.action === 'CommentAdded') return uiText('text_1cd588b6e262');
+    if (/comment/i.test(item.notes || '')) return uiText('text_1cd588b6e262');
+    if (/reference/i.test(item.notes || '')) return uiText('text_d546fccc8ec5');
+    return uiText('text_3660db45f50e');
   }
 
   private loadEntry(): void {
@@ -1756,7 +1759,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         },
         error: (error: HttpErrorResponse) =>
           this.error.set(
-            error.status === 404 ? 'სტატია ვერ მოიძებნა.' : 'სტატიის ჩატვირთვა ვერ მოხერხდა.',
+            error.status === 404 ? uiText('text_d5a55bb10c11') : uiText('text_af4bd847d879'),
           ),
       });
   }
@@ -1774,7 +1777,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   private loadVocabularies(): void {
     this.entriesService.getVocabularies().subscribe({
       next: (items) => this.vocabularies.set(items),
-      error: () => this.vocabularyError.set('სელექტების მნიშვნელობები ვერ ჩაიტვირთა.'),
+      error: () => this.vocabularyError.set(uiText('text_30fb26365b59')),
     });
   }
 
@@ -1789,7 +1792,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (comments) => this.comments.set(comments),
-        error: () => this.commentError.set('კომენტარების ჩატვირთვა ვერ მოხერხდა.'),
+        error: () => this.commentError.set(uiText('text_abf81398f393')),
       });
   }
 
@@ -1805,7 +1808,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (items) => this.supportMaterials.set(items),
-        error: () => this.supportMaterialError.set('დამხმარე მასალის ჩატვირთვა ვერ მოხერხდა.'),
+        error: () => this.supportMaterialError.set(uiText('text_82a1869fa0bb')),
       });
   }
 
@@ -1818,7 +1821,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         takeUntilDestroyed(this.destroyRef),
         catchError((error: HttpErrorResponse) => {
           if (error.status === 404) return of(null);
-          this.referenceError.set('საცნობარო მასალის ჩატვირთვა ვერ მოხერხდა.');
+          this.referenceError.set(uiText('text_5991c499d176'));
           return of(null);
         }),
         finalize(() => this.referenceLoading.set(false)),
@@ -1840,7 +1843,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (items) => this.history.set(items),
-        error: () => this.historyError.set('ცვლილებების ისტორიის ჩატვირთვა ვერ მოხერხდა.'),
+        error: () => this.historyError.set(uiText('text_0bb8e56dda4a')),
       });
   }
 
@@ -1860,7 +1863,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           items.forEach((item) => this.loadMediaUrl(item));
         },
         error: (error: HttpErrorResponse) =>
-          this.mediaError.set(this.problemMessage(error, 'სურათების ჩატვირთვა ვერ მოხერხდა.')),
+          this.mediaError.set(this.problemMessage(error, uiText('text_740c7a592185'))),
       });
   }
 
@@ -1875,7 +1878,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           const url = URL.createObjectURL(blob);
           this.mediaUrls.update((urls) => ({ ...urls, [item.id]: url }));
         },
-        error: () => this.mediaError.set(`სურათი „${item.originalFilename}“ ვერ ჩაიტვირთა.`),
+        error: () => this.mediaError.set(uiText('text_b380751f8bc0', { p0: item.originalFilename })),
       });
   }
 
@@ -2157,10 +2160,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     if (this.normalizeStatus(targetStatus) !== 'Published') return [];
     const content = this.toSaveRequest(this.entry()?.rowVersion ?? 0);
     const errors: string[] = [];
-    if (!content.lemma) errors.push('Headword is required for publication. · 发布前须填写词目。');
+    if (!content.lemma) errors.push(uiText('text_4117e59ee30d'));
     if (!content.pinyins.length)
       errors.push(
-        'At least one Pinyin pronunciation is required for publication. · 发布前须至少填写一项拼音。',
+        uiText('text_d98cfd7ae531'),
       );
     if (
       content.homonyms.some(
@@ -2168,7 +2171,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       )
     ) {
       errors.push(
-        'Every homograph must have a grammatical group or a direct sense. · 每个同形词须有语法组或直接义项。',
+        uiText('text_7bb5b9a6f85d'),
       );
     }
     const groups = [
@@ -2177,14 +2180,14 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     ];
     if (groups.some((group) => !group.pos) || content.directPoses.some((pos) => !pos.pos)) {
       errors.push(
-        'Every grammatical group must have a selected part of speech (POS) before publication. · 发布前须为每个语法组选择词性（POS）。',
+        uiText('text_2549cf1a539c'),
       );
     }
     if (
       groups.some((group) => !group.senses.length) ||
       content.directPoses.some((pos) => !pos.senses.length)
     ) {
-      errors.push('At least one sense is required for publication. · 发布前须至少填写一个义项。');
+      errors.push(uiText('text_875352c66a61'));
     }
     const senses = [
       ...content.homonyms.flatMap((h) => h.directSenses ?? []),
@@ -2193,7 +2196,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       ...content.senses,
     ];
     if (!senses.length)
-      errors.push('At least one sense is required for publication. · 发布前须至少填写一个义项。');
+      errors.push(uiText('text_875352c66a61'));
     if (
       senses.some(
         (sense) =>
@@ -2206,7 +2209,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       )
     ) {
       errors.push(
-        'Every sense must have a definition or a valid cross-reference before publication. · 发布前，每个义项须有释义或有效的交叉引用。',
+        uiText('text_c4c8f302a298'),
       );
     }
     return errors;

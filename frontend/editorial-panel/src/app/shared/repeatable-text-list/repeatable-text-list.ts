@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,9 +17,11 @@ import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } fr
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RepeatableTextList {
+  readonly uiText = uiText;
+
   @Input({ required: true }) items!: FormArray<FormGroup>;
-  @Input() label = 'მნიშვნელობა';
-  @Input() addLabel = 'დამატება';
+  @Input() label = uiText('text_40f794ff26e0');
+  @Input() addLabel = uiText('text_6f08ebbbd1b0');
   @Input() placeholder = '';
   @Input() dialogTitle = '';
   @Input() inputLang = '';

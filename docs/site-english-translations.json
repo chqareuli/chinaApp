@@ -1,0 +1,1602 @@
+{
+  "catalog": "site.en",
+  "instructions": "Fill only translation with the complete display text. For admin use English · 中文. Preserve IDs and {parameters}.",
+  "total": 129,
+  "items": [
+    {
+      "id": "text_97a9d3ebf024",
+      "currentText": "ჩინურ-ქართული ლექსიკონი — Chinese.ge",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "text_164f264296e2",
+      "currentText": "სიტყვა — ჩინურ-ქართული ლექსიკონი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "text_d70df5dc34a0",
+      "currentText": "შესვლა — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "text_a039f6795438",
+      "currentText": "სურათები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "text_a8143b3bbc4b",
+      "currentText": "მთავარი — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "text_247ba9ea3d6f",
+      "currentText": "სტატიები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "id": "text_22fd9eeacc61",
+      "currentText": "ახალი სტატია — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "text_3e61e3c41a9a",
+      "currentText": "სტატია — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "id": "text_85b8fde7fc33",
+      "currentText": "ნოტიფიკაციები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "text_2d7ad172c59a",
+      "currentText": "წერილები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "text_9b1caf5ae1e9",
+      "currentText": "აღრიცხვა — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "text_aab761035ed9",
+      "currentText": "ჩემი პროფილი — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 103
+        }
+      ]
+    },
+    {
+      "id": "text_b0c897d35d36",
+      "currentText": "მომხმარებლები — სარედაქციო პანელი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/app.routes.ts",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "id": "text_23ade95ef81e",
+      "currentText": "სუპერვიზორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "text_6ace52efed0c",
+      "currentText": "მთავარი რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "text_bf39d57a3f37",
+      "currentText": "მთავარი რედაქტორის მოადგილე",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "text_a2e98f3e8b73",
+      "currentText": "რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "text_28f349acb511",
+      "currentText": "ქართული ენის რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "text_9e9152987902",
+      "currentText": "დამხმარე რედაქტორი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/models/auth.models.ts",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "text_283336b92f95",
+      "currentText": "ძიების შედეგები",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/dashboard/dashboard-page/dashboard-page.html",
+          "line": 68
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "text_76c159378744",
+      "currentText": "იძებნება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/dashboard/dashboard-page/dashboard-page.html",
+          "line": 72
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "text_7612db2097fd",
+      "currentText": "გაუქმება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/create-entry-page/create-entry-page.html",
+          "line": 35
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1501
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "text_7133a5b745e8",
+      "currentText": "New Entry · 新建",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 82
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/profile/profile-page/profile-page.ts",
+          "line": 35
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "text_9a5cdf1c4f93",
+      "currentText": "CHT-review · 中文审核",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 83
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/profile/profile-page/profile-page.ts",
+          "line": 36
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "text_5aa99b331675",
+      "currentText": "GEL-review · 格文审核",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 84
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "text_65a74f18e134",
+      "currentText": "Ready · 待发布",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 85
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/profile/profile-page/profile-page.ts",
+          "line": 38
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "text_ad90361e2179",
+      "currentText": "Published · 已发布",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 86
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/profile/profile-page/profile-page.ts",
+          "line": 39
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "text_5a86d5e5dac6",
+      "currentText": "Archived · 已归档",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entries-list-page/entries-list-page.ts",
+          "line": 87
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.ts",
+          "line": 1716
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "text_d8b09277345a",
+      "currentText": "Cancel · 取消",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 25
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 68
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 115
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 374
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 404
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1894
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/users/users-page/users-page.html",
+          "line": 301
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/users/users-page/users-page.html",
+          "line": 401
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 137
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 248
+        }
+      ]
+    },
+    {
+      "id": "text_6cad5bbc53a0",
+      "currentText": "სტატია იტვირთება…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 74
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-entry-page/public-dictionary-entry-page.html",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "text_1491f1d7cbc5",
+      "currentText": "Close · 关闭",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 340
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 135
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 144
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/users/users-page/users-page.html",
+          "line": 101
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-entry-text.ts",
+          "line": 81
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-rich-field.ts",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "text_b0e6fb706c6f",
+      "currentText": "Definition · 释义",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 536
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-rich-field.ts",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "text_482514692fb6",
+      "currentText": "შენახვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1494
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "id": "text_b65b79fadccd",
+      "currentText": "Image preview · 图片预览",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "line": 1791
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/features/media/media-library.ts",
+          "line": 138
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-entry-text.ts",
+          "line": 73
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-rich-field.ts",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "text_80fa989e6884",
+      "currentText": "汉",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-entry-page/public-dictionary-entry-page.html",
+          "line": 3
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "text_20e179fce54f",
+      "currentText": "← ლექსიკონში დაბრუნება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-entry-page/public-dictionary-entry-page.html",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "text_044cd4ee3f36",
+      "currentText": "სტატია ვერ მოიძებნა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-entry-page/public-dictionary-entry-page.html",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "text_93e2eab73020",
+      "currentText": "სტატია არ არსებობს ან ჯერ არ არის გამოქვეყნებული.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-entry-page/public-dictionary-entry-page.html",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "text_d8d65b5c7597",
+      "currentText": "ძიებაზე დაბრუნება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-entry-page/public-dictionary-entry-page.html",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "text_0ede0734dd4a",
+      "currentText": "竹",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "text_327b54d04f71",
+      "currentText": "水",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "text_98bf373ed64c",
+      "currentText": "დიდი ჩინურ-ქართული ლექსიკონი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "text_dd0c0397ca90",
+      "currentText": "ქართული სინოლოგიის ციფრული სივრცე",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "text_8c93b119ad54",
+      "currentText": "ჩინური სიტყვა — ქართულად,",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "text_b8a2e7e54190",
+      "currentText": "ზუსტად და გასაგებად.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "text_c9793068b0b0",
+      "currentText": "მოძებნეთ სიტყვა სათაურით ან იპოვეთ სასურველი ფრაზა ლექსიკონის მთელ ტექსტში.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "text_1714c5559e4d",
+      "currentText": "ძიების რეჟიმი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "text_21ce50543132",
+      "currentText": "სიტყვით ძიება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "text_31189e6f2c78",
+      "currentText": "ტექსტით ძიება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "text_18ea9f220c18",
+      "currentText": "ლექსიკონში ძიება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "text_9650e6a2c4e1",
+      "currentText": "ძიება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "id": "text_037c0f3804ed",
+      "currentText": "სათაურისა და პინინის დასაწყისით ძიება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "text_a0987f355d0b",
+      "currentText": "განმარტებებსა და მაგალითებში დამთხვევის ძიება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "text_abfbc2a30960",
+      "currentText": "შედეგი ვერ მოიძებნა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "id": "text_7e0f1312620b",
+      "currentText": "სცადეთ სხვა სიტყვა ან გადართეთ ძიების რეჟიმი.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "id": "text_aea802f7483d",
+      "currentText": "ლექსიკონი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "id": "text_0b6a8dc3aa64",
+      "currentText": "უწყვეტად განახლებადი ჩინურ-ქართული ლექსიკონი სიტყვებით, განმარტებებითა და ცოცხალი მაგალითებით.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "id": "text_7859752ecf00",
+      "currentText": "მისია",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "id": "text_66b3cae9ffca",
+      "currentText": "ჩინური ენითა და კულტურით დაინტერესებულ ადამიანებს გავუმარტივოთ სწავლისა და თარგმნის პროცესი.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "id": "text_902a82221f30",
+      "currentText": "გუნდი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "id": "text_a18c675ff177",
+      "currentText": "სტატიები გადის ჩინური და ქართული ენის რედაქტორების მრავალსაფეხურიან შემოწმებას.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "id": "text_48354d989c07",
+      "currentText": "© 2013–2026 Chinese.ge",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "id": "text_f07b4ad0e223",
+      "currentText": "დიდი ჩინურ-ქართული ონლაინლექსიკონი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "id": "text_60c843e3641f",
+      "currentText": "შეიყვანეთ ჩინური სიტყვა ან პინინი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.ts",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "text_4aedc29cc5d5",
+      "currentText": "მოძებნეთ სტატიის მთელ ტექსტში",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.ts",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "id": "text_d1c9b7908231",
+      "currentText": "ძიება ვერ შესრულდა. სცადეთ ხელახლა.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.ts",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "text_f03fde074888",
+      "currentText": "შემდეგი ეტაპი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/coming-soon-page/coming-soon-page.ts",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "text_d632db9d0fe8",
+      "currentText": "მოდული მზადდება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/coming-soon-page/coming-soon-page.ts",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "text_51f96a5fb882",
+      "currentText": "მთავარ გვერდზე დაბრუნება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/coming-soon-page/coming-soon-page.ts",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "text_2004c566b1d4",
+      "currentText": "Edit marker · 编辑标记",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "text_fcfc94107a7d",
+      "currentText": "Remove marker · 删除标记",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "text_1e0f17606aaf",
+      "currentText": "Edit link · 编辑链接",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "text_5af54b19252c",
+      "currentText": "წაშლა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 60
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "text_8e47c0adfae9",
+      "currentText": "Style · 语体",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 79
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "text_3b8bb9057150",
+      "currentText": "Domain · 领域",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 79
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "text_69516ddfb2df",
+      "currentText": "Abbr. · 缩略语",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 79
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "text_a39aedd96d61",
+      "currentText": "Lang. · 语言",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 79
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "text_ca113f78cc95",
+      "currentText": "Link · 链接",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "id": "text_2bb6b822e6c3",
+      "currentText": "ტიპი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "id": "text_ed063c1e39d2",
+      "currentText": "Value · 值",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "id": "text_6b2acdef03dc",
+      "currentText": "Add · 添加",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "id": "text_956c265ea7c0",
+      "currentText": "Reference type · 参照类型",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "id": "text_45b8d1047019",
+      "currentText": "Link targets · 链接目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "id": "text_f7814c0cdb27",
+      "currentText": "Unresolved target · 未解析目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "id": "text_4e8078120f2a",
+      "currentText": "Edit target · 编辑目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "id": "text_4bff2d9d6673",
+      "currentText": "Move target up · 上移目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "id": "text_2b87832dc712",
+      "currentText": "Move target down · 下移目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "id": "text_5c8d21e62e8b",
+      "currentText": "Remove target · 移除目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 182
+        }
+      ]
+    },
+    {
+      "id": "text_d89b7bdb6cd2",
+      "currentText": "Chinese word · 中文词语",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 194
+        }
+      ]
+    },
+    {
+      "id": "text_47a35ad2acf9",
+      "currentText": "e.g. 学习 · 例如 学习",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 195
+        }
+      ]
+    },
+    {
+      "id": "text_21763e0d0914",
+      "currentText": "Searching… · 正在查找…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 204
+        }
+      ]
+    },
+    {
+      "id": "text_8cef311e1f0e",
+      "currentText": "Find and select the target entry · 查找并选择目标词目",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 219
+        }
+      ]
+    },
+    {
+      "id": "text_d798554be22b",
+      "currentText": "Add target · 添加目标",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "id": "text_6d457728c526",
+      "currentText": "Save link · 保存链接",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 247
+        }
+      ]
+    },
+    {
+      "id": "text_cb86eb2d914d",
+      "currentText": "style",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 212
+        }
+      ]
+    },
+    {
+      "id": "text_f2ff83860a4d",
+      "currentText": "domain",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "id": "text_7c6c8c44e82e",
+      "currentText": "Abbr.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "id": "text_e556285552ae",
+      "currentText": "Lang.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "id": "text_c4d41d589eef",
+      "currentText": "Find and select the target entry. · 查找并选择目标词目。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 387
+        }
+      ]
+    },
+    {
+      "id": "text_370a37eb4687",
+      "currentText": "Add at least one target. · 请至少添加一个目标。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 439
+        }
+      ]
+    },
+    {
+      "id": "text_9f8334696530",
+      "currentText": "Locate the original link in the text before changing it. · 请先定位原链接。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 499
+        }
+      ]
+    },
+    {
+      "id": "text_af89d69817ae",
+      "currentText": "დალინკებულია: {p0}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 610
+        }
+      ]
+    },
+    {
+      "id": "text_1dc44c65e24d",
+      "currentText": "ვერ დალინკდა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 611
+        }
+      ]
+    },
+    {
+      "id": "text_e89c3841c7b1",
+      "currentText": "შენახვისას შემოწმდება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.ts",
+          "line": 611
+        }
+      ]
+    },
+    {
+      "id": "text_04c400cb18bf",
+      "currentText": "მომხმარებლის ხედი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/entry-preview-modal/entry-preview-modal.html",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "text_c469fe38c3ed",
+      "currentText": "სტატიის წინასწარი ნახვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/entry-preview-modal/entry-preview-modal.html",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "text_58df56121840",
+      "currentText": "წინასწარი ნახვის დახურვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/entry-preview-modal/entry-preview-modal.html",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "text_130edddcbde3",
+      "currentText": "Enlarge image · 放大图片: ",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-entry-text.ts",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "text_e840095613f6",
+      "currentText": "Remove image · 删除图片: ",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/inline-entry-text.ts",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "text_f2b347a7d4b9",
+      "currentText": "Font size · 字号",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/panel-font-control.ts",
+          "line": 1
+        },
+        {
+          "file": "frontend/editorial-panel/src/app/shared/panel-font-control.ts",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "text_734f15ed3632",
+      "currentText": "Increase font · 放大字体",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/panel-font-control.ts",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "text_d3d9e734aad7",
+      "currentText": "Decrease font · 缩小字体",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/panel-font-control.ts",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "text_665dc437e197",
+      "currentText": "ჩინურ-ქართული სიტყვა-სტატია",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/public-entry-article/public-entry-article.html",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "id": "text_ff383c4a3890",
+      "currentText": "რთული დაწერილობა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/public-entry-article/public-entry-article.html",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "text_e2e3fdd9568e",
+      "currentText": "ინლაინ ნიშნები",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/public-entry-article/public-entry-article.html",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "text_b47dbf2f2c14",
+      "currentText": "სტატიის განმარტება ჯერ არ არის დამატებული.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/public-entry-article/public-entry-article.html",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "id": "text_88cef03d7b36",
+      "currentText": "ბოლოს განახლდა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/public-entry-article/public-entry-article.html",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "id": "text_ff79a3fcb0d8",
+      "currentText": "ეს მნიშვნელობა უკვე დამატებულია.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 30
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "id": "text_8eb5da15dbd4",
+      "currentText": "რედაქტირება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 52
+        },
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "id": "text_3a42c173f26a",
+      "currentText": " — რედაქტირება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "text_06b8ea054840",
+      "currentText": " — წაშლა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "text_330ae63ec1d4",
+      "currentText": "ახალი მნიშვნელობა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "id": "text_4861d6986580",
+      "currentText": "დახურვა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "C:/Users/NODO/Documents/projects/chinise/chinaApp/frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.html",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "text_40f794ff26e0",
+      "currentText": "მნიშვნელობა",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.ts",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "text_6f08ebbbd1b0",
+      "currentText": "დამატება",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/repeatable-text-list/repeatable-text-list.ts",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "text_be790d2ba128",
+      "currentText": "უცნობი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/status-badge/status-badge.ts",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "text_c1347469a01d",
+      "currentText": "{p0} გამოქვეყნებული სიტყვა-სტატია",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "text_9c3bc8243895",
+      "currentText": "{p0} შედეგი",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/public-dictionary/public-dictionary-page/public-dictionary-page.html",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "id": "text_042f13568e85",
+      "currentText": "Link target · 链接目标: {p0}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "line": 221
+        }
+      ]
+    }
+  ]
+}

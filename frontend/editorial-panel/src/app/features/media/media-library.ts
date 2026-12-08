@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Component, OnDestroy, inject, signal } from '@angular/core';
@@ -12,32 +13,32 @@ import { Subscription } from 'rxjs';
   imports: [RouterLink, DatePipe, EditorIdentity],
   template: `<section class="panel-card">
     <header>
-      <h2>MEDIA LIBRARY<br />媒体库</h2>
+      <h2> {{ uiText('text_eeb44c2edb7e') }} <br /> {{ uiText('text_d771576fc05c') }} </h2>
     </header>
     <form (submit)="$event.preventDefault(); search(query.value)">
       <input
         #query
         class="form-control"
         type="search"
-        placeholder="სურათის დასახელება · 图片名称"
-        aria-label="Search images · 搜索图片"
-      /><button class="btn" type="submit">Search · 搜索</button>
+        [placeholder]="uiText('text_3063ba7c4dba')"
+        [attr.aria-label]="uiText('text_fb2249738bbe')"
+      /><button class="btn" type="submit"> {{ uiText('text_c8768cbc5c76') }} </button>
     </form>
     @if (error()) {
       <p role="alert">{{ error() }}</p>
     }
     @if (loading()) {
-      <p>Loading… · 加载中</p>
+      <p> {{ uiText('text_8a3fc87b6341') }} </p>
     } @else {
       <table>
         <thead>
           <tr>
-            <th>Author · 上传者</th>
-            <th>Name · 名称</th>
-            <th>Preview · 预览</th>
-            <th>Entries · 词目</th>
-            <th>Date · 日期</th>
-            <th>Manage · 管理</th>
+            <th> {{ uiText('text_5f0c7bea4bf6') }} </th>
+            <th> {{ uiText('text_8a57504c00d3') }} </th>
+            <th> {{ uiText('text_3cf0112f9449') }} </th>
+            <th> {{ uiText('text_e4ba00f48971') }} </th>
+            <th> {{ uiText('text_371e88feeeb8') }} </th>
+            <th> {{ uiText('text_070aaec46981') }} </th>
           </tr>
         </thead>
         <tbody>
@@ -59,7 +60,7 @@ import { Subscription } from 'rxjs';
                 <button
                   class="image-link"
                   type="button"
-                  [attr.aria-label]="'Preview ' + (asset.displayName || asset.originalFilename)"
+                  [attr.aria-label]="uiText('text_4b55d106344f') + (asset.displayName || asset.originalFilename)"
                   (click)="open(asset, viewer)"
                 >
                   @if (thumbnails()[asset.id]) {
@@ -82,21 +83,20 @@ import { Subscription } from 'rxjs';
                     type="button"
                     (click)="editAsset.set(asset); manageError.set(''); manage.showModal()"
                   >
-                    Edit · 编辑
-                  </button>
+                     {{ uiText('text_78e0f60d2787') }} </button>
                 }
               </td>
             </tr>
           } @empty {
             <tr>
-              <td colspan="6">ატვირთული სურათები არ მოიძებნა.</td>
+              <td colspan="6"> {{ uiText('text_fea24abd0e0e') }} </td>
             </tr>
           }
         </tbody>
       </table>
     }
     <footer>
-      <span>{{ total() }} images · 图片</span
+      <span> {{ uiText('text_de96ee282b38', { p0: (total()) }) }} </span
       ><button class="btn" [disabled]="page() <= 1 || loading()" (click)="load(page() - 1)">
         ‹</button
       ><span>{{ page() }} / {{ pages() }}</span
@@ -107,14 +107,14 @@ import { Subscription } from 'rxjs';
     <dialog
       #manage
       class="media-manage"
-      aria-label="Manage image · 管理图片"
+      [attr.aria-label]="uiText('text_e8a14c1a7cf0')"
       (close)="editAsset.set(null)"
     >
       @if (editAsset(); as asset) {
-        <h2>Manage image · 管理图片</h2>
-        <p>Changes apply to every linked entry. · 更改将应用于所有关联词目。</p>
+        <h2> {{ uiText('text_e8a14c1a7cf0') }} </h2>
+        <p> {{ uiText('text_2e992f77dede') }} </p>
         <label
-          >Image name · 图片名称<input
+          > {{ uiText('text_3be2dd12525b') }} <input
             #imageName
             class="form-control"
             [value]="asset.displayName || ''"
@@ -125,11 +125,10 @@ import { Subscription } from 'rxjs';
           [disabled]="managing()"
           (click)="rename(asset, imageName.value, manage)"
         >
-          Save name · 保存名称
-        </button>
+           {{ uiText('text_1c36c1e73e43') }} </button>
         <hr />
         <label
-          >Replace image · 替换图片<input
+          > {{ uiText('text_e440f39289be') }} <input
             #replacement
             type="file"
             accept="image/png,image/jpeg,image/webp"
@@ -139,17 +138,16 @@ import { Subscription } from 'rxjs';
           [disabled]="managing()"
           (click)="replace(asset, replacement.files?.[0], manage)"
         >
-          Replace in all entries · 替换所有关联图片
-        </button>
+           {{ uiText('text_65b7be632245') }} </button>
         @if (manageError()) {
           <p role="alert">{{ manageError() }}</p>
         }
-        <button class="btn" [disabled]="managing()" (click)="manage.close()">Close · 关闭</button>
+        <button class="btn" [disabled]="managing()" (click)="manage.close()"> {{ uiText('text_1491f1d7cbc5') }} </button>
       }
     </dialog>
     <dialog
       #viewer
-      aria-label="Image preview · 图片预览"
+      [attr.aria-label]="uiText('text_b65b79fadccd')"
       (click)="$event.target === viewer && viewer.close()"
       (close)="clearPreview()"
     >
@@ -157,7 +155,7 @@ import { Subscription } from 'rxjs';
         class="close"
         type="button"
         autofocus
-        aria-label="Close · 关闭"
+        [attr.aria-label]="uiText('text_1491f1d7cbc5')"
         (click)="viewer.close()"
       >
         ×
@@ -169,7 +167,7 @@ import { Subscription } from 'rxjs';
           [alt]="selected()?.displayName || selected()?.originalFilename || ''"
         />
       } @else {
-        <p>Loading… · 加载中</p>
+        <p> {{ uiText('text_8a3fc87b6341') }} </p>
       }
     </dialog>
   </section>`,
@@ -287,6 +285,8 @@ import { Subscription } from 'rxjs';
   ],
 })
 export class MediaLibrary implements OnDestroy {
+  readonly uiText = uiText;
+
   private readonly media = inject(MediaService);
   readonly editAsset = signal<MediaAssetItem | null>(null);
   readonly managing = signal(false);
@@ -304,12 +304,12 @@ export class MediaLibrary implements OnDestroy {
           this.load(this.page());
         },
         error: (error) =>
-          this.manageError.set(error.error?.message || 'Could not rename image · 无法重命名图片'),
+          this.manageError.set(error.error?.message || uiText('text_b0cd63ccc940')),
       });
   }
   replace(asset: MediaAssetItem, file: File | undefined, dialog: HTMLDialogElement): void {
     if (!file) {
-      this.manageError.set('Choose an image · 请选择图片');
+      this.manageError.set(uiText('text_7578e6c447be'));
       return;
     }
     if (this.managing()) return;
@@ -324,7 +324,7 @@ export class MediaLibrary implements OnDestroy {
           this.load(this.page());
         },
         error: (error) =>
-          this.manageError.set(error.error?.message || 'Could not replace image · 无法替换图片'),
+          this.manageError.set(error.error?.message || uiText('text_7367cfb63f63')),
       });
   }
   readonly thumbnails = signal<Record<number, string>>({});
@@ -376,7 +376,7 @@ export class MediaLibrary implements OnDestroy {
           );
       },
       error: () => {
-        this.error.set('სურათების ჩატვირთვა ვერ მოხერხდა.');
+        this.error.set(uiText('text_740c7a592185'));
         this.loading.set(false);
       },
     });
@@ -389,7 +389,7 @@ export class MediaLibrary implements OnDestroy {
       next: (blob) => this.preview.set(URL.createObjectURL(blob)),
       error: () => {
         dialog.close();
-        this.error.set('სურათი ვერ გაიხსნა.');
+        this.error.set(uiText('text_9ffec9751266'));
       },
     });
   }

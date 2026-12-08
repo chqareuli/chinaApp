@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -13,6 +14,8 @@ import { AuthService } from '../../../core/services/auth.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
+  readonly uiText = uiText;
+
   private readonly formBuilder = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
@@ -49,10 +52,10 @@ export class LoginPage {
         error: (error: HttpErrorResponse) => {
           this.error.set(
             error.status === 401
-              ? 'ელფოსტა ან პაროლი არასწორია.'
+              ? uiText('text_ecc1ec6376e1')
               : error.status === 403
-                ? 'თქვენი ანგარიში დაბლოკილია.'
-                : 'სერვერთან დაკავშირება ვერ მოხერხდა. სცადეთ ხელახლა.',
+                ? uiText('text_efe8b798f0c6')
+                : uiText('text_f48c290db0cd'),
           );
         },
       });

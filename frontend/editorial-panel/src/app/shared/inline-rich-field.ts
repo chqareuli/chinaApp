@@ -1,3 +1,4 @@
+import { uiText } from '../core/i18n/ui-text';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Injector, OnChanges, OnDestroy, ViewChild, afterNextRender, inject, input, output, signal } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -8,10 +9,12 @@ import { CrossReference } from '../core/models/entry.models';
   selector: 'app-inline-rich-field',
   imports: [InlineEntryText],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<div #editor contenteditable="true" role="textbox" aria-multiline="true" [attr.aria-label]="label()" [attr.data-placeholder]="label()" [attr.data-empty]="!body() && !images().length" (click)="editableClick($event)" (input)="readInput()" (keyup)="syncSelection()" (mouseup)="syncSelection()" (blur)="syncSelection()" (paste)="paste($event)" (keydown)="keyDown($event)" (keydown.enter)="lineBreak($event)" (drop)="$event.preventDefault()"></div><div #formatted hidden aria-hidden="true"><app-inline-entry-text [body]="body()" [images]="images()" [removable]="true" [markers]="markers()" [references]="references()" [field]="field()" route="/adminpanel/entries" /></div><dialog #imageViewer class="image-viewer" aria-label="Image preview · 图片预览" (click)="$event.target === imageViewer && imageViewer.close()" (close)="expandedImage.set(null)">@if (expandedImage(); as image) { <button class="image-close" type="button" autofocus aria-label="Close · 关闭" (click)="imageViewer.close()">×</button><img [src]="image.url" [alt]="image.alt" /> }</dialog>`,
+  template: `<div #editor contenteditable="true" role="textbox" aria-multiline="true" [attr.aria-label]="label()" [attr.data-placeholder]="label()" [attr.data-empty]="!body() && !images().length" (click)="editableClick($event)" (input)="readInput()" (keyup)="syncSelection()" (mouseup)="syncSelection()" (blur)="syncSelection()" (paste)="paste($event)" (keydown)="keyDown($event)" (keydown.enter)="lineBreak($event)" (drop)="$event.preventDefault()"></div><div #formatted hidden aria-hidden="true"><app-inline-entry-text [body]="body()" [images]="images()" [removable]="true" [markers]="markers()" [references]="references()" [field]="field()" route="/adminpanel/entries" /></div><dialog #imageViewer class="image-viewer" [attr.aria-label]="uiText('text_b65b79fadccd')" (click)="$event.target === imageViewer && imageViewer.close()" (close)="expandedImage.set(null)">@if (expandedImage(); as image) { <button class="image-close" type="button" autofocus [attr.aria-label]="uiText('text_1491f1d7cbc5')" (click)="imageViewer.close()">×</button><img [src]="image.url" [alt]="image.alt" /> }</dialog>`,
   styles: [`:host{display:block}:host-context(#cx-entry-v2) [contenteditable]{min-height:26px}div{min-height:54px;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;line-height:1.5}div[data-empty="true"]:before{content:attr(data-placeholder);color:#929292;pointer-events:none;position:absolute}dialog.image-viewer{border:0;border-radius:14px;padding:40px 16px 16px;max-width:94vw;max-height:94vh}dialog.image-viewer::backdrop{background:#14202bc4}dialog.image-viewer img{display:block;max-width:88vw;max-height:80vh;object-fit:contain}.image-close{position:absolute;top:5px;right:8px;border:0;background:transparent;font-size:28px;cursor:pointer}div:focus-visible{outline:2px solid #86bde9;outline-offset:4px;border-radius:4px}`],
 })
 export class InlineRichField implements OnChanges, AfterViewInit, OnDestroy {
+  readonly uiText = uiText;
+
   readonly images = input<InlineEntryImage[]>([]);
   readonly imageRemove = output<number>();
   readonly expandedImage = signal<{url: string; alt: string} | null>(null);
@@ -23,7 +26,7 @@ export class InlineRichField implements OnChanges, AfterViewInit, OnDestroy {
   readonly markers = input<{textField?: string | null; textOffset?: number | null; displayText?: string | null}[]>([]);
   readonly references = input<CrossReference[]>([]);
   readonly field = input('definition');
-  readonly label = input('Definition · 释义');
+  readonly label = input(uiText('text_b0e6fb706c6f'));
   readonly body = signal('');
   @ViewChild('editor') private editor?: ElementRef<HTMLDivElement>;
   @ViewChild('formatted') private formatted?: ElementRef<HTMLDivElement>;

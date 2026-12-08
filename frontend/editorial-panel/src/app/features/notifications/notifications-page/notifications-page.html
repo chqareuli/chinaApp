@@ -1,12 +1,12 @@
 <section id="cge-editorial-notifications-sketch">
   <div class="cge-heading">
-    <h2>NOTIFICATIONS<br />通知</h2>
+    <h2> {{ uiText('text_d60f708f176b') }} <br /> {{ uiText('text_4b6ded8a7f18') }} </h2>
   </div>
   @if (error()) {
     <div class="error-banner" role="alert">{{ error() }}</div>
   }
   <div class="cge-workspace">
-    <section class="cge-list" aria-label="Notifications list · 通知列表">
+    <section class="cge-list" [attr.aria-label]="uiText('text_7fcb0838954d')">
       <div class="cge-list-toolbar">
         <button
           class="btn"
@@ -14,22 +14,21 @@
           (click)="toggleUnread()"
           [attr.aria-pressed]="unreadOnly()"
         >
-          Only unread · 仅未读
-        </button>
+           {{ uiText('text_dca85c37c0b1') }} </button>
       </div>
       <div class="table-responsive">
         <table class="table table-sm">
           <thead class="cge-header">
             <tr>
-              <th>Date<br />日期</th>
-              <th>Editor<br />编辑</th>
-              <th>Entry<br />词目</th>
+              <th> {{ uiText('text_99c40ab40592') }} <br /> {{ uiText('text_70d0c1b33626') }} </th>
+              <th> {{ uiText('text_936a161c3931') }} <br /> {{ uiText('text_051836569928') }} </th>
+              <th> {{ uiText('text_2649e082d9a2') }} <br /> {{ uiText('text_a284668f2ba2') }} </th>
             </tr>
           </thead>
           <tbody>
             @if (loading()) {
               <tr>
-                <td colspan="3"><div class="empty-state">Loading… · 加载中</div></td>
+                <td colspan="3"><div class="empty-state"> {{ uiText('text_8a3fc87b6341') }} </div></td>
               </tr>
             } @else {
               @for (notification of visibleNotifications(); track notification.id) {
@@ -56,7 +55,7 @@
                   <td>
                     <span class="cge-entry">
                       @if (!notification.isRead) {
-                        <span class="cge-unread-dot" aria-label="Unread · 未读"></span>
+                        <span class="cge-unread-dot" [attr.aria-label]="uiText('text_69c0702ae8a3')"></span>
                       }
                       <button
                         class="link-button"
@@ -71,7 +70,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="3"><div class="empty-state">No notifications · 暂无通知</div></td>
+                  <td colspan="3"><div class="empty-state"> {{ uiText('text_0bc11150c8f9') }} </div></td>
                 </tr>
               }
             }
@@ -79,8 +78,8 @@
         </table>
       </div>
     </section>
-    <section class="cge-preview" aria-label="Quick view · 快速查看" aria-live="polite">
-      <div class="cge-preview-title"><span>QUICK VIEW</span><span>快速查看</span></div>
+    <section class="cge-preview" [attr.aria-label]="uiText('text_72260bc9ab3b')" aria-live="polite">
+      <div class="cge-preview-title"><span> {{ uiText('text_81bb1fdf36a7') }} </span><span> {{ uiText('text_acdffd77a411') }} </span></div>
       @if (selected(); as item) {
         <div class="cge-preview-entry">
           <a
@@ -103,12 +102,11 @@
             <div class="cge-preview-line">{{ detailLabel(item) }}</div>
           } @else if (item.entryStatus) {
             <div class="cge-preview-line">
-              Current status · 当前状态: {{ statusMeta(item.entryStatus).label }}
-            </div>
+               {{ uiText('text_6d5ef6f778c1', { p0: (statusMeta(item.entryStatus).label) }) }} </div>
           }
         </div>
       } @else {
-        <p class="text-small">Select a notification · 选择通知</p>
+        <p class="text-small"> {{ uiText('text_1ffd3c43c420') }} </p>
       }
     </section>
     <app-panel-font-control />

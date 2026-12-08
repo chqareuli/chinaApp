@@ -1,12 +1,12 @@
 <section id="cge-home-final">
   @if (!isHome) {
     <div class="cge-heading">
-      <h2>ALL ENTRIES<br />全部词目</h2>
+      <h2> {{ uiText('text_3e24214c4fa1') }} <br /> {{ uiText('text_aaa4e6879c7a') }} </h2>
     </div>
   }
   @if (error()) {
     <div class="error-banner" role="alert">
-      {{ error() }} <button class="btn" type="button" (click)="retry()">Retry · 重试</button>
+      {{ error() }} <button class="btn" type="button" (click)="retry()"> {{ uiText('text_90b0ca1e340c') }} </button>
     </div>
   }
   <div class="cge-table-area">
@@ -15,16 +15,16 @@
         <thead class="cge-header">
           <tr>
             <th>
-              <select class="form-select" aria-label="Author · 作者" [formControl]="authorControl">
-                <option value="">Author · 作者</option>
+              <select class="form-select" [attr.aria-label]="uiText('text_7dc34637d7da')" [formControl]="authorControl">
+                <option value=""> {{ uiText('text_7dc34637d7da') }} </option>
                 @for (editor of editors(); track editor.id) {
                   <option [value]="editor.id">{{ editor.displayName }}</option>
                 }
               </select>
             </th>
             <th>
-              <select class="form-select" aria-label="Editor · 编辑" [formControl]="editorControl">
-                <option value="">Editor · 编辑</option>
+              <select class="form-select" [attr.aria-label]="uiText('text_e94476b24655')" [formControl]="editorControl">
+                <option value=""> {{ uiText('text_e94476b24655') }} </option>
                 @for (editor of editors(); track editor.id) {
                   <option [value]="editor.id">{{ editor.displayName }}</option>
                 }
@@ -35,27 +35,27 @@
                 class="form-control"
                 type="search"
                 [formControl]="queryControl"
-                placeholder="Word · 词语"
-                aria-label="Entry content search · 词目全文检索"
+                [placeholder]="uiText('text_bb8d88c90bb8')"
+                [attr.aria-label]="uiText('text_bbfe978c4298')"
               />
             </th>
             <th>
-              <select class="form-select" aria-label="Stage · 状态" [formControl]="statusControl">
+              <select class="form-select" [attr.aria-label]="uiText('text_c5365987d8ac')" [formControl]="statusControl">
                 @for (status of statuses; track status.value) {
                   <option [value]="status.value" [class]="statusClass(status.value)">{{ status.label }}</option>
                 }
               </select>
             </th>
             <th class="text-nowrap">
-              <span class="last-modified-heading">Last modified</span><br /><span class="last-modified-heading">最后修改时间</span>
+              <span class="last-modified-heading"> {{ uiText('text_0fe1058feb9f') }} </span><br /><span class="last-modified-heading"> {{ uiText('text_327e0b740db5') }} </span>
             </th>
             <th>
               <button
                 type="button"
                 class="btn btn-ghost"
                 (click)="clearFilters()"
-                aria-label="Clear filters · 清除筛选"
-                title="Clear filters · 清除筛选"
+                [attr.aria-label]="uiText('text_8595962b9a44')"
+                [title]="uiText('text_8595962b9a44')"
               >
                 ⌧
               </button>
@@ -65,7 +65,7 @@
         <tbody>
           @if (loading()) {
             <tr>
-              <td colspan="6"><div class="empty-state" role="status">Loading… · 加载中</div></td>
+              <td colspan="6"><div class="empty-state" role="status"> {{ uiText('text_8a3fc87b6341') }} </div></td>
             </tr>
           } @else {
             @for (entry of entries(); track entry.id) {
@@ -99,7 +99,7 @@
               </tr>
             } @empty {
               <tr>
-                <td colspan="6"><div class="empty-state">No entries found · 未找到词目</div></td>
+                <td colspan="6"><div class="empty-state"> {{ uiText('text_d4aa6b7a00b9') }} </div></td>
               </tr>
             }
           }
@@ -116,7 +116,7 @@
         type="button"
         (click)="goToPage(1)"
         [disabled]="page() === 1 || loading()"
-        aria-label="First page · 首页"
+        [attr.aria-label]="uiText('text_c4beb353435f')"
       >
         «</button
       ><button
@@ -150,7 +150,7 @@
         type="button"
         (click)="goToPage(pageCount())"
         [disabled]="page() === pageCount() || loading()"
-        aria-label="Last page · 末页"
+        [attr.aria-label]="uiText('text_910d9a3d9685')"
       >
         »
       </button>

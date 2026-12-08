@@ -5,37 +5,36 @@
         class="status-confirm editor-profile-dialog"
         role="dialog"
         aria-modal="true"
-        aria-label="Editor profile · 编辑资料"
+        [attr.aria-label]="uiText('text_5ee3326f2f46')"
       >
         <app-editor-identity [editor]="person" [team]="true" />
         <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
           <div class="cge-fields">
-            <label>First name · 名<input class="form-control" formControlName="firstName" /></label
-            ><label>Last name · 姓<input class="form-control" formControlName="lastName" /></label>
+            <label> {{ uiText('text_5e15872e6097') }} <input class="form-control" formControlName="firstName" /></label
+            ><label> {{ uiText('text_21ed41a43de9') }} <input class="form-control" formControlName="lastName" /></label>
             <label
-              >Chinese name · 中文姓名<input
+              > {{ uiText('text_0228c75c6b95') }} <input
                 class="form-control"
                 formControlName="chineseName" /></label
-            ><label>Email · 邮箱<input class="form-control" formControlName="email" /></label
+            ><label> {{ uiText('text_f97bf365dde3') }} <input class="form-control" formControlName="email" /></label
             ><label
-              >WeChat · 微信<input class="form-control" formControlName="weChatAccount"
+              > {{ uiText('text_080bdde639a3') }} <input class="form-control" formControlName="weChatAccount"
             /></label>
           </div>
           @if (canManage()) {
             <button class="btn" type="submit" [disabled]="profileForm.invalid || editingSaving()">
-              Save · 保存
-            </button>
+               {{ uiText('text_59e58b573212') }} </button>
           }
         </form>
-        <h3>MY WORK · 我的工作</h3>
+        <h3> {{ uiText('text_d5e4c39acf02') }} </h3>
         @if (work(); as stats) {
           <table class="table">
             <thead>
               <tr>
-                <th>Stage · 状态</th>
-                <th>Entries · 词目数量</th>
-                <th>Main score · 主分</th>
-                <th>Additional score · 附加分</th>
+                <th> {{ uiText('text_c5365987d8ac') }} </th>
+                <th> {{ uiText('text_431cb75b4329') }} </th>
+                <th> {{ uiText('text_08d181ac1eb8') }} </th>
+                <th> {{ uiText('text_7c383d500ec0') }} </th>
               </tr>
             </thead>
             <tbody>
@@ -70,7 +69,7 @@
                 </tr>
               }
               <tr class="fw-bold">
-                <td>Total · 总计</td>
+                <td> {{ uiText('text_917ccc286d6b') }} </td>
                 <td>
                   <a
                     [routerLink]="['/adminpanel/entries']"
@@ -96,14 +95,14 @@
             </tbody>
           </table>
         } @else {
-          <p>{{ workError() || 'Loading… · 加载中' }}</p>
+          <p>{{ workError() || uiText('text_8a3fc87b6341') }}</p>
         }
-        <button class="btn" type="button" (click)="profile.set(null)">Close · 关闭</button>
+        <button class="btn" type="button" (click)="profile.set(null)"> {{ uiText('text_1491f1d7cbc5') }} </button>
       </section>
     </div>
   }
   <div class="cge-heading">
-    <h2>EDITORIAL TEAM<br />编辑团队</h2>
+    <h2> {{ uiText('text_903441e457fd') }} <br /> {{ uiText('text_e08a54e83ebd') }} </h2>
   </div>
   @if (error()) {
     <div class="error-banner" role="alert">{{ error() }}</div>
@@ -113,17 +112,17 @@
       <table class="table table-sm">
         <thead class="cge-header">
           <tr>
-            <th class="text-nowrap">Editor<br /><span class="text-small">编辑</span></th>
+            <th class="text-nowrap"> {{ uiText('text_936a161c3931') }} <br /><span class="text-small"> {{ uiText('text_051836569928') }} </span></th>
             <th>
               <label class="form-label"
-                ><span class="sr-only">Role · 角色</span
+                ><span class="sr-only"> {{ uiText('text_5880a2ff2d21') }} </span
                 ><select
                   class="form-select"
                   [value]="roleFilter()"
                   [attr.data-role]="selectedRoleCode()"
                   (change)="roleFilter.set($any($event.target).value)"
                 >
-                  <option value="">Role · 角色</option>
+                  <option value=""> {{ uiText('text_5880a2ff2d21') }} </option>
                   @for (role of roles; track role) {
                     <option [value]="role" [attr.data-role]="roleCodes[role]">
                       {{ roleNames[role].en }} · {{ roleNames[role].zh }}
@@ -134,30 +133,30 @@
             </th>
             <th>
               <label class="form-label"
-                ><span class="sr-only">Account status · 账户状态</span
+                ><span class="sr-only"> {{ uiText('text_7e86a42406fe') }} </span
                 ><select
                   class="form-select"
                   [value]="statusFilter()"
                   [attr.data-account-status]="statusFilter()"
                   (change)="statusFilter.set($any($event.target).value)"
                 >
-                  <option value="">Account status · 账户状态</option>
-                  <option value="active" data-account-status="active">Active · 启用</option>
-                  <option value="blocked" data-account-status="blocked">Blocked · 已封锁</option>
-                  <option value="cancelled" data-account-status="cancelled">Cancelled · 已注销</option>
+                  <option value=""> {{ uiText('text_7e86a42406fe') }} </option>
+                  <option value="active" data-account-status="active"> {{ uiText('text_f80f9a95101d') }} </option>
+                  <option value="blocked" data-account-status="blocked"> {{ uiText('text_e86a673eaa56') }} </option>
+                  <option value="cancelled" data-account-status="cancelled"> {{ uiText('text_ac3ed2781ccf') }} </option>
                 </select></label
               >
             </th>
-            <th class="text-nowrap">Created<br /><span class="text-small">创建时间</span></th>
+            <th class="text-nowrap"> {{ uiText('text_d70b9e24bca2') }} <br /><span class="text-small"> {{ uiText('text_07ec86e0f1d4') }} </span></th>
             @if (canManage()) {
-              <th class="text-nowrap">Actions<br /><span class="text-small">操作</span></th>
+              <th class="text-nowrap"> {{ uiText('text_ff8059dc6752') }} <br /><span class="text-small"> {{ uiText('text_ed31fbb483ee') }} </span></th>
             }
           </tr>
         </thead>
         <tbody>
           @if (loading()) {
             <tr>
-              <td [attr.colspan]="canManage() ? 5 : 4">Loading… · 加载中</td>
+              <td [attr.colspan]="canManage() ? 5 : 4"> {{ uiText('text_8a3fc87b6341') }} </td>
             </tr>
           } @else {
             @for (editor of filteredEditors(); track editor.id) {
@@ -185,10 +184,10 @@
                     ><span class="cge-mark"></span
                     >{{
                       stateFor(editor) === 'cancelled'
-                        ? 'Cancelled · 已注销'
+                        ? uiText('text_ac3ed2781ccf')
                         : editor.isActive
-                          ? 'Active · 启用'
-                          : 'Blocked · 已封锁'
+                          ? uiText('text_f80f9a95101d')
+                          : uiText('text_e86a673eaa56')
                     }}</span
                   >
                 </td>
@@ -201,8 +200,8 @@
                       class="btn btn-ghost"
                       type="button"
                       (click)="beginEdit(editor)"
-                      [attr.aria-label]="'Edit ' + editor.displayName + ' · 修改'"
-                      title="Edit · 修改"
+                      [attr.aria-label]="uiText('text_4a683d9ac9f3') + editor.displayName + uiText('text_368c4d7ff85e')"
+                      [title]="uiText('text_3a4fe2b580b4')"
                     >
                       <svg
                         width="16"
@@ -223,7 +222,7 @@
               </tr>
             } @empty {
               <tr>
-                <td [attr.colspan]="canManage() ? 5 : 4">No editors · 暂无编辑</td>
+                <td [attr.colspan]="canManage() ? 5 : 4"> {{ uiText('text_aab0f49fddd5') }} </td>
               </tr>
             }
           }
@@ -234,7 +233,7 @@
   </div>
   <div class="cge-footer">
     <span class="text-small text-muted"
-      >{{ filteredEditors().length }} editors · {{ filteredEditors().length }} 位编辑</span
+      > {{ uiText('text_d884ce40c006', { p0: (filteredEditors().length), p1: (filteredEditors().length) }) }} </span
     >
     @if (canManage()) {
       <button class="btn btn-primary" type="button" (click)="toggleCreate()">
@@ -253,13 +252,12 @@
           <circle cx="9" cy="7" r="4" />
           <path d="M19 8v6M22 11h-6" />
         </svg>
-        Add editor · 添加编辑
-      </button>
+         {{ uiText('text_6c8f1e9f0970') }} </button>
     }
   </div>
   @if (editingEditor(); as editor) {
     <div class="status-confirm-backdrop">
-      <section class="status-confirm editor-profile-dialog" aria-label="Edit editor · 修改编辑">
+      <section class="status-confirm editor-profile-dialog" [attr.aria-label]="uiText('text_eadab83b086e')">
         <form
           class="cge-form"
           [formGroup]="editForm"
@@ -267,12 +265,12 @@
           autocomplete="off"
           novalidate
         >
-          <div>{{ editor.displayName }} · Edit editor · 修改编辑</div>
+          <div> {{ uiText('text_bdc61f63d247', { p0: (editor.displayName) }) }} </div>
           <div class="cge-fields">
             <label class="form-label"
-              >Role · 角色<select class="form-select" formControlName="role" [attr.data-role]="editForm.controls.role.value ? roleCodes[editForm.controls.role.value] : null">
+              > {{ uiText('text_5880a2ff2d21') }} <select class="form-select" formControlName="role" [attr.data-role]="editForm.controls.role.value ? roleCodes[editForm.controls.role.value] : null">
                 @if (roleFor(editor) === 'SuperAdmin') {
-                  <option value="SuperAdmin">Supervisor · 主管</option>
+                  <option value="SuperAdmin"> {{ uiText('text_a24127ff2d75') }} </option>
                 }
                 @for (role of roles; track role) {
                   <option [value]="role" [attr.data-role]="roleCodes[role]">
@@ -282,37 +280,36 @@
               </select></label
             >
             <label class="form-label"
-              >Account status · 账户状态<select class="form-select" formControlName="accountStatus" [attr.data-account-status]="editForm.controls.accountStatus.value">
-                <option value="active" data-account-status="active">Active · 启用</option>
-                <option value="blocked" data-account-status="blocked">Blocked · 已封锁</option>
-                <option value="cancelled" data-account-status="cancelled">Cancelled · 已注销</option>
+              > {{ uiText('text_7e86a42406fe') }} <select class="form-select" formControlName="accountStatus" [attr.data-account-status]="editForm.controls.accountStatus.value">
+                <option value="active" data-account-status="active"> {{ uiText('text_f80f9a95101d') }} </option>
+                <option value="blocked" data-account-status="blocked"> {{ uiText('text_e86a673eaa56') }} </option>
+                <option value="cancelled" data-account-status="cancelled"> {{ uiText('text_ac3ed2781ccf') }} </option>
               </select></label
             >
           </div>
           <label class="form-check form-switch"
             ><input class="form-check-input" type="checkbox" formControlName="isSupervisor" /><span
               class="form-check-label"
-              >Supervisor · 主管</span
+              > {{ uiText('text_a24127ff2d75') }} </span
             ></label
           >
           <div class="cge-form-actions">
             <button class="btn btn-primary" type="submit" [disabled]="editingSaving() || resettingPassword()">
-              {{ editingSaving() ? 'Saving… · 保存中' : 'Save · 保存' }}</button
-            ><button class="btn" type="button" (click)="cancelEdit()" [disabled]="resettingPassword()">Cancel · 取消</button>
+              {{ editingSaving() ? uiText('text_a5d0db6f946a') : uiText('text_59e58b573212') }}</button
+            ><button class="btn" type="button" (click)="cancelEdit()" [disabled]="resettingPassword()"> {{ uiText('text_d8b09277345a') }} </button>
           </div>
         </form>
         @if (canManage()) {
           <form class="cge-form" (submit)="$event.preventDefault(); resetPassword(editor)" novalidate>
             <label class="form-label">
-              New password · 新密码
-              <input class="form-control" type="password" autocomplete="new-password"
+               {{ uiText('text_6ec90696b32f') }} <input class="form-control" type="password" autocomplete="new-password"
                 [formControl]="newPassword" [readOnly]="resettingPassword()" maxlength="1024"
                 aria-describedby="editor-password-requirements" />
             </label>
-            <p class="text-small" id="editor-password-requirements">8–1024 characters · 8–1024 位字符</p>
+            <p class="text-small" id="editor-password-requirements"> {{ uiText('text_319c6ff4c38c') }} </p>
             <div class="cge-form-actions">
               <button class="btn" type="submit" [disabled]="newPassword.invalid || resettingPassword() || editingSaving()">
-                {{ resettingPassword() ? 'Resetting… · 正在重置' : 'Reset password · 重置密码' }}
+                {{ resettingPassword() ? uiText('text_7dd26045b4ed') : uiText('text_e9270f36e695') }}
               </button>
             </div>
             @if (passwordResetFeedback(); as feedback) {
@@ -324,7 +321,7 @@
     </div>
   }
   @if (createOpen()) {
-    <section aria-label="Add editor · 添加编辑">
+    <section [attr.aria-label]="uiText('text_6c8f1e9f0970')">
       <form
         class="cge-form"
         [formGroup]="createForm"
@@ -332,29 +329,29 @@
         autocomplete="off"
         novalidate
       >
-        <div>Add editor · 添加编辑</div>
+        <div> {{ uiText('text_6c8f1e9f0970') }} </div>
         <div class="cge-fields">
           <label class="form-label"
-            >First name · 名 *<input
+            > {{ uiText('text_222c0cddbb00') }} <input
               class="form-control"
               formControlName="firstName"
               autocomplete="off"
           /></label>
           <label class="form-label"
-            >Last name · 姓 *<input
+            > {{ uiText('text_493fecebfbbf') }} <input
               class="form-control"
               formControlName="lastName"
               autocomplete="off"
           /></label>
           <label class="form-label"
-            >Chinese name · 中文姓名<input
+            > {{ uiText('text_0228c75c6b95') }} <input
               class="form-control"
               formControlName="chineseName"
-              placeholder="Optional · 选填"
+              [placeholder]="uiText('text_c55627023dec')"
               autocomplete="off"
           /></label>
           <label class="form-label"
-            >Email address · 电子邮箱 *<input
+            > {{ uiText('text_43afaf37d9a7') }} <input
               class="form-control"
               type="email"
               formControlName="email"
@@ -363,42 +360,40 @@
               spellcheck="false"
           /></label>
           <label class="form-label"
-            >Role · 角色 *<select class="form-select" formControlName="role">
-              <option value="">Select · 请选择</option>
+            > {{ uiText('text_0f303f6a6081') }} <select class="form-select" formControlName="role">
+              <option value=""> {{ uiText('text_d7d6278b6ac2') }} </option>
               @for (role of roles; track role) {
                 <option [value]="role">{{ roleNames[role].en }} · {{ roleNames[role].zh }}</option>
               }
             </select></label
           >
           <label class="form-label"
-            >Temporary password · 临时密码 *<input
+            > {{ uiText('text_80cb712e7cdb') }} <input
               class="form-control"
               type="password"
               formControlName="initialPassword"
               autocomplete="new-password"
           /></label>
           <label class="form-label"
-            >WeChat account · 微信账号<input
+            > {{ uiText('text_0a3a73961ea6') }} <input
               class="form-control"
               formControlName="weChatAccount"
-              placeholder="Optional · 选填"
+              [placeholder]="uiText('text_c55627023dec')"
               autocomplete="off"
           /></label>
         </div>
         <label class="form-check form-switch"
           ><input class="form-check-input" type="checkbox" formControlName="isSupervisor" /><span
             class="form-check-label"
-            >Supervisor · 主管
-            <span class="text-small text-muted">{{ supervisorCount() }} / 2</span></span
+            > {{ uiText('text_a24127ff2d75') }} <span class="text-small text-muted">{{ supervisorCount() }} / 2</span></span
           ></label
         >
         <div class="text-small text-muted">
-          Temporary password must be changed after first sign-in · 首次登录后须修改临时密码
-        </div>
+           {{ uiText('text_43a7bbbb6ac3') }} </div>
         <div class="cge-form-actions">
           <button class="btn btn-primary" type="submit" [disabled]="saving()">
-            {{ saving() ? 'Saving… · 保存中' : 'Add editor · 添加编辑' }}</button
-          ><button class="btn" type="button" (click)="createOpen.set(false)">Cancel · 取消</button>
+            {{ saving() ? uiText('text_a5d0db6f946a') : uiText('text_6c8f1e9f0970') }}</button
+          ><button class="btn" type="button" (click)="createOpen.set(false)"> {{ uiText('text_d8b09277345a') }} </button>
         </div>
       </form>
     </section>

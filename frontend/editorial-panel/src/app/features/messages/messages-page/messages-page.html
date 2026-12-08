@@ -1,12 +1,12 @@
 <section id="cge-editorial-messages-final">
   <div class="cge-heading">
-    <h2>MESSAGES<br />站内消息</h2>
+    <h2> {{ uiText('text_2b1427e1ef67') }} <br /> {{ uiText('text_d65bf39a9b12') }} </h2>
   </div>
   @if (error()) {
     <div class="error-banner" role="alert">{{ error() }}</div>
   }
   <div class="cge-workspace">
-    <section class="cge-list" aria-label="Conversations · 会话列表">
+    <section class="cge-list" [attr.aria-label]="uiText('text_1d972659e1c4')">
       <div class="cge-list-toolbar">
         <button class="btn btn-ghost" type="button" (click)="openNewMessage()">
           <svg
@@ -23,27 +23,26 @@
             <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
             <path d="m16 5 3 3M8 16l-1 4 4-1L21 9a2.1 2.1 0 0 0-3-3L8 16z" />
           </svg>
-          New · 新消息</button
+           {{ uiText('text_7f45ddb595f8') }} </button
         ><button
           class="btn"
           type="button"
           (click)="unreadOnly.set(!unreadOnly())"
           [attr.aria-pressed]="unreadOnly()"
         >
-          Only unread · 仅未读
-        </button>
+           {{ uiText('text_dca85c37c0b1') }} </button>
       </div>
       @if (newMessageOpen()) {
         <div class="new-message-panel">
-          <label class="form-label" for="new-message-recipient">Editor · 编辑</label
+          <label class="form-label" for="new-message-recipient"> {{ uiText('text_e94476b24655') }} </label
           ><select
             id="new-message-recipient"
             class="form-select"
             [value]="newRecipientId() ?? ''"
             (change)="updateNewRecipient($event)"
           >
-            <option value="">Select editor · 选择编辑</option>
-            <option value="0">All editors · 全体编辑</option>
+            <option value=""> {{ uiText('text_8abb353e3610') }} </option>
+            <option value="0"> {{ uiText('text_02b681104001') }} </option>
             @for (editor of availableEditors(); track editor.id) {
               <option [value]="editor.id">
                 {{ editor.displayName }} — {{ roleCodes[editor.editorialRole || editor.role] }}
@@ -56,15 +55,15 @@
         <table class="table table-sm">
           <thead class="cge-header">
             <tr>
-              <th>Date<br />日期</th>
-              <th>Editor<br />编辑</th>
-              <th class="text-center">Unread<br />未读</th>
+              <th> {{ uiText('text_99c40ab40592') }} <br /> {{ uiText('text_70d0c1b33626') }} </th>
+              <th> {{ uiText('text_936a161c3931') }} <br /> {{ uiText('text_051836569928') }} </th>
+              <th class="text-center"> {{ uiText('text_1b9f384c1436') }} <br /> {{ uiText('text_4d0680f9efae') }} </th>
             </tr>
           </thead>
           <tbody>
             @if (loading()) {
               <tr>
-                <td colspan="3"><div class="empty-state">Loading… · 加载中</div></td>
+                <td colspan="3"><div class="empty-state"> {{ uiText('text_8a3fc87b6341') }} </div></td>
               </tr>
             } @else {
               @for (id of conversations(); track id) {
@@ -88,8 +87,7 @@
                         type="button"
                         (click)="selectEditor(0)"
                       >
-                        All editors · 全体编辑
-                      </button>
+                         {{ uiText('text_02b681104001') }} </button>
                     } @else {
                       <app-editor-identity
                         [editor]="conversationEditor(id) ?? null"
@@ -106,7 +104,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="3">No conversations · 暂无会话</td>
+                  <td colspan="3"> {{ uiText('text_71917a17363d') }} </td>
                 </tr>
               }
             }
@@ -114,11 +112,11 @@
         </table>
       </div>
     </section>
-    <section class="cge-thread" aria-label="Selected conversation · 当前会话">
+    <section class="cge-thread" [attr.aria-label]="uiText('text_48798928ed7c')">
       @if (selectedEditor(); as editor) {
         <div class="cge-thread-header">
           <div class="cge-thread-person"><app-editor-identity [editor]="editor" /></div>
-          <span class="text-small">{{ editor.id === 0 ? 'Group · 群聊' : 'Private · 私人' }}</span>
+          <span class="text-small">{{ editor.id === 0 ? uiText('text_6e9779f4c08e') : uiText('text_641eb1dea033') }}</span>
         </div>
         <div #messageList class="cge-message-list" aria-live="polite">
           @for (message of thread(); track message.id) {
@@ -138,17 +136,17 @@
               <div class="cge-message-text"><app-linked-message-body [body]="message.body" /></div>
             </article>
           } @empty {
-            <div class="empty-state">Start a conversation · 开始会话</div>
+            <div class="empty-state"> {{ uiText('text_b916be3a7a0f') }} </div>
           }
         </div>
         <form class="cge-compose" (submit)="$event.preventDefault(); send()">
           <label class="form-label" for="compose-text"
-            ><span class="sr-only">Write a message · 输入消息</span
+            ><span class="sr-only"> {{ uiText('text_01d91bc810bd') }} </span
             ><textarea
               id="compose-text"
               class="form-control"
               rows="3"
-              placeholder="Write a message · 输入消息"
+              [placeholder]="uiText('text_01d91bc810bd')"
               [value]="body()"
               (input)="updateBody($event)"
             ></textarea>
@@ -168,12 +166,12 @@
               >
                 <path d="m22 2-7 20-4-9-9-4 20-7z" />
                 <path d="M22 2 11 13" /></svg
-              >{{ sending() ? 'Sending… · 发送中' : 'Send · 发送' }}
+              >{{ sending() ? uiText('text_2800acbce700') : uiText('text_1ad75d4651c1') }}
             </button>
           </div>
         </form>
       } @else {
-        <div class="empty-state">Select editor · 选择编辑</div>
+        <div class="empty-state"> {{ uiText('text_8abb353e3610') }} </div>
       }
     </section>
     <app-panel-font-control />

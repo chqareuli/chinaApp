@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
@@ -7,11 +8,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
   template: `
     <section class="coming-soon">
       <div class="coming-card">
-        <span class="stamp">შემდეგი ეტაპი</span>
-        <p class="page-kicker">მოდული მზადდება</p>
+        <span class="stamp"> {{ uiText('text_f03fde074888') }} </span>
+        <p class="page-kicker"> {{ uiText('text_d632db9d0fe8') }} </p>
         <h1 class="page-title">{{ title }}</h1>
         <p>{{ description }}</p>
-        <a class="btn btn-secondary" routerLink="/adminpanel/dashboard">მთავარ გვერდზე დაბრუნება</a>
+        <a class="btn btn-secondary" routerLink="/adminpanel/dashboard"> {{ uiText('text_51f96a5fb882') }} </a>
       </div>
     </section>
   `,
@@ -62,6 +63,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ComingSoonPage {
+  readonly uiText = uiText;
+
   private readonly route = inject(ActivatedRoute);
   readonly title = this.route.snapshot.data['title'] as string;
   readonly description = this.route.snapshot.data['description'] as string;

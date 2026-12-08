@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import { ChangeDetectionStrategy, Component, HostListener, input, output } from '@angular/core';
 import { PublicDictionaryEntry } from '../../core/models/public-dictionary.models';
 import { PublicEntryArticle } from '../public-entry-article/public-entry-article';
@@ -10,6 +11,8 @@ import { PublicEntryArticle } from '../public-entry-article/public-entry-article
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EntryPreviewModal {
+  readonly uiText = uiText;
+
   readonly entry = input.required<PublicDictionaryEntry>();
   readonly closed = output<void>();
 

@@ -1,20 +1,20 @@
 <div class="handoff-ui">
   <div id="cge-editorial-login-preview">
-    <main class="login-shell" aria-label="Editor login · 编辑登录">
+    <main class="login-shell" [attr.aria-label]="uiText('text_67b74733813e')">
       <div class="login-brand">
         <div class="login-brand-line">
           <img class="login-logo" src="chinese-ge-logo.svg" alt="Chinese.ge" width="80" height="49" /><strong>Chinese.ge</strong>
         </div>
-        <span class="text-small">EDITORIAL PANEL · 编辑平台</span>
+        <span class="text-small"> {{ uiText('text_bdaa10e5fa51') }} </span>
       </div>
       <section class="card login-card" aria-labelledby="login-heading">
         <div class="login-title">
-          <h2 id="login-heading">LOG IN</h2>
-          <span>登录</span>
+          <h2 id="login-heading"> {{ uiText('text_74f46cca7801') }} </h2>
+          <span> {{ uiText('text_1e2df9c3075a') }} </span>
         </div>
         <form class="login-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="login-field">
-            <label class="form-label" for="email">Email address · 电子邮箱</label
+            <label class="form-label" for="email"> {{ uiText('text_1a2d3b638598') }} </label
             ><input
               id="email"
               class="form-control"
@@ -23,11 +23,11 @@
               autocomplete="username"
             />
             @if (form.controls.email.touched && form.controls.email.invalid) {
-              <span class="field-error">მიუთითეთ სწორი ელფოსტა.</span>
+              <span class="field-error"> {{ uiText('text_e8dc882963ae') }} </span>
             }
           </div>
           <div class="login-field">
-            <label class="form-label" for="password">Password · 密码</label>
+            <label class="form-label" for="password"> {{ uiText('text_a6af0f3322b9') }} </label>
             <div class="login-password-row">
               <input
                 id="password"
@@ -40,7 +40,7 @@
                 class="btn btn-ghost"
                 (click)="showPassword.set(!showPassword())"
                 [attr.aria-label]="
-                  showPassword() ? 'Hide password · 隐藏密码' : 'Show password · 显示密码'
+                  showPassword() ? uiText('text_5d6445f5256d') : uiText('text_9dcc6b1edd46')
                 "
               >
                 <svg
@@ -57,7 +57,7 @@
               </button>
             </div>
             @if (form.controls.password.touched && form.controls.password.invalid) {
-              <span class="field-error">პაროლი აუცილებელია.</span>
+              <span class="field-error"> {{ uiText('text_56d5f72471fc') }} </span>
             }
           </div>
           <label class="form-check"
@@ -66,9 +66,9 @@
               type="checkbox"
               [checked]="rememberMe()"
               (change)="rememberMe.set(!rememberMe())"
-            /><span class="form-check-label">Remember me · 记住我</span></label
+            /><span class="form-check-label"> {{ uiText('text_bad752fba27b') }} </span></label
           ><button class="btn btn-primary btn-block" type="submit" [disabled]="loading()">
-            {{ loading() ? 'Logging in… · 登录中' : 'Log in · 登录' }}
+            {{ loading() ? uiText('text_a458ea84239d') : uiText('text_402ddc840ef6') }}
           </button>
           <div class="login-feedback text-small" role="status">
             @if (error()) {
@@ -77,8 +77,7 @@
           </div>
         </form>
         <p class="login-note text-small">
-          Access issues? Contact your supervisor · 无法登录？请联系主管
-        </p>
+           {{ uiText('text_a69ce7b7c838') }} </p>
       </section>
     </main>
   </div>

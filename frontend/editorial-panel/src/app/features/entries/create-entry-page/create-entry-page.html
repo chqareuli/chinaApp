@@ -1,9 +1,9 @@
 <section class="entry-form-page">
-  <a class="back-link" routerLink="/adminpanel/dashboard">← მთავარ გვერდზე</a>
+  <a class="back-link" routerLink="/adminpanel/dashboard"> {{ uiText('text_a41fe1f22c3e') }} </a>
   <header>
-    <p class="page-kicker">ახალი ჩანაწერი</p>
-    <h1 class="page-title">ახალი სტატიის შექმნა</h1>
-    <p>საწყის ეტაპზე აუცილებელია მხოლოდ ჩინური სიტყვა. სტატია შეიქმნება ნაცრისფერი სტატუსით.</p>
+    <p class="page-kicker"> {{ uiText('text_87a0b1b01d7f') }} </p>
+    <h1 class="page-title"> {{ uiText('text_d871196c8d8e') }} </h1>
+    <p> {{ uiText('text_9e0c42dcc4bb') }} </p>
   </header>
 
   <form class="entry-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -12,29 +12,29 @@
     }
 
     <div class="field">
-      <label for="lemma">სიტყვა <span>*</span></label>
+      <label for="lemma"> {{ uiText('text_36cc695464b7') }} <span>*</span></label>
       <input
         id="lemma"
         formControlName="lemma"
         autocomplete="off"
-        placeholder="მაგ. 为"
+        [placeholder]="uiText('text_deb1e13c233a')"
         lang="zh"
       />
-      <small>ჩინური სათაური ან სიტყვათშეთანხმება</small>
+      <small> {{ uiText('text_71b08fbbe568') }} </small>
       @if (form.controls.lemma.touched && form.controls.lemma.invalid) {
-        <span class="field-error">სიტყვის მითითება აუცილებელია.</span>
+        <span class="field-error"> {{ uiText('text_0efd63219fc6') }} </span>
       }
     </div>
 
     <div class="status-preview">
       <span class="gray-dot"></span>
-      <span><strong>ახალი სტატია</strong><small>ჯერ არ გამოჩნდება მთავარ სიაში</small></span>
+      <span><strong> {{ uiText('text_2f7c735635e5') }} </strong><small> {{ uiText('text_35b665dadd98') }} </small></span>
     </div>
 
     <footer>
-      <a class="btn btn-secondary" routerLink="/adminpanel/dashboard">გაუქმება</a>
+      <a class="btn btn-secondary" routerLink="/adminpanel/dashboard"> {{ uiText('text_7612db2097fd') }} </a>
       <button class="btn btn-primary" type="submit" [disabled]="saving()">
-        {{ saving() ? 'იქმნება…' : 'შექმნა და გაგრძელება' }}
+        {{ saving() ? uiText('text_b676f1f9dbdd') : uiText('text_56208404c85a') }}
       </button>
     </footer>
   </form>

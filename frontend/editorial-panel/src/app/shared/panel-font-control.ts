@@ -1,6 +1,8 @@
+import { uiText } from '../core/i18n/ui-text';
 import { ChangeDetectionStrategy, Component, Injectable, inject, signal } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class PanelAppearance {
+
   readonly fontSize = signal(18.75);
   resize(delta: number): void {
     this.fontSize.update((size) => Math.min(22, Math.max(12, size + delta)));
@@ -8,12 +10,12 @@ export class PanelAppearance {
 }
 @Component({
   selector: 'app-panel-font-control',
-  template: `<aside aria-label="Font size · 字号">
-    <span>Font size · 字号</span
+  template: `<aside [attr.aria-label]="uiText('text_f2b347a7d4b9')">
+    <span> {{ uiText('text_f2b347a7d4b9') }} </span
     ><button
       class="btn btn-ghost"
       type="button"
-      aria-label="Increase font · 放大字体"
+      [attr.aria-label]="uiText('text_734f15ed3632')"
       (click)="appearance.resize(1)"
       [disabled]="appearance.fontSize() >= 22"
     >
@@ -21,7 +23,7 @@ export class PanelAppearance {
     ><button
       class="btn btn-ghost"
       type="button"
-      aria-label="Decrease font · 缩小字体"
+      [attr.aria-label]="uiText('text_d3d9e734aad7')"
       (click)="appearance.resize(-1)"
       [disabled]="appearance.fontSize() <= 12"
     >
@@ -34,5 +36,6 @@ export class PanelAppearance {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PanelFontControl {
+  readonly uiText = uiText;
   readonly appearance = inject(PanelAppearance);
 }

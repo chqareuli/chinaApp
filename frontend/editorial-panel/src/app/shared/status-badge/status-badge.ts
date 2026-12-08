@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 interface StatusMeta {
@@ -5,14 +6,14 @@ interface StatusMeta {
   cssClass: string;
 }
 
-const fallback: StatusMeta = { label: 'უცნობი', cssClass: 'status-unknown' };
+const fallback: StatusMeta = { get label() { return uiText('text_be790d2ba128'); }, cssClass: 'status-unknown' };
 const statuses: Record<string, StatusMeta> = {
-  newentry: { label: 'New Entry · 新建', cssClass: 'status-new' },
-  zhreview: { label: 'CHT-review · 中文审核', cssClass: 'status-zh' },
-  kareview: { label: 'GEL-review · 格文审核', cssClass: 'status-ka' },
-  ready: { label: 'Ready · 待发布', cssClass: 'status-ready' },
-  published: { label: 'Published · 已发布', cssClass: 'status-published' },
-  archived: { label: 'Archived · 已归档', cssClass: 'status-archived' },
+  newentry: { get label() { return uiText('text_7133a5b745e8'); }, cssClass: 'status-new' },
+  zhreview: { get label() { return uiText('text_9a5cdf1c4f93'); }, cssClass: 'status-zh' },
+  kareview: { get label() { return uiText('text_5aa99b331675'); }, cssClass: 'status-ka' },
+  ready: { get label() { return uiText('text_65a74f18e134'); }, cssClass: 'status-ready' },
+  published: { get label() { return uiText('text_ad90361e2179'); }, cssClass: 'status-published' },
+  archived: { get label() { return uiText('text_5a86d5e5dac6'); }, cssClass: 'status-archived' },
 };
 
 export function getStatusMeta(status: string): StatusMeta {

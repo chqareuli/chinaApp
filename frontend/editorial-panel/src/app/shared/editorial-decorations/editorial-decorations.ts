@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -50,6 +51,8 @@ type MarkerCategory = EditorialMarker['category'];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditorialDecorations implements OnChanges {
+  readonly uiText = uiText;
+
   private readonly fb = new FormBuilder();
   private readonly entries = inject(EntriesService);
   private readonly destroyRef = inject(DestroyRef);
@@ -209,16 +212,16 @@ export class EditorialDecorations implements OnChanges {
   });
 
   readonly categories: Array<{ value: MarkerCategory; label: string }> = [
-    { value: 'Style', label: 'style' },
-    { value: 'Domain', label: 'domain' },
-    { value: 'Abbr', label: 'Abbr.' },
-    { value: 'Lang', label: 'Lang.' },
+    { value: 'Style', get label() { return uiText('text_cb86eb2d914d'); } },
+    { value: 'Domain', get label() { return uiText('text_f2ff83860a4d'); } },
+    { value: 'Abbr', get label() { return uiText('text_7c6c8c44e82e'); } },
+    { value: 'Lang', get label() { return uiText('text_e556285552ae'); } },
   ];
   readonly xrTypes = [
-    { value: 'see', label: 'იხ.' },
-    { value: 'seeAlso', label: 'ასევე' },
-    { value: 'equivalent', label: 'იგივეა, რაც' },
-    { value: 'antonym', label: 'იხ. ანტ.' },
+    { value: 'see', get label() { return uiText('text_2822b8ca3a75'); } },
+    { value: 'seeAlso', get label() { return uiText('text_024d959d51f8'); } },
+    { value: 'equivalent', get label() { return uiText('text_e4e0cfcc1b10'); } },
+    { value: 'antonym', get label() { return uiText('text_e59a5d6837b2'); } },
   ];
 
   constructor() {
@@ -384,7 +387,7 @@ export class EditorialDecorations implements OnChanges {
   addXrTarget(): boolean {
     const value = this.xrDraft.getRawValue();
     if (!value.targetEntryId || !value.target?.trim()) {
-      this.xrError.set('Find and select the target entry. · 查找并选择目标词目。');
+      this.xrError.set(uiText('text_c4d41d589eef'));
       return false;
     }
     const targets = [...this.xrTargets()];
@@ -436,7 +439,7 @@ export class EditorialDecorations implements OnChanges {
       if (!this.addXrTarget()) return;
     }
     if (!this.xrTargets().length) {
-      this.xrError.set('Add at least one target. · 请至少添加一个目标。');
+      this.xrError.set(uiText('text_370a37eb4687'));
       return;
     }
     const value = this.xrDraft.getRawValue();
@@ -447,7 +450,7 @@ export class EditorialDecorations implements OnChanges {
     const label =
       original?.type === value.type
         ? original.label
-        : (this.xrTypes.find((item) => item.value === value.type)?.label ?? 'იხ.');
+        : (this.xrTypes.find((item) => item.value === value.type)?.label ?? uiText('text_2822b8ca3a75'));
     let inlineText =
       oldTargets.length && original?.type === value.type
         ? oldText.slice(0, oldTargets[0].textOffset)
@@ -496,7 +499,7 @@ export class EditorialDecorations implements OnChanges {
           start = body.indexOf(old.displayText);
           if (start < 0 || body.indexOf(old.displayText, start + 1) >= 0) {
             this.xrError.set(
-              'Locate the original link in the text before changing it. · 请先定位原链接。',
+              uiText('text_9f8334696530'),
             );
             return;
           }
@@ -607,8 +610,8 @@ export class EditorialDecorations implements OnChanges {
 
   xrLinkText(index: number): string {
     const item = this.crossReferences.at(index).getRawValue();
-    if (item.targetEntryId) return `დალინკებულია: ${item.targetEntryLemma || item.target}`;
-    return item.id ? 'ვერ დალინკდა' : 'შენახვისას შემოწმდება';
+    if (item.targetEntryId) return uiText('text_af89d69817ae', { p0: item.targetEntryLemma || item.target });
+    return item.id ? uiText('text_1dc44c65e24d') : uiText('text_e89c3841c7b1');
   }
 
   private normalizeTarget(value: string): string {

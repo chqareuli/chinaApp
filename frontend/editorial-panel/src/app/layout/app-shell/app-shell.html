@@ -1,13 +1,13 @@
 <div class="handoff-ui panel-shell" [style.--panel-font-size]="appearance.fontSize() + 'px'">
-  <nav class="cge-top" aria-label="Main navigation · 主导航">
+  <nav class="cge-top" [attr.aria-label]="uiText('text_9e1e52ba3fdc')">
     <div class="cge-actions">
       <a
         class="btn btn-ghost"
         routerLink="/adminpanel/dashboard"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        aria-label="Home · 主页"
-        title="Home · 主页"
+        [attr.aria-label]="uiText('text_dce797a617f8')"
+        [title]="uiText('text_dce797a617f8')"
         ><app-panel-icon name="home"
       /></a>
       <a
@@ -15,8 +15,8 @@
         routerLink="/adminpanel/messages"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        aria-label="Messages · 站内消息"
-        title="Messages · 站内消息"
+        [attr.aria-label]="uiText('text_6c38068128fb')"
+        [title]="uiText('text_6c38068128fb')"
         ><app-panel-icon name="messages" />
         @if (unreadMessages()) {
           <span class="cge-unread">{{ unreadMessages() }}</span>
@@ -27,8 +27,8 @@
         routerLink="/adminpanel/notifications"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        aria-label="Notifications · 通知"
-        title="Notifications · 通知"
+        [attr.aria-label]="uiText('text_fca02b549392')"
+        [title]="uiText('text_fca02b549392')"
         ><app-panel-icon name="notifications" />
         @if (unreadNotifications()) {
           <span class="cge-unread">{{ unreadNotifications() }}</span>
@@ -40,8 +40,8 @@
           routerLink="/adminpanel/entries/new"
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
-          aria-label="New Entry · 新建词条"
-          title="New Entry · 新建词条"
+          [attr.aria-label]="uiText('text_c367cee5df1a')"
+          [title]="uiText('text_c367cee5df1a')"
           ><app-panel-icon name="new"
         /></a>
       }
@@ -50,8 +50,8 @@
         routerLink="/adminpanel/media"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        aria-label="Media · 图片库"
-        title="Media · 图片库"
+        [attr.aria-label]="uiText('text_bbd37963e330')"
+        [title]="uiText('text_bbd37963e330')"
         ><app-panel-icon name="media"
       /></a>
       <a
@@ -59,8 +59,8 @@
         routerLink="/adminpanel/accounting"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
-        aria-label="Statistics · 统计"
-        title="Statistics · 统计"
+        [attr.aria-label]="uiText('text_0717aececf06')"
+        [title]="uiText('text_0717aececf06')"
         ><app-panel-icon name="statistics"
       /></a>
       @if (editor()) {
@@ -69,26 +69,26 @@
           routerLink="/adminpanel/users"
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
-          aria-label="Editorial team · 编辑团队"
-          title="Editorial team · 编辑团队"
+          [attr.aria-label]="uiText('text_53be08cc2dcb')"
+          [title]="uiText('text_53be08cc2dcb')"
           ><app-panel-icon name="team"
         /></a>
       }
     </div>
     <form class="cge-search" (submit)="search($event, searchInput.value)">
-      <label class="sr-only" for="global-search">Search · 查找</label
+      <label class="sr-only" for="global-search"> {{ uiText('text_7215500df954') }} </label
       ><input
         #searchInput
         id="global-search"
         class="form-control"
         type="search"
-        placeholder="Search · 查找"
+        [placeholder]="uiText('text_7215500df954')"
         (input)="searchChanged(searchInput.value)"
         (keydown.escape)="searchResults.set([])"
         autocomplete="off"
       />
       @if (searchResults().length) {
-        <div class="search-results" aria-label="Search results · 搜索结果">
+        <div class="search-results" [attr.aria-label]="uiText('text_a7f839614c5f')">
           @for (result of searchResults(); track result.id) {
             <a
               [routerLink]="['/adminpanel/entries', result.id]"
@@ -104,8 +104,8 @@
       <a
         class="btn btn-ghost"
         routerLink="/adminpanel/profile"
-        aria-label="My account · 我的账户"
-        title="My account · 我的账户"
+        [attr.aria-label]="uiText('text_c1e6226da62a')"
+        [title]="uiText('text_c1e6226da62a')"
         ><app-editor-identity
           [id]="editor()?.id"
           [name]="editor()?.displayName"
@@ -115,8 +115,8 @@
         type="button"
         (click)="logout()"
         [disabled]="loggingOut()"
-        aria-label="Log out · 退出登录"
-        title="Log out · 退出登录"
+        [attr.aria-label]="uiText('text_963e24d966cd')"
+        [title]="uiText('text_963e24d966cd')"
       >
         <app-panel-icon name="logout" />
       </button>

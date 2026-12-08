@@ -1,3 +1,5 @@
+import { uiText } from '../../../core/i18n/ui-text';
+import { SiteLanguageControl } from '../../../shared/site-language-control';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -8,12 +10,14 @@ import { PublicEntryArticle } from '../../../shared/public-entry-article/public-
 
 @Component({
   selector: 'app-public-dictionary-entry-page',
-  imports: [PublicEntryArticle, RouterLink],
+  imports: [PublicEntryArticle, RouterLink, SiteLanguageControl],
   templateUrl: './public-dictionary-entry-page.html',
   styleUrl: './public-dictionary-entry-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicDictionaryEntryPage implements OnInit {
+  readonly uiText = uiText;
+
   private readonly route = inject(ActivatedRoute);
   private readonly dictionary = inject(PublicDictionaryService);
   private readonly destroyRef = inject(DestroyRef);

@@ -1,61 +1,59 @@
 <section class="dashboard-page">
   <header class="page-head">
     <div>
-      <p class="page-kicker">სამუშაო დაფა</p>
+      <p class="page-kicker"> {{ uiText('text_feb9e6f7007e') }} </p>
       <h1 class="page-title">
-        გამარჯობა, {{ editor()?.displayName?.split(' ')?.[0] || 'რედაქტორო' }}
-      </h1>
-      <p class="page-subtitle">აქ ჩანს ყველა განახლებული სტატია, გარდა ახალი სტატიის სტატუსისა.</p>
+         {{ uiText('text_d5986136f8f1', { p0: (editor()?.displayName?.split(' ')?.[0] || uiText('text_de93bde26857')) }) }} </h1>
+      <p class="page-subtitle"> {{ uiText('text_9f1c37039c74') }} </p>
     </div>
     @if (canCreateEntry()) {
       <a class="btn btn-primary new-entry-button" routerLink="/adminpanel/entries/new">
-        <span aria-hidden="true">＋</span> ახალი სტატია
-      </a>
+        <span aria-hidden="true">＋</span>  {{ uiText('text_2f7c735635e5') }} </a>
     }
   </header>
 
-  <div class="stats-grid" aria-label="სტატიების სტატისტიკა">
+  <div class="stats-grid" [attr.aria-label]="uiText('text_1a44aea3b0ba')">
     <article class="stat-card stat-total">
-      <span class="stat-label">სულ ბაზაში</span>
+      <span class="stat-label"> {{ uiText('text_f3e604c6ae12') }} </span>
       <strong>{{ stats()?.total ?? '—' }}</strong>
-      <span class="stat-note">ყველა სტატუსი</span>
+      <span class="stat-note"> {{ uiText('text_9c05d4fe911f') }} </span>
     </article>
     <article class="stat-card stat-zh">
-      <span class="stat-label">ჩინური შემოწმება</span>
+      <span class="stat-label"> {{ uiText('text_adc3edf21cbb') }} </span>
       <strong>{{ statusCount('zh_review') }}</strong>
-      <span class="stat-note"><i></i> სამუშაო პროცესში</span>
+      <span class="stat-note"><i></i>  {{ uiText('text_def991a7fcb9') }} </span>
     </article>
     <article class="stat-card stat-ka">
-      <span class="stat-label">ქართული შემოწმება</span>
+      <span class="stat-label"> {{ uiText('text_b8907990df87') }} </span>
       <strong>{{ statusCount('ka_review') }}</strong>
-      <span class="stat-note"><i></i> ელოდება რედაქტორს</span>
+      <span class="stat-note"><i></i>  {{ uiText('text_32827ec32d54') }} </span>
     </article>
     <article class="stat-card stat-ready">
-      <span class="stat-label">მზადაა</span>
+      <span class="stat-label"> {{ uiText('text_5063e72d1f4d') }} </span>
       <strong>{{ statusCount('ready') }}</strong>
-      <span class="stat-note"><i></i> გამოსაქვეყნებელი</span>
+      <span class="stat-note"><i></i>  {{ uiText('text_d25c3f12502e') }} </span>
     </article>
   </div>
 
   <div class="search-wrap">
     <label class="search-box">
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <span class="visually-hidden">სტატიის ძიება</span>
+      <span class="visually-hidden"> {{ uiText('text_cab793f9cbfe') }} </span>
       <input
         #searchInput
         class="search-input"
         type="search"
         autocomplete="off"
-        placeholder="მოძებნეთ ჩინური სიტყვა…"
+        [placeholder]="uiText('text_6ec21e698380')"
         (input)="onSearchInput($event)"
       />
-      <span class="search-hint">სათაურით ძიება</span>
+      <span class="search-hint"> {{ uiText('text_0ba447dd6f96') }} </span>
       @if (searchQuery()) {
         <button
           type="button"
           class="clear-search"
           (click)="clearSearch(searchInput)"
-          aria-label="ძიების გასუფთავება"
+          [attr.aria-label]="uiText('text_de7da4392a6f')"
         >
           ×
         </button>
@@ -65,13 +63,13 @@
     @if (searchOpen()) {
       <div class="search-popover">
         <div class="search-popover-head">
-          <span>ძიების შედეგები</span>
-          <small>ახალი სტატიებიც შედის</small>
+          <span> {{ uiText('text_283336b92f95') }} </span>
+          <small> {{ uiText('text_329e090f26f6') }} </small>
         </div>
         @if (searchLoading()) {
-          <div class="search-state">იძებნება…</div>
+          <div class="search-state"> {{ uiText('text_76c159378744') }} </div>
         } @else if (searchResults().length === 0) {
-          <div class="search-state">„{{ searchQuery() }}“ ვერ მოიძებნა</div>
+          <div class="search-state"> {{ uiText('text_dd917bc2a483', { p0: (searchQuery()) }) }} </div>
         } @else {
           <div class="search-results">
             @for (entry of searchResults(); track entry.id) {
@@ -92,70 +90,70 @@
   <section class="entries-card">
     <div class="card-head">
       <div>
-        <h2>ბოლო ცვლილებები</h2>
-        <p>{{ totalCount() }} სტატია</p>
+        <h2> {{ uiText('text_13c196db4bdb') }} </h2>
+        <p> {{ uiText('text_bc24db58c22c', { p0: (totalCount()) }) }} </p>
       </div>
-      <span class="refresh-note">ავტომატურად დალაგებულია სტატუსითა და თარიღით</span>
+      <span class="refresh-note"> {{ uiText('text_cca5936d8768') }} </span>
     </div>
 
     @if (error()) {
       <div class="load-error">
         <div class="error-banner">{{ error() }}</div>
-        <button class="btn btn-secondary" type="button" (click)="retry()">ხელახლა ცდა</button>
+        <button class="btn btn-secondary" type="button" (click)="retry()"> {{ uiText('text_c39fc2b3c846') }} </button>
       </div>
     } @else if (loading()) {
-      <div class="skeleton-list" aria-label="სტატიები იტვირთება">
+      <div class="skeleton-list" [attr.aria-label]="uiText('text_faef68069f33')">
         @for (_ of [1, 2, 3, 4, 5]; track $index) {
           <div class="skeleton-row"><i></i><i></i><i></i><i></i></div>
         }
       </div>
     } @else if (entries().length === 0) {
       <div class="empty-state">
-        <strong>ცვლილებული სტატიები ჯერ არ არის</strong>
-        <span>ახალი სტატიის სტატუსის შეცვლის შემდეგ ის აქ გამოჩნდება.</span>
+        <strong> {{ uiText('text_3e9e2785e65b') }} </strong>
+        <span> {{ uiText('text_b5c0a0d4e647') }} </span>
       </div>
     } @else {
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
-              <th>ავტორი / ბოლო რედაქტორი</th>
-              <th>სიტყვა</th>
-              <th>მდგომარეობა</th>
-              <th>ცვლილების თარიღი</th>
-              <th><span class="visually-hidden">გახსნა</span></th>
+              <th> {{ uiText('text_8f05b6f9b24a') }} </th>
+              <th> {{ uiText('text_36cc695464b7') }} </th>
+              <th> {{ uiText('text_475da6ccbc48') }} </th>
+              <th> {{ uiText('text_ba5b3e58076e') }} </th>
+              <th><span class="visually-hidden"> {{ uiText('text_7fe8c9d13f71') }} </span></th>
             </tr>
           </thead>
           <tbody>
             @for (entry of entries(); track entry.id) {
               <tr>
-                <td data-label="ავტორი">
+                <td [attr.data-label]="uiText('text_14915af4f70a')">
                   <span class="author-line">
                     <span class="author-avatar">{{
                       (entry.mainAuthorDisplayName || entry.lastEditorDisplayName).charAt(0)
                     }}</span>
                     <span
                       ><strong>{{
-                        entry.mainAuthorDisplayName || 'ავტორი არ არის დაფიქსირებული'
+                        entry.mainAuthorDisplayName || uiText('text_9d6a69a71c2b')
                       }}</strong
                       ><small>{{ entry.lastEditorDisplayName }}</small></span
                     >
                   </span>
                 </td>
-                <td data-label="სიტყვა">
+                <td [attr.data-label]="uiText('text_36cc695464b7')">
                   <a class="word-link" [routerLink]="['/adminpanel/entries', entry.id]">
                     <strong>{{ entry.lemma }}</strong
                     ><small>{{ entry.pinyin || '—' }}</small>
                   </a>
                 </td>
-                <td data-label="მდგომარეობა"><app-status-badge [status]="entry.status" /></td>
-                <td data-label="თარიღი">
+                <td [attr.data-label]="uiText('text_475da6ccbc48')"><app-status-badge [status]="entry.status" /></td>
+                <td [attr.data-label]="uiText('text_80ae826a24e1')">
                   <time [attr.datetime]="entry.updatedAtUtc">{{
                     entry.updatedAtUtc | date: 'dd MMM yyyy, HH:mm' : '+0400'
                   }}</time>
                 </td>
                 <td class="row-action">
-                  <a [routerLink]="['/adminpanel/entries', entry.id]" aria-label="სტატიის გახსნა"
+                  <a [routerLink]="['/adminpanel/entries', entry.id]" [attr.aria-label]="uiText('text_6cd4dedf0e53')"
                     >→</a
                   >
                 </td>
@@ -166,7 +164,7 @@
       </div>
 
       <footer class="pagination">
-        <span>გვერდი {{ page() }} / {{ pageCount() }}</span>
+        <span> {{ uiText('text_9fafbcc869ac', { p0: (page()), p1: (pageCount()) }) }} </span>
         <div>
           <button type="button" (click)="previousPage()" [disabled]="page() === 1">←</button>
           <button type="button" (click)="nextPage()" [disabled]="page() === pageCount()">→</button>

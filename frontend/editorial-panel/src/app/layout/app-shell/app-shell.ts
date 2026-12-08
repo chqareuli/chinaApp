@@ -1,3 +1,4 @@
+import { uiText } from '../../core/i18n/ui-text';
 import { EditorIdentity } from '../../shared/editor-identity';
 import {
   ChangeDetectionStrategy,
@@ -40,6 +41,8 @@ import { UnreadActivityService } from '../../core/services/unread-activity.servi
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppShell implements OnInit, OnDestroy {
+  readonly uiText = uiText;
+
   private readonly panelSearch = inject(PanelSearchService);
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
   private isCollaborationPage(): boolean {

@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { RouterLink } from '@angular/router';
 import { getStatusMeta } from '../../../shared/status-badge/status-badge';
 import { EditorIdentity, EditorDirectory } from '../../../shared/editor-identity';
@@ -37,6 +38,8 @@ import { StatusBadge } from '../../../shared/status-badge/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersPage implements OnInit {
+  readonly uiText = uiText;
+
   readonly statusMeta = getStatusMeta;
   totalCount(counts: Record<string, number> | undefined): number {
     return Object.values(counts ?? {}).reduce((sum, count) => sum + count, 0);
@@ -74,7 +77,7 @@ export class UsersPage implements OnInit {
       next: (detail) => {
         if (this.profile()?.id === editor.id) this.work.set(detail);
       },
-      error: () => this.workError.set('Could not load work · 无法加载工作统计'),
+      error: () => this.workError.set(uiText('text_54ee514e681f')),
     });
   }
   saveProfile(): void {
@@ -119,12 +122,12 @@ export class UsersPage implements OnInit {
     'AssistantEditor',
   ];
   readonly roleNames: Record<EditorRole, { en: string; zh: string }> = {
-    ChiefEditor: { en: 'Editor-in-Chief', zh: '主编' },
-    DeputyChiefEditor: { en: 'Deputy Editor', zh: '副主编' },
-    Editor: { en: 'Chinese–X Translation Editor', zh: '汉外翻译编辑' },
-    KaEditor: { en: 'Georgian Language Editor', zh: '格文编辑' },
-    AssistantEditor: { en: 'Assistant Editor', zh: '助理编辑' },
-    SuperAdmin: { en: 'Supervisor', zh: '主管' },
+    ChiefEditor: { en: 'Editor-in-Chief', get zh() { return uiText('text_46ea93c079a0'); } },
+    DeputyChiefEditor: { get en() { return uiText('text_6d1bfef56829'); }, get zh() { return uiText('text_6fe421ad0d00'); } },
+    Editor: { get en() { return uiText('text_927bf49553f3'); }, get zh() { return uiText('text_31fc1748acaa'); } },
+    KaEditor: { get en() { return uiText('text_09e58653abaf'); }, get zh() { return uiText('text_8c640b62388c'); } },
+    AssistantEditor: { get en() { return uiText('text_dabd55ca5eae'); }, get zh() { return uiText('text_aefab9826076'); } },
+    SuperAdmin: { en: 'Supervisor', get zh() { return uiText('text_0e9a450f5823'); } },
   };
   readonly editors = signal<EditorListItem[]>([]);
   readonly loading = signal(true);
@@ -174,7 +177,7 @@ export class UsersPage implements OnInit {
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (items) => this.editors.set(items),
-        error: () => this.error.set('Could not load editors. · 无法加载编辑列表。'),
+        error: () => this.error.set(uiText('text_864b880a8351')),
       });
   }
   roleFor(e: EditorListItem): EditorRole {
@@ -202,7 +205,7 @@ export class UsersPage implements OnInit {
     this.createForm.markAllAsTouched();
     if (this.createForm.invalid) {
       this.error.set(
-        'Complete all required fields. Password: at least 8 characters. · 请填写所有必填项，密码至少8位。',
+        uiText('text_a39c32f64f56'),
       );
       return;
     }
@@ -284,10 +287,10 @@ export class UsersPage implements OnInit {
       .subscribe({
         next: () => {
           this.newPassword.reset();
-          this.passwordResetFeedback.set({ success: true, text: 'Password reset. · 密码已重置。' });
+          this.passwordResetFeedback.set({ success: true, get text() { return uiText('text_eb38fd5e8fc7'); } });
         },
         error: () => this.passwordResetFeedback.set({
-          success: false, text: 'Could not reset the password. Please retry. · 无法重置密码，请重试。',
+          success: false, get text() { return uiText('text_08d363923005'); },
         }),
       });
   }
@@ -297,8 +300,8 @@ export class UsersPage implements OnInit {
   }
   private message(error: HttpErrorResponse): string {
     if (error.status === 409)
-      return 'Email already exists, or Supervisor limits would be exceeded. · 邮箱已存在，或主管人数不符合要求。';
-    if (error.status === 400) return 'Check the entered information. · 请检查填写的信息。';
-    return 'Could not save editor. Please retry. · 无法保存编辑，请重试。';
+      return uiText('text_7fb15a2a1217');
+    if (error.status === 400) return uiText('text_7cff49e6ef83');
+    return uiText('text_4548d3523e8f');
   }
 }

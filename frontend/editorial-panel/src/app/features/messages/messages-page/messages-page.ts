@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { EditorIdentity } from '../../../shared/editor-identity';
 import { PanelFontControl } from '../../../shared/panel-font-control';
 import { PanelSearchService } from '../../../core/services/panel-search.service';
@@ -35,6 +36,8 @@ import { LinkedMessageBody } from '../../../shared/linked-message-body/linked-me
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MessagesPage implements OnInit {
+  readonly uiText = uiText;
+
   private readonly destroyRef = inject(DestroyRef);
   @ViewChild('messageList') private messageList?: ElementRef<HTMLElement>;
   private readonly injector = inject(Injector);
@@ -76,7 +79,7 @@ export class MessagesPage implements OnInit {
     () =>
       (!this.unreadOnly() || this.unreadCount(0) > 0) &&
       this.search.matches(
-        'All editors · 全体编辑',
+        uiText('text_02b681104001'),
         ...this.messages()
           .filter((m) => m.broadcastId)
           .map((m) => m.body),
@@ -140,7 +143,7 @@ export class MessagesPage implements OnInit {
   );
   readonly selectedEditor = computed(() =>
     this.selectedEditorId() === 0
-      ? ({ id: 0, displayName: 'All editors · 全体编辑' } as EditorListItem)
+      ? ({ id: 0, get displayName() { return uiText('text_02b681104001'); } } as EditorListItem)
       : (this.editors().find((e) => e.id === this.selectedEditorId()) ?? null),
   );
   readonly thread = computed(() => {
@@ -179,7 +182,7 @@ export class MessagesPage implements OnInit {
           this.selectedEditorId.set(first ?? null);
           if (first !== undefined) this.markThreadRead(first);
         },
-        error: () => this.error.set('Could not load messages. · 无法加载消息。'),
+        error: () => this.error.set(uiText('text_fb645bd782f7')),
       });
   }
   selectEditor(id: number): void {
@@ -217,7 +220,7 @@ export class MessagesPage implements OnInit {
           this.messages.update((items) => [...items, message]);
           this.body.set('');
         },
-        error: () => this.error.set('Could not send message. · 无法发送消息。'),
+        error: () => this.error.set(uiText('text_3dd2a38c3f7d')),
       });
   }
   lastMessage(editorId: number): DirectMessageSummary | undefined {
@@ -272,7 +275,7 @@ export class MessagesPage implements OnInit {
                 );
               }),
             error: () =>
-              this.error.set('Could not mark messages as read. · 无法将消息标记为已读。'),
+              this.error.set(uiText('text_d850977372bf')),
           });
       });
   }

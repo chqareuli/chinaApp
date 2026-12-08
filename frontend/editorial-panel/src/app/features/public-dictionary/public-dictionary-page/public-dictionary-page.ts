@@ -1,3 +1,5 @@
+import { uiText } from '../../../core/i18n/ui-text';
+import { SiteLanguageControl } from '../../../shared/site-language-control';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -19,12 +21,14 @@ import { PublicDictionaryService } from '../../../core/services/public-dictionar
 
 @Component({
   selector: 'app-public-dictionary-page',
-  imports: [DecimalPipe, RouterLink],
+  imports: [DecimalPipe, RouterLink, SiteLanguageControl],
   templateUrl: './public-dictionary-page.html',
   styleUrl: './public-dictionary-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicDictionaryPage implements OnInit {
+  readonly uiText = uiText;
+
   private readonly dictionary = inject(PublicDictionaryService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly searchRequests = new Subject<{ query: string; mode: PublicSearchMode }>();
@@ -37,7 +41,7 @@ export class PublicDictionaryPage implements OnInit {
   readonly searched = signal(false);
   readonly error = signal<string | null>(null);
   readonly placeholder = computed(() =>
-    this.mode() === 'word' ? 'შეიყვანეთ ჩინური სიტყვა ან პინინი' : 'მოძებნეთ სტატიის მთელ ტექსტში',
+    this.mode() === 'word' ? uiText('text_60c843e3641f') : uiText('text_4aedc29cc5d5'),
   );
 
   constructor() {
@@ -50,7 +54,7 @@ export class PublicDictionaryPage implements OnInit {
           this.error.set(null);
           return this.dictionary.search(query, mode).pipe(
             catchError(() => {
-              this.error.set('ძიება ვერ შესრულდა. სცადეთ ხელახლა.');
+              this.error.set(uiText('text_d1c9b7908231'));
               return EMPTY;
             }),
             finalize(() => this.searching.set(false)),

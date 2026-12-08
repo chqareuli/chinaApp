@@ -1,3 +1,4 @@
+import { uiText } from '../core/i18n/ui-text';
 import { EntrySearchHighlight, highlightRuns } from './entry-search-highlight';
 import { abbreviationRuns } from './editorial-abbreviations';
 import { Component, ChangeDetectionStrategy, computed, input, signal, inject } from '@angular/core';
@@ -48,7 +49,7 @@ export type InlineEntryImage = {
             type="button"
             aria-haspopup="dialog"
             [title]="part.image.alt"
-            [attr.aria-label]="'Enlarge image · 放大图片: ' + part.image.alt"
+            [attr.aria-label]="uiText('text_130edddcbde3') + part.image.alt"
             (click)="expandedImage.set(part.image); viewer.showModal()"
           >
             @if (part.text) {
@@ -75,7 +76,7 @@ export type InlineEntryImage = {
               type="button"
               class="image-remove"
               [attr.data-media-remove]="part.image.id"
-              [attr.aria-label]="'Remove image · 删除图片: ' + part.image.alt"
+              [attr.aria-label]="uiText('text_e840095613f6') + part.image.alt"
             >
               ×
             </button>
@@ -110,7 +111,7 @@ export type InlineEntryImage = {
     <dialog
       #viewer
       class="image-viewer"
-      aria-label="Image preview · 图片预览"
+      [attr.aria-label]="uiText('text_b65b79fadccd')"
       (click)="$event.target === viewer && viewer.close()"
       (close)="expandedImage.set(null)"
     >
@@ -119,7 +120,7 @@ export type InlineEntryImage = {
           class="image-close"
           type="button"
           autofocus
-          aria-label="Close · 关闭"
+          [attr.aria-label]="uiText('text_1491f1d7cbc5')"
           (click)="viewer.close()"
         >
           ×
@@ -134,6 +135,8 @@ export type InlineEntryImage = {
   ],
 })
 export class InlineEntryText {
+  readonly uiText = uiText;
+
   imageNeedsSpace(image: InlineEntryImage, after: boolean): boolean {
     const offset = image.offset + (after ? image.text?.length ?? 0 : -1);
     const character = this.body()[offset];

@@ -14,18 +14,15 @@
         class="status-confirm"
         role="alertdialog"
         aria-modal="true"
-        aria-label="Remove homograph · 删除同形词"
+        [attr.aria-label]="uiText('text_e9fc7ff2d1d2')"
       >
-        <h2>Remove this homograph? · 删除此同形词？</h2>
+        <h2> {{ uiText('text_03771ad8c13b') }} </h2>
         <p>
-          Its definitions and examples will also be removed. Changes apply only after Save. ·
-          同时删除其释义和例句；保存后生效。
-        </p>
+           {{ uiText('text_6dd80f256877') }} </p>
         <button class="btn" type="button" (click)="pendingHomonymRemoval.set(null)">
-          Cancel · 取消</button
+           {{ uiText('text_d8b09277345a') }} </button
         ><button class="btn btn-primary" type="button" (click)="confirmHomonymRemoval()">
-          Remove block · 删除区块
-        </button>
+           {{ uiText('text_5ae18d0dfb00') }} </button>
       </section>
     </div>
   }
@@ -38,12 +35,12 @@
         class="status-confirm"
         role="dialog"
         aria-modal="true"
-        aria-label="Private message · 私人消息"
+        [attr.aria-label]="uiText('text_7440fc01aa06')"
       >
-        <h2>Private message · 私人消息</h2>
+        <h2> {{ uiText('text_7440fc01aa06') }} </h2>
         <p>{{ recipient.name }}</p>
         <textarea
-          aria-label="Message · 消息"
+          [attr.aria-label]="uiText('text_c1e60cdad0f7')"
           [value]="privateMessageText()"
           (input)="privateMessageText.set($any($event.target).value)"
           [disabled]="privateMessageSaving()"
@@ -57,32 +54,30 @@
           [disabled]="privateMessageSaving() || !privateMessageText().trim()"
           (click)="sendPrivateMessage()"
         >
-          Send · 发送
-        </button>
+           {{ uiText('text_1ad75d4651c1') }} </button>
         <button
           class="btn"
           type="button"
           [disabled]="privateMessageSaving()"
           (click)="privateMessageRecipient.set(null)"
         >
-          Cancel · 取消
-        </button>
+           {{ uiText('text_d8b09277345a') }} </button>
       </section>
     </div>
   }
   @if (loading()) {
-    <div class="loading-card">სტატია იტვირთება…</div>
+    <div class="loading-card"> {{ uiText('text_6cad5bbc53a0') }} </div>
   } @else if (error()) {
     <div class="error-banner">{{ error() }}</div>
   } @else if (entry(); as item) {
     <div class="editor-nav">
-      <strong class="editor-title">ENTRY EDITOR · 词目编辑</strong>
+      <strong class="editor-title"> {{ uiText('text_28f2eb034201') }} </strong>
       <div class="stage-actions">
         <select
           #stage
           class="form-select stage-select"
-          aria-label="სტატუსის შეცვლა · Stage · 状态"
-          title="STAGE CHANGE · 阶段变更"
+          [attr.aria-label]="uiText('text_0a3b1c161478')"
+          [title]="uiText('text_cdec6077b6aa')"
           [value]="item.status"
           (change)="changeStatus(stage.value); stage.value = item.status"
           [disabled]="isNew() || saving() || !!changingStatus() || !allowedTransitions().length"
@@ -99,7 +94,7 @@
             [checked]="structureVisible()"
             (change)="structureVisible.set(!structureVisible())"
           />
-          Show structure · 显示结构</label
+           {{ uiText('text_540aca78ae79') }} </label
         >
 
           <button
@@ -108,16 +103,14 @@
             [attr.aria-pressed]="readerPreview()"
             (click)="toggleReaderPreview()"
           >
-            {{ readerPreview() ? 'Edit · 编辑' : 'Preview · 预览' }}
+            {{ readerPreview() ? uiText('text_78e0f60d2787') : uiText('text_3cf0112f9449') }}
           </button>
           @if (editing()) {
             <button class="btn" type="button" [disabled]="saving()" (click)="cancelEditing()">
-              Cancel · 取消
-            </button>
+               {{ uiText('text_d8b09277345a') }} </button>
           } @else if (!readerPreview()) {
             <button class="btn" type="button" [disabled]="!canEdit()" (click)="startEditing()">
-              Edit · 编辑
-            </button>
+               {{ uiText('text_78e0f60d2787') }} </button>
           }
           <button
             class="btn btn-primary"
@@ -130,16 +123,16 @@
               (activeTab() !== 'content' && activeTab() !== 'reference')
             "
           >
-            {{ saving() ? 'Saving… · 保存中' : 'Save · 保存' }}
+            {{ saving() ? uiText('text_a5d0db6f946a') : uiText('text_59e58b573212') }}
           </button>
         </div>
       </div>
       @if (saveNotice(); as notice) {
         <div class="status-confirm-backdrop" (click)="saveNotice.set(null)">
           <section class="status-confirm save-notice" role="dialog" aria-modal="true"
-            aria-label="Save · 保存" (click)="$event.stopPropagation()">
+            [attr.aria-label]="uiText('text_59e58b573212')" (click)="$event.stopPropagation()">
             <p role="status">{{ notice }}</p>
-            <button class="btn" type="button" (click)="saveNotice.set(null)">OK · 确定</button>
+            <button class="btn" type="button" (click)="saveNotice.set(null)"> {{ uiText('text_27e908a5cc0c') }} </button>
           </section>
         </div>
       }
@@ -176,24 +169,23 @@
           class="status-confirm"
           role="dialog"
           aria-modal="true"
-          aria-label="Remove image · 删除图片"
+          [attr.aria-label]="uiText('text_8b87173e8bd4')"
         >
-          <p>სურათი ამ სტატიიდან ამოვშალოთ? სხვა გამოყენების ადგილებში დარჩება.</p>
+          <p> {{ uiText('text_c4764bf5d3ae') }} </p>
           <button
             class="btn"
             type="button"
             [disabled]="!!deletingMediaId()"
             (click)="deleteMedia(pendingMediaDeleteId()!)"
           >
-            წაშლა · 删除</button
+             {{ uiText('text_3e3953c56463') }} </button
           ><button
             class="btn"
             type="button"
             [disabled]="!!deletingMediaId()"
             (click)="pendingMediaDeleteId.set(null)"
           >
-            გაუქმება · 取消
-          </button>
+             {{ uiText('text_2cd1b85c1462') }} </button>
           @if (mediaError()) {
             <p role="alert">{{ mediaError() }}</p>
           }
@@ -206,22 +198,21 @@
           class="status-confirm media-modal"
           role="dialog"
           aria-modal="true"
-          aria-label="Add media · 添加媒体"
+          [attr.aria-label]="uiText('text_e7ed7550c62e')"
         >
-          <h2>Add media · 添加媒体</h2>
+          <h2> {{ uiText('text_e7ed7550c62e') }} </h2>
           @if (!target.node.get('id')?.value || isNew()) {
-            <p>მედიის მისაბმელად ჯერ შეინახეთ სტატია და ეს ბლოკი, შემდეგ გახსენით მედიის ღილაკი.</p>
+            <p> {{ uiText('text_3106cb17b4eb') }} </p>
           } @else if (reattachingMedia(); as asset) {
             <p>{{ asset.displayName || asset.originalFilename }}</p>
-            <p>Move this image to the selected cursor position? · 将此图片移动到所选光标位置？</p>
+            <p> {{ uiText('text_68b2e0db1201') }} </p>
             <button
               class="btn btn-primary"
               type="button"
               [disabled]="mediaSaving()"
               (click)="confirmMediaReattachment()"
             >
-              Move image · 移动图片
-            </button>
+               {{ uiText('text_dc0a4051149d') }} </button>
           } @else {
             <div class="media-picker-tabs">
               <button
@@ -230,15 +221,14 @@
                 [attr.aria-pressed]="!useExistingMedia()"
                 (click)="useExistingMedia.set(false)"
               >
-                Upload new · 上传新图</button
+                 {{ uiText('text_d18d5df9cb13') }} </button
               ><button
                 class="btn"
                 type="button"
                 [attr.aria-pressed]="useExistingMedia()"
                 (click)="browseMedia()"
               >
-                Use existing · 使用已有图片
-              </button>
+                 {{ uiText('text_1c4b1c8c4d46') }} </button>
             </div>
             @if (useExistingMedia()) {
               <div class="media-picker-search">
@@ -246,14 +236,13 @@
                   #existingMediaQuery
                   class="form-control"
                   type="search"
-                  placeholder="სურათის სახელით ძებნა · 搜索图片"
+                  [placeholder]="uiText('text_b2341ff54e51')"
                   (keydown.enter)="$event.preventDefault(); browseMedia(existingMediaQuery.value)"
                 /><button class="btn" type="button" (click)="browseMedia(existingMediaQuery.value)">
-                  Search · 搜索
-                </button>
+                   {{ uiText('text_c8768cbc5c76') }} </button>
               </div>
               @if (mediaLibraryLoading()) {
-                <p>Loading… · 加载中</p>
+                <p> {{ uiText('text_8a3fc87b6341') }} </p>
               } @else {
                 <div class="media-picker-results">
                   @for (asset of mediaLibraryItems(); track asset.id) {
@@ -270,7 +259,7 @@
                       ><small>{{ asset.uploadedByDisplayName }}</small>
                     </button>
                   } @empty {
-                    <p>სურათი არ მოიძებნა.</p>
+                    <p> {{ uiText('text_3341477e6120') }} </p>
                   }
                 </div>
               }
@@ -295,41 +284,41 @@
                 </button>
               </div>
             } @else {
-              <p>JPEG, PNG, WebP · Max. · 最大 5 MB</p>
-              <label class="btn" for="node-image-file">Choose image · 选择图片</label>
+              <p> {{ uiText('text_04935014256a') }} </p>
+              <label class="btn" for="node-image-file"> {{ uiText('text_8583e90996c8') }} </label>
               <input
                 id="node-image-file"
                 class="sr-only"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                aria-label="Choose image · 选择图片"
+                [attr.aria-label]="uiText('text_8583e90996c8')"
                 [disabled]="mediaSaving()"
                 (change)="selectMedia($event)"
               />
               <label
-                >Image name · 图片名称<input
+                > {{ uiText('text_3be2dd12525b') }} <input
                   class="form-control"
                   maxlength="200"
                   [value]="mediaDisplayName()"
                   (input)="mediaDisplayName.set($any($event.target).value)"
-                  placeholder="სურათის სათაური"
+                  [placeholder]="uiText('text_2441c26261b8')"
               /></label>
-              <span>{{ selectedMedia()?.name || 'No image selected · 未选择图片' }}</span>
+              <span>{{ selectedMedia()?.name || uiText('text_1d5330a64612') }}</span>
               @if (selectedMediaPreview(); as url) {
-                <img class="node-media-preview" [src]="url" alt="Selected image · 已选图片" />
+                <img class="node-media-preview" [src]="url" [alt]="uiText('text_2e9b82abae17')" />
               }
               <ng-container
                 [ngTemplateOutlet]="nodeMediaList"
                 [ngTemplateOutletContext]="{ kind: target.kind, node: target.node }"
               />
-              <p>Insert at the selected cursor position · 在所选光标位置插入</p>
+              <p> {{ uiText('text_dbb7c6fb2f6e') }} </p>
               <button
                 class="btn btn-primary"
                 type="button"
                 [disabled]="!selectedMedia() || !mediaDisplayName().trim() || mediaSaving()"
                 (click)="uploadMedia()"
               >
-                {{ mediaSaving() ? 'Uploading… · 上传中' : 'Upload · 上传' }}
+                {{ mediaSaving() ? uiText('text_4359bda8a1b2') : uiText('text_26708cd0a89e') }}
               </button>
             }
           }
@@ -337,8 +326,7 @@
             <p role="alert">{{ mediaError() }}</p>
           }
           <button class="btn" type="button" [disabled]="mediaSaving()" (click)="closeNodeMedia()">
-            Close · 关闭
-          </button>
+             {{ uiText('text_1491f1d7cbc5') }} </button>
         </section>
       </div>
     }
@@ -346,21 +334,21 @@
     @if (!isNew()) {
       <div class="editor-meta">
         <span
-          >Entry · 词目 <strong>#{{ item.id }}</strong></span
+          > {{ uiText('text_3660db45f50e') }} <strong>#{{ item.id }}</strong></span
         ><span class="meta-separator">|</span
         ><span
-          >Author · 作者: <strong>{{ item.mainAuthorDisplayName || '—' }}</strong></span
+          > {{ uiText('text_ba746f6a670f') }} <strong>{{ item.mainAuthorDisplayName || '—' }}</strong></span
         ><span class="meta-separator">|</span
         ><span
-          >Editor · 编辑: <strong>{{ item.lastEditorDisplayName }}</strong></span
+          > {{ uiText('text_01cbd8ca66dc') }} <strong>{{ item.lastEditorDisplayName }}</strong></span
         ><span>{{ item.updatedAtUtc | date: 'yyyy-MM-dd HH:mm' : '+0400' }}</span
         ><button
-          class="btn btn-ghost"
+          class="btn btn-ghost history-toggle"
           type="button"
+          [attr.aria-expanded]="activeTab() === 'history'"
           (click)="setTab(activeTab() === 'history' ? 'content' : 'history')"
         >
-          History · 历史
-        </button>
+           {{ uiText('text_d47e3ea14dc6') }} </button>
       </div>
     }
     @if (statusError()) {
@@ -368,11 +356,8 @@
     }
     @if (reattachingMedia(); as asset) {
       <p class="warning-banner" role="status">
-        {{ asset.displayName || asset.originalFilename }}: Place the cursor in the destination text
-        and press its image button. · 在目标文本中定位光标，然后点击图片按钮。
-        <button class="btn" type="button" (click)="reattachingMedia.set(null)">
-          Cancel · 取消
-        </button>
+         {{ uiText('text_210cdee9acc0', { p0: (asset.displayName || asset.originalFilename) }) }} <button class="btn" type="button" (click)="reattachingMedia.set(null)">
+           {{ uiText('text_d8b09277345a') }} </button>
       </p>
     }
     @if (statusConfirmation(); as targetStatus) {
@@ -385,44 +370,39 @@
           aria-describedby="entry-status-confirm-description"
         >
           <span class="status-confirm__icon" aria-hidden="true">!</span>
-          <p class="page-kicker">Stage change · 状态更改</p>
+          <p class="page-kicker"> {{ uiText('text_481bf464e084') }} </p>
           <h2 id="entry-status-confirm-title">
-            Change the entry stage?<br />确定要更改词条阶段吗？
-          </h2>
+             {{ uiText('text_de7196ba3779') }} <br /> {{ uiText('text_7bba041a3122') }} </h2>
           <p id="entry-status-confirm-description">
-            Entry · 词目:
-            <strong lang="zh">{{ item.lemma }}</strong>
+             {{ uiText('text_527f62605b35') }} <strong lang="zh">{{ item.lemma }}</strong>
           </p>
           <div class="status-transition">
             <span>{{ statusLabel(item.status) }}</span>
             <span aria-hidden="true">→</span>
             <strong>{{ statusLabel(targetStatus) }}</strong>
           </div>
-          <small>This action will be recorded in History · 此操作将记录在历史中</small>
+          <small> {{ uiText('text_a22fce1a6979') }} </small>
           <div class="status-confirm__actions">
             <button class="btn btn-secondary" type="button" (click)="cancelStatusChange()">
-              Cancel · 取消
-            </button>
+               {{ uiText('text_d8b09277345a') }} </button>
             <button class="btn btn-primary" type="button" (click)="confirmStatusChange()">
-              Change stage · 更改状态
-            </button>
+               {{ uiText('text_0a7dd5e57a38') }} </button>
           </div>
         </section>
       </div>
     }
 
     @if (!isNew()) {
-      <nav class="entry-tabs" aria-label="სტატიის სექციები">
+      <nav class="entry-tabs" [attr.aria-label]="uiText('text_3b4422cb77ef')">
         <button
           type="button"
           [class.active]="activeTab() === 'content'"
           (click)="setTab('content')"
         >
-          Entry · 词目
-        </button>
+           {{ uiText('text_3660db45f50e') }} </button>
 
         <button type="button" [class.active]="activeTab() === 'media'" (click)="setTab('media')">
-          Media · 媒体 <span>{{ media().length }}</span>
+           {{ uiText('text_88e678cef35a') }} <span>{{ media().length }}</span>
         </button>
       </nav>
     }
@@ -438,11 +418,11 @@
         <div class="entry-lexical-header">
         <div class="title-grid single-title head">
           <div class="field">
-            <label for="entry-lemma">Headword · 词目</label>
+            <label for="entry-lemma"> {{ uiText('text_20ab8d6dc148') }} </label>
             <input
               id="entry-lemma"
               class="headword-input"
-              placeholder="Headword · 词目"
+              [placeholder]="uiText('text_20ab8d6dc148')"
               formControlName="lemma"
               lang="zh"
               [readOnly]="!canEditFields()"
@@ -454,21 +434,21 @@
           <app-repeatable-text-list
             [items]="pinyins"
             [maxItems]="6"
-            label="Pinyin · 拼音"
+            [label]="uiText('text_fbeed9aabbd5')"
             inputLang="zh-Latn"
-            addLabel="Pinyin"
-            dialogTitle="Pinyin-ის დამატება"
-            placeholder="Pinyin · 拼音 (1–6)"
+            [addLabel]="uiText('text_1b008b46fa7c')"
+            [dialogTitle]="uiText('text_853eabbcb512')"
+            [placeholder]="uiText('text_50c743df1a90')"
             [readonly]="!canEditFields()"
             (contentChanged)="markContentChanged()"
           />
           <app-repeatable-text-list
             [items]="complexForms"
             [maxItems]="3"
-            label="Traditional form · 繁体"
-            addLabel="Traditional form · 繁体"
-            dialogTitle="რთული დაწერილობის დამატება"
-            placeholder="Traditional form · 繁体字 (0–3)"
+            [label]="uiText('text_dd93aa8e0972')"
+            [addLabel]="uiText('text_dd93aa8e0972')"
+            [dialogTitle]="uiText('text_8d2bfebdeff5')"
+            [placeholder]="uiText('text_2eec12068da6')"
             inputLang="zh"
             [readonly]="!canEditFields()"
             (contentChanged)="markContentChanged()"
@@ -477,13 +457,13 @@
 
         </div>
         @if (structureVisible()) {
-          <div class="structure-outline" role="status" aria-label="სტატიის სტრუქტურა">
-            <strong>სტატიის სტრუქტურა · Structure</strong>
+          <div class="structure-outline" role="status" [attr.aria-label]="uiText('text_fcd53215ed44')">
+            <strong> {{ uiText('text_4e3534665a05') }} </strong>
             @for (line of structureLines(); track $index) {
               <span>{{ line }}</span>
             }
-            <span>H — ჰომოგრაფი · POS — მეტყველების ნაწილი · S — მნიშვნელობა · E — მაგალითი</span>
-            <span>Omitted levels are shown with ∅ · 省略层级以 ∅ 表示</span>
+            <span> {{ uiText('text_9f11f998c1ad') }} </span>
+            <span> {{ uiText('text_fca27a654b25') }} </span>
           </div>
         }
         @if (vocabularyError()) {
@@ -509,12 +489,12 @@
           >
             <div class="sense-head" (click)="$event.stopPropagation(); activateEditorNode(sense, definitionField)">
               <strong
-                ><span class="node-type">Sense · 义项</span
+                ><span class="node-type"> {{ uiText('text_d175bf3e205b') }} </span
                 ><span class="node-number" [class.single-sense]="senses.length <= 1">{{
                   senses.length > 1 ? index + 1 : 'S'
                 }}</span>
                 <span class="term-note">{{
-                  implicit ? 'პირდაპირი Sense · 义项' : 'sense'
+                  implicit ? uiText('text_783b5751045d') : 'sense'
                 }}</span></strong
               >
               @if (canEditFields()) {
@@ -529,18 +509,18 @@
               }
             </div>
             <input formControlName="number" type="hidden" />
-            @if (canEditFields()) { <button type="button" class="row-menu-trigger sense-menu" aria-label="Sense tools · 义项工具" [attr.aria-expanded]="activeEditorNode() === sense" (click)="toggleEditorTools(sense, $event)">⋯</button> }
+            @if (canEditFields()) { <button type="button" class="row-menu-trigger sense-menu" [attr.aria-label]="uiText('text_a2d05dc41e22')" [attr.aria-expanded]="activeEditorNode() === sense" (click)="toggleEditorTools(sense, $event)">⋯</button> }
             <div class="definition-line" (click)="$event.stopPropagation(); activateEditorNode(sense)">
               <div class="field">
                 <app-editorial-decorations class="annotation-preview" [markers]="formArrayAt(sense, 'markers')" [crossReferences]="formArrayAt(sense, 'crossReferences')" [vocabularies]="vocabularies()" [readonly]="true" />
-                <label [for]="prefix + '-definition-' + index">Definition · 释义</label>
+                <label [for]="prefix + '-definition-' + index"> {{ uiText('text_b0e6fb706c6f') }} </label>
                 <textarea
                   #definitionField
                   [id]="prefix + '-definition-' + index"
                   formControlName="definition"
                   [class.rich-text-bridge]="canEditFields()"
                   rows="2"
-                  placeholder="Enter definition · 请输入释义"
+                  [placeholder]="uiText('text_a83305f6f9ca')"
                   [readOnly]="!canEditFields()"
                 ></textarea>
                 @if (canEditFields()) {
@@ -557,13 +537,13 @@
                     ]"
                     [markers]="formArrayAt(sense, 'markers').getRawValue()"
                     [references]="nodeReferences(sense)"
-                    label="Enter definition · 请输入释义"
+                    [label]="uiText('text_a83305f6f9ca')"
                   />
                 }
                 @if (!canEditFields()) {
                   <div
                     class="formatted-editor-text"
-                    [attr.aria-label]="canEditFields() ? 'Preview · 预览' : null"
+                    [attr.aria-label]="canEditFields() ? uiText('text_3cf0112f9449') : null"
                   >
                     <app-inline-entry-text
                       [images]="inlineNodeMedia('sense', sense, 'definition')"
@@ -578,9 +558,9 @@
 
 @if (!canEditFields()) {
  <div class="reading-row-tools" (click)="$event.stopPropagation()">
-  <button class="btn" type="button" title="Decrease text size · 缩小字号" (click)="resizeEditorText([definitionField], -1)">A−</button>
-  <button class="btn" type="button" title="Increase text size · 放大字号" (click)="resizeEditorText([definitionField], 1)">A+</button>
-  <button class="btn" type="button" [disabled]="!sense.get('id')?.value" (click)="commentOn(sense)">Comment · 评论</button>
+  <button class="btn" type="button" [title]="uiText('text_2000a9a0fb30')" (click)="resizeEditorText([definitionField], -1)"> {{ uiText('text_8de4e50caae4') }} </button>
+  <button class="btn" type="button" [title]="uiText('text_870203fbc319')" (click)="resizeEditorText([definitionField], 1)"> {{ uiText('text_aee8736c2b78') }} </button>
+  <button class="btn" type="button" [disabled]="!sense.get('id')?.value" (click)="commentOn(sense)"> {{ uiText('text_b918bd0563cb') }} </button>
  </div>
 }
               <div class="definition-tools tools">
@@ -600,7 +580,7 @@
                     class="btn btn-ghost"
                     definition-point
                     type="button"
-                    title="Add numbered line · 添加带圈编号行"
+                    [title]="uiText('text_c1b755571295')"
                     [disabled]="!canEditFields()"
                     (click)="addDefinitionPoint(definitionField, sense)"
                   >
@@ -610,38 +590,36 @@
                     class="btn btn-ghost"
                     media-tool
                     type="button"
-                    title="Add media · 添加媒体"
-                    aria-label="Add sense media · 添加义项媒体"
+                    [title]="uiText('text_e7ed7550c62e')"
+                    [attr.aria-label]="uiText('text_cfddddc816d5')"
                     [disabled]="!canEditFields()"
                     (click)="openNodeMedia('sense', sense, definitionField, 'definition')"
                   >
-                    Image · 图片
-                  </button>
+                     {{ uiText('text_c0e21c4b6048') }} </button>
                 <div toolbar-tools class="row-extra-tools">
                 <button
                   class="btn btn-ghost font-control"
                   type="button"
-                  title="Decrease text size · 缩小字号"
+                  [title]="uiText('text_2000a9a0fb30')"
                   (click)="resizeEditorText([definitionField], -1)"
                 >
-                  A−</button
+                   {{ uiText('text_8de4e50caae4') }} </button
                 ><button
                   class="btn btn-ghost font-control"
                   type="button"
-                  title="Increase text size · 放大字号"
+                  [title]="uiText('text_870203fbc319')"
                   (click)="resizeEditorText([definitionField], 1)"
                 >
-                  A+</button
+                   {{ uiText('text_aee8736c2b78') }} </button
                 ><button
                   class="btn btn-ghost"
                   type="button"
                   [disabled]="!sense.get('id')?.value"
                   (click)="commentOn(sense)"
-                  title="Comment on this definition · 评论此释义"
+                  [title]="uiText('text_dec05ca6ba24')"
                 >
-                  Comment · 评论
-                </button>
-              <button class="btn row-delete" type="button" [disabled]="!!senses.parent?.get('pos') && senses.length === 1" (click)="removeSenseFrom(senses, index)">Delete · 删除</button></div></app-editorial-decorations>
+                   {{ uiText('text_b918bd0563cb') }} </button>
+              <button class="btn row-delete" type="button" [disabled]="!!senses.parent?.get('pos') && senses.length === 1" (click)="removeSenseFrom(senses, index)"> {{ uiText('text_8c4f86fa8271') }} </button></div></app-editorial-decorations>
               </div>
             </div>
             <ng-container
@@ -672,14 +650,14 @@
                       <button
                         class="btn btn-ghost"
                         type="button"
-                        aria-label="Remove example · 删除例句"
+                        [attr.aria-label]="uiText('text_462897a65331')"
                         (click)="removeExampleFrom(examples, e)"
                       >
                         ×
                       </button>
                     }
                   </div>
-                  @if (canEditFields()) { <button type="button" class="row-menu-trigger" aria-label="Example tools · 例句工具" [attr.aria-expanded]="activeEditorNode() === example" (click)="toggleEditorTools(example, $event)">⋯</button> }
+                  @if (canEditFields()) { <button type="button" class="row-menu-trigger" [attr.aria-label]="uiText('text_26865292de2c')" [attr.aria-expanded]="activeEditorNode() === example" (click)="toggleEditorTools(example, $event)">⋯</button> }
                   <div class="example-grid">
                     <div class="example-side example-side-zh">
                       <textarea
@@ -692,8 +670,8 @@
                         "
                         rows="1"
                         lang="zh"
-                        aria-label="Chinese example · 中文例句"
-                        placeholder="Chinese example · 中文例句"
+                        [attr.aria-label]="uiText('text_edf7e5797038')"
+                        [placeholder]="uiText('text_edf7e5797038')"
                         [readOnly]="!canEditFields()"
                       ></textarea>
                       @if (canEditFields()) {
@@ -706,7 +684,7 @@
                           [value]="example.get('zh')?.value || ''"
                           [bridge]="exampleChinese"
                           field="zh"
-                          label="Chinese example · 中文例句"
+                          [label]="uiText('text_edf7e5797038')"
                         />
                       }
                       @if (!canEditFields()) {
@@ -733,8 +711,8 @@
                         formControlName="ka"
                         [class.rich-text-bridge]="canEditFields()"
                         rows="1"
-                        aria-label="Georgian translation · 格文译文"
-                        placeholder="Georgian translation · 格文译文"
+                        [attr.aria-label]="uiText('text_c55d76ada985')"
+                        [placeholder]="uiText('text_c55d76ada985')"
                         [readOnly]="!canEditFields()"
                       ></textarea>
                       @if (canEditFields()) {
@@ -753,13 +731,13 @@
                           [markers]="formArrayAt(example, 'markers').getRawValue()"
                           [references]="nodeReferences(example)"
                           field="ka"
-                          label="Georgian translation · 格文译文"
+                          [label]="uiText('text_c55d76ada985')"
                         />
                       }
                       @if (!canEditFields()) {
                         <div
                           class="formatted-editor-text"
-                          [attr.aria-label]="canEditFields() ? 'Preview · 预览' : null"
+                          [attr.aria-label]="canEditFields() ? uiText('text_3cf0112f9449') : null"
                         >
                           <app-inline-entry-text
                             [images]="inlineNodeMedia('example', example, 'ka')"
@@ -788,13 +766,13 @@
                         [readonly]="!canEditFields()"
                         (contentChanged)="markContentChanged()"
                       >
-                        <button definition-point type="button" class="btn btn-ghost" title="Add numbered line · 添加带圈编号行" (click)="addDefinitionPoint(exampleGeorgian, example, 'ka')">①</button>
+                        <button definition-point type="button" class="btn btn-ghost" [title]="uiText('text_c1b755571295')" (click)="addDefinitionPoint(exampleGeorgian, example, 'ka')">①</button>
                         <button
                           media-tool
                           class="btn btn-ghost"
                           type="button"
-                          aria-label="Insert image in active example field · 在当前例句字段插入图片"
-                          title="Place the cursor in Chinese or Georgian text, then insert an image · 先定位光标，再插入图片"
+                          [attr.aria-label]="uiText('text_4ed3a4e3849a')"
+                          [title]="uiText('text_4faf039fc43d')"
                           [disabled]="!canEditFields() || !exampleMediaFields().has(example)"
                           (mousedown)="$event.preventDefault()"
                           (click)="openExampleMedia(example, exampleChinese, exampleGeorgian)"
@@ -804,31 +782,30 @@
                       <button
                         class="btn btn-ghost font-control"
                         type="button"
-                        title="Decrease text size · 缩小字号"
+                        [title]="uiText('text_2000a9a0fb30')"
                         (click)="resizeEditorText([exampleChinese, exampleGeorgian], -1)"
                       >
-                        A−</button
+                         {{ uiText('text_8de4e50caae4') }} </button
                       ><button
                         class="btn btn-ghost font-control"
                         type="button"
-                        title="Increase text size · 放大字号"
+                        [title]="uiText('text_870203fbc319')"
                         (click)="resizeEditorText([exampleChinese, exampleGeorgian], 1)"
                       >
-                        A+</button
+                         {{ uiText('text_aee8736c2b78') }} </button
                       ><button
                         class="btn btn-ghost"
                         type="button"
                         [disabled]="!example.get('id')?.value"
                         (click)="commentOn(example)"
-                        title="Comment on this example · 评论此例句"
+                        [title]="uiText('text_f1d6bb79226c')"
                       >
-                        Comment · 评论
-                      </button>
-                    <button class="btn row-delete" type="button" (click)="removeExampleFrom(examples, e)">Delete · 删除</button></div></app-editorial-decorations>@if (!canEditFields()) {
+                         {{ uiText('text_b918bd0563cb') }} </button>
+                    <button class="btn row-delete" type="button" (click)="removeExampleFrom(examples, e)"> {{ uiText('text_8c4f86fa8271') }} </button></div></app-editorial-decorations>@if (!canEditFields()) {
  <div class="reading-row-tools" (click)="$event.stopPropagation()">
-  <button class="btn" type="button" title="Decrease text size · 缩小字号" (click)="resizeEditorText([exampleChinese, exampleGeorgian], -1)">A−</button>
-  <button class="btn" type="button" title="Increase text size · 放大字号" (click)="resizeEditorText([exampleChinese, exampleGeorgian], 1)">A+</button>
-  <button class="btn" type="button" [disabled]="!example.get('id')?.value" (click)="commentOn(example)">Comment · 评论</button>
+  <button class="btn" type="button" [title]="uiText('text_2000a9a0fb30')" (click)="resizeEditorText([exampleChinese, exampleGeorgian], -1)"> {{ uiText('text_8de4e50caae4') }} </button>
+  <button class="btn" type="button" [title]="uiText('text_870203fbc319')" (click)="resizeEditorText([exampleChinese, exampleGeorgian], 1)"> {{ uiText('text_aee8736c2b78') }} </button>
+  <button class="btn" type="button" [disabled]="!example.get('id')?.value" (click)="commentOn(example)"> {{ uiText('text_b918bd0563cb') }} </button>
  </div>
 }
                 </div>
@@ -836,8 +813,7 @@
             </div>
             @if (canEditFields()) {
               <button class="add-row" type="button" (click)="addExampleTo(examples)">
-                + Example · 添加例句
-              </button>
+                 {{ uiText('text_b199435bdfd4') }} </button>
             }
           </section>
         </ng-template>
@@ -867,9 +843,9 @@
                 [class.has-value]="group.get('pos')?.value"
                 formControlName="pos"
                 [attr.disabled]="!canEditFields() ? true : null"
-                aria-label="POS · 词性"
+                [attr.aria-label]="uiText('text_840a64cb1fd1')"
               >
-                <option value="">POS · 词性</option>
+                <option value=""> {{ uiText('text_840a64cb1fd1') }} </option>
                 @for (pos of posOptions(); track pos.id) {
                   <option [value]="pos.code">{{ pos.code }}</option>
                 }
@@ -889,8 +865,8 @@
                     (contentChanged)="markContentChanged()"
                   >
                     <div toolbar-tools class="row-extra-tools">
-                      <button type="button" class="btn" (click)="addSenseTo(formArrayAt(group, 'senses'))">+ Sense · 添加义项</button>
-                      <button type="button" class="btn row-delete" (click)="direct ? removeDirectPos(index) : removeGroupFrom(groups, index)">Delete · 删除</button>
+                      <button type="button" class="btn" (click)="addSenseTo(formArrayAt(group, 'senses'))"> {{ uiText('text_bedc7bd7a4b2') }} </button>
+                      <button type="button" class="btn row-delete" (click)="direct ? removeDirectPos(index) : removeGroupFrom(groups, index)"> {{ uiText('text_8c4f86fa8271') }} </button>
                     </div>
                   </app-editorial-decorations>
                 </div>
@@ -899,14 +875,14 @@
                 <button
                   class="btn btn-ghost remove-pos"
                   type="button"
-                  aria-label="Remove POS · 删除词性"
+                  [attr.aria-label]="uiText('text_a73a660d8943')"
                   (click)="direct ? removeDirectPos(index) : removeGroupFrom(groups, index)"
                 >
                   ×
                 </button>
               }
             </div>
-            @if (canEditFields()) { <button type="button" class="row-menu-trigger pos-menu" aria-label="POS tools · 词性工具" [attr.aria-expanded]="activeEditorNode() === group" (click)="toggleEditorTools(group, $event)">⋯</button> }
+            @if (canEditFields()) { <button type="button" class="row-menu-trigger pos-menu" [attr.aria-label]="uiText('text_caea62de52dc')" [attr.aria-expanded]="activeEditorNode() === group" (click)="toggleEditorTools(group, $event)">⋯</button> }
             @let senses = formArrayAt(group, 'senses');
             <div class="sense-list nested-senses">
               @for (
@@ -931,7 +907,7 @@
 
         @if (canEditFields() || (structureKind() !== 'sense' && (entryForm.controls.markers.length || entryForm.controls.crossReferences.length))) {
           <details class="entry-settings" [open]="!canEditFields()">
-            <summary title="Entry-wide Style, Domain and links · 词目级语体、领域和链接">Entry Markers · 词目标记</summary>
+            <summary [title]="uiText('text_73f67f372a6c')"> {{ uiText('text_b485f221fcb0') }} </summary>
           <app-editorial-decorations
             [scopeOnly]="true"
             [markers]="entryForm.controls.markers"
@@ -944,29 +920,26 @@
         @if (structureKind() === null) {
           <section class="scope initial-scope">
             <div class="mode" [hidden]="!canEditFields()">
-              <span class="text-small text-muted">Start structure · 选择结构</span>
+              <span class="text-small text-muted"> {{ uiText('text_36ea5d98ca01') }} </span>
               @if (canEditFields()) {
                 <button
                   class="btn structure-choice add-homograph"
                   type="button"
                   (click)="startStructure('homonym')"
                 >
-                  +H
-                </button>
+                   {{ uiText('text_8ded3bbd28fc') }} </button>
                 <button
                   class="btn structure-choice add-pos"
                   type="button"
                   (click)="startStructure('grammar')"
                 >
-                  +POS
-                </button>
+                   {{ uiText('text_24204e8f7594') }} </button>
                 <button
                   class="btn structure-choice add-direct-sense"
                   type="button"
                   (click)="startStructure('sense')"
                 >
-                  +S
-                </button>
+                   {{ uiText('text_5e2cad4d2709') }} </button>
               }
             </div>
           </section>
@@ -982,7 +955,7 @@
                 <div class="scope-head" [class.tool-row-active]="!readerPreview() && activeEditorNode() === homonym">
                   @if (canEditFields()) {
                     <span class="hom-name-badge"><input #homographName class="hom-name-input" [formControl]="$any(homographNameControl(homonym))"
-                      aria-label="Homograph name · 同形词名称" placeholder="Homograph · 同形词"
+                      [attr.aria-label]="uiText('text_68f0d4a53632')" [placeholder]="uiText('text_7d1552ab1f5e')"
                       (focus)="activateEditorNode(homonym)" (input)="markContentChanged()"
                       (blur)="normalizeHomograph(homonym)" (keydown.enter)="$event.preventDefault(); homographName.blur()" />
                     @if (homographParts(h).number) { <span class="homograph-edit-number">{{ homographParts(h).number }}</span> }</span>
@@ -991,7 +964,7 @@
                       (click)="editHomographName(h, homonym)">{{ homographLabel(h) }}</button>
                   }
                   @if (canEditFields()) {
-                    <button type="button" class="row-menu-trigger" aria-label="Homograph tools · 同形词工具"
+                    <button type="button" class="row-menu-trigger" [attr.aria-label]="uiText('text_b5231b861b75')"
                       [attr.aria-expanded]="activeEditorNode() === homonym" (click)="toggleEditorTools(homonym, $event)">⋯</button>
                   }
                   <div class="scope-tools">
@@ -1005,10 +978,10 @@
                       (contentChanged)="markContentChanged()"
                     >
                       <div toolbar-tools class="row-extra-tools">
-                        <button type="button" class="btn" [disabled]="homonyms.length >= 10" (click)="addHomonym()">+ Homograph · 添加同形词</button>
-                        <button type="button" class="btn" [disabled]="formArrayAt(homonym, 'directSenses').length > 0" (click)="addGroupTo(formArrayAt(homonym, 'gramGroups'))">+ POS · 添加词性</button>
-                        <button type="button" class="btn" [disabled]="formArrayAt(homonym, 'gramGroups').length > 0" (click)="addSenseTo(formArrayAt(homonym, 'directSenses'))">+ Sense · 添加义项</button>
-                        <button type="button" class="btn row-delete" (click)="removeHomonym(h)">Delete · 删除</button>
+                        <button type="button" class="btn" [disabled]="homonyms.length >= 10" (click)="addHomonym()"> {{ uiText('text_8dd6fd8b374d') }} </button>
+                        <button type="button" class="btn" [disabled]="formArrayAt(homonym, 'directSenses').length > 0" (click)="addGroupTo(formArrayAt(homonym, 'gramGroups'))"> {{ uiText('text_21e9597e5915') }} </button>
+                        <button type="button" class="btn" [disabled]="formArrayAt(homonym, 'gramGroups').length > 0" (click)="addSenseTo(formArrayAt(homonym, 'directSenses'))"> {{ uiText('text_bedc7bd7a4b2') }} </button>
+                        <button type="button" class="btn row-delete" (click)="removeHomonym(h)"> {{ uiText('text_8c4f86fa8271') }} </button>
                       </div>
                     </app-editorial-decorations>
                   </div>
@@ -1016,7 +989,7 @@
                     <button
                       class="btn btn-ghost remove-scope"
                       type="button"
-                      aria-label="Remove homograph · 删除同形词"
+                      [attr.aria-label]="uiText('text_e9fc7ff2d1d2')"
                       (click)="removeHomonym(h)"
                     >
                       ×
@@ -1060,44 +1033,40 @@
           </div>
           @if (canEditFields()) {
             <button class="add-homonym" type="button" (click)="addHomonym()">
-              + Homograph · 添加同形词
-            </button>
+               {{ uiText('text_8dd6fd8b374d') }} </button>
           }
         }
 
         @if (structureKind() === 'grammar') {
           <section class="scope direct-structure">
             <div class="mode" [hidden]="!canEditFields()">
-              <span class="text-small text-muted">Start structure · 选择结构</span>
+              <span class="text-small text-muted"> {{ uiText('text_36ea5d98ca01') }} </span>
               <button
                 class="btn structure-choice add-homograph"
                 type="button"
                 [disabled]="!canEditFields()"
                 (click)="addHomonym()"
               >
-                +H
-              </button>
+                 {{ uiText('text_8ded3bbd28fc') }} </button>
               <button
                 class="btn structure-choice add-pos"
                 type="button"
                 [disabled]="!canEditFields() || rootSenses.length > 0"
                 (click)="addGroupTo(rootGramGroups)"
               >
-                +POS
-              </button>
+                 {{ uiText('text_24204e8f7594') }} </button>
               <button
                 class="btn structure-choice add-direct-sense"
                 type="button"
                 [disabled]="!canEditFields() || rootGramGroups.length > 0"
                 (click)="addSenseTo(rootSenses)"
               >
-                +S
-              </button>
+                 {{ uiText('text_5e2cad4d2709') }} </button>
             </div>
             <header>
               <div>
-                <p class="page-kicker">Entry → gramGrp</p>
-                <h3>gramGrp <span class="term-note">— გრამატიკული ჯგუფები</span></h3>
+                <p class="page-kicker"> {{ uiText('text_c0c56c811199') }} </p>
+                <h3> {{ uiText('text_e2586f2e6410') }} <span class="term-note"> {{ uiText('text_0c43f972fc8e') }} </span></h3>
               </div>
             </header>
             <div class="grammar-list">
@@ -1120,8 +1089,7 @@
             </div>
             @if (canEditFields()) {
               <button class="add-homonym" type="button" (click)="addGroupTo(rootGramGroups)">
-                + POS · 添加词性
-              </button>
+                 {{ uiText('text_21e9597e5915') }} </button>
             }
           </section>
         }
@@ -1130,8 +1098,8 @@
           <section class="scope direct-structure">
             <header>
               <div>
-                <p class="page-kicker">Entry → pos</p>
-                <h3>pos <span class="term-note">— პირდაპირი POS</span></h3>
+                <p class="page-kicker"> {{ uiText('text_6b38753b1b1e') }} </p>
+                <h3> {{ uiText('text_7160f8688035') }} <span class="term-note"> {{ uiText('text_bd77ef10588c') }} </span></h3>
               </div>
             </header>
             <div class="grammar-list">
@@ -1148,8 +1116,7 @@
             </div>
             @if (canEditFields()) {
               <button class="add-homonym" type="button" (click)="addDirectPos()">
-                ＋ POS · 词性
-              </button>
+                 {{ uiText('text_e911784844ce') }} </button>
             }
           </section>
         }
@@ -1167,36 +1134,33 @@
               </div>
             }
             <div class="mode" [hidden]="!canEditFields()">
-              <span class="text-small text-muted">Start structure · 选择结构</span>
+              <span class="text-small text-muted"> {{ uiText('text_36ea5d98ca01') }} </span>
               <button
                 class="btn structure-choice add-homograph"
                 type="button"
                 [disabled]="!canEditFields()"
                 (click)="addHomonym()"
               >
-                +H
-              </button>
+                 {{ uiText('text_8ded3bbd28fc') }} </button>
               <button
                 class="btn structure-choice add-pos"
                 type="button"
                 [disabled]="!canEditFields() || rootSenses.length > 0"
                 (click)="addGroupTo(rootGramGroups)"
               >
-                +POS
-              </button>
+                 {{ uiText('text_24204e8f7594') }} </button>
               <button
                 class="btn structure-choice add-direct-sense"
                 type="button"
                 [disabled]="!canEditFields() || rootGramGroups.length > 0"
                 (click)="addSenseTo(rootSenses)"
               >
-                +S
-              </button>
+                 {{ uiText('text_5e2cad4d2709') }} </button>
             </div>
             <header>
               <div>
-                <p class="page-kicker">Entry → sense</p>
-                <h3>sense <span class="term-note">— პირდაპირი მნიშვნელობები</span></h3>
+                <p class="page-kicker"> {{ uiText('text_21b482e02e53') }} </p>
+                <h3> {{ uiText('text_5146f25dc507') }} <span class="term-note"> {{ uiText('text_90fe1ca8cfa4') }} </span></h3>
               </div>
             </header>
             <div class="sense-list">
@@ -1219,8 +1183,7 @@
             </div>
             @if (canEditFields()) {
               <button class="add-homonym" type="button" (click)="addSenseTo(rootSenses)">
-                + Sense · 添加义项
-              </button>
+                 {{ uiText('text_bedc7bd7a4b2') }} </button>
             }
           </section>
         }
@@ -1232,42 +1195,39 @@
         >
           @if (isNew()) {
             <p class="text-small">
-              R1–R5 შეინახება სტატიის Save ღილაკით. კომენტარებისა და დამხმარე მასალებისთვის ჯერ
-              შეინახეთ სტატია.
-            </p>
+               {{ uiText('text_b746daf65c30') }} </p>
           }
           <fieldset>
-            <nav class="entry-notes-tabs" aria-label="სტატიის ჩანაწერები">
+            <nav class="entry-notes-tabs" [attr.aria-label]="uiText('text_46f6e6102350')">
               <button
                 type="button"
                 [class.active]="notesTab() === 'reference'"
                 (click)="setNotesTab('reference')"
               >
-                Reference materials · 参考资料
-              </button>
+                 {{ uiText('text_d546fccc8ec5') }} </button>
               <button
                 type="button"
                 [class.active]="notesTab() === 'comments'"
                 [disabled]="isNew()"
                 (click)="setNotesTab('comments')"
               >
-                Comments · 评论 <span>{{ comments().length }}</span>
+                 {{ uiText('text_1cd588b6e262') }} <span>{{ comments().length }}</span>
               </button>
             </nav>
             <div class="reference-toolbar-actions">
-              <span class="text-small">Internal editorial material · 仅供编辑使用</span
+              <span class="text-small"> {{ uiText('text_174fe78614a4') }} </span
               ><button
                 class="btn"
                 type="button"
                 (click)="notesExpanded.set(!notesExpanded())"
                 [attr.aria-expanded]="notesExpanded()"
               >
-                {{ notesExpanded() ? 'Collapse · 收起' : 'Expand · 展开' }}
+                {{ notesExpanded() ? uiText('text_4af560c5780e') : uiText('text_ea0071902c4b') }}
               </button>
             </div>
 
             @if (referenceSaved() && !referenceForm.dirty) {
-              <p role="status">R1–R5 შენახულია · 已保存</p>
+              <p role="status"> {{ uiText('text_533b830923f1') }} </p>
             }
             @if (notesTab() === 'reference') {
               <div
@@ -1277,25 +1237,23 @@
                 [style.font-size.px]="referenceFontSize()"
               >
                 <div class="notes-toolbar">
-                  <button class="btn" type="button" (click)="resizeNotes('reference', 1)">A+</button
+                  <button class="btn" type="button" (click)="resizeNotes('reference', 1)"> {{ uiText('text_aee8736c2b78') }} </button
                   ><button class="btn" type="button" (click)="resizeNotes('reference', -1)">
-                    A−
-                  </button>
+                     {{ uiText('text_8de4e50caae4') }} </button>
                   <button
                     class="btn"
                     type="button"
                     (click)="referenceRaw.set(false); startEditing()"
                     [disabled]="!canEdit()"
                   >
-                    Edit · 编辑
-                  </button>
+                     {{ uiText('text_78e0f60d2787') }} </button>
                   <button
                     class="btn"
                     type="button"
                     [attr.aria-pressed]="referenceRaw()"
                     (click)="referenceRaw.set(!referenceRaw())"
                   >
-                    {{ referenceRaw() ? 'Card view · 分组视图' : 'Raw view · 原始文本' }}
+                    {{ referenceRaw() ? uiText('text_97d1196c2175') : uiText('text_63893049e7dd') }}
                   </button>
                   <button
                     class="btn"
@@ -1303,13 +1261,13 @@
                     [attr.aria-pressed]="referencePinned()"
                     (click)="referencePinned.set(!referencePinned())"
                   >
-                    {{ referencePinned() ? 'Unpin · 取消固定' : 'Pin · 固定' }}
+                    {{ referencePinned() ? uiText('text_fdbfa7e17408') : uiText('text_2e7f4c9c978f') }}
                   </button>
                 </div>
                 <div class="notes-toolbar">
                   <input
                     class="form-control"
-                    placeholder="Search within reference materials · 在参考资料中查找"
+                    [placeholder]="uiText('text_8f2178aa9ea9')"
                     [value]="referenceQuery()"
                     (input)="referenceQuery.set($any($event.target).value)"
                   />
@@ -1322,12 +1280,12 @@
                         : !collapsedReferenceGroups().includes(filter)"
                       (click)="selectReferenceGroup(filter)"
                     >
-                      {{ filter === 'all' ? 'All · 全部' : 'R' + filter.slice(1) }}
+                      {{ filter === 'all' ? uiText('text_bde884ffb228') : 'R' + filter.slice(1) }}
                     </button>
                   }
                 </div>
                 @if (referenceLoading()) {
-                  <div class="empty-state">Loading… · 加载中</div>
+                  <div class="empty-state"> {{ uiText('text_8a3fc87b6341') }} </div>
                 } @else if (referenceRaw()) {
                   <pre class="raw-reference"><app-reference-text [body]="rawReferenceText()" [query]="referenceQuery()" [raw]="true" /></pre>
                 } @else {
@@ -1345,25 +1303,25 @@
                       >
                         <div class="reference-card-header">
                           <label [for]="'inline-reference-' + group"
-                            ><b class="reference-group-label">R{{ i + 1 }}</b>
+                            ><b class="reference-group-label"> {{ uiText('text_6d135cc50554', { p0: (i + 1) }) }} </b>
                             {{ referenceGroup.title }}</label
                           >
                           @if (referenceGroup.source) {
                             <span class="text-small"
-                              >Source · 来源: {{ referenceGroup.source }}</span
+                              > {{ uiText('text_d663aeb2f750', { p0: (referenceGroup.source) }) }} </span
                             >
                           }
                           <button
                             class="btn"
                             type="button"
-                            [attr.aria-label]="'Toggle R' + group.slice(1)"
+                            [attr.aria-label]="uiText('text_ef19e5b1ec39') + group.slice(1)"
                             [attr.aria-expanded]="!collapsedReferenceGroups().includes(group)"
                             (click)="toggleReferenceGroup(group)"
                           >
                             {{
                               collapsedReferenceGroups().includes(group)
-                                ? 'Expand · 展开'
-                                : 'Collapse · 收起'
+                                ? uiText('text_ea0071902c4b')
+                                : uiText('text_4af560c5780e')
                             }}
                           </button>
                         </div>
@@ -1397,8 +1355,7 @@
                       (click)="saveReferenceMaterial()"
                       [disabled]="referenceSaving()"
                     >
-                      Save reference materials · 保存参考资料
-                    </button>
+                       {{ uiText('text_99dc306457b7') }} </button>
                   }
                 }
               </div>
@@ -1411,20 +1368,19 @@
                 [style.font-size.px]="commentFontSize()"
               >
                 <div class="notes-toolbar">
-                  <button class="btn" type="button" (click)="resizeNotes('comments', 1)">A+</button
+                  <button class="btn" type="button" (click)="resizeNotes('comments', 1)"> {{ uiText('text_aee8736c2b78') }} </button
                   ><button class="btn" type="button" (click)="resizeNotes('comments', -1)">
-                    A−</button
+                     {{ uiText('text_8de4e50caae4') }} </button
                   ><button
                     class="btn"
                     type="button"
                     [attr.aria-pressed]="commentsPinned()"
                     (click)="commentsPinned.set(!commentsPinned())"
                   >
-                    Pin · 固定
-                  </button>
+                     {{ uiText('text_2e7f4c9c978f') }} </button>
                 </div>
                 @if (commentsLoading()) {
-                  <div class="empty-state compact">Comments · 评论 იტვირთება…</div>
+                  <div class="empty-state compact"> {{ uiText('text_865cfb19dfcf') }} </div>
                 } @else {
                   <ul class="entry-note-list">
                     @for (thread of commentThreads(); track thread.id) {
@@ -1440,9 +1396,9 @@
                                   class="btn comment-person"
                                   type="button"
                                   (click)="openPrivateMessage(comment)"
-                                  title="Private message · 私人消息"
+                                  [title]="uiText('text_7440fc01aa06')"
                                 >
-                                  {{ comment.authorDisplayName || 'Unknown editor · 未知编辑' }}
+                                  {{ comment.authorDisplayName || uiText('text_230d175b1d17') }}
                                 </button>
                                 @if (comment.authorRole) {
                                   <span class="viz-badge comment-role" [attr.data-role]="commentRole(comment.authorRole)">{{
@@ -1456,7 +1412,7 @@
                                       class="btn comment-person"
                                       type="button"
                                       (click)="openPrivateMessage(parent)"
-                                      title="Private message · 私人消息"
+                                      [title]="uiText('text_7440fc01aa06')"
                                     >
                                       {{ parent.authorDisplayName }}
                                     </button>
@@ -1473,8 +1429,7 @@
                                   }}</span>
                                 }
                                 <button class="btn" type="button" (click)="replyTo(comment)">
-                                  Reply · 回复
-                                </button>
+                                   {{ uiText('text_1229546a0f18') }} </button>
                                 <time>{{
                                   comment.createdAtUtc | date: 'dd MMM yyyy, HH:mm' : '+0400'
                                 }}</time>
@@ -1491,15 +1446,13 @@
                                     type="button"
                                     (click)="saveCommentEdit()"
                                   >
-                                    შენახვა
-                                  </button>
+                                     {{ uiText('text_482514692fb6') }} </button>
                                   <button
                                     class="btn btn-secondary"
                                     type="button"
                                     (click)="editingCommentId.set(null)"
                                   >
-                                    გაუქმება
-                                  </button>
+                                     {{ uiText('text_7612db2097fd') }} </button>
                                 </div>
                               } @else {
                                 @if (comment.replyToCommentId) {
@@ -1526,10 +1479,9 @@
                                       type="button"
                                       (click)="startCommentEdit(comment)"
                                     >
-                                      შეცვლა
-                                    </button>
+                                       {{ uiText('text_794de81438c3') }} </button>
                                     @if (pendingCommentDeleteId() === comment.id) {
-                                      <span>ნამდვილად წავშალოთ კომენტარი?</span>
+                                      <span> {{ uiText('text_20e8dc9ce25b') }} </span>
                                       <button
                                         class="text-button danger"
                                         type="button"
@@ -1537,7 +1489,7 @@
                                         [disabled]="deletingCommentId() === comment.id"
                                       >
                                         {{
-                                          deletingCommentId() === comment.id ? 'იშლება…' : 'დიახ'
+                                          deletingCommentId() === comment.id ? uiText('text_d6f008b31431') : uiText('text_266936590d8d')
                                         }}
                                       </button>
                                       <button
@@ -1545,8 +1497,7 @@
                                         type="button"
                                         (click)="pendingCommentDeleteId.set(null)"
                                       >
-                                        არა
-                                      </button>
+                                         {{ uiText('text_d2473944f5da') }} </button>
                                     } @else {
                                       <button
                                         class="text-button danger"
@@ -1564,7 +1515,7 @@
                         </ul>
                       </li>
                     } @empty {
-                      <li class="entry-note-empty">Comments · 评论 ჯერ არ არის.</li>
+                      <li class="entry-note-empty"> {{ uiText('text_37844f5c330d') }} </li>
                     }
                   </ul>
                 }
@@ -1573,7 +1524,7 @@
                 }
                 <div class="comment-compose entry-note-compose">
                   @if (replyingTo(); as parent) {
-                    <p>Reply · 回复: {{ parent.authorDisplayName }} — {{ parent.commentText }}</p>
+                    <p> {{ uiText('text_db8f3a10422d', { p0: (parent.authorDisplayName), p1: (parent.commentText) }) }} </p>
                   }
                   @if (commentTarget(); as target) {
                     <p>
@@ -1590,8 +1541,8 @@
                   <textarea
                     rows="3"
                     maxlength="4000"
-                    placeholder="Write a comment · 撰写评论"
-                    aria-label="Write a comment · 撰写评论"
+                    [placeholder]="uiText('text_a62f8ffb9b68')"
+                    [attr.aria-label]="uiText('text_a62f8ffb9b68')"
                     [value]="commentText()"
                     (input)="updateCommentText($event)"
                   ></textarea>
@@ -1601,14 +1552,14 @@
                     (click)="addComment()"
                     [disabled]="!commentText().trim() || commentSaving()"
                   >
-                    {{ commentSaving() ? 'Sending… · 发送中' : 'Send · 发送' }}
+                    {{ commentSaving() ? uiText('text_2800acbce700') : uiText('text_1ad75d4651c1') }}
                   </button>
                 </div>
               </div>
             } @else if (notesTab() === 'support') {
               <div class="entry-notes-body">
                 @if (supportMaterialsLoading()) {
-                  <div class="empty-state compact">Helper materials · 辅助资料 იტვირთება…</div>
+                  <div class="empty-state compact"> {{ uiText('text_b8ca4158b40f') }} </div>
                 } @else {
                   <ul class="entry-note-list support-material-list">
                     @for (material of sortedSupportMaterials(); track material.id) {
@@ -1625,7 +1576,7 @@
                         @if (material.canDelete) {
                           <div class="inline-actions">
                             @if (pendingSupportMaterialDeleteId() === material.id) {
-                              <span>ნამდვილად წავშალოთ Helper materials · 辅助资料?</span>
+                              <span> {{ uiText('text_f38204fe93dc') }} </span>
                               <button
                                 class="text-button danger"
                                 type="button"
@@ -1633,7 +1584,7 @@
                                 [disabled]="deletingSupportMaterialId() === material.id"
                               >
                                 {{
-                                  deletingSupportMaterialId() === material.id ? 'იშლება…' : 'დიახ'
+                                  deletingSupportMaterialId() === material.id ? uiText('text_d6f008b31431') : uiText('text_266936590d8d')
                                 }}
                               </button>
                               <button
@@ -1641,8 +1592,7 @@
                                 type="button"
                                 (click)="pendingSupportMaterialDeleteId.set(null)"
                               >
-                                არა
-                              </button>
+                                 {{ uiText('text_d2473944f5da') }} </button>
                             } @else {
                               <button
                                 class="text-button danger"
@@ -1656,7 +1606,7 @@
                         }
                       </li>
                     } @empty {
-                      <li class="entry-note-empty">Helper materials · 辅助资料 ჯერ არ არის.</li>
+                      <li class="entry-note-empty"> {{ uiText('text_0cdb1571338c') }} </li>
                     }
                   </ul>
                 }
@@ -1665,22 +1615,22 @@
                 }
                 <div class="support-compose entry-note-compose" [formGroup]="supportMaterialForm">
                   <div class="field">
-                    <label for="support-material-language">ენა</label>
+                    <label for="support-material-language"> {{ uiText('text_8525dce496bb') }} </label>
                     <select id="support-material-language" formControlName="language">
-                      <option value="Chinese">ჩინური</option>
-                      <option value="English">ინგლისური</option>
-                      <option value="Russian">რუსული</option>
-                      <option value="Other">სხვა</option>
+                      <option value="Chinese"> {{ uiText('text_3924099cc57a') }} </option>
+                      <option value="English"> {{ uiText('text_f7d5e41d6b8f') }} </option>
+                      <option value="Russian"> {{ uiText('text_515d93b29ee2') }} </option>
+                      <option value="Other"> {{ uiText('text_cbad27f70cd5') }} </option>
                     </select>
                   </div>
                   <div class="field support-comment-field">
-                    <label for="support-material-comment">Write a comment · 撰写评论</label>
+                    <label for="support-material-comment"> {{ uiText('text_a62f8ffb9b68') }} </label>
                     <textarea
                       id="support-material-comment"
                       formControlName="commentText"
                       rows="3"
                       maxlength="4000"
-                      placeholder="ჩაწერეთ Helper materials · 辅助资料…"
+                      [placeholder]="uiText('text_0cdc6ebe3621')"
                     ></textarea>
                   </div>
                   <button
@@ -1689,7 +1639,7 @@
                     (click)="addSupportMaterial()"
                     [disabled]="supportMaterialForm.invalid || supportMaterialSaving()"
                   >
-                    {{ supportMaterialSaving() ? 'ემატება…' : 'მასალის დამატება' }}
+                    {{ supportMaterialSaving() ? uiText('text_c1533a488410') : uiText('text_cbd3bfb27755') }}
                   </button>
                 </div>
               </div>
@@ -1703,9 +1653,9 @@
               @if (saveError()) {
                 <span class="save-message error">{{ saveError() }}</span>
               } @else if (saveSuccess()) {
-                <span class="save-message success">ცვლილებები შენახულია.</span>
+                <span class="save-message success"> {{ uiText('text_d69ce7baee60') }} </span>
               } @else if (entryForm.dirty) {
-                <span class="muted">შეუნახავი ცვლილებები გაქვთ</span>
+                <span class="muted"> {{ uiText('text_c21fd6a5242d') }} </span>
               }
             </div>
             <button
@@ -1713,17 +1663,16 @@
               type="submit"
               [disabled]="saving() || entryForm.pristine"
             >
-              {{ saving() ? 'Saving… · 保存中' : 'Save · 保存' }}
+              {{ saving() ? uiText('text_a5d0db6f946a') : uiText('text_59e58b573212') }}
             </button>
           </footer>
         }
         @if (concurrencyConflict()) {
           <div class="conflict-card">
-            <strong>კონფლიქტი დაფიქსირდა</strong>
-            <p>სხვა რედაქტორმა სტატია თქვენ შემდეგ შეცვალა.</p>
+            <strong> {{ uiText('text_baaaccc07c2e') }} </strong>
+            <p> {{ uiText('text_7e2357f14942') }} </p>
             <button class="btn btn-secondary" type="button" (click)="reloadAfterConflict()">
-              უახლესი ვერსიის ჩატვირთვა
-            </button>
+               {{ uiText('text_e07b04ad6453') }} </button>
           </div>
         }
       </form>
@@ -1733,15 +1682,15 @@
       <section class="panel-card reference-panel">
         <div class="section-head">
           <div>
-            <p class="page-kicker">R1–R5</p>
-            <h2>Reference material · 参考资料</h2>
+            <p class="page-kicker"> {{ uiText('text_979c50e5f197') }} </p>
+            <h2> {{ uiText('text_1e59707f0c52') }} </h2>
           </div>
           <span class="permission" [class.readonly]="!canEditFields()">{{
-            canEditFields() ? 'რედაქტირებადი' : 'მხოლოდ ნახვა'
+            canEditFields() ? uiText('text_70c608f5b12b') : uiText('text_67e33904522a')
           }}</span>
         </div>
         @if (referenceLoading()) {
-          <div class="empty-state">მასალა იტვირთება…</div>
+          <div class="empty-state"> {{ uiText('text_061cd9b0d265') }} </div>
         } @else {
           <form
             [formGroup]="referenceForm"
@@ -1750,7 +1699,7 @@
           >
             @for (key of ['g1', 'g2', 'g3', 'g4', 'g5']; track key; let i = $index) {
               <div class="field">
-                <label [for]="key">R{{ i + 1 }}</label
+                <label [for]="key"> {{ uiText('text_6d135cc50554', { p0: (i + 1) }) }} </label
                 ><textarea
                   [id]="key"
                   [formControlName]="key"
@@ -1764,7 +1713,7 @@
             }
             @if (canEditFields()) {
               <button class="btn btn-primary" type="submit" [disabled]="referenceSaving()">
-                {{ referenceSaving() ? 'Saving… · 保存中' : 'საცნობარო მასალის შენახვა' }}
+                {{ referenceSaving() ? uiText('text_a5d0db6f946a') : uiText('text_3e298325105d') }}
               </button>
             }
           </form>
@@ -1776,11 +1725,11 @@
       <section class="panel-card media-panel">
         <div class="section-head">
           <div>
-            <p class="page-kicker">Entry media</p>
-            <h2>სტატიის Media · 媒体</h2>
+            <p class="page-kicker"> {{ uiText('text_9f9acd9747c5') }} </p>
+            <h2> {{ uiText('text_f7b0b7e6b59a') }} </h2>
           </div>
           <span class="permission" [class.readonly]="!canEditFields()">{{
-            canEditFields() ? 'ატვირთვა ნებადართულია' : 'მხოლოდ ნახვა'
+            canEditFields() ? uiText('text_4ed493e67ee5') : uiText('text_67e33904522a')
           }}</span>
         </div>
 
@@ -1788,11 +1737,11 @@
           <div class="media-uploader">
             <label class="media-picker" for="entry-media-input">
               @if (selectedMediaPreview()) {
-                <img [src]="selectedMediaPreview()" alt="Image preview · 图片预览" />
+                <img [src]="selectedMediaPreview()" [alt]="uiText('text_b65b79fadccd')" />
               } @else {
                 <span class="upload-symbol">＋</span>
-                <strong>Choose image · 选择图片</strong>
-                <small>JPEG, PNG, WebP · მაქს. 5 MB</small>
+                <strong> {{ uiText('text_8583e90996c8') }} </strong>
+                <small> {{ uiText('text_fbb96d6cd9dc') }} </small>
               }
             </label>
             <input
@@ -1806,32 +1755,31 @@
             <div class="media-upload-controls">
               <div class="field">
                 <label
-                  >Image name · 图片名称<input
+                  > {{ uiText('text_3be2dd12525b') }} <input
                     class="form-control"
                     maxlength="200"
                     [value]="mediaDisplayName()"
                     (input)="mediaDisplayName.set($any($event.target).value)"
-                    placeholder="სურათის სათაური"
+                    [placeholder]="uiText('text_2441c26261b8')"
                 /></label>
-                <label for="media-placement">განთავსება</label>
+                <label for="media-placement"> {{ uiText('text_061b102c548f') }} </label>
                 <select
                   id="media-placement"
                   [value]="mediaPlacement()"
                   (change)="updateMediaPlacement($event)"
                 >
-                  <option value="cover">Cover image · 封面图片</option>
-                  <option value="inline">შინაარსში</option>
-                  <option value="attached">დანართი</option>
+                  <option value="cover"> {{ uiText('text_7c5d701b56e9') }} </option>
+                  <option value="inline"> {{ uiText('text_2852a04528ee') }} </option>
+                  <option value="attached"> {{ uiText('text_6331e143abac') }} </option>
                 </select>
               </div>
               @if (selectedMedia(); as file) {
                 <div class="selected-file">
                   <span>{{ file.name }}</span>
-                  <small>{{ file.size / 1024 / 1024 | number: '1.1-2' }} MB</small>
+                  <small> {{ uiText('text_dd02835caf65', { p0: (file.size / 1024 / 1024 | number: '1.1-2') }) }} </small>
                 </div>
                 <button class="text-button danger" type="button" (click)="clearSelectedMedia()">
-                  არჩევის გაუქმება
-                </button>
+                   {{ uiText('text_90fcdde09b38') }} </button>
               }
               <button
                 class="btn btn-primary"
@@ -1839,7 +1787,7 @@
                 (click)="uploadMedia()"
                 [disabled]="!selectedMedia() || !mediaDisplayName().trim() || mediaSaving()"
               >
-                {{ mediaSaving() ? 'Uploading… · 上传中' : 'Upload · 上传' }}
+                {{ mediaSaving() ? uiText('text_4359bda8a1b2') : uiText('text_26708cd0a89e') }}
               </button>
             </div>
           </div>
@@ -1849,7 +1797,7 @@
           <div class="error-banner media-error">{{ mediaError() }}</div>
         }
         @if (mediaLoading()) {
-          <div class="empty-state">Media · 媒体 იტვირთება…</div>
+          <div class="empty-state"> {{ uiText('text_a9050ff1b308') }} </div>
         } @else {
           <div class="media-grid">
             @for (item of media(); track item.id) {
@@ -1858,7 +1806,7 @@
                   @if (mediaUrl(item.id); as url) {
                     <img [src]="url" [alt]="item.originalFilename" />
                   } @else {
-                    <span>იტვირთება…</span>
+                    <span> {{ uiText('text_6e0be23e1493') }} </span>
                   }
                 </div>
                 <div class="media-meta">
@@ -1867,36 +1815,31 @@
                     >{{ item.uploadedByDisplayName }} ·
                     {{ item.uploadedAtUtc | date: 'dd MMM yyyy, HH:mm' : '+0400' }}</span
                   >
-                  <small>{{ item.placement || 'განთავსება არ არის მითითებული' }}</small>
+                  <small>{{ item.placement || uiText('text_2817876f5b9e') }}</small>
                 </div>
                 @if (canEdit()) {
                   @if (item.hasMissingTarget) {
-                    <p role="status">The original text block is missing. · 原文本块不存在。</p>
+                    <p role="status"> {{ uiText('text_23181f9c65d7') }} </p>
                     @if (pendingStaleMediaId() === item.id) {
                       <p>
-                        Remove this obsolete link and keep the image in the library? ·
-                        移除此失效链接并将图片保留在媒体库中？
-                      </p>
+                         {{ uiText('text_04744c8fafcf') }} </p>
                       <button
                         class="btn"
                         type="button"
                         [disabled]="mediaSaving()"
                         (click)="detachStaleMedia(item)"
                       >
-                        Confirm · 确认
-                      </button>
+                         {{ uiText('text_8705fb33682a') }} </button>
                       <button
                         class="btn"
                         type="button"
                         [disabled]="mediaSaving()"
                         (click)="pendingStaleMediaId.set(null)"
                       >
-                        Cancel · 取消
-                      </button>
+                         {{ uiText('text_d8b09277345a') }} </button>
                     } @else {
                       <button class="btn" type="button" (click)="pendingStaleMediaId.set(item.id)">
-                        Remove obsolete link; keep image · 移除失效链接并保留图片
-                      </button>
+                         {{ uiText('text_bb41dbd8ff23') }} </button>
                     }
                   }
                   <button
@@ -1905,28 +1848,26 @@
                     (click)="startMediaReattachment(item)"
                     [disabled]="mediaSaving()"
                   >
-                    Move / reattach · 移动或重新关联
-                  </button>
+                     {{ uiText('text_ad75d44a4a3a') }} </button>
                 }
                 @if (canEditFields()) {
                   <div class="media-actions">
                     @if (pendingMediaDeleteId() === item.id) {
-                      <span>წავშალოთ?</span>
+                      <span> {{ uiText('text_abc1a68bcd00') }} </span>
                       <button
                         class="text-button danger"
                         type="button"
                         (click)="deleteMedia(item.id)"
                         [disabled]="deletingMediaId() === item.id"
                       >
-                        {{ deletingMediaId() === item.id ? 'იშლება…' : 'დიახ' }}
+                        {{ deletingMediaId() === item.id ? uiText('text_d6f008b31431') : uiText('text_266936590d8d') }}
                       </button>
                       <button
                         class="text-button"
                         type="button"
                         (click)="pendingMediaDeleteId.set(null)"
                       >
-                        არა
-                      </button>
+                         {{ uiText('text_d2473944f5da') }} </button>
                     } @else {
                       <button
                         class="text-button danger"
@@ -1941,8 +1882,8 @@
               </article>
             } @empty {
               <div class="empty-state media-empty">
-                <strong>Media · 媒体 ჯერ არ არის</strong>
-                <span>სტატიას დაურთეთ პირველი ილუსტრაცია.</span>
+                <strong> {{ uiText('text_00571538ae37') }} </strong>
+                <span> {{ uiText('text_f6a40f431009') }} </span>
               </div>
             }
           </div>
@@ -1954,7 +1895,7 @@
       <section class="panel-card history-panel is-open">
         <div class="section-head">
           <div>
-            <p class="page-kicker">History · 历史</p>
+            <p class="page-kicker"> {{ uiText('text_d47e3ea14dc6') }} </p>
             <h2>{{ item.lemma }}</h2>
           </div>
         </div>
@@ -1962,9 +1903,9 @@
           <div class="error-banner" role="alert">{{ historyError() }}</div>
         }
         @if (historyLoading()) {
-          <div class="empty-state">Loading history… · 正在加载历史…</div>
+          <div class="empty-state"> {{ uiText('text_bddb55b78905') }} </div>
         } @else if (!historyError()) {
-          <div class="history-list" aria-label="Entry history · 词目历史">
+          <div class="history-list" [attr.aria-label]="uiText('text_c184ef8ee3ff')">
             @for (event of history(); track event.id) {
               <article>
                 <time [attr.datetime]="event.performedAtUtc">{{ event.performedAtUtc | date: 'yyyy-MM-dd HH:mm' : '+0400' }}</time>
@@ -1976,7 +1917,7 @@
                 }
               </article>
             } @empty {
-              <p class="empty-state">No recorded actions for this entry yet. · 此词目暂无操作记录。</p>
+              <p class="empty-state"> {{ uiText('text_35b5c6a5935f') }} </p>
             }
           </div>
         }

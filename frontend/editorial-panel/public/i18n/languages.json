@@ -1,0 +1,8 @@
+{
+  "label": { "ka": "ინტერფეისის ენა", "en": "Interface language", "zh": "界面语言" },
+  "languages": [
+    { "code": "ka", "label": "ქართული" },
+    { "code": "en", "label": "English" },
+    { "code": "zh", "label": "中文" }
+  ]
+}

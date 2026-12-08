@@ -2,13 +2,13 @@
   <article>
     <div class="entry-head">
       <div>
-        <p>ჩინურ-ქართული სიტყვა-სტატია</p>
+        <p> {{ uiText('text_665dc437e197') }} </p>
         <h1 lang="zh">{{ article.lemma }}</h1>
         @if (article.pinyins.length) {
           <strong>{{ article.pinyins.join(' · ') }}</strong>
         }
         @if (article.complexForms.length) {
-          <div class="complex-forms" aria-label="რთული დაწერილობა">
+          <div class="complex-forms" [attr.aria-label]="uiText('text_ff383c4a3890')">
             @for (complexForm of article.complexForms; track $index) {
               <span lang="zh">{{ complexForm }}</span>
             }
@@ -20,7 +20,7 @@
     <div class="entry-content">
       <ng-template #markerView let-items="items">
         @if (items?.length) {
-          <div class="ie-list" aria-label="ინლაინ ნიშნები">
+          <div class="ie-list" [attr.aria-label]="uiText('text_e2e3fdd9568e')">
             @for (marker of items; track $index) {
               @if (!marker.textField) {
                 <span class="ie-marker" [attr.data-category]="marker.category.toLowerCase()">
@@ -171,13 +171,13 @@
         !article.directPoses.length &&
         !article.senses.length
       ) {
-        <div class="state compact">სტატიის განმარტება ჯერ არ არის დამატებული.</div>
+        <div class="state compact"> {{ uiText('text_b47dbf2f2c14') }} </div>
       }
     </div>
 
     <footer>
-      <span>ბოლოს განახლდა</span>
-      <time>{{ article.updatedAtUtc | date: 'dd MMMM yyyy' : '+0400' }}</time>
+      <span> {{ uiText('text_88cef03d7b36') }} </span>
+      <time>{{ article.updatedAtUtc | date: 'dd MMMM yyyy' : '+0400' : language() }}</time>
     </footer>
   </article>
 }

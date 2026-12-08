@@ -1,3 +1,4 @@
+import { uiText } from '../../../core/i18n/ui-text';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -13,6 +14,8 @@ import { EntriesService } from '../../../core/services/entries.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateEntryPage {
+  readonly uiText = uiText;
+
   private readonly formBuilder = inject(FormBuilder);
   private readonly entriesService = inject(EntriesService);
   private readonly router = inject(Router);
@@ -43,8 +46,8 @@ export class CreateEntryPage {
         error: (error: HttpErrorResponse) => {
           this.error.set(
             error.status === 403
-              ? 'თქვენს როლს ახალი სტატიის შექმნის უფლება არ აქვს.'
-              : error.error?.message || 'სტატიის შექმნა ვერ მოხერხდა.',
+              ? uiText('text_ed195bfd3837')
+              : error.error?.message || uiText('text_9ddcde84d1a9'),
           );
         },
       });
