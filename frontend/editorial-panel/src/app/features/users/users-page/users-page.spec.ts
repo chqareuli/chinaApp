@@ -79,15 +79,20 @@ describe('UsersPage reference design', () => {
       email: editor.email,
       role: editor.role,
       createdAtUtc: editor.createdAtUtc,
-      entriesByStatus: { Ready: 2, Published: 1 },
-      scoresByStatus: { main: { Ready: 2 }, additional: { Published: 1 }, kaEditor: {} },
+      entriesByStatus: { Ready: 2, Published: 1, Archived: 4 },
+      scoresByStatus: { main: { Ready: 2, Archived: 5 }, additional: { Published: 1, Archived: 6 }, kaEditor: {} },
     } as import('../../../core/models/admin.models').EditorAccountingDetail);
     fixture.detectChanges();
     const rows = fixture.nativeElement.querySelectorAll('[role="dialog"] tbody tr');
     expect(rows).toHaveLength(7);
     expect(
       Array.from(rows[6].querySelectorAll('td'), (cell: any) => cell.textContent.trim()),
-    ).toEqual(['Total · 总计', '3', '2', '1']);
+    ).toEqual(['Total · 总计', '7', '2', '1']);
+    expect(Array.from(rows[5].querySelectorAll('td'), (cell: any) => cell.textContent.trim()))
+      .toEqual(['Archived · 已归档', '4', '—', '—']);
+    expect(rows[5].querySelectorAll('a')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('.archive-score-note').textContent)
+      .toContain(page.archiveScoreNote);
   });
   it('rejects incomplete add forms with bilingual feedback', () => {
     page.toggleCreate();

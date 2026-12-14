@@ -39,7 +39,7 @@
             </thead>
             <tbody>
               @for (stage of workStatuses; track stage) {
-                <tr [class]="statusMeta(stage).cssClass">
+                <tr [class]="statusMeta(stage).cssClass" [style.color]="workStageColor(stage)">
                   <td><app-status-badge [status]="stage" /></td>
                   <td>
                     <a
@@ -49,13 +49,16 @@
                     >
                   </td>
                   <td>
+                    @if (stage === 'Archived') { — } @else {
                     <a
                       [routerLink]="['/adminpanel/entries']"
                       [queryParams]="{ workEditorId: person.id, status: stage, scoreKind: 'main' }"
                       >{{ stats.scoresByStatus.main[stage] || 0 }}</a
                     >
+                    }
                   </td>
                   <td>
+                    @if (stage === 'Archived') { — } @else {
                     <a
                       [routerLink]="['/adminpanel/entries']"
                       [queryParams]="{
@@ -65,6 +68,7 @@
                       }"
                       >{{ stats.scoresByStatus.additional[stage] || 0 }}</a
                     >
+                    }
                   </td>
                 </tr>
               }
@@ -81,19 +85,20 @@
                   <a
                     [routerLink]="['/adminpanel/entries']"
                     [queryParams]="{ workEditorId: person.id, scoreKind: 'main' }"
-                    >{{ totalCount(stats.scoresByStatus.main) }}</a
+                    >{{ totalCount(stats.scoresByStatus.main, true) }}</a
                   >
                 </td>
                 <td>
                   <a
                     [routerLink]="['/adminpanel/entries']"
                     [queryParams]="{ workEditorId: person.id, scoreKind: 'additional' }"
-                    >{{ totalCount(stats.scoresByStatus.additional) }}</a
+                    >{{ totalCount(stats.scoresByStatus.additional, true) }}</a
                   >
                 </td>
               </tr>
             </tbody>
           </table>
+          <p class="text-small archive-score-note">{{ archiveScoreNote }}</p>
         } @else {
           <p>{{ workError() || uiText('text_8a3fc87b6341') }}</p>
         }

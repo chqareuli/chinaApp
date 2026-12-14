@@ -39,10 +39,16 @@ import { StatusBadge } from '../../../shared/status-badge/status-badge';
 })
 export class UsersPage implements OnInit {
   readonly uiText = uiText;
+  get archiveScoreNote(): string { return uiText('text_d82c64b50fbb'); }
 
   readonly statusMeta = getStatusMeta;
-  totalCount(counts: Record<string, number> | undefined): number {
-    return Object.values(counts ?? {}).reduce((sum, count) => sum + count, 0);
+  totalCount(counts: Record<string, number> | undefined, excludeArchived = false): number {
+    return Object.entries(counts ?? {})
+      .filter(([stage]) => !excludeArchived || stage !== 'Archived')
+      .reduce((sum, [, count]) => sum + count, 0);
+  }
+  workStageColor(stage: string): string {
+    return ({ NewEntry: '#85888e', ZhReview: '#a62c2b', KaReview: '#286fac', Ready: '#23743f', Published: '#1a1c1f', Archived: '#c0b094' } as Record<string, string>)[stage] ?? '#1a1c1f';
   }
   private readonly fb = inject(FormBuilder);
   readonly canManage = computed(() => this.auth.editor()?.role === 'SuperAdmin');

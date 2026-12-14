@@ -1,6 +1,9 @@
 :host {
   display: block;
 }
+#cge-editorial-team-refined .editor-profile-dialog tbody tr:not(.fw-bold) a {
+  color: inherit;
+}
 #cge-editorial-team-refined .btn-primary {
   background: #1a1c1f;
   color: #fff;
@@ -51,7 +54,7 @@
 [data-role='CE'] { color: #a84b6c; }
 [data-role='GE'] { color: #3079a4; }
 [data-role='DE'] { color: #38805e; }
-[data-role='EC'] { color: #8a64a8; }
+[data-role='EC'] { color: #3f47cb; }
 [data-role='SV'] { color: #9a6924; }
 #cge-editorial-team-refined .editor-profile-dialog .cge-fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));
