@@ -2,6 +2,22 @@ import { CrossReference, EditorialMarker, GramGroup, SaveEntryContentRequest, Se
 import { validationText as text } from '../i18n/entry-validation-messages';
 
 export interface EntryValidationIssue { path: string; message: string; }
+export function isReferenceOnlySense(sense: Sense): boolean {
+  const valid = (sense.crossReferences ?? []).some(r => ['see','seeAlso','equivalent','antonym','illustration'].includes(r.type) &&
+    (r.targets?.length ? r.targets.every(t => (t.targetEntryId ?? 0) > 0) : (r.targetEntryId ?? 0) > 0));
+  if (!valid) return false;
+  if (!sense.definition.trim()) return true;
+  const ranges = (sense.crossReferences ?? []).filter(r => r.placement === 'Inline' && r.textField === 'definition')
+    .map(r => ({ offset: r.textOffset ?? -1, text: r.displayText || r.label || '' })).sort((a,b) => a.offset - b.offset);
+  let cursor = 0;
+  for (const range of ranges) {
+    if (range.offset < cursor || !range.text || sense.definition.slice(range.offset, range.offset + range.text.length) !== range.text ||
+      sense.definition.slice(cursor,range.offset).trim()) return false;
+    cursor = range.offset + range.text.length;
+  }
+  return ranges.length > 0 && !sense.definition.slice(cursor).trim();
+}
+
 export function duplicatePosIssues(content: SaveEntryContentRequest): EntryValidationIssue[] {
   const issues: EntryValidationIssue[] = [];
   function check(groups: {pos:string|null;path:string}[]) {
@@ -33,7 +49,7 @@ export function entryStructureIssues(content: SaveEntryContentRequest, vocabular
     values.forEach((s,i) => {
       const sp = `${path}/S${i+1}`;
       if (!s.definition.trim()) { if (!hasXr && !xr(s.crossReferences)) add(sp, values.length === 1 ? text.EmptySense : text.EmptyOwnSense); }
-      else if (!hasPos && !hasStyle && !style(s.markers)) add(`${sp}/definition`, text.DefinitionClassification);
+      else if (!hasPos && !hasStyle && !style(s.markers) && !isReferenceOnlySense(s)) add(`${sp}/definition`, text.DefinitionClassification);
       s.examples.forEach((e,j) => {
         const ep = `${sp}/E${j+1}`;
         if (!e.zh.trim()) add(`${ep}/zh`, text.MissingChinese);

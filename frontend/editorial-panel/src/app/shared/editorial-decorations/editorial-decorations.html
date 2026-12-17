@@ -225,6 +225,9 @@
           >
         }
       </label>
+      <label>{{ uiText('xr_target_clarification') }}
+        <input formControlName="targetSuffix" [attr.aria-label]="uiText('xr_target_clarification')" autocomplete="off" />
+      </label>
       <button
         type="button"
         (click)="addXrTarget()"

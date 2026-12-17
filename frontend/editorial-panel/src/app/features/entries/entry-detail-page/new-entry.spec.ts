@@ -56,6 +56,18 @@ describe('New entry in the full editor', () => {
     expect(create).not.toHaveBeenCalled();
   });
 
+  it('shows the lexical-content warning on the very first successful Save with only a headword and pinyin', () => {
+    component.startEditing();
+    component.entryForm.controls.lemma.setValue('草稿');
+    component.pinyins.push(new FormBuilder().group({id:[null],value:['cǎogǎo'],order:[0]}));
+    component.saveContent();
+    expect(create).toHaveBeenCalledOnce();
+    expect(saveContent).toHaveBeenCalledOnce();
+    expect(component.validationIssues().some(i=>i.message===component.validationText.EmptyEntry)).toBe(true);
+    expect(component.draftWarning()).toBe(component.validationText.SavedIncomplete);
+    expect(component.isNew()).toBe(false);
+  });
+
   it('saves structure entered before the first save using the created row version', () => {
     component.startEditing();
     component.entryForm.controls.lemma.setValue('测试');

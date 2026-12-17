@@ -1,5 +1,6 @@
 using Chiniseapp.Application.Notifications;
 using Chiniseapp.Domain.Entities;
+using Chiniseapp.Domain.Enums;
 using Chiniseapp.Domain.Rules;
 using Chiniseapp.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -31,7 +32,23 @@ public class NotificationService(ChiniseDbContext db) : INotificationService
                 contributor.EditorId,
                 contributor.LastActivityAtUtc,
                 contributor.LastAuditId)),
-            actingEditorId);
+            actingEditorId).ToHashSet();
+
+        var geEditors = await db.Editors.Where(e => e.Role == EditorRole.KaEditor).ToListAsync(ct);
+        var geIds = geEditors.Select(e => e.Id).ToHashSet();
+        recipientIds.ExceptWith(geIds);
+        var geEvent = entry.Status == EntryStatus.KaReview &&
+            (changeType == nameof(AuditAction.StatusChanged) || changeType == nameof(AuditAction.CommentAdded) ||
+             (changeType == nameof(AuditAction.ContentEdited) && detail is null));
+        if (geEvent)
+        {
+            var priorGeContributors = await db.AuditLogEntries
+                .Where(a => a.EntityType == nameof(Entry) && a.EntityId == entry.Id &&
+                    (a.Action == AuditAction.ContentEdited || a.Action == AuditAction.CommentAdded))
+                .Select(a => a.PerformedByEditorId).Distinct().ToListAsync(ct);
+            recipientIds.UnionWith(geEditors.Where(e => e.IsActive && !e.IsCancelled && e.Id != actingEditorId &&
+                priorGeContributors.Contains(e.Id)).Select(e => e.Id));
+        }
 
         var now = DateTime.UtcNow;
         foreach (var recipientId in recipientIds)

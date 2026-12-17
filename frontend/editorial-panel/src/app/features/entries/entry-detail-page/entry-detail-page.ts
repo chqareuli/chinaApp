@@ -161,6 +161,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     if (item) this.populateEntryForm(item);
     this.referenceForm.reset(this.referenceBaseline);
     this.saveError.set(null);
+    this.statusError.set(null);
+    this.blockedStage.set(null);
+    if (item) this.updateSavedValidation(item);
     this.statusConfirmation.set(null);
     this.editing.set(false);
     this.reattachingMedia.set(null);
@@ -252,9 +255,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
             ? this.pinyins.at(node.get('pinyinOrder')?.value)
             : null;
       return this.normalizeHomographName(
-        node.get('labelMode')?.value === 'labelWithPinyin'
+        this.homographPronunciation(node) || (node.get('labelMode')?.value === 'labelWithPinyin'
           ? node.get('text')?.value
-          : (linked?.get('value')?.value ?? node.get('text')?.value),
+          : (linked?.get('value')?.value ?? node.get('text')?.value)),
       );
     });
     const value = values[index];
@@ -273,7 +276,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     };
   }
   homographPronunciationIndex(node: FormGroup): string {
-    const id = node.get('pinyinId')?.value;
+    const id = node.get('pinyinId')?.value ?? node.get('pinyinIds')?.value?.[0];
     const index =
       id != null
         ? this.pinyins.controls.findIndex((p) => p.get('id')?.value === id)
@@ -1329,6 +1332,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       this.referenceForm.markAsPristine();
       this.saveSuccess.set(false);
       this.saveError.set(null);
+      this.updateSavedValidation(item);
       this.saveNotice.set(uiText('text_6f09093e69d7'));
       return;
     }
@@ -1395,9 +1399,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.entry.set(updated);
           this.populateEntryForm(updated);
           this.editing.set(false);
-          const issues = updated.validationIssues?.map(i => ({...i,message:serverUiText(i.message)})) ?? entryStructureIssues(this.toSaveRequest(updated.rowVersion),this.vocabularies());
-          this.validationIssues.set(issues);
-          this.draftWarning.set(issues.length ? validationText.SavedIncomplete : null);
+          this.updateSavedValidation(updated);
           this.saveSuccess.set(true);
           this.statusError.set(null);
           if (this.isNew()) {
@@ -1997,6 +1999,14 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       this.rootSenses.push(this.createSense(sense.number, sense));
     this.entryForm.markAsPristine();
     this.contentBaseline = { entryId: entry.id, request: JSON.stringify(this.toSaveRequest(0)) };
+    this.updateSavedValidation(entry);
+  }
+
+  private updateSavedValidation(item: EntryDetail): void {
+    const issues = item.validationIssues?.map(i => ({ ...i, message: serverUiText(i.message) }))
+      ?? entryStructureIssues(this.toSaveRequest(item.rowVersion), this.vocabularies());
+    this.validationIssues.set(issues);
+    this.draftWarning.set(issues.length ? validationText.SavedIncomplete : null);
   }
 
   private populateReference(detail: ReferenceMaterialDetail): void {

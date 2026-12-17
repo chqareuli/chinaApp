@@ -6,6 +6,17 @@ namespace Chiniseapp.Tests;
 public class EntryPublicationTests
 {
     [Fact]
+    public void InlineReferenceOnlySenseNeedsNoClassificationButRealDefinitionStillDoes()
+    {
+        const string display = "(იგივეა, რაც 散光 2)";
+        var sense = new SenseDto(1,display,[]) { CrossReferences = [Reference with {
+            Placement = "Inline", TextField = "definition", TextOffset = 0, DisplayText = display }] };
+        var tree = new SaveEntryContentRequest(null,null,[],0) { Senses = [sense] };
+        Assert.Empty(EntryPublicationValidator.Issues(tree,Forms));
+        Assert.Contains(EntryPublicationValidator.Issues(tree with { Senses=[sense with {Definition=display+" meaning"}] },Forms),
+            issue=>issue.Message==EntryValidationMessages.DefinitionClassification);
+    }
+    [Fact]
     public void SharedReferencesOnlySupplyContentToASingleDescendantSense()
     {
         var group = new GramGroupDto { Pos = "名", CrossReferences = [Reference], Senses = [new(1,"",[]),new(2,"",[])] };

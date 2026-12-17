@@ -2,6 +2,39 @@
 
 User-confirmed baseline: all older requests are completed. Monitor only emails received strictly after 2026-12-13 18:44:59 UTC (22:44:59 Asia/Tbilisi). Do not reopen older feedback unless a new email explicitly raises it again.
 
+Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
+
+## 2026-12-17 09:56 Asia/Tbilisi — delivery in progress
+
+- New message `1a28090e2ed0e91d` contains a seven-item shortlist and detailed technical reference. Read the body and all three attachments, including the annotated photo.
+- Implemented the seven scoped fixes; see `open-items-2026-12-17.md` for behavior and validation.
+- Reconciled the last deployed runtime source with Git using baseline commit `ec21f91`, after verifying every one of its 334 source files matched the deployed snapshot. Existing unrelated local documentation is preserved.
+- Commit/push and deployment verification are pending. Do not mark this message handled until the pushed implementation commit has been deployed and verified.
+
+## 2026-12-16 17:59 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. Only handled message `1a27625afbc79a93` matched; no unprocessed messages. No code changes, Git delivery or deployment required.
+
+## 2026-12-16 09:57 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. Only handled message `1a27625afbc79a93` matched; no new unprocessed messages. No code changes, Git delivery or deployment required.
+
+## 2026-12-15 18:03 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. Only the already handled message `1a27625afbc79a93` matched; no unprocessed messages and no new code changes or deployment required.
+
+## 2026-12-15 10:04 Asia/Tbilisi — completed
+
+- Processed new message `1a27625afbc79a93`, Validation - LEBELS, received 00:01:27 Asia/Tbilisi. Body is blank; read both photos and both Word assignments.
+- Implemented the requested validation banners, tightened inherited XR to single-descendant senses, assigned a sole shared pronunciation to unlinked homographs, and reconciled the archive row color in the repeated screenshot.
+- Validated frontend regressions/build/catalogues and all 415 backend tests including isolated PostgreSQL, zero skips.
+- Deployed and verified `validation-banners-20261215T061818Z` at 10:18:22 Asia/Tbilisi, with rollback/database/media backups. See `deployment-validation-banners-2026-12-15.md` for evidence and source snapshot details.
+- This message is handled. Do not reapply it on subsequent checks unless new feedback raises a new issue.
+
+## 2026-12-14 18:00 Asia/Tbilisi
+
+- Checked Gmail from the confirmed sender after the baseline timestamp. No matching new messages; no code changes or deployment needed.
+
 ## 2026-12-14 09:57 Asia/Tbilisi
 
 - Checked Gmail from the confirmed sender after the baseline timestamp. No matching new messages; no code changes or deployment needed.

@@ -8,6 +8,25 @@ namespace Chiniseapp.Tests;
 
 public class EntryExportTests
 {
+    [Fact]
+    public void TargetClarificationRemainsInsideLinkedTextInJsonAndXmlWithUtf16Lengths()
+    {
+        const string targetText="不下 𠀀 bùxià II 2";
+        const string display="(ასევე "+targetText+")";
+        var target=new CrossReferenceTargetDto("entry-73", "不下",73,"不下",targetText,"(ასევე ".Length);
+        var xr=new CrossReferenceDto(9,"seeAlso","ასევე","不下",73,"不下",display,"Inline") {
+            TextField="definition",TextOffset=0,Targets=[target] };
+        var entry=Entry() with { Senses=[new(1,display,[]){CrossReferences=[xr]}] };
+        var json=Json(entry).GetProperty("senses")[0].GetProperty("crossReferences")[0];
+        Assert.Equal(display,json.GetProperty("displayText").GetString());
+        var exported=json.GetProperty("targets")[0];
+        Assert.Equal(targetText,exported.GetProperty("displayText").GetString());
+        Assert.Equal(targetText.Length,exported.GetProperty("textLength").GetInt32());
+        Assert.Equal(display.Length,json.GetProperty("textLength").GetInt32());
+        var reference=XDocument.Parse(EntryExportSerializer.Xml([entry])).Descendants(Tei+"ref").Single();
+        Assert.Equal(targetText,reference.Value);
+        Assert.Equal("#entry-73",reference.Attribute("target")!.Value);
+    }
     private static readonly XNamespace Tei = "http://www.tei-c.org/ns/1.0";
     private static EntryDetail Entry() => new(1, "测试", null, "Ready", null, "Private editor", DateTime.UtcNow, DateTime.UtcNow, 1, [], new(true, []));
     private static JsonElement Json(EntryDetail entry, params MediaAsset[] media)

@@ -979,6 +979,17 @@
                     <button type="button" class="chip hom-index" [disabled]="!canEdit() || readerPreview()"
                       (click)="editHomographName(h, homonym)">{{ homographLabel(h) }}</button>
                   }
+                  @if (canEditFields() && pinyins.length > 1) {
+                    <label class="homograph-pinyin-choice">{{ uiText('validation_location_pinyin') }}
+                      <select [attr.aria-label]="uiText('homograph_pinyin_choice', { number: h + 1 })"
+                        [value]="homographPronunciationIndex(homonym)" (change)="linkHomographPronunciation(homonym, $any($event.target).value)">
+                        <option value="">{{ uiText('homograph_pinyin_empty') }}</option>
+                        @for (pinyin of pinyins.controls; track $index; let p = $index) {
+                          <option [value]="p">{{ pinyin.get('value')?.value }}</option>
+                        }
+                      </select>
+                    </label>
+                  }
                   @if (canEditFields()) {
                     <button type="button" class="row-menu-trigger" [attr.aria-label]="uiText('text_b5231b861b75')"
                       [attr.aria-expanded]="activeEditorNode() === homonym" (click)="toggleEditorTools(homonym, $event)">⋯</button>

@@ -76,6 +76,43 @@ describe('EntryDetailPage status confirmation', () => {
   let component: EntryDetailPage;
   let entriesService: EntriesServiceStub;
   let collaborationService: CollaborationServiceStub;
+  it('clears the unsaved-stage blocker on Cancel and restores the saved draft warning', () => {
+    (component as any).populateEntryForm(entry);
+    component.startEditing();
+    component.entryForm.controls.lemma.setValue('changed');
+    component.entryForm.markAsDirty();
+    component.changeStatus('ZhReview');
+    expect(component.statusError()).toBeTruthy();
+    vi.spyOn(window,'confirm').mockReturnValue(true);
+    component.cancelEditing();
+    expect(component.statusError()).toBeNull();
+    expect(component.blockedStage()).toBeNull();
+    expect(component.entryForm.pristine).toBe(true);
+    expect(component.validationIssues().some(i=>i.message===component.validationText.EmptyEntry)).toBe(true);
+  });
+  it('keeps the lexical-content warning on the first unchanged draft Save and after reopening', () => {
+    (component as any).populateEntryForm(entry);
+    component.startEditing();
+    component.saveContent();
+    expect(component.draftWarning()).toBe(component.validationText.SavedIncomplete);
+    expect(component.validationIssues().some(i=>i.message===component.validationText.EmptyEntry)).toBe(true);
+    (component as any).populateEntryForm(entry);
+    expect(component.draftWarning()).toBe(component.validationText.SavedIncomplete);
+  });
+  it('saves and reloads separate pronunciation choices and numbers only shared pronunciations', () => {
+    const model = {...entry,pinyins:[{id:1,value:'dīdā',order:0},{id:2,value:'dīdādī',order:1}],homonyms:[
+      {id:80,text:'',pinyinIds:[],gramGroups:[],directSenses:[]},
+      {id:81,text:'',pinyinIds:[],gramGroups:[],directSenses:[]},
+      {id:82,text:'',pinyinIds:[],gramGroups:[],directSenses:[]},
+    ]};
+    (component as any).populateEntryForm(model);
+    expect(component.homographPronunciationIndex(component.homonyms.at(0))).toBe('');
+    ['0','0','1'].forEach((value,i)=>component.linkHomographPronunciation(component.homonyms.at(i),value));
+    const saved = (component as any).toSaveRequest(1);
+    (component as any).populateEntryForm({...model,homonyms:saved.homonyms});
+    expect(component.homonyms.controls.map(h=>component.homographPronunciationIndex(h))).toEqual(['0','0','1']);
+    expect([0,1,2].map(i=>component.homographLabel(i))).toEqual(['dīdā 1','dīdā 2','dīdādī']);
+  });
   it('shows a target-specific blocked banner and replaces it with the saved warning', () => {
     component.changeStatus('ZhReview');
     expect(component.validationBannerTitle()).toBe('Cannot move to CHT-review. · 无法转入中文审核。');
@@ -330,14 +367,14 @@ describe('EntryDetailPage status confirmation', () => {
       newValue: '{"status":"KaReview"}', notes: null } as any)).toBe(
         component.statusLabel('ZhReview') + ' → ' + component.statusLabel('KaReview'));
   });
-  it('keeps a Chinese homograph label when its linked pronunciation changes', () => {
+  it('displays the assigned pronunciation while preserving a stored Chinese label', () => {
     component.startStructure('homonym');
     const node = component.homonyms.at(0);
     node.get('text')?.setValue('介');
     component.pinyins.push(new FormBuilder().group({ id: [1], value: ['jiè'], order: [0] }));
     component.setHomographLabelMode(node, 'labelWithPinyin');
     component.linkHomographPronunciation(node, '0');
-    expect(component.homographParts(0).text).toBe('介');
+    expect(component.homographParts(0).text).toBe('jiè');
     expect(node.getRawValue()).toMatchObject({
       text: '介',
       pinyinId: 1,

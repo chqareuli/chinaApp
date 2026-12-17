@@ -65,7 +65,7 @@ public static class EntryPublicationValidator
                 {
                     if (!inheritedXr && !Xr(s.CrossReferences)) Add(path, senseList.Count == 1 ? EmptySense : EmptyOwnSense);
                 }
-                else if (!pos && !style && !Style(s.Markers)) Add(path + "/definition", DefinitionClassification);
+                else if (!pos && !style && !Style(s.Markers) && !(Xr(s.CrossReferences) && EntryExportSerializer.IsCrossReferenceOnly(s))) Add(path + "/definition", DefinitionClassification);
                 foreach (var (e, j) in s.Examples.Select((e, j) => (e, j)))
                 {
                     var ep = $"{path}/E{j + 1}";

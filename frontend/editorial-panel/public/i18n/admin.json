@@ -756,5 +756,9 @@
   "validation_location_S": "Sense {number} · 义项 {number}",
   "validation_location_E": "Example {number} · 例句 {number}",
   "validation_empty_single_sense": "Add a definition or a valid cross-reference to this sense or to a group or homograph that contains only this sense. · 请在此义项，或仅包含此义项的语法组或同形词中添加释义或有效的交叉引用。",
-  "validation_empty_own_sense": "Add a definition or a valid cross-reference to this sense. · 请为此义项添加释义或有效的交叉引用。"
+  "validation_empty_own_sense": "Add a definition or a valid cross-reference to this sense. · 请为此义项添加释义或有效的交叉引用。",
+  "account_cancelled": "Your account has been cancelled. · 您的账户已注销。",
+  "homograph_pinyin_choice": "Pinyin for homograph {number} · 同形词 {number} 的拼音",
+  "homograph_pinyin_empty": "Select a pinyin reading · 请选择拼音读音",
+  "xr_target_clarification": "Target clarification (optional) · 目标说明（可选）"
 }

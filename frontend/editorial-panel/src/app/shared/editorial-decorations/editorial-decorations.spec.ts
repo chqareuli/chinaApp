@@ -132,6 +132,32 @@ describe('EditorialDecorations XR linking', () => {
   let component: EditorialDecorations;
   let entries: EntriesServiceStub;
   const fb = new FormBuilder();
+  it('adds, changes and removes a target clarification while preserving the link and UTF-16 offsets', () => {
+    component.textControl = new FormControl('');
+    component.textField = document.createElement('textarea');
+    component.ngOnChanges();
+    component.openXrAdd();
+    component.xrDraft.controls.type.setValue('seeAlso');
+    component.selectTarget({id:73,lemma:'不下'} as any);
+    component.xrDraft.controls.targetSuffix.setValue('1');
+    component.saveXr();
+    const node = component.crossReferences.at(0);
+    node.get('id')?.setValue(271);
+    for (const suffix of ['II 2','𠀀 bùxià','']) {
+      component.openXrEdit(0);
+      component.xrDraft.controls.targetSuffix.setValue(suffix);
+      component.saveXr();
+      const value = node.getRawValue();
+      const expected = '不下' + (suffix ? ' '+suffix : '');
+      expect(value.targetEntryId).toBe(73);
+      expect(value.id).toBe(271);
+      expect(value.targets[0].displayText).toBe(expected);
+      expect(value.displayText).toBe('(ასევე '+expected+')');
+      const target = value.targets[0];
+      expect(value.displayText.slice(target.textOffset,target.textOffset+target.displayText.length)).toBe(expected);
+      expect(component.textControl.value).toBe(value.displayText+' ');
+    }
+  });
   it('warns about an inherited style while still adding and retaining the marker', () => {
     component.vocabularies=[{id:1,category:'style',code:'成',label:'成',sortOrder:1}];
     component.inheritedMarkers=[{id:9,category:'Style',value:'成'}];
@@ -166,7 +192,7 @@ describe('EditorialDecorations XR linking', () => {
     const xr = component.crossReferences.at(0).getRawValue();
     expect(component.crossReferences.length).toBe(1);
     expect(xr.targets.map((t: { displayText: string }) => t.displayText)).toEqual(words);
-    expect(component.textControl.value).toBe('ასევე ' + words.join(', ') + ' ');
+    expect(component.textControl.value).toBe('(ასევე ' + words.join(', ') + ') ');
     for (const target of xr.targets)
       expect(
         xr.displayText.slice(target.textOffset, target.textOffset + target.displayText.length),

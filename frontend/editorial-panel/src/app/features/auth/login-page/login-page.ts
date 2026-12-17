@@ -54,7 +54,7 @@ export class LoginPage {
             error.status === 401
               ? uiText('text_ecc1ec6376e1')
               : error.status === 403
-                ? uiText('text_efe8b798f0c6')
+                ? error.error?.code === 'account_cancelled' ? uiText('account_cancelled') : uiText('text_efe8b798f0c6')
                 : uiText('text_f48c290db0cd'),
           );
         },

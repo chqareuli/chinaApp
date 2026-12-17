@@ -80,10 +80,11 @@ public class AuthController(IAuthService authService) : ControllerBase
         var (status, detail) = reason switch
         {
             AuthFailureReason.InvalidCredentials => (StatusCodes.Status401Unauthorized, "Invalid email or password."),
+            AuthFailureReason.AccountCancelled => (StatusCodes.Status403Forbidden, "Your account has been cancelled."),
             AuthFailureReason.AccountInactive => (StatusCodes.Status403Forbidden, "This account has been deactivated."),
             AuthFailureReason.InvalidOrExpiredToken => (StatusCodes.Status401Unauthorized, "Refresh token is invalid or expired."),
             _ => (StatusCodes.Status401Unauthorized, "Authentication failed."),
         };
-        return Problem(detail: detail, statusCode: status);
+        return Problem(detail: detail, statusCode: status, extensions: new Dictionary<string, object?> { ["code"] = reason == AuthFailureReason.AccountCancelled ? "account_cancelled" : reason.ToString() });
     }
 }

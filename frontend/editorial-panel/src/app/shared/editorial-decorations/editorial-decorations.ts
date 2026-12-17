@@ -215,6 +215,7 @@ export class EditorialDecorations implements OnChanges {
     targetEntryId: [null as number | null],
     targetEntryLemma: [null as string | null],
     displayText: ['', Validators.maxLength(500)],
+    targetSuffix: ['', Validators.maxLength(200)],
     placement: ['Standalone', Validators.required],
   });
 
@@ -345,6 +346,7 @@ export class EditorialDecorations implements OnChanges {
       targetEntryId: null,
       targetEntryLemma: null,
       displayText: '',
+      targetSuffix: '',
       placement: this.textControl && this.textField ? 'Inline' : 'Attached',
     });
     this.xrSuggestions.set([]);
@@ -355,16 +357,21 @@ export class EditorialDecorations implements OnChanges {
     this.xrError.set('');
     const item = this.crossReferences.at(index).getRawValue();
     const grouped = (item.targets ?? []) as CrossReferenceTarget[];
+    const lemma = grouped[0]?.targetEntryLemma || item.targetEntryLemma || grouped[0]?.target || item.target || '';
+    const legacyStart = String(item.displayText ?? '').indexOf(lemma);
+    const singleDisplay = grouped[0]?.displayText || (legacyStart >= 0
+      ? String(item.displayText).slice(legacyStart).replace(/[)）]\s*$/, '').trim() : item.target || lemma);
     this.xrTargets.set(grouped.length > 1 ? structuredClone(grouped) : []);
     this.singleTargetId = grouped.length === 1 ? grouped[0].id : null;
     this.editingTarget = null;
     this.xrEditingIndex.set(index);
     this.xrDraft.setValue({
       type: item.type ?? 'see',
-      target: grouped.length > 1 ? '' : (item.target ?? ''),
-      targetEntryId: grouped.length > 1 ? null : (item.targetEntryId ?? null),
-      targetEntryLemma: grouped.length > 1 ? null : (item.targetEntryLemma ?? null),
+      target: grouped.length > 1 ? '' : lemma,
+      targetEntryId: grouped.length > 1 ? null : (grouped[0]?.targetEntryId ?? item.targetEntryId ?? null),
+      targetEntryLemma: grouped.length > 1 ? null : (grouped[0]?.targetEntryLemma ?? item.targetEntryLemma ?? null),
       displayText: item.displayText ?? '',
+      targetSuffix: grouped.length > 1 ? '' : (singleDisplay.startsWith(lemma) ? singleDisplay.slice(lemma.length).trim() : ''),
       placement: item.placement ?? 'Standalone',
     });
     this.xrSuggestions.set([]);
@@ -388,8 +395,14 @@ export class EditorialDecorations implements OnChanges {
       target: entry.lemma,
       targetEntryId: entry.id,
       targetEntryLemma: entry.lemma,
+      targetSuffix: '',
     });
     this.xrSuggestions.set([]);
+  }
+
+  private targetSuffix(target: CrossReferenceTarget): string {
+    const lemma = target.targetEntryLemma || target.target;
+    return target.displayText.startsWith(lemma) ? target.displayText.slice(lemma.length).trim() : '';
   }
 
   addXrTarget(): boolean {
@@ -405,7 +418,7 @@ export class EditorialDecorations implements OnChanges {
       target: value.target.trim(),
       targetEntryId: value.targetEntryId,
       targetEntryLemma: value.targetEntryLemma,
-      displayText: value.target.trim(),
+      displayText: value.target.trim() + (value.targetSuffix?.trim() ? ' ' + value.targetSuffix.trim() : ''),
       textOffset: 0,
     };
     if (this.editingTarget === null) targets.push(target);
@@ -413,7 +426,7 @@ export class EditorialDecorations implements OnChanges {
     this.xrTargets.set(targets);
     this.editingTarget = null;
     this.singleTargetId = null;
-    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null });
+    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null, targetSuffix: '' });
     this.xrError.set('');
     this.xrSuggestions.set([]);
     return true;
@@ -421,7 +434,7 @@ export class EditorialDecorations implements OnChanges {
   editXrTarget(index: number): void {
     const target = this.xrTargets()[index];
     this.editingTarget = index;
-    this.xrDraft.patchValue(target);
+    this.xrDraft.patchValue({ ...target, targetSuffix: this.targetSuffix(target) });
   }
   removeXrTarget(index: number): void {
     this.xrTargets.update((targets) => targets.filter((_, i) => i !== index));
@@ -459,12 +472,14 @@ export class EditorialDecorations implements OnChanges {
       original?.type === value.type
         ? original.label
         : (this.xrTypes.find((item) => item.value === value.type)?.label ?? uiText('text_2822b8ca3a75'));
+    const opening = original ? /^\s*([（(])/.exec(oldText)?.[1] ?? '' : '(';
+    const closing = original ? /([）)])\s*$/.exec(oldText)?.[1] ?? '' : ')';
     let inlineText =
       oldTargets.length && original?.type === value.type
         ? oldText.slice(0, oldTargets[0].textOffset)
         : label
-          ? label + ' '
-          : '';
+          ? opening + label + ' '
+          : opening;
     const defaultSeparator =
       oldTargets.length > 1
         ? oldText.slice(
@@ -491,7 +506,7 @@ export class EditorialDecorations implements OnChanges {
     if (oldTargets.length) {
       const last = oldTargets[oldTargets.length - 1];
       inlineText += oldText.slice(last.textOffset + last.displayText.length);
-    }
+    } else { inlineText += closing; }
     let offset = editing === null ? this.insertText(inlineText) : null;
     let editedGroup: FormGroup | null = null;
     if (editing !== null) {

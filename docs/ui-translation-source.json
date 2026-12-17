@@ -8522,17 +8522,6 @@
       ]
     },
     {
-      "id": "text_308c2728d64e",
-      "currentText": "Edit new_entry content",
-      "translation": "",
-      "occurrences": [
-        {
-          "file": "src/Chiniseapp.Api/Controllers/EntriesController.cs",
-          "line": 80
-        }
-      ]
-    },
-    {
       "id": "text_7de0f661d648",
       "currentText": "This entry was modified by someone else since you loaded it. Reload and try again.",
       "translation": "",
@@ -9200,6 +9189,686 @@
         {
           "file": "src/Chiniseapp.Api/Controllers/MediaController.cs",
           "line": 238
+        }
+      ]
+    },
+    {
+      "id": "text_49bb00d14204",
+      "currentText": "Enter a headword.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 4
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "text_a144b0f8ee18",
+      "currentText": "This headword already exists.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 5
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "text_51e726759ae4",
+      "currentText": "This pinyin is already listed for this entry.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 6
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "text_f793b5a36fee",
+      "currentText": "This traditional form is already listed for this entry.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 7
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "text_411d1c5482ec",
+      "currentText": "An entry can have up to six pinyin readings.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 8
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "text_0e5ec5b166b2",
+      "currentText": "An entry can have up to three traditional forms.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 9
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "id": "text_63a54b70af0c",
+      "currentText": "Add at least one pinyin reading.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 10
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "text_b19abe23eecf",
+      "currentText": "Add a second homograph or use a structure without homographs.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 11
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "text_07f11e471ff4",
+      "currentText": "Assign a pinyin reading to this homograph.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 12
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "id": "text_9d78a78d06e0",
+      "currentText": "Place the grammatical groups and senses either directly under the entry or under its homographs.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 13
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "text_6019671838ee",
+      "currentText": "Select a part of speech for this group.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 14
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "text_4d8ec156d17e",
+      "currentText": "Add lexical content to this entry.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 15
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "text_7273f64142dd",
+      "currentText": "Add a grammatical group, a sense, or a valid cross-reference to this homograph.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 16
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "text_757a2c0c3221",
+      "currentText": "Add a sense or a valid cross-reference to this grammatical group.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 17
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "text_08ff015f0eab",
+      "currentText": "Add a definition to this sense or a valid cross-reference at the level of this sense, its grammatical group, or its homograph.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 18
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "text_30827852e3e3",
+      "currentText": "Assign a part of speech or a style label to this definition.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 19
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "id": "text_46a777d2acea",
+      "currentText": "Enter the Chinese example text.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 20
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "text_735b5bb89c73",
+      "currentText": "The Chinese example must contain at least one Chinese character.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 21
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "text_060939f57372",
+      "currentText": "Enter the Georgian translation for this example.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 22
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "text_513b8bb6f3a4",
+      "currentText": "Changes saved. Some fields are incomplete.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 23
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "text_67df7f8ab889",
+      "currentText": "Save your changes before changing the stage.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 24
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "text_0727cfe6be10",
+      "currentText": "Stage change blocked.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 25
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "text_a4059cf9bc06",
+      "currentText": "Return to New Entry?",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 26
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "text_ce9ac686b553",
+      "currentText": "The last saved version will return to New Entry. Your unsaved changes will be discarded.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 27
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "text_d62adbfbceca",
+      "currentText": "Return to New Entry",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 28
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "text_20b44b6bcedb",
+      "currentText": "This style label is already inherited from a higher level.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "text_3fce4795cbf4",
+      "currentText": "Select an existing target entry for this cross-reference.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "text_d82c64b50fbb",
+      "currentText": "Scores for archived entries are excluded from the totals and restored when the entries leave the archive.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "text_af9e1c99f193",
+      "currentText": "Archiving…",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "text_bcbefaf899b4",
+      "currentText": "Saving is blocked because the entry contains exactly one homograph.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 34
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "text_5d4612b9d31b",
+      "currentText": "A group with this part of speech already exists here. Add the senses to that group.",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/core/i18n/entry-validation-messages.ts",
+          "line": 35
+        },
+        {
+          "file": "src/Chiniseapp.Application/Entries/EntryValidationMessages.cs",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "validation_cannot_move",
+      "currentText": "Cannot move to {stageEn}. · 无法转入{stageZh}。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_save_blocked",
+      "currentText": "Changes could not be saved. · 无法保存修改。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_entry",
+      "currentText": "Entry · 词目",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_headword",
+      "currentText": "Headword · 词目",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_pinyin",
+      "currentText": "Pinyin · 拼音",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_traditional",
+      "currentText": "Traditional form · 繁体字",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_pos",
+      "currentText": "Part of speech · 词性",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_definition",
+      "currentText": "Definition · 释义",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_chinese",
+      "currentText": "Chinese text · 中文例句",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_georgian",
+      "currentText": "Georgian translation · 格鲁吉亚语译文",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_H",
+      "currentText": "Homograph {number} · 同形词 {number}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_G",
+      "currentText": "Grammatical group {number} · 语法组 {number}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_POS",
+      "currentText": "Grammatical group {number} · 语法组 {number}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_S",
+      "currentText": "Sense {number} · 义项 {number}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_location_E",
+      "currentText": "Example {number} · 例句 {number}",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_empty_single_sense",
+      "currentText": "Add a definition or a valid cross-reference to this sense or to a group or homograph that contains only this sense. · 请在此义项，或仅包含此义项的语法组或同形词中添加释义或有效的交叉引用。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "validation_empty_own_sense",
+      "currentText": "Add a definition or a valid cross-reference to this sense. · 请为此义项添加释义或有效的交叉引用。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-validation-banner.ts",
+          "context": "Validation banner and readable issue locations"
+        }
+      ]
+    },
+    {
+      "id": "account_cancelled",
+      "currentText": "Your account has been cancelled. · 您的账户已注销。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "docs/open-items-2026-12-17.md",
+          "context": "Requested editorial open-item fix"
+        }
+      ]
+    },
+    {
+      "id": "homograph_pinyin_choice",
+      "currentText": "Pinyin for homograph {number} · 同形词 {number} 的拼音",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "docs/open-items-2026-12-17.md",
+          "context": "Requested editorial open-item fix"
+        }
+      ]
+    },
+    {
+      "id": "homograph_pinyin_empty",
+      "currentText": "Select a pinyin reading · 请选择拼音读音",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "docs/open-items-2026-12-17.md",
+          "context": "Requested editorial open-item fix"
+        }
+      ]
+    },
+    {
+      "id": "xr_target_clarification",
+      "currentText": "Target clarification (optional) · 目标说明（可选）",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "docs/open-items-2026-12-17.md",
+          "context": "Requested editorial open-item fix"
         }
       ]
     }

@@ -20,6 +20,8 @@ public class AuthService(
             throw new AuthException(AuthFailureReason.InvalidCredentials);
         }
 
+        if (editor.IsCancelled) throw new AuthException(AuthFailureReason.AccountCancelled);
+
         if (!editor.IsActive)
         {
             throw new AuthException(AuthFailureReason.AccountInactive);
@@ -47,6 +49,8 @@ public class AuthService(
         {
             throw new AuthException(AuthFailureReason.InvalidOrExpiredToken);
         }
+
+        if (editor.IsCancelled) throw new AuthException(AuthFailureReason.AccountCancelled);
 
         if (!editor.IsActive)
         {

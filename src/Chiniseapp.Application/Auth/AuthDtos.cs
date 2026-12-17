@@ -14,6 +14,7 @@ public enum AuthFailureReason
 {
     InvalidCredentials,
     AccountInactive,
+    AccountCancelled,
     InvalidOrExpiredToken,
 }
 

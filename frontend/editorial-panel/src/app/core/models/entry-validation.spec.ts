@@ -11,6 +11,16 @@ const base = (): SaveEntryContentRequest => ({lemma:'家常便饭',pinyins:[{id:
 const sense = (definition='meaning'): any => ({number:1,definition,examples:[],markers:[],crossReferences:[]});
 const reference: any = {type:'see',targetEntryId:9,targets:[]};
 
+it('accepts inline XR-only content without classification but validates real surrounding definitions', () => {
+  const content = base();
+  const display = '(იგივეა, რაც 散光 2)';
+  const xr = {...reference,displayText:display,placement:'Inline',textField:'definition',textOffset:0};
+  content.senses = [{...sense(display),crossReferences:[xr]}];
+  expect(entryStructureIssues(content,vocabulary)).toEqual([]);
+  content.senses[0].definition += ' რეალური განმარტება';
+  expect(entryStructureIssues(content,vocabulary).map(i=>i.path)).toEqual(['entry/S1/definition']);
+});
+
 it('requires own content for each sibling sense and counts all senses under a homograph', () => {
   const content = base();
   const group: any = {pos:'名',senses:[sense(''),sense('')],markers:[],crossReferences:[reference]};

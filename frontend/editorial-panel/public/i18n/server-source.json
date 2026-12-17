@@ -121,5 +121,6 @@
   "text_bcbefaf899b4": "Saving is blocked because the entry contains exactly one homograph.",
   "text_5d4612b9d31b": "A group with this part of speech already exists here. Add the senses to that group.",
   "validation_empty_single_sense": "Add a definition or a valid cross-reference to this sense or to a group or homograph that contains only this sense.",
-  "validation_empty_own_sense": "Add a definition or a valid cross-reference to this sense."
+  "validation_empty_own_sense": "Add a definition or a valid cross-reference to this sense.",
+  "account_cancelled": "Your account has been cancelled."
 }
