@@ -4,14 +4,21 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
-## 2026-12-17 09:56 Asia/Tbilisi — implemented and pushed; deployment pending
+## 2026-12-17 18:02 Asia/Tbilisi — delivery completed
+
+- Gmail search returned no additional new messages beyond `1a28090e2ed0e91d` and the previously handled message.
+- SSH recovered. Uploaded the verified corrected release and deployed the already pushed implementation commit `77b85867894593a869e835f4475f776a1fe00afd` at 18:03:30 Asia/Tbilisi.
+- Release and backup: `git-77b858678945-20261217T140325Z`. Confirmed exact deployed revision/source archive commit, all served assets/backend hashes, valid database/media backups, active API/nginx and external frontend/API/database health.
+- Message `1a28090e2ed0e91d` is now handled. Do not reapply its seven fixes unless a new message raises a new issue.
+
+## 2026-12-17 09:56 Asia/Tbilisi — implementation history; deployed during evening check
 
 - New message `1a28090e2ed0e91d` contains a seven-item shortlist and detailed technical reference. Read the body and all three attachments, including the annotated photo.
 - Implemented the seven scoped fixes; see `open-items-2026-12-17.md` for behavior and validation.
 - Reconciled the last deployed runtime source with Git using baseline commit `ec21f91`, after verifying every one of its 334 source files matched the deployed snapshot. Existing unrelated local documentation is preserved.
 - Implementation commit `77b85867894593a869e835f4475f776a1fe00afd` is pushed to `origin/codex/angular-ui`. Clean Git-archive builds succeeded; 197 frontend and all 418 backend tests passed, including PostgreSQL with zero skips.
 - Deployment preflight stopped safely before any service switch. After correcting public JSON line-ending formatting in the package, SSH/SCP connectivity timed out repeatedly. External frontend/API/database checks remain healthy on the previous release.
-- Resume this pending delivery from `deployment-open-items-2026-12-17.md` before doing new implementation work. Upload the corrected archive (SHA256 `04ca6b975bcb44fb6d4837abbe68942867d96ec4ac5a9fde820e1b45cd6c7547`) and deploy the same pushed implementation commit. Do not reapply the seven fixes or mark this message handled until deployment is verified.
+- The corrected archive (SHA256 `04ca6b975bcb44fb6d4837abbe68942867d96ec4ac5a9fde820e1b45cd6c7547`) was subsequently deployed and verified during the evening check; see the completed entry above and `deployment-open-items-2026-12-17.md`.
 
 ## 2026-12-16 17:59 Asia/Tbilisi
 
