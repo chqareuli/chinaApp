@@ -40,8 +40,11 @@ public class CommentService(ChiniseDbContext db, IScoringService scoringService,
             throw new CommentValidationException("Comment text is required.");
         }
 
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT id FROM entries WHERE id = {entryId} FOR UPDATE", ct);
         var entry = await db.Entries.FindAsync([entryId], ct)
             ?? throw new CommentValidationException($"Entry {entryId} does not exist.");
+        await db.Entry(entry).ReloadAsync(ct);
         var actor = await db.Editors.FindAsync([authorEditorId], ct)
             ?? throw new CommentValidationException("Current editor does not exist.");
         if (!EntryPermissionRules.CanComment(actor.Role, entry.Status))
@@ -87,7 +90,7 @@ public class CommentService(ChiniseDbContext db, IScoringService scoringService,
 
         // 10.1: commenting on another author's entry earns Additional score,
         // exactly like editing its content does.
-        await scoringService.AwardForContentEditAsync(entry, actor.Role, authorEditorId, ct);
+        await scoringService.AwardForCommentAsync(entry, actor.Role, authorEditorId, ct);
         await notificationService.NotifyEntryChangedAsync(entry, authorEditorId, nameof(AuditAction.CommentAdded), ct, comment.CommentText);
         if (replyRecipientId is int recipientId && recipientId != authorEditorId
             && await db.Editors.AnyAsync(e => e.Id == recipientId && e.IsActive && e.Role != EditorRole.KaEditor, ct)
@@ -99,6 +102,7 @@ public class CommentService(ChiniseDbContext db, IScoringService scoringService,
 
         await db.SaveChangesAsync(ct);
 
+        await transaction.CommitAsync(ct);
         var authorName = await db.Editors.Where(e => e.Id == authorEditorId).Select(e => e.DisplayName).FirstOrDefaultAsync(ct) ?? string.Empty;
         return ToSummary(comment, new Dictionary<int, string> { [authorEditorId] = authorName }) with { AuthorRole = actor.Role.ToString() };
     }

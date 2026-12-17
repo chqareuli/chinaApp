@@ -2,6 +2,9 @@
   class="decorations"
   [class.has-content]="markers.length || crossReferences.length"
 >
+  @if (inheritedStyleRepeated()) {
+    <p class="text-small inherited-style-warning" role="status">{{ validationText.InheritedStyle }}</p>
+  }
   @if (markers.length || crossReferences.length) {
     <div class="chips">
       @for (i of orderedMarkerIndices(); track i) {
@@ -213,7 +216,7 @@
           xrDraft.controls.target.value && !xrSearching() && !xrDraft.controls.targetEntryId.value
         ) {
           <small class="lookup-note unresolved"
-            > {{ uiText('text_8cef311e1f0e') }} </small
+            > {{ validationText.SelectExistingTarget }} </small
           >
         }
         @if (xrDraft.controls.targetEntryId.value) {

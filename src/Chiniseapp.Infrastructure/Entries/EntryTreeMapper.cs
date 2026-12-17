@@ -166,8 +166,19 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
         ? JsonSerializer.Deserialize<LexicalForms>(entry.LexicalForms, Json) ?? new([], [])
         : new(string.IsNullOrWhiteSpace(entry.Pinyin) ? [] : [new FormItemDto(1, entry.Pinyin, 0)], []);
 
+    public static SaveEntryContentRequest AssignSinglePronunciation(SaveEntryContentRequest request, LexicalForms forms)
+    {
+        if (forms.Pinyins.Count != 1) return request;
+        var pinyin = forms.Pinyins[0];
+        return request with { Homonyms = request.Homonyms.Select(h =>
+            h.PinyinIds.Count == 0 && h.PinyinOrders.Count == 0 && h.PinyinId is null && h.PinyinOrder is null
+                ? h with { PinyinIds = pinyin.Id is int id ? [id] : [], PinyinOrders = pinyin.Id is null ? [pinyin.Order] : [] }
+                : h).ToList() };
+    }
+
     public static SaveEntryContentRequest LinkPronunciations(SaveEntryContentRequest request, LexicalForms forms)
     {
+        request = AssignSinglePronunciation(request, forms);
         return request with { Homonyms = request.Homonyms.Select(h =>
         {
             if (h.PinyinIds.Count > 0 || h.PinyinOrders.Count > 0)
@@ -202,14 +213,15 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
         List<FormItemDto> Normalize(List<FormItemDto>? items, List<FormItemDto> old, int maximum)
         {
             if (items is null) return old;
-            if (items.Count > maximum) throw new EntryValidationException($"At most {maximum} values are allowed.");
+            if (items.Count > maximum) throw new EntryValidationException(maximum == 6 ? EntryValidationMessages.PinyinLimit : EntryValidationMessages.TraditionalLimit);
             var next = old.Select(f => f.Id ?? 0).DefaultIfEmpty().Max() + 1;
             var seen = new HashSet<int>();
             var values = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             return items.Select((item, index) =>
             {
                 var value = item.Value?.Trim() ?? "";
-                if (value.Length is 0 or > 255 || !values.Add(value)) throw new EntryValidationException("Pronunciations and traditional forms must be nonempty, unique, and at most 255 characters.");
+                if (value.Length is 0 or > 255) throw new EntryValidationException("Pronunciations and traditional forms must be nonempty, unique, and at most 255 characters.");
+                if (!values.Add(value.Normalize())) throw new EntryValidationException(maximum == 6 ? EntryValidationMessages.DuplicatePinyin : EntryValidationMessages.DuplicateTraditional);
                 var id = item.Id ?? next++;
                 if ((item.Id.HasValue && !old.Any(f => f.Id == id)) || !seen.Add(id)) throw new EntryValidationException("Invalid pronunciation or traditional-form identity.");
                 return new FormItemDto(id, value, index);

@@ -76,6 +76,25 @@ describe('EntryDetailPage status confirmation', () => {
   let component: EntryDetailPage;
   let entriesService: EntriesServiceStub;
   let collaborationService: CollaborationServiceStub;
+  it('shows a target-specific blocked banner and replaces it with the saved warning', () => {
+    component.changeStatus('ZhReview');
+    expect(component.validationBannerTitle()).toBe('Cannot move to CHT-review. · 无法转入中文审核。');
+    expect(component.validationBannerMessage()).toBeNull();
+    component.statusError.set(null);
+    component.draftWarning.set(component.validationText.SavedIncomplete);
+    expect(component.validationBannerTitle()).toBe(component.validationText.SavedIncomplete);
+  });
+  it('automatically links the only pronunciation without replacing a Chinese homograph label', () => {
+    const model = { ...entry, homonyms: [
+      { id: 80, text: '介', labelMode: 'independent', pinyinIds: [], gramGroups: [], directSenses: [] },
+      { id: 81, text: '介', labelMode: 'independent', pinyinIds: [], gramGroups: [], directSenses: [] },
+    ] };
+    (component as any).populateEntryForm(model);
+    const saved = (component as any).toSaveRequest(1);
+    expect(saved.homonyms.map((h: any) => h.pinyinIds)).toEqual([[1],[1]]);
+    expect(saved.homonyms.map((h: any) => h.text)).toEqual(['介','介']);
+    expect(component.entryForm.pristine).toBe(true);
+  });
   it('preserves shared decorations and compound pronunciation links on save', () => {
     const markers = [{ id: 901, category: 'Style', value: '成' }];
     const model = { ...entry, markers, crossReferences: [],
@@ -192,10 +211,114 @@ describe('EntryDetailPage status confirmation', () => {
   });
 
   it('does not send a status request before confirmation', () => {
+    (component as any).populateEntryForm({...entry, senses:[{number:1,definition:'',examples:[],markers:[],crossReferences:[{type:'see',targetEntryId:9}]}]});
     component.changeStatus('ZhReview');
 
     expect(component.statusConfirmation()).toBe('ZhReview');
     expect(entriesService.statusRequests).toHaveLength(0);
+  });
+
+  it('rejects a duplicate POS selection immediately and keeps the previous value', () => {
+    component.vocabularies.set([{id:1,category:'pos',code:'名',label:'名',sortOrder:1},{id:2,category:'pos',code:'动',label:'动',sortOrder:2}]);
+    component.addGroupTo(component.rootGramGroups);
+    component.rootGramGroups.at(0).get('pos')!.setValue('名');
+    component.addGroupTo(component.rootGramGroups);
+    const second=component.rootGramGroups.at(1);
+    second.get('pos')!.setValue('动');second.get('pos')!.setValue('名');
+    expect(second.get('pos')!.value).toBe('动');
+    expect(component.posError()).toBe(component.validationText.DuplicatePos);
+    expect(component.isPosTaken(second,'名')).toBe(true);
+    const count=component.rootGramGroups.length;
+    component.addGroupTo(component.rootGramGroups);
+    expect(component.rootGramGroups.length).toBe(count);
+    component.removeGroupFrom(component.rootGramGroups,1);
+    expect(component.posError()).toBeNull();
+  });
+
+  it('keeps POS uniqueness local to each homograph', () => {
+    component.startStructure('homonym');
+    component.addGroupTo(component.gramGroupsAt(0));component.addGroupTo(component.gramGroupsAt(1));
+    component.gramGroupsAt(0).at(0).get('pos')!.setValue('名');
+    component.gramGroupsAt(1).at(0).get('pos')!.setValue('名');
+    expect(component.gramGroupsAt(1).at(0).get('pos')!.value).toBe('名');
+    expect(component.posError()).toBeNull();
+  });
+
+  it('blocks saving an unchanged loaded POS duplicate and every working-stage transition', () => {
+    const group:any={id:1,posSegmentId:2,number:1,pos:'名',markers:[],crossReferences:[],senses:[{number:1,definition:'meaning',examples:[],markers:[],crossReferences:[]}]};
+    const model={...entry,gramGroups:[group,{...group,id:3,posSegmentId:4,number:2}]};
+    component.entry.set(model);(component as any).populateEntryForm(model);component.startEditing();
+    component.vocabularies.set([{id:1,category:'pos',code:'名',label:'名',sortOrder:1}]);
+    const save=vi.fn();Object.assign(entriesService,{saveContent:save});
+    component.saveContent();
+    expect(save).not.toHaveBeenCalled();expect(component.saveError()).toBe(component.validationText.DuplicatePos);
+    for (const target of ['ZhReview','KaReview','Ready','Published']) {
+      component.changeStatus(target);
+      expect(component.statusConfirmation()).toBeNull();
+      expect(component.validationIssues().filter(i=>i.path==='entry/G2/pos')).toHaveLength(1);
+    }
+    expect(entriesService.statusRequests).toEqual([]);
+  });
+
+  it('offers the latest CE return destinations from Published when capabilities are absent', () => {
+    Object.assign(TestBed.inject(AuthService),{editor:()=>({role:'Editor'})});
+    component.entry.set({...entry,status:'Published',capabilities:undefined} as any);
+    expect(component.allowedTransitions()).toEqual(['NewEntry','ZhReview','KaReview','Ready']);
+  });
+
+  it('translates the complete obsolete-image audit note without splitting its semicolon', () => {
+    const notes='Entry 53: obsolete image link detached; image retained in media library.';
+    const text=component.historyDetail({action:'Other',notes} as any)!;
+    expect(text).toContain('已解除失效的图片关联');
+    expect(text.match(/53/g)).toHaveLength(1);
+    expect(notes).toBe('Entry 53: obsolete image link detached; image retained in media library.');
+  });
+
+  it('exposes the specific archiving progress label while retaining other deletion text', () => {
+    const pending=new Subject<void>();Object.assign(collaborationService,{deleteComment:()=>pending});
+    component.deleteComment(9);
+    expect(component.deletingCommentId()).toBe(9);
+    expect(component.validationText.Archiving).toBe('Archiving… · 正在归档…');
+    expect(component.uiText('text_d6f008b31431')).toBe('Deleting… · 正在删除…');
+    pending.next();pending.complete();expect(component.deletingCommentId()).toBeNull();
+  });
+
+  it('preserves a one-homograph edit when the return dialog is cancelled or the server rejects it', () => {
+    component.entry.set({...entry,status:'ZhReview',capabilities:{canEditContent:true,allowedStatusTransitions:['NewEntry']}});
+    component.startEditing();
+    component.startStructure('homonym');
+    component.homonyms.removeAt(1);
+    component.entryForm.controls.lemma.setValue('unsaved');
+    component.entryForm.markAsDirty();
+    const before=component.entryForm.getRawValue();
+    const save=vi.fn();Object.assign(entriesService,{saveContent:save});
+    component.saveContent();
+    expect(save).not.toHaveBeenCalled();expect(component.returnToNewEntry()).toBe(true);
+    component.returnToNewEntry.set(false);
+    expect(component.entryForm.getRawValue()).toEqual(before);
+    component.saveContent();
+    Object.assign(entriesService,{changeStatus:()=>throwError(()=>new HttpErrorResponse({status:403,error:{message:'Denied'}}))});
+    component.confirmReturnToNewEntry();
+    expect(component.entryForm.getRawValue()).toEqual(before);
+    expect(component.entryForm.dirty).toBe(true);
+    expect(component.entry()?.status).toBe('ZhReview');
+  });
+
+  it('discards unsaved edits only after a successful return of the saved version', () => {
+    component.entry.set({...entry,status:'ZhReview',capabilities:{canEditContent:true,allowedStatusTransitions:['NewEntry']}});
+    component.startEditing();component.startStructure('homonym');component.homonyms.removeAt(1);
+    component.entryForm.controls.lemma.setValue('unsaved');component.entryForm.markAsDirty();
+    Object.assign(collaborationService,{getReferenceMaterial:()=>of(null)});
+    const result=new Subject<EntryDetail>();
+    Object.assign(entriesService,{changeStatus:()=>result});
+    component.saveContent();component.confirmReturnToNewEntry();
+    expect(component.entryForm.controls.lemma.value).toBe('unsaved');
+    result.next({...entry,status:'NewEntry',rowVersion:8});result.complete();
+    expect(component.entryForm.controls.lemma.value).toBe(entry.lemma);
+    expect(component.homonyms.length).toBe(0);
+    expect(component.entryForm.pristine).toBe(true);
+    expect(component.entry()?.rowVersion).toBe(8);
+    expect(component.editing()).toBe(true);
   });
   it('refreshes the entry history each time it opens and labels status transitions', () => {
     component.setTab('history');
@@ -302,7 +425,7 @@ describe('EntryDetailPage status confirmation', () => {
     component.entryForm.markAsPristine();
     component.changeStatus('Published');
     expect(component.statusConfirmation()).toBeNull();
-    expect(component.statusError()).toContain('Pinyin');
+    expect(component.validationIssues().some(i=>i.path==='pinyins' && i.message.includes('pinyin'))).toBe(true);
     expect(entriesService.statusRequests).toHaveLength(0);
   });
   it('accepts a reference-only sense for publication and rejects its empty target', () => {
@@ -330,7 +453,7 @@ describe('EntryDetailPage status confirmation', () => {
     component.entryForm.markAsPristine();
     component.changeStatus('Published');
     expect(component.statusConfirmation()).toBeNull();
-    expect(component.statusError()).toContain('definition or a valid cross-reference');
+    expect(component.validationIssues().some(i=>i.message === component.validationText.EmptySense)).toBe(true);
   });
   it('keeps the draft editable when its title duplicates another entry', () => {
     component.startEditing();
@@ -346,7 +469,7 @@ describe('EntryDetailPage status confirmation', () => {
         ),
     });
     component.saveContent();
-    expect(component.saveError()).toContain('ამ სათაურით უკვე არსებობს');
+    expect(component.saveError()).toBe('This headword already exists. · 该词目已存在。');
     expect(component.concurrencyConflict()).toBe(false);
     expect(component.editing()).toBe(true);
     expect(component.entryForm.controls.lemma.value).toBe('duplicate');
@@ -359,7 +482,7 @@ describe('EntryDetailPage status confirmation', () => {
     Object.assign(entriesService, { saveContent: save });
     component.saveContent();
     expect(save).toHaveBeenCalled();
-    expect(component.draftWarning()).toContain('Incomplete draft');
+    expect(component.draftWarning()).toContain('Changes saved. Some fields are incomplete.');
   });
   it('collapses reference groups independently and opens a private message for the selected author', () => {
     component.toggleReferenceGroup('g1');
@@ -380,6 +503,7 @@ describe('EntryDetailPage status confirmation', () => {
   });
 
   it('sends the status request only after confirmation', () => {
+    (component as any).populateEntryForm({...entry, senses:[{number:1,definition:'',examples:[],markers:[],crossReferences:[{type:'see',targetEntryId:9}]}]});
     component.changeStatus('ZhReview');
     component.confirmStatusChange();
 
@@ -657,7 +781,7 @@ describe('EntryDetailPage status confirmation', () => {
     component.setNotesTab('support');
 
     expect(component.notesTab()).toBe('support');
-    expect(component.supportLanguageLabel('Chinese')).toBe('ჩინური');
+    expect(component.supportLanguageLabel('Chinese')).toBe('Chinese · 中文');
   });
 
   it('does not delete a comment until deletion is confirmed', () => {

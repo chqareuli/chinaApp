@@ -36,7 +36,7 @@
             </tr>
           } @else {
             @for (stage of stages; track stage.key) {
-              <tr class="cge-row">
+              <tr class="cge-row" [class.archived-row]="stage.key === 'Archived'">
                 <td>
                   <span [class]="'cge-stage ' + stage.color"
                     ><span class="cge-mark"></span>{{ stage.label }}</span
@@ -44,12 +44,14 @@
                 </td>
                 @for (kind of ['entries', 'main', 'additional']; track kind) {
                   <td class="text-end">
+                    @if (stage.key === 'Archived' && kind !== 'entries') { — } @else {
                     <a
-                      [class]="kind === 'entries' ? '' : stage.color"
+                      [class]="stage.color"
                       routerLink="/adminpanel/entries"
                       [queryParams]="workParams(kind, stage.key)"
                       >{{ count(kind, stage.key) }}</a
                     >
+                    }
                   </td>
                 }
               </tr>
@@ -69,6 +71,7 @@
           </tr>
         </tfoot>
       </table>
+      <p class="text-small archive-score-note">{{ validationText.ArchiveScores }}</p>
     </div>
     <app-panel-font-control />
   </div>

@@ -5,7 +5,7 @@
       <button
         type="button"
         class="compact-add"
-        [disabled]="items.length >= maxItems"
+        [attr.aria-label]="addLabel"
         (click)="openAdd()"
       >
         ＋
@@ -26,8 +26,9 @@
       (keydown.enter)="$event.preventDefault(); flushInline()"
     />
   }
+  @if (limitMessage && !readonly && limitAttempted()) { <small role="status">{{ limitMessage }}</small> }
   @if (duplicateError()) {
-    <small class="error"> {{ uiText('text_ff79a3fcb0d8') }} </small>
+    <small class="error"> {{ duplicateMessage }} </small>
   }
   @if (items.length) {
     <div class="saved-items" role="list">
@@ -102,7 +103,7 @@
           (keydown.escape)="$event.preventDefault(); cancel()"
         />
         @if (duplicateError()) {
-          <small class="error"> {{ uiText('text_ff79a3fcb0d8') }} </small>
+          <small class="error"> {{ duplicateMessage }} </small>
         }
         <div class="editor-actions">
           <button type="button" (click)="cancel()"> {{ uiText('text_7612db2097fd') }} </button>

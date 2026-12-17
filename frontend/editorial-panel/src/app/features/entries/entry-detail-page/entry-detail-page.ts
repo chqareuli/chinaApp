@@ -1,3 +1,6 @@
+import { EditorialValidationBanner } from '../../../shared/editorial-validation-banner';
+import { validationText } from '../../../core/i18n/entry-validation-messages';
+import { EntryValidationIssue, entrySaveIssues, entryStructureIssues } from '../../../core/models/entry-validation';
 import { uiText, serverUiText } from '../../../core/i18n/ui-text';
 import { EntrySearchHighlight } from '../../../shared/entry-search-highlight';
 import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
@@ -78,6 +81,7 @@ type EntryNotesTab = 'reference' | 'comments' | 'support';
 @Component({
   selector: 'app-entry-detail-page',
   imports: [
+    EditorialValidationBanner,
     DatePipe,
     DecimalPipe,
     NgTemplateOutlet,
@@ -95,6 +99,24 @@ type EntryNotesTab = 'reference' | 'comments' | 'support';
 })
 export class EntryDetailPage implements OnInit, OnDestroy {
   readonly uiText = uiText;
+  readonly validationText = validationText;
+  readonly validationIssues = signal<EntryValidationIssue[]>([]);
+  readonly blockedStage = signal<string | null>(null);
+  readonly validationBannerTitle = computed(() => {
+    if (this.statusError()) return this.blockedStage()
+      ? uiText('validation_cannot_move', { stageEn: this.statusLabel(this.blockedStage()!).split(' · ')[0], stageZh: this.statusLabel(this.blockedStage()!).split(' · ')[1] ?? this.statusLabel(this.blockedStage()!) })
+      : validationText.StageBlocked;
+    if (this.saveError()) return uiText('validation_save_blocked');
+    return this.draftWarning();
+  });
+  readonly validationBannerMessage = computed(() => {
+    const message = this.statusError() || this.saveError();
+    if (!message || message === validationText.StageBlocked ||
+        this.validationIssues().some(issue => issue.message === message)) return null;
+    return message;
+  });
+  readonly returnToNewEntry = signal(false);
+  readonly posError = signal<string | null>(null);
 
   private readonly searchHighlight = inject(EntrySearchHighlight);
   private readonly route = inject(ActivatedRoute);
@@ -147,7 +169,16 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     this.framesVisible.update((value) => !value);
     localStorage.setItem('cx-entry-editor-hierarchy-frames', this.framesVisible() ? 'on' : 'off');
   }
-  readonly structureVisible = signal(false);
+  readonly structureVisible = signal(this.readStructurePreference());
+  private readStructurePreference(): boolean {
+    try { return localStorage.getItem('cx-entry-editor-show-structure') === 'on'; }
+    catch { return false; }
+  }
+  toggleStructure(): void {
+    this.structureVisible.update(value => !value);
+    try { localStorage.setItem('cx-entry-editor-show-structure', this.structureVisible() ? 'on' : 'off'); }
+    catch { /* Storage may be unavailable; keep the preference for this page. */ }
+  }
   readonly editingHomograph = signal<number | null>(null);
   readonly activeEditorNode = signal<FormGroup | null>(null);
   readonly activeReadingNode = signal<FormGroup | null>(null);
@@ -885,6 +916,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       .subscribe((id) => {
         this.entryChanges.next();
         this.entryId = id;
+        this.validationIssues.set([]);
+        this.returnToNewEntry.set(false);
+        this.posError.set(null);
+        this.draftWarning.set(null);
         this.entry.set(null);
         this.comments.set([]);
         this.supportMaterials.set([]);
@@ -893,6 +928,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         this.mediaUrls.set({});
         this.editing.set(false);
         this.statusError.set(null);
+        this.blockedStage.set(null);
         this.statusConfirmation.set(null);
         this.saveError.set(null);
         this.saveNotice.set(null);
@@ -978,6 +1014,45 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     };
     visit(this.entryForm);
     return options;
+  }
+
+  private posPeers(group: FormGroup): FormGroup[] {
+    if (group.parent === this.rootGramGroups || group.parent === this.directPoses)
+      return [...this.rootGramGroups.controls, ...this.directPoses.controls];
+    return group.parent instanceof FormArray ? group.parent.controls as FormGroup[] : [];
+  }
+
+  isPosTaken(group: FormGroup, value: string): boolean {
+    const code = value.trim().normalize();
+    return !!code && this.posPeers(group).some(other => other !== group &&
+      String(other.get('pos')?.value ?? '').trim().normalize() === code);
+  }
+
+  private guardPos(group: FormGroup): FormGroup {
+    const control = group.get('pos')!;
+    let previous = control.value;
+    control.valueChanges.pipe(takeUntil(this.entryChanges), takeUntilDestroyed(this.destroyRef)).subscribe(value => {
+      if (value !== previous && this.isPosTaken(group, String(value ?? ''))) {
+        control.setValue(previous, {emitEvent:false});
+        this.posError.set(validationText.DuplicatePos);
+        return;
+      }
+      previous = value;
+      this.posError.set(null);
+    });
+    return group;
+  }
+
+  private canAddPosGroup(groups: FormArray<FormGroup>): boolean {
+    const peers = groups === this.rootGramGroups || groups === this.directPoses
+      ? [...this.rootGramGroups.controls,...this.directPoses.controls] : groups.controls;
+    const options = this.posOptions();
+    if (options.length && options.every(pos => peers.some(g => g.get('pos')?.value === pos.code))) {
+      this.posError.set(validationText.DuplicatePos);
+      return false;
+    }
+    this.posError.set(null);
+    return true;
   }
 
   markContentChanged(): void {
@@ -1118,29 +1193,34 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
   addGramGroup(homonymIndex: number): void {
     const groups = this.gramGroupsAt(homonymIndex);
+    if (!this.canAddPosGroup(groups)) return;
     groups.push(this.createGramGroup(groups.length + 1));
     this.entryForm.markAsDirty();
   }
 
   addGroupTo(groups: FormArray<FormGroup>): void {
     if (groups.parent?.get('directSenses')?.value?.length) return;
+    if (!this.canAddPosGroup(groups)) return;
     groups.push(this.createGramGroup(groups.length + 1));
     this.entryForm.markAsDirty();
   }
 
   removeGroupFrom(groups: FormArray<FormGroup>, index: number): void {
     groups.removeAt(index);
+    this.posError.set(null);
     groups.controls.forEach((group, groupIndex) => group.get('number')?.setValue(groupIndex + 1));
     this.entryForm.markAsDirty();
   }
 
   addDirectPos(): void {
+    if (!this.canAddPosGroup(this.directPoses)) return;
     this.directPoses.push(this.createDirectPos());
     this.entryForm.markAsDirty();
   }
 
   removeDirectPos(index: number): void {
     this.directPoses.removeAt(index);
+    this.posError.set(null);
     this.entryForm.markAsDirty();
   }
 
@@ -1181,6 +1261,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   removeGramGroup(homonymIndex: number, gramGroupIndex: number): void {
     const groups = this.gramGroupsAt(homonymIndex);
     groups.removeAt(gramGroupIndex);
+    this.posError.set(null);
     groups.controls.forEach((group, index) => group.get('number')?.setValue(index + 1));
     this.entryForm.markAsDirty();
   }
@@ -1219,9 +1300,23 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     this.saveNotice.set(null);
 
     if (this.writtenForms?.some((list) => !list.flushInline())) {
-      this.saveError.set(
-        uiText('text_2e3d984c4f59'),
-      );
+      this.saveError.set(null);
+      return;
+    }
+    this.returnToNewEntry.set(false);
+    this.statusError.set(null);
+    this.draftWarning.set(null);
+    const content = this.toSaveRequest(item.rowVersion);
+    const blocking = entrySaveIssues(content);
+    if (blocking.length || this.entryForm.controls.lemma.invalid) {
+      this.validationIssues.set(blocking);
+      this.saveError.set(blocking[0]?.message ?? uiText('text_3531a48c52a4'));
+      return;
+    }
+    if (content.homonyms.length === 1 && this.normalizeStatus(item.status) !== 'NewEntry') {
+      this.validationIssues.set([{path:'H1',message:validationText.SingleHomograph}]);
+      this.saveError.set(validationText.SingleHomographSaveBlocked);
+      this.returnToNewEntry.set(this.allowedTransitions().some(s => this.normalizeStatus(s) === 'NewEntry'));
       return;
     }
     if (item.id && this.contentBaseline?.entryId === item.id &&
@@ -1238,33 +1333,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       return;
     }
 
-    const parents = [
-      this.rootGramGroups,
-      ...this.homonyms.controls.map((h) => this.formArrayAt(h, 'gramGroups')),
-    ];
-    const isDraft = item.status === 'NewEntry';
-    const duplicatePos = parents.some((groups) => {
-      const values = groups.controls
-        .map((g) => String(g.get('pos')?.value ?? '').trim())
-        .filter(Boolean);
-      return new Set(values).size !== values.length;
-    });
-    if (duplicatePos && !isDraft) {
-      this.saveError.set(
-        uiText('text_ed4535e326c7'),
-      );
-      return;
-    }
     this.entryForm.markAllAsTouched();
-    if (this.entryForm.controls.lemma.invalid || (this.entryForm.invalid && !isDraft)) {
-      this.saveError.set(uiText('text_3531a48c52a4'));
-      return;
-    }
-    this.draftWarning.set(
-      isDraft && (this.entryForm.invalid || duplicatePos)
-        ? uiText('text_0edefdf0aeae')
-        : null,
-    );
+    this.validationIssues.set(entryStructureIssues(content, this.vocabularies()));
+    this.draftWarning.set(null);
 
     this.saving.set(true);
     this.saveError.set(null);
@@ -1324,6 +1395,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.entry.set(updated);
           this.populateEntryForm(updated);
           this.editing.set(false);
+          const issues = updated.validationIssues?.map(i => ({...i,message:serverUiText(i.message)})) ?? entryStructureIssues(this.toSaveRequest(updated.rowVersion),this.vocabularies());
+          this.validationIssues.set(issues);
+          this.draftWarning.set(issues.length ? validationText.SavedIncomplete : null);
           this.saveSuccess.set(true);
           this.statusError.set(null);
           if (this.isNew()) {
@@ -1333,9 +1407,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           this.loadHistory();
         },
         error: (error: HttpErrorResponse) => {
+          this.validationIssues.set(error.error?.issues ?? []);
           if (error.status === 409 && error.error?.code === 'duplicate_title') {
             this.concurrencyConflict.set(false);
-            this.saveError.set(this.problemMessage(error, uiText('text_7b9b5e25502c')));
+            this.saveError.set(validationText.DuplicateHeadword);
             return;
           }
           if (error.status === 409) {
@@ -1358,7 +1433,9 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   changeStatus(targetStatus: string): void {
     const item = this.entry();
     if (!item || !item.id || this.changingStatus()) return;
+    this.blockedStage.set(targetStatus);
     if (this.entryForm.dirty || this.referenceForm.dirty) {
+      this.validationIssues.set([]);
       this.statusError.set(
         uiText('text_e0067535c54f'),
       );
@@ -1367,7 +1444,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
 
     const validationErrors = this.publishValidationErrors(targetStatus);
     if (validationErrors.length) {
-      this.statusError.set(validationErrors.join(' '));
+      this.statusError.set(validationText.StageBlocked);
       return;
     }
 
@@ -1393,10 +1470,14 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       .subscribe({
         next: (updated) => {
           this.entry.set(updated);
+          this.validationIssues.set([]);
+          this.draftWarning.set(null);
           this.loadHistory();
         },
-        error: (error: HttpErrorResponse) =>
-          this.statusError.set(this.problemMessage(error, uiText('text_ee9603e9c9fa'))),
+        error: (error: HttpErrorResponse) => {
+          this.validationIssues.set(error.error?.issues ?? []);
+          this.statusError.set(this.problemMessage(error, uiText('text_ee9603e9c9fa')));
+        },
       });
   }
 
@@ -1728,6 +1809,10 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       const after = this.statusFromAuditValue(item.newValue);
       if (before && after) return `${this.statusLabel(before)} → ${this.statusLabel(after)}`;
     }
+    if (item.notes) {
+      const translated = serverUiText(item.notes);
+      if (translated !== item.notes) return translated;
+    }
     return (
       (item.notes ? item.notes.split('; ').map(serverUiText).join('; ') : null) ||
       (item.action === 'ContentEdited' ? uiText('text_7c5d47355a1b') : null)
@@ -1892,7 +1977,16 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     for (const form of entry.complexForms ?? [])
       this.complexForms.push(this.createComplexForm(form));
     this.homonyms.clear();
-    for (const homonym of entry.homonyms) this.homonyms.push(this.createHomonym(homonym));
+    for (const homonym of entry.homonyms) {
+      const node = this.createHomonym(homonym);
+      if (this.pinyins.length === 1 && !homonym.pinyinIds?.length && homonym.pinyinId == null && homonym.pinyinOrder == null) {
+        const only = this.pinyins.at(0).getRawValue();
+        node.patchValue(only.id != null ? { pinyinIds: [only.id] } : {
+          pinyinOrder: only.order ?? 0, labelMode: homonym.text?.trim() ? 'labelWithPinyin' : 'pinyin',
+        });
+      }
+      this.homonyms.push(node);
+    }
     this.rootGramGroups.clear();
     for (const group of entry.gramGroups ?? [])
       this.rootGramGroups.push(this.createGramGroup(group.number, group));
@@ -1985,7 +2079,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   private createGramGroup(number: number, group?: GramGroup): FormGroup {
-    return this.fb.group({
+    return this.guardPos(this.fb.group({
       id: [group?.id ?? null],
       posSegmentId: [group?.posSegmentId ?? null],
       number: [number],
@@ -1997,11 +2091,11 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           ? group.senses.map((sense) => this.createSense(sense.number, sense))
           : [this.createSense(1)],
       ),
-    });
+    }));
   }
 
   private createDirectPos(pos?: DirectPos): FormGroup {
-    return this.fb.group({
+    return this.guardPos(this.fb.group({
       id: [pos?.id ?? null],
       pos: [pos?.pos ?? '', Validators.required],
       markers: this.createMarkers(pos?.markers),
@@ -2011,7 +2105,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
           ? pos.senses.map((sense) => this.createSense(sense.number, sense))
           : [this.createSense(1)],
       ),
-    });
+    }));
   }
 
   private createSense(number: number, sense?: Sense): FormGroup {
@@ -2157,62 +2251,41 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   private publishValidationErrors(targetStatus: string): string[] {
-    if (this.normalizeStatus(targetStatus) !== 'Published') return [];
+    if (['NewEntry','Archived'].includes(this.normalizeStatus(targetStatus))) {
+      this.validationIssues.set([]);
+      return [];
+    }
     const content = this.toSaveRequest(this.entry()?.rowVersion ?? 0);
-    const errors: string[] = [];
-    if (!content.lemma) errors.push(uiText('text_4117e59ee30d'));
-    if (!content.pinyins.length)
-      errors.push(
-        uiText('text_d98cfd7ae531'),
-      );
-    if (
-      content.homonyms.some(
-        (homonym) => !homonym.gramGroups.length && !homonym.directSenses?.length,
-      )
-    ) {
-      errors.push(
-        uiText('text_7bb5b9a6f85d'),
-      );
-    }
-    const groups = [
-      ...content.homonyms.flatMap((homonym) => homonym.gramGroups),
-      ...content.gramGroups,
-    ];
-    if (groups.some((group) => !group.pos) || content.directPoses.some((pos) => !pos.pos)) {
-      errors.push(
-        uiText('text_2549cf1a539c'),
-      );
-    }
-    if (
-      groups.some((group) => !group.senses.length) ||
-      content.directPoses.some((pos) => !pos.senses.length)
-    ) {
-      errors.push(uiText('text_875352c66a61'));
-    }
-    const senses = [
-      ...content.homonyms.flatMap((h) => h.directSenses ?? []),
-      ...groups.flatMap((group) => group.senses),
-      ...content.directPoses.flatMap((pos) => pos.senses),
-      ...content.senses,
-    ];
-    if (!senses.length)
-      errors.push(uiText('text_875352c66a61'));
-    if (
-      senses.some(
-        (sense) =>
-          !sense.definition?.trim() &&
-          !sense.crossReferences.some((reference) =>
-            reference.targets?.length
-              ? reference.targets.every((t) => (t.targetEntryId ?? 0) > 0 || !!t.target?.trim())
-              : (reference.targetEntryId ?? 0) > 0 || !!reference.target?.trim(),
-          ),
-      )
-    ) {
-      errors.push(
-        uiText('text_c4c8f302a298'),
-      );
-    }
-    return errors;
+    const issues = [...new Map([...entrySaveIssues(content), ...entryStructureIssues(content,this.vocabularies())]
+      .map(issue => [issue.path + "\0" + issue.message, issue])).values()];
+    this.validationIssues.set(issues);
+    return issues.map(i => i.message);
+  }
+
+  confirmReturnToNewEntry(): void {
+    const item = this.entry();
+    if (!item || this.changingStatus() || !this.allowedTransitions().some(s => this.normalizeStatus(s) === 'NewEntry')) return;
+    this.changingStatus.set('NewEntry');
+    this.entriesService.changeStatus(item.id,'NewEntry').pipe(
+      takeUntil(this.entryChanges), takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.changingStatus.set(null)),
+    ).subscribe({
+      next: updated => {
+        this.returnToNewEntry.set(false);
+        this.entry.set(updated);
+        this.populateEntryForm(updated);
+        this.referenceForm.reset({g1:'',g2:'',g3:'',g4:'',g5:''});
+        this.loadReferenceMaterial();
+        this.saveError.set(null);
+        this.validationIssues.set([]);
+        this.editing.set(true);
+        this.loadHistory();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.returnToNewEntry.set(false);
+        this.statusError.set(this.problemMessage(error,uiText('text_ee9603e9c9fa')));
+      },
+    });
   }
 
   private fallbackCanEdit(status: string): boolean {
@@ -2237,7 +2310,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       return all.filter((item) => item !== current);
     if (role === 'Editor') {
       const working = ['NewEntry', 'ZhReview', 'KaReview', 'Ready'];
-      return working.includes(current) ? working.filter((item) => item !== current) : [];
+      return working.includes(current) || current === 'Published' ? working.filter((item) => item !== current) : [];
     }
     if (role === 'KaEditor' && current === 'KaReview') return ['ZhReview', 'Ready'];
     return [];

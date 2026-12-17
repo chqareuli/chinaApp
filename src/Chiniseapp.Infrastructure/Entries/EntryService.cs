@@ -39,9 +39,9 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
             if(filter.ScoreKind is "main" or "additional")
             {
                 var type=filter.ScoreKind=="main"?ScoreType.Main:ScoreType.Additional;
-                query=query.Where(e=>db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==workEditor && s.ScoreType==type));
+                query=query.Where(e=>e.Status!=EntryStatus.Archived && db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==workEditor && s.ScoreType==type));
             }
-            else query=query.Where(e=>e.Status!=EntryStatus.Archived && (e.CreatedByEditorId==workEditor || db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==workEditor)));
+            else query=query.Where(e=>e.CreatedByEditorId==workEditor || db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==workEditor) || db.AuditLogEntries.Any(a=>a.EntityType==nameof(Entry) && a.EntityId==e.Id && a.PerformedByEditorId==workEditor && a.Action==AuditAction.ContentEdited));
         }
         var total = await query.CountAsync(ct);
         var entries = await EntryListQuery.Sort(query, filter.Sort)
@@ -78,9 +78,13 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         EntryTreeMapper.SaveForms(entry,
             request.Pinyins?.Select((value, i) => new FormItemDto(null, value, i)).ToList(), null);
         db.Entries.Add(entry);
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateException error) when (IsDuplicateTitle(error)) { throw new EntryDuplicateTitleException(); }
 
+        await scoringService.AwardForCreationAsync(entry, currentEditorRole, currentEditorId, ct);
+        await db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
         return await BuildDetailAsync(entry, [], currentEditorRole, ct);
     }
 
@@ -105,8 +109,11 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         int id, SaveEntryContentRequest request, int currentEditorId, EditorRole currentEditorRole, CancellationToken ct = default)
     {
 
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT id FROM entries WHERE id = {id} FOR UPDATE", ct);
         var entry = await db.Entries.FindAsync([id], ct)
             ?? throw new EntryValidationException($"Entry {id} does not exist.");
+        await db.Entry(entry).ReloadAsync(ct);
 
         if (!EntryPermissionRules.CanEditContent(currentEditorRole, entry.Status))
         {
@@ -118,6 +125,8 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         // "WHERE xmin = <what the client last read>", so a concurrent save
         // since then makes this UPDATE affect 0 rows and throw below.
         db.Entry(entry).Property<uint>("xmin").OriginalValue = request.RowVersion;
+        if (db.Entry(entry).Property<uint>("xmin").CurrentValue != request.RowVersion)
+            throw new EntryConcurrencyException();
 
         var existing = await db.Segments.Where(s => s.EntryId == id).ToListAsync(ct);
         var reference = await db.ReferenceMaterials.AsNoTracking().Where(r => r.EntryId == id)
@@ -131,7 +140,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         });
         var previousSnapshot = Snapshot(existing);
 
-        if (!string.IsNullOrWhiteSpace(request.Lemma))
+        if (request.Lemma is not null)
         {
             var title = NormalizeLemma(request.Lemma);
             if (title != entry.Lemma) await EnsureUniqueTitle(title, id, ct);
@@ -144,21 +153,35 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
             entry.Pinyin = NormalizePinyin(request.Pinyin);
         }
 
-        entry.LastEditorEditorId = currentEditorId;
-        entry.UpdatedAtUtc = DateTime.UtcNow;
-
         EntryTreeMapper.SaveForms(entry, request.Pinyins ?? (request.Pinyin is not null
             ? (string.IsNullOrWhiteSpace(request.Pinyin) ? [] : [new FormItemDto(null, request.Pinyin, 0)]) : null), request.ComplexForms);
-        var mapper = new EntryTreeMapper(id, existing, entry.UpdatedAtUtc);
         request = EntryTreeMapper.LinkPronunciations(request, EntryTreeMapper.ReadForms(entry));
-        if (entry.Status == EntryStatus.Published)
-            EntryPublicationValidator.Validate(request, EntryTreeMapper.ReadForms(entry));
+        var duplicatePosIssues = EntryPublicationValidator.DuplicatePosIssues(request);
+        if (duplicatePosIssues.Count > 0)
+            throw new EntryValidationException(EntryValidationMessages.DuplicatePos) { Issues = duplicatePosIssues };
+        if (request.Homonyms.Count == 1 && entry.Status != EntryStatus.NewEntry)
+            throw new EntryValidationException(EntryValidationMessages.SingleHomographSaveBlocked) {
+                Issues = [new("H1", EntryValidationMessages.SingleHomograph)] };
+        var savedTree = EntryTreeMapper.Read(existing);
+        string Canonical(SaveEntryContentRequest value) => JsonSerializer.Serialize(value with {
+            Lemma = null, Pinyin = null, RowVersion = 0, Pinyins = null, ComplexForms = null,
+            Homonyms = value.Homonyms.Select(h => h with { Senses = null }).ToList() });
+        using var beforeDocument = JsonDocument.Parse(previousSnapshot);
+        var sameTitle = beforeDocument.RootElement.GetProperty("Lemma").GetString() == entry.Lemma;
+        var sameForms = beforeDocument.RootElement.GetProperty("forms").GetRawText() == JsonSerializer.Serialize(EntryTreeMapper.ReadForms(entry));
+        if (sameTitle && sameForms && Canonical(request) == Canonical(savedTree))
+        {
+            await transaction.CommitAsync(ct);
+            return await BuildDetailAsync(entry, await LoadHomonymsAsync(id, ct), currentEditorRole, ct);
+        }
+        entry.LastEditorEditorId = currentEditorId;
+        entry.UpdatedAtUtc = DateTime.UtcNow;
+        var mapper = new EntryTreeMapper(id, existing, entry.UpdatedAtUtc);
         mapper.Apply(request);
         db.Segments.AddRange(mapper.Nodes.Where(s => s.Id == 0));
 
         // Persist moves before removing old ancestors, keeping retained nodes and comments intact.
         // Both phases share the concurrency-checked entry update's transaction.
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
         try
         {
             // Media insertion uses the same entry lock, so a concurrent upload cannot
@@ -202,8 +225,11 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
 
     public async Task<EntryDetail> ChangeStatusAsync(int id, EntryStatus targetStatus, int currentEditorId, CancellationToken ct = default)
     {
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await db.Database.ExecuteSqlInterpolatedAsync($"SELECT id FROM entries WHERE id = {id} FOR UPDATE", ct);
         var entry = await db.Entries.FindAsync([id], ct)
             ?? throw new EntryValidationException($"Entry {id} does not exist.");
+        await db.Entry(entry).ReloadAsync(ct);
 
         var actor = await db.Editors.FindAsync([currentEditorId], ct)
             ?? throw new EntryValidationException("Current editor not found.");
@@ -219,21 +245,16 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
             throw new EntryStatusTransitionForbiddenException(previousStatus.ToString(), targetStatus.ToString());
         }
 
-        if (targetStatus == EntryStatus.Published || (previousStatus == EntryStatus.NewEntry && targetStatus == EntryStatus.ZhReview))
+        if (targetStatus is not (EntryStatus.NewEntry or EntryStatus.Archived))
         {
+            NormalizeLemma(entry.Lemma);
+            await EnsureUniqueTitle(entry.Lemma, id, ct);
             var tree = EntryTreeMapper.Read(await db.Segments.AsNoTracking().Where(s => s.EntryId == id).ToListAsync(ct));
-            EntryPublicationValidator.Validate(tree, EntryTreeMapper.ReadForms(entry), targetStatus == EntryStatus.Published);
+            var issues = await StructureIssuesAsync(tree, EntryTreeMapper.ReadForms(entry), ct);
+            if (issues.Count > 0) throw new EntryValidationException(EntryValidationMessages.StageBlocked) { Issues = issues };
         }
-
-        // main_author locks the first time an entry leaves new_entry, to the
-        // entry's original creator — this already covers the assistant_editor
-        // case (an assistant-authored entry promoted by a supervisor keeps
-        // the assistant as main_author, per the resolved Q8 decision) without
-        // needing special-case logic, since CreatedByEditorId never changes.
-        if (previousStatus == EntryStatus.NewEntry && entry.MainAuthorEditorId is null)
-        {
-            entry.MainAuthorEditorId = entry.CreatedByEditorId;
-        }
+        if (previousStatus == EntryStatus.NewEntry && targetStatus != EntryStatus.Archived && entry.MainAuthorEditorId is null)
+            entry.MainAuthorEditorId = currentEditorId;
 
         var versionContent = EntryTreeMapper.Read(await db.Segments.AsNoTracking().Where(s => s.EntryId == id).ToListAsync(ct));
         var versionForms = EntryTreeMapper.ReadForms(entry);
@@ -257,6 +278,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         await notificationService.NotifyEntryChangedAsync(entry, currentEditorId, nameof(AuditAction.StatusChanged), ct, $"{previousStatus} → {targetStatus}");
 
         await db.SaveChangesAsync(ct);
+        await transaction.CommitAsync(ct);
 
         var homonyms = await LoadHomonymsAsync(id, ct);
         return await BuildDetailAsync(entry, homonyms, actor.Role, ct);
@@ -317,7 +339,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         var trimmed = lemma?.Trim();
         if (string.IsNullOrWhiteSpace(trimmed))
         {
-            throw new EntryValidationException("Lemma (headword) is required.");
+            throw new EntryValidationException(EntryValidationMessages.Headword);
         }
 
         if (trimmed.Length > 255)
@@ -355,6 +377,8 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
 
         var tree = EntryTreeMapper.Read(await db.Segments.AsNoTracking().Where(s => s.EntryId == entry.Id).ToListAsync(ct));
         var forms = EntryTreeMapper.ReadForms(entry);
+        tree = EntryTreeMapper.AssignSinglePronunciation(tree, forms);
+        homonyms = tree.Homonyms;
         return new EntryDetail(
             entry.Id,
             entry.Lemma,
@@ -375,8 +399,31 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         {
             Pinyins = forms.Pinyins, ComplexForms = forms.ComplexForms,
             Markers = tree.Markers, CrossReferences = tree.CrossReferences,
-            GramGroups = tree.GramGroups, DirectPoses = tree.DirectPoses, Senses = tree.Senses
+            GramGroups = tree.GramGroups, DirectPoses = tree.DirectPoses, Senses = tree.Senses,
+            ValidationIssues = await StructureIssuesAsync(tree, forms, ct)
         };
+    }
+
+    private async Task<List<EntryValidationIssue>> StructureIssuesAsync(SaveEntryContentRequest tree, LexicalForms forms, CancellationToken ct)
+    {
+        var vocabulary = await db.ControlledVocabularies.AsNoTracking().Where(v => v.IsActive).ToListAsync(ct);
+        IEnumerable<CrossReferenceDto> References()
+        {
+            foreach (var r in tree.CrossReferences) yield return r;
+            foreach (var h in tree.Homonyms) foreach (var r in h.CrossReferences) yield return r;
+            var groups = tree.GramGroups.Concat(tree.Homonyms.SelectMany(h => h.GramGroups ?? [])).ToList();
+            foreach (var g in groups) foreach (var r in g.CrossReferences) yield return r;
+            foreach (var p in tree.DirectPoses) foreach (var r in p.CrossReferences) yield return r;
+            foreach (var s in tree.Senses.Concat(tree.Homonyms.SelectMany(h => h.DirectSenses))
+                .Concat(groups.SelectMany(g => g.Senses)).Concat(tree.DirectPoses.SelectMany(p => p.Senses)))
+                foreach (var r in s.CrossReferences) yield return r;
+        }
+        var ids = References().SelectMany(r => r.Targets.Count > 0 ? r.Targets.Select(t => t.TargetEntryId) : [r.TargetEntryId])
+            .Where(id => id.HasValue).Select(id => id!.Value).Distinct().ToList();
+        var targets = (await db.Entries.AsNoTracking().Where(e => ids.Contains(e.Id)).Select(e => e.Id).ToListAsync(ct)).ToHashSet();
+        return EntryPublicationValidator.Issues(tree, forms,
+            vocabulary.Where(v => v.Category == VocabularyCategory.Pos).Select(v => v.Code).ToHashSet(),
+            vocabulary.Where(v => v.Category == VocabularyCategory.Style).Select(v => v.Code).ToHashSet(), targets);
     }
 
     private async Task<Dictionary<int, string>> LoadDisplayNamesAsync(List<Entry> entries, CancellationToken ct)

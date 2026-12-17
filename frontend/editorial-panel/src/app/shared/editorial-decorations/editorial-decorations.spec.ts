@@ -43,6 +43,17 @@ class LiveMarkersHost {
 }
 
 describe('EditorialDecorations live preview', () => {
+  it('renders a nonblocking inherited-style warning after adding the repeated marker', () => {
+    TestBed.configureTestingModule({providers:[{provide:EntriesService,useValue:new EntriesServiceStub()}]});
+    const fixture=TestBed.createComponent(EditorialDecorations);
+    fixture.componentRef.setInput('markers',new FormArray<FormGroup>([]));
+    fixture.componentRef.setInput('crossReferences',new FormArray<FormGroup>([]));
+    fixture.componentRef.setInput('vocabularies',[{id:1,category:'style',code:'成',label:'成',sortOrder:1}]);
+    fixture.componentRef.setInput('inheritedMarkers',[{id:2,category:'Style',value:'成'}]);
+    fixture.detectChanges();fixture.componentInstance.openMarkerAdd('Style');fixture.componentInstance.saveMarker();fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.inherited-style-warning').textContent).toContain('This style label is already inherited');
+    expect(fixture.componentInstance.markers.at(0).get('value')!.value).toBe('成');
+  });
   it('looks up the first Chinese character during IME composition without waiting for Space', async () => {
     const entries=new EntriesServiceStub();
     TestBed.configureTestingModule({providers:[{provide:EntriesService,useValue:entries}]});
@@ -121,6 +132,25 @@ describe('EditorialDecorations XR linking', () => {
   let component: EditorialDecorations;
   let entries: EntriesServiceStub;
   const fb = new FormBuilder();
+  it('warns about an inherited style while still adding and retaining the marker', () => {
+    component.vocabularies=[{id:1,category:'style',code:'成',label:'成',sortOrder:1}];
+    component.inheritedMarkers=[{id:9,category:'Style',value:'成'}];
+    component.openMarkerAdd('Style');component.saveMarker();
+    expect(component.markers.length).toBe(1);
+    expect(component.inheritedStyleRepeated()).toBe(true);
+    expect(component.validationText.InheritedStyle).toBe('This style label is already inherited from a higher level. · 此语体标记已继承自上级。');
+    component.removeMarker(0);expect(component.inheritedStyleRepeated()).toBe(false);
+    component.inheritedMarkers=[{id:9,category:'Domain',value:'成'}];
+    component.openMarkerAdd('Style');component.saveMarker();
+    expect(component.inheritedStyleRepeated()).toBe(false);
+  });
+  it('asks for an existing target without adding an XR when target selection is missing', () => {
+    component.openXrAdd();component.xrDraft.controls.target.setValue('unknown');
+    component.saveXr();
+    expect(component.xrError()).toBe('Select an existing target entry for this cross-reference. · 请为此交叉引用选择已存在的目标词目。');
+    expect(component.crossReferences.length).toBe(0);
+    expect(component.xrDraft.controls.target.value).toBe('unknown');
+  });
   it.each([2, 3, 4, 5])('saves %i targets under one label and preserves their order', (count) => {
     component.textControl = new FormControl('');
     component.textField = document.createElement('textarea');

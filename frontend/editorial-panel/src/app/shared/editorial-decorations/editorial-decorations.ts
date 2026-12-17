@@ -1,4 +1,5 @@
 import { uiText } from '../../core/i18n/ui-text';
+import { validationText } from '../../core/i18n/entry-validation-messages';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -51,6 +52,12 @@ type MarkerCategory = EditorialMarker['category'];
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditorialDecorations implements OnChanges {
+  readonly validationText = validationText;
+  inheritedStyleRepeated(): boolean {
+    const inherited = new Set(this.inheritedMarkers.filter(m => m.category === 'Style').map(m => m.value));
+    return this.markers.controls.some(m => m.get('category')?.value === 'Style' && inherited.has(m.get('value')?.value)) ||
+      (this.markerEditorOpen() && this.markerDraft.controls.category.value === 'Style' && inherited.has(this.markerDraft.controls.value.value ?? ''));
+  }
   readonly uiText = uiText;
 
   private readonly fb = new FormBuilder();
@@ -376,6 +383,7 @@ export class EditorialDecorations implements OnChanges {
   }
 
   selectTarget(entry: EntrySummary): void {
+    this.xrError.set('');
     this.xrDraft.patchValue({
       target: entry.lemma,
       targetEntryId: entry.id,
@@ -387,7 +395,7 @@ export class EditorialDecorations implements OnChanges {
   addXrTarget(): boolean {
     const value = this.xrDraft.getRawValue();
     if (!value.targetEntryId || !value.target?.trim()) {
-      this.xrError.set(uiText('text_c4d41d589eef'));
+      this.xrError.set(validationText.SelectExistingTarget);
       return false;
     }
     const targets = [...this.xrTargets()];
@@ -438,8 +446,8 @@ export class EditorialDecorations implements OnChanges {
     if (this.xrDraft.controls.target.value || this.editingTarget !== null) {
       if (!this.addXrTarget()) return;
     }
-    if (!this.xrTargets().length) {
-      this.xrError.set(uiText('text_370a37eb4687'));
+    if (!this.xrTargets().length || this.xrTargets().some(target => !target.targetEntryId)) {
+      this.xrError.set(validationText.SelectExistingTarget);
       return;
     }
     const value = this.xrDraft.getRawValue();

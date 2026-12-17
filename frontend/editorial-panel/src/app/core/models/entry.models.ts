@@ -71,6 +71,7 @@ export interface DirectPos {
 }
 
 export interface Homonym {
+  pinyinOrders?: number[];
   pinyinIds?: number[];
   labelMode?: 'independent' | 'pinyin' | 'labelWithPinyin' | null;
   pinyinId?: number | null;
@@ -137,6 +138,7 @@ export interface VocabularyItem {
 }
 
 export interface EntryDetail extends EntrySummary {
+  validationIssues?: {path: string; message: string}[];
   markers?: EditorialMarker[];
   crossReferences?: CrossReference[];
   createdAtUtc: string;

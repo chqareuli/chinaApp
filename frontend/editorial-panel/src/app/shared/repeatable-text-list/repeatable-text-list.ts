@@ -26,6 +26,8 @@ export class RepeatableTextList {
   @Input() dialogTitle = '';
   @Input() inputLang = '';
   @Input() readonly = false;
+  @Input() duplicateMessage = uiText('text_ff79a3fcb0d8');
+  @Input() limitMessage = '';
   @Input() maxLength = 255;
   @Input() maxItems = Number.POSITIVE_INFINITY;
   @Output() readonly contentChanged = new EventEmitter<void>();
@@ -33,6 +35,7 @@ export class RepeatableTextList {
   readonly editingIndex = signal<number | null>(null);
   readonly editorOpen = signal(false);
   readonly duplicateError = signal(false);
+  readonly limitAttempted = signal(false);
   readonly draft = new FormControl('', { nonNullable: true });
   private pendingInline: { index: number | null; value: string } | null = null;
 
@@ -53,7 +56,7 @@ export class RepeatableTextList {
     this.editingIndex.set(pending.index);
     this.draft.setValue(pending.value);
     this.save();
-    if (this.duplicateError()) return false;
+    if (this.duplicateError() || this.limitAttempted()) return false;
     this.pendingInline = null;
     return true;
   }
@@ -72,7 +75,9 @@ export class RepeatableTextList {
   }
 
   openAdd(): void {
-    if (this.readonly || this.items.length >= this.maxItems) return;
+    if (this.readonly) return;
+    if (this.items.length >= this.maxItems) { this.limitAttempted.set(true); return; }
+    this.limitAttempted.set(false);
     this.editingIndex.set(null);
     this.draft.setValue('');
     this.duplicateError.set(false);
@@ -80,6 +85,7 @@ export class RepeatableTextList {
   }
 
   openEdit(index: number): void {
+    this.limitAttempted.set(false);
     this.editingIndex.set(index);
     this.draft.setValue(String(this.items.at(index).get('value')?.value ?? ''));
     this.duplicateError.set(false);
@@ -87,6 +93,7 @@ export class RepeatableTextList {
   }
 
   cancel(): void {
+    this.limitAttempted.set(false);
     this.editorOpen.set(false);
     this.editingIndex.set(null);
     this.duplicateError.set(false);
@@ -104,13 +111,15 @@ export class RepeatableTextList {
     }
 
     const editing = this.editingIndex();
-    if (this.readonly || (editing === null && this.items.length >= this.maxItems)) return;
+    if (this.readonly) return;
+    if (editing === null && this.items.length >= this.maxItems) { this.limitAttempted.set(true); return; }
+    this.limitAttempted.set(false);
     const duplicate = this.items.controls.some(
       (item, index) =>
         index !== editing &&
         String(item.get('value')?.value ?? '')
           .trim()
-          .toLocaleLowerCase() === value.toLocaleLowerCase(),
+          .normalize().toLocaleLowerCase() === value.normalize().toLocaleLowerCase(),
     );
     if (duplicate) {
       this.duplicateError.set(true);
@@ -138,6 +147,7 @@ export class RepeatableTextList {
   }
 
   remove(index: number): void {
+    this.limitAttempted.set(false);
     if (this.pendingInline?.index === index) this.pendingInline = null;
     else if (this.pendingInline?.index != null && this.pendingInline.index > index)
       this.pendingInline.index--;

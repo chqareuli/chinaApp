@@ -68,7 +68,7 @@ public class EntriesController(IEntryService entryService) : ControllerBase
         }
         catch (EntryValidationException ex)
         {
-            return BadRequest(new { message = ex.Message });
+            return BadRequest(new { message = ex.Message, issues = ex.Issues });
         }
         catch (EntryAccessDeniedException ex)
         {
@@ -103,7 +103,7 @@ public class EntriesController(IEntryService entryService) : ControllerBase
         }
         catch (EntryValidationException ex)
         {
-            return BadRequest(new { message = ex.Message });
+            return BadRequest(new { message = ex.Message, issues = ex.Issues });
         }
         catch (EntryAccessDeniedException ex)
         {
@@ -137,7 +137,7 @@ public class EntriesController(IEntryService entryService) : ControllerBase
         }
         catch (EntryValidationException ex)
         {
-            return BadRequest(new { message = ex.Message });
+            return BadRequest(new { message = ex.Message, issues = ex.Issues });
         }
     }
 }

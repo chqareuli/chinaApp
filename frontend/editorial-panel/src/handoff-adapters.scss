@@ -1643,7 +1643,7 @@ select .status-archived { color: #c0b094; }
 .handoff-ui .viz-badge[data-role='CE'] { background: #a84b6c; border-radius: 999px; }
 .handoff-ui .viz-badge[data-role='GE'] { background: #3079a4; border-radius: 999px; }
 .handoff-ui .viz-badge[data-role='DE'] { background: #38805e; border-radius: 8px; }
-.handoff-ui .viz-badge[data-role='EC'] { background: #8a64a8; border-radius: 8px; }
+.handoff-ui .viz-badge[data-role='EC'] { background: #3f47cb; border-radius: 8px; }
 .handoff-ui .viz-badge[data-role='SV'] { background: #9a6924; border-radius: 8px; }
 .structure-node[id^='segment-'] { scroll-margin-top: 112px; }
 select .status-zh { color: #a62c2b; }
@@ -2215,4 +2215,47 @@ select .status-published { color: #1a1c1f; }
 .handoff-ui #cx-entry-v2 .history-panel.is-open {
   font-size:14px;
   color:#26383c;
+}
+
+/* DISAIN_99B: readable editor controls and distinct entry metadata. */
+.handoff-ui #cx-entry-v2 {
+  .editor-meta .entry-number { color:#70466e; }
+  .editor-meta .entry-person { color:#1e3a5f; }
+
+  .editor-nav .stage-select,
+  .editor-nav .structure-toggle {
+    color:#1e3a5f;
+    background-color:#fff;
+    border-color:#9bbdb7;
+    font-weight:600;
+    opacity:1;
+  }
+  .editor-nav .structure-toggle input { accent-color:#2f6663; }
+  .editor-nav .editor-actions .btn {
+    color:#234e4b;
+    background-color:#eaf4f2;
+    border-color:#9bbdb7;
+    font-weight:600;
+    opacity:1;
+  }
+  .editor-nav .editor-actions .btn:not(:disabled):hover { background-color:#dcece8; }
+  .editor-nav .editor-actions .btn-primary {
+    color:#fff;
+    background-color:#2f6663;
+    border-color:#2f6663;
+  }
+  .editor-nav .editor-actions .btn-primary:not(:disabled):hover { background-color:#234e4b; }
+  .editor-nav .stage-select:disabled,
+  .editor-nav .editor-actions .btn:disabled {
+    color:#526561;
+    background-color:#e5ecea;
+    border-color:#b5c5c1;
+    opacity:1;
+  }
+  .editor-nav .stage-select:focus-visible,
+  .editor-nav .editor-actions .btn:focus-visible,
+  .editor-nav .structure-toggle:focus-within {
+    outline:2px solid #1e3a5f;
+    outline-offset:2px;
+  }
 }

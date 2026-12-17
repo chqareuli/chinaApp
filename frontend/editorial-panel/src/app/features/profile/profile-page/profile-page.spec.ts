@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { of } from 'rxjs';
+import { provideRouter } from '@angular/router';
 import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { ProfilePage } from './profile-page';
 import { AuthService } from '../../../core/services/auth.service';
@@ -30,6 +31,7 @@ describe('Profile forms and work links', () => {
     };
     TestBed.configureTestingModule({
       providers: [
+        provideRouter([]),
         { provide: AuthService, useValue: { editor: signal(editor), updateEditor: vi.fn() } },
         { provide: EditorsService, useValue: service },
         {
@@ -89,5 +91,13 @@ describe('Profile forms and work links', () => {
       scoreKind: 'main',
       status: 'Ready',
     });
+  });
+  it('renders the archive explanation permanently below the My Work table', () => {
+    const fixture=TestBed.createComponent(ProfilePage);fixture.detectChanges();
+    const table=fixture.nativeElement.querySelector('table');
+    const note=fixture.nativeElement.querySelector('.archive-score-note');
+    expect(note.textContent).toContain('Scores for archived entries are excluded from the totals');
+    expect(note.textContent).toContain('已归档词目');
+    expect(table.nextElementSibling).toBe(note);
   });
 });

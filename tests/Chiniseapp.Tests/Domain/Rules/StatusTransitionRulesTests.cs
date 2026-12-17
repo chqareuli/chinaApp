@@ -9,7 +9,7 @@ public class StatusTransitionRulesTests
     private static readonly EntryStatus[] AllStatuses = Enum.GetValues<EntryStatus>();
 
     /// <summary>
-    /// The full resolved table from docs/backend-plan.md, spelled out independently of
+    /// The resolved table plus the latest EP-WF-007 CE correction, spelled out independently of
     /// StatusTransitionRules' implementation so this test actually locks in the spec rather
     /// than just mirroring whatever the code happens to do.
     /// </summary>
@@ -47,6 +47,7 @@ public class StatusTransitionRulesTests
                 }
             }
         }
+        foreach (var to in editorReachable) set.Add((EditorRole.Editor, EntryStatus.Published, to));
 
         // KA Editor: only the ka_review boundary, forward to ready or back to zh_review.
         set.Add((EditorRole.KaEditor, EntryStatus.KaReview, EntryStatus.ZhReview));
@@ -110,9 +111,8 @@ public class StatusTransitionRulesTests
     [InlineData(EntryStatus.ZhReview, EntryStatus.Published)]
     [InlineData(EntryStatus.Ready, EntryStatus.Published)]
     [InlineData(EntryStatus.KaReview, EntryStatus.Published)]
-    [InlineData(EntryStatus.Published, EntryStatus.Ready)]
     [InlineData(EntryStatus.NewEntry, EntryStatus.Archived)]
-    public void Editor_cannot_publish_unpublish_or_archive(EntryStatus from, EntryStatus to)
+    public void Editor_cannot_publish_or_archive(EntryStatus from, EntryStatus to)
     {
         Assert.False(StatusTransitionRules.CanTransition(EditorRole.Editor, from, to));
     }
@@ -122,6 +122,10 @@ public class StatusTransitionRulesTests
     [InlineData(EntryStatus.ZhReview, EntryStatus.KaReview)]
     [InlineData(EntryStatus.KaReview, EntryStatus.ZhReview)]
     [InlineData(EntryStatus.Ready, EntryStatus.NewEntry)]
+    [InlineData(EntryStatus.Published, EntryStatus.NewEntry)]
+    [InlineData(EntryStatus.Published, EntryStatus.ZhReview)]
+    [InlineData(EntryStatus.Published, EntryStatus.KaReview)]
+    [InlineData(EntryStatus.Published, EntryStatus.Ready)]
     public void Editor_moves_freely_among_the_four_working_statuses(EntryStatus from, EntryStatus to)
     {
         Assert.True(StatusTransitionRules.CanTransition(EditorRole.Editor, from, to));

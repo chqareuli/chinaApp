@@ -1,4 +1,5 @@
 import { uiText } from '../../../core/i18n/ui-text';
+import { validationText } from '../../../core/i18n/entry-validation-messages';
 import { Component, ChangeDetectionStrategy, inject, signal, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -17,6 +18,7 @@ import { AccountingService } from '../../../core/services/accounting.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfilePage implements OnInit {
+  readonly validationText = validationText;
   readonly uiText = uiText;
 
   private readonly auth = inject(AuthService);
@@ -40,6 +42,7 @@ export class ProfilePage implements OnInit {
     { key: 'KaReview', get label() { return uiText('text_977f1a9de1ca'); }, color: 'cge-blue' },
     { key: 'Ready', get label() { return uiText('text_65a74f18e134'); }, color: 'cge-green' },
     { key: 'Published', get label() { return uiText('text_ad90361e2179'); }, color: 'cge-neutral' },
+    { key: 'Archived', get label() { return uiText('text_5a86d5e5dac6'); }, color: 'cge-archived' },
   ];
   readonly profileForm = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(200)]],
@@ -96,7 +99,7 @@ export class ProfilePage implements OnInit {
         kind === 'main'
           ? this.detail()?.scoresByStatus.main
           : this.detail()?.scoresByStatus.additional;
-      return Object.values(scores ?? {}).reduce((sum, value) => sum + value, 0);
+      return Object.entries(scores ?? {}).filter(([status]) => status !== 'Archived').reduce((sum, [,value]) => sum + value, 0);
     }
     return this.stages.reduce((sum, s) => sum + this.count(kind, s.key), 0);
   }

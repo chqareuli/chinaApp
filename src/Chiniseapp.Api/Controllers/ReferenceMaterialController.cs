@@ -37,14 +37,22 @@ public class ReferenceMaterialController(IReferenceMaterialService referenceMate
     {
         try
         {
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            await db.Database.ExecuteSqlInterpolatedAsync($"SELECT id FROM entries WHERE id = {entryId} FOR UPDATE", ct);
             var entry = await db.Entries.SingleOrDefaultAsync(e => e.Id == entryId, ct);
             if (entry is null) return NotFound();
+            await db.Entry(entry).ReloadAsync(ct);
             if (!EntryPermissionRules.CanEditContent(User.GetEditorRole(), entry.Status)) return Forbid();
             var before = await referenceMaterialService.GetForEntryAsync(entryId, ct);
+            if (before is null && string.IsNullOrEmpty(request.G1) && string.IsNullOrEmpty(request.G2) &&
+                string.IsNullOrEmpty(request.G3) && string.IsNullOrEmpty(request.G4) && string.IsNullOrEmpty(request.G5))
+                return Ok(new ReferenceMaterialDetail(entryId, "", "", "", "", "", "", entry.UpdatedAtUtc));
+            if (before is not null && before.G1 == (request.G1 ?? "") && before.G2 == (request.G2 ?? "") &&
+                before.G3 == (request.G3 ?? "") && before.G4 == (request.G4 ?? "") && before.G5 == (request.G5 ?? ""))
+                return Ok(before);
             var segments = await db.Segments.AsNoTracking().Where(s => s.EntryId == entryId).ToListAsync(ct);
             var content = EntryTreeMapper.Read(segments);
             var forms = EntryTreeMapper.ReadForms(entry);
-            await using var transaction = await db.Database.BeginTransactionAsync(ct);
             var detail = await referenceMaterialService.SaveAsync(entryId, request, ct);
             db.AuditLogEntries.Add(new AuditLogEntry { EntityType = nameof(Entry), EntityId = entryId,
                 PerformedByEditorId = User.GetEditorId(), PerformedAtUtc = DateTime.UtcNow, Action = AuditAction.ContentEdited,

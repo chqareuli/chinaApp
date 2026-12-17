@@ -109,6 +109,7 @@ public record EntryDetail(
     List<HomonymDto> Homonyms,
     EntryCapabilities Capabilities)
 {
+    public List<EntryValidationIssue> ValidationIssues { get; init; } = [];
     public List<MarkerDto> Markers { get; init; } = [];
     public List<CrossReferenceDto> CrossReferences { get; init; } = [];
     public List<FormItemDto> Pinyins { get; init; } = [];

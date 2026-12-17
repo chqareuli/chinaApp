@@ -4,9 +4,13 @@ namespace Chiniseapp.Application.Entries;
 public class EntryConcurrencyException : Exception;
 
 /// <summary>Thrown for request-shape problems the controller should map to 400 Bad Request.</summary>
-public class EntryValidationException(string message) : Exception(message);
+public record EntryValidationIssue(string Path, string Message);
+public class EntryValidationException(string message) : Exception(message)
+{
+    public List<EntryValidationIssue> Issues { get; init; } = [];
+}
 
-public class EntryDuplicateTitleException() : Exception("სტატია ამ სათაურით უკვე არსებობს. შეცვალეთ სათაური ან გახსენით არსებული სტატია.");
+public class EntryDuplicateTitleException() : Exception(EntryValidationMessages.DuplicateHeadword);
 
 /// <summary>Thrown when the actor cannot view or edit an entry in its current status.</summary>
 public class EntryAccessDeniedException(string message) : Exception(message);

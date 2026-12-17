@@ -59,9 +59,12 @@ public class ProfileWorkPostgresTests
             archived!.Status=EntryStatus.Archived;
             await db.SaveChangesAsync();
             var history=(await accounting.GetEditorDetailAsync(people[0].Id))!;
-            Assert.Equal(1,history.ScoresByStatus.Additional["Archived"]);
+            Assert.False(history.ScoresByStatus.Additional.ContainsKey("Archived"));
+            Assert.Equal(1,history.EntriesByStatus["Archived"]);
             var historicalList=await entries.GetFilteredListAsync(new(WorkEditorId:people[0].Id,ScoreKind:"additional"),EditorRole.Editor);
-            Assert.Equal(other.Id,Assert.Single(historicalList.Items).Id);
+            Assert.Empty(historicalList.Items);
+            var archivedEntries=await entries.GetFilteredListAsync(new(WorkEditorId:people[0].Id,Status:EntryStatus.Archived),EditorRole.Editor);
+            Assert.Equal(other.Id,Assert.Single(archivedEntries.Items).Id);
         }
         finally
         {

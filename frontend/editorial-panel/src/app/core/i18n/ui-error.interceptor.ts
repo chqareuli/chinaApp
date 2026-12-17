@@ -9,6 +9,8 @@ function translatedError(body: unknown): unknown {
   for (const key of ['title', 'detail', 'message']) {
     if (typeof result[key] === 'string') result[key] = serverUiText(result[key]);
   }
+  if (Array.isArray(result['issues'])) result['issues'] = result['issues'].map(issue =>
+    issue && typeof issue === 'object' ? {...issue, message: serverUiText(issue.message)} : issue);
   if (result['errors'] && typeof result['errors'] === 'object') {
     result['errors'] = Object.fromEntries(
       Object.entries(result['errors']).map(([key, values]) => [

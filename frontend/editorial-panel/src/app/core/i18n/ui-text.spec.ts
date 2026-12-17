@@ -50,7 +50,7 @@ afterEach(() => {
 });
 
 it('reads changed JSON at startup, including eagerly imported role labels', async () => {
-  const roleKey = keyFor(admin, 'მთავარი რედაქტორი');
+  const roleKey = 'text_6ace52efed0c';
   (files['admin.json'] as Catalogue)[roleKey] = 'Chief Editor · 主编';
   await loadUiCatalogues();
   expect(uiText(roleKey)).toBe('Chief Editor · 主编');

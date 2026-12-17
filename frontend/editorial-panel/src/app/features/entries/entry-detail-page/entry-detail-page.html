@@ -26,8 +26,18 @@
       </section>
     </div>
   }
-  @if (draftWarning()) {
-    <div class="warning-banner" role="status">{{ draftWarning() }}</div>
+  @if (returnToNewEntry()) {
+    <div class="status-confirm-backdrop">
+      <section class="status-confirm" role="alertdialog" aria-modal="true" aria-labelledby="return-new-title" aria-describedby="return-new-description">
+        <h2 id="return-new-title">{{ validationText.ReturnTitle }}</h2>
+        <p id="return-new-description">{{ validationText.ReturnWarning }}</p>
+        <button class="btn" type="button" [disabled]="!!changingStatus()" (click)="returnToNewEntry.set(false)">{{ validationText.Cancel }}</button>
+        <button class="btn btn-primary" type="button" [disabled]="!!changingStatus()" (click)="confirmReturnToNewEntry()">{{ validationText.ReturnAction }}</button>
+      </section>
+    </div>
+  }
+  @if (posError()) {
+    <p class="error-banner" role="alert">{{ posError() }}</p>
   }
   @if (privateMessageRecipient(); as recipient) {
     <div class="status-confirm-backdrop">
@@ -92,7 +102,7 @@
           ><input
             type="checkbox"
             [checked]="structureVisible()"
-            (change)="structureVisible.set(!structureVisible())"
+            (change)="toggleStructure()"
           />
            {{ uiText('text_540aca78ae79') }} </label
         >
@@ -331,16 +341,21 @@
       </div>
     }
 
+    @if (validationBannerTitle(); as bannerTitle) {
+      <app-editorial-validation-banner [title]="bannerTitle"
+        [blocked]="!!statusError() || !!saveError()"
+        [issues]="validationIssues()" [message]="validationBannerMessage()" />
+    }
     @if (!isNew()) {
       <div class="editor-meta">
         <span
-          > {{ uiText('text_3660db45f50e') }} <strong>#{{ item.id }}</strong></span
+          > {{ uiText('text_3660db45f50e') }} <strong class="entry-number">#{{ item.id }}</strong></span
         ><span class="meta-separator">|</span
         ><span
-          > {{ uiText('text_ba746f6a670f') }} <strong>{{ item.mainAuthorDisplayName || '—' }}</strong></span
+          > {{ uiText('text_ba746f6a670f') }} <strong class="entry-person">{{ item.mainAuthorDisplayName || '—' }}</strong></span
         ><span class="meta-separator">|</span
         ><span
-          > {{ uiText('text_01cbd8ca66dc') }} <strong>{{ item.lastEditorDisplayName }}</strong></span
+          > {{ uiText('text_01cbd8ca66dc') }} <strong class="entry-person">{{ item.lastEditorDisplayName }}</strong></span
         ><span>{{ item.updatedAtUtc | date: 'yyyy-MM-dd HH:mm' : '+0400' }}</span
         ><button
           class="btn btn-ghost history-toggle"
@@ -350,9 +365,6 @@
         >
            {{ uiText('text_d47e3ea14dc6') }} </button>
       </div>
-    }
-    @if (statusError()) {
-      <div class="error-banner" role="alert">{{ statusError() }}</div>
     }
     @if (reattachingMedia(); as asset) {
       <p class="warning-banner" role="status">
@@ -433,6 +445,8 @@
         <div class="entry-written-forms">
           <app-repeatable-text-list
             [items]="pinyins"
+            [duplicateMessage]="validationText.DuplicatePinyin"
+            [limitMessage]="validationText.PinyinLimit"
             [maxItems]="6"
             [label]="uiText('text_fbeed9aabbd5')"
             inputLang="zh-Latn"
@@ -444,6 +458,8 @@
           />
           <app-repeatable-text-list
             [items]="complexForms"
+            [duplicateMessage]="validationText.DuplicateTraditional"
+            [limitMessage]="validationText.TraditionalLimit"
             [maxItems]="3"
             [label]="uiText('text_dd93aa8e0972')"
             [addLabel]="uiText('text_dd93aa8e0972')"
@@ -570,7 +586,7 @@
                   [textControl]="sense.get('definition')"
                   fieldName="definition"
                   [markers]="formArrayAt(sense, 'markers')"
-                  [inheritedMarkers]="[]"
+                  [inheritedMarkers]="inheritedNodeMarkers(sense)"
                   [crossReferences]="formArrayAt(sense, 'crossReferences')"
                   [vocabularies]="vocabularies()"
                   [readonly]="!canEditFields()"
@@ -760,7 +776,7 @@
                         [textControl]="example.get('ka')"
                         fieldName="ka"
                         [markers]="formArrayAt(example, 'markers')"
-                        [inheritedMarkers]="[]"
+                        [inheritedMarkers]="inheritedNodeMarkers(example)"
                         [crossReferences]="formArrayAt(example, 'crossReferences')"
                         [vocabularies]="vocabularies()"
                         [readonly]="!canEditFields()"
@@ -847,7 +863,7 @@
               >
                 <option value=""> {{ uiText('text_840a64cb1fd1') }} </option>
                 @for (pos of posOptions(); track pos.id) {
-                  <option [value]="pos.code">{{ pos.code }}</option>
+                  <option [value]="pos.code" [disabled]="isPosTaken(group, pos.code) && group.get('pos')?.value !== pos.code">{{ pos.code }}</option>
                 }
               </select>
               @if (activeEditorNode() !== group || !canEditFields()) {
@@ -1489,7 +1505,7 @@
                                         [disabled]="deletingCommentId() === comment.id"
                                       >
                                         {{
-                                          deletingCommentId() === comment.id ? uiText('text_d6f008b31431') : uiText('text_266936590d8d')
+                                          deletingCommentId() === comment.id ? validationText.Archiving : uiText('text_266936590d8d')
                                         }}
                                       </button>
                                       <button

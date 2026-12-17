@@ -3,14 +3,14 @@ using Chiniseapp.Domain.Enums;
 namespace Chiniseapp.Domain.Rules;
 
 /// <summary>
-/// Role x status transition table from SCORE.pdf. Pure and unit-tested without a DbContext,
-/// since this gates every status change and must not drift silently.
+/// Role x status table, including EP-WF-007's Published-to-working CE correction
+/// confirmed on 11 December 2026. Archive permissions retain their existing policy.
 /// </summary>
 public static class StatusTransitionRules
 {
     /// <summary>
-    /// The four statuses Editor may move an entry between freely, in either direction -
-    /// everything except Published and Archived.
+    /// Working destinations for CE; the latest workflow plan also permits returning
+    /// from Published to any of these stages. Archive permissions remain separate.
     /// </summary>
     private static readonly EntryStatus[] EditorReachableStatuses =
     [
@@ -33,11 +33,10 @@ public static class StatusTransitionRules
             // publish, un-publish, and archive/problem-flag.
             EditorRole.SuperAdmin or EditorRole.ChiefEditor or EditorRole.DeputyChiefEditor => true,
 
-            // Editor moves freely among new_entry/zh_review/ka_review/ready
-            // in either direction, but never publishes, never moves a
-            // published entry backward, and never archives.
+            // EP-WF-007: CE may return a Published entry to a working stage,
+            // but cannot choose Published or Archived as a destination.
             EditorRole.Editor =>
-                EditorReachableStatuses.Contains(from) && EditorReachableStatuses.Contains(to),
+                (EditorReachableStatuses.Contains(from) || from == EntryStatus.Published) && EditorReachableStatuses.Contains(to),
 
             // KA Editor only works the ka_review boundary: forward to ready,
             // or back to zh_review.
