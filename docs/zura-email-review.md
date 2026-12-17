@@ -4,12 +4,14 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
-## 2026-12-17 09:56 Asia/Tbilisi — delivery in progress
+## 2026-12-17 09:56 Asia/Tbilisi — implemented and pushed; deployment pending
 
 - New message `1a28090e2ed0e91d` contains a seven-item shortlist and detailed technical reference. Read the body and all three attachments, including the annotated photo.
 - Implemented the seven scoped fixes; see `open-items-2026-12-17.md` for behavior and validation.
 - Reconciled the last deployed runtime source with Git using baseline commit `ec21f91`, after verifying every one of its 334 source files matched the deployed snapshot. Existing unrelated local documentation is preserved.
-- Commit/push and deployment verification are pending. Do not mark this message handled until the pushed implementation commit has been deployed and verified.
+- Implementation commit `77b85867894593a869e835f4475f776a1fe00afd` is pushed to `origin/codex/angular-ui`. Clean Git-archive builds succeeded; 197 frontend and all 418 backend tests passed, including PostgreSQL with zero skips.
+- Deployment preflight stopped safely before any service switch. After correcting public JSON line-ending formatting in the package, SSH/SCP connectivity timed out repeatedly. External frontend/API/database checks remain healthy on the previous release.
+- Resume this pending delivery from `deployment-open-items-2026-12-17.md` before doing new implementation work. Upload the corrected archive (SHA256 `04ca6b975bcb44fb6d4837abbe68942867d96ec4ac5a9fde820e1b45cd6c7547`) and deploy the same pushed implementation commit. Do not reapply the seven fixes or mark this message handled until deployment is verified.
 
 ## 2026-12-16 17:59 Asia/Tbilisi
 
