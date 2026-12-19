@@ -4,6 +4,23 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-19 10:00 Asia/Tbilisi — new feedback
+
+- Read new message `1a289d73aa587f1c` (Public_UI, 2026-12-18 15:48:29 UTC) and its HTML prototype attachment. Sender explicitly describes an unfinished plan sent for information only. Recorded as informational/handled; no implementation requested.
+- Read new message `1a289d5542142e27` (Validation - LEBELS, 2026-12-18 15:41:31 UTC), blank body, and visually inspected `KOMENTARI_01.jpg`. Two requests: save inline XR references (example entry 683, target 史记 with clarification 1); only the comment author may edit their comment (example entry 680).
+- Reproduced the save blocker in code: `targetSuffix`, an editor-only field introduced with target clarification, leaked into new XR form values. The API deliberately rejects unmapped DTO properties. Removed that field from the saved reference contract while retaining it in display text/target offsets.
+- Restricted comment text editing to its author in both frontend and backend, including privileged roles. Existing archive moderation permissions are preserved separately.
+- Server baseline verified as `77b85867894593a869e835f4475f776a1fe00afd`, release marker `git-77b858678945-20261217T140325Z`. Read-only production inspection confirmed entry 683 has a direct sense with a style marker; no production entries were modified.
+- Validation and Git-only delivery in progress; message `1a289d5542142e27` remains pending until deployment is verified.
+
+## 2026-12-18 18:00 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. Only handled messages `1a28090e2ed0e91d` and `1a27625afbc79a93` matched; no new unprocessed messages. No code changes, Git delivery or deployment required.
+
+## 2026-12-18 10:04 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. Only handled messages `1a28090e2ed0e91d` and `1a27625afbc79a93` matched; no new unprocessed messages. No code changes, Git delivery or deployment required.
+
 ## 2026-12-17 18:02 Asia/Tbilisi — delivery completed
 
 - Gmail search returned no additional new messages beyond `1a28090e2ed0e91d` and the previously handled message.

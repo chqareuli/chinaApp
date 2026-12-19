@@ -122,6 +122,14 @@ public class StructuredEntryPostgresTests
                 var other = new Editor { Email = "reply-test@example.test", DisplayName = "Reply Editor", Role = EditorRole.SuperAdmin,
                     FirstName = "Reply", LastName = "Editor", ChineseName = "回复", WeChatAccount = "reply-wechat", CreatedAtUtc = DateTime.UtcNow };
                 db.Editors.Add(other); await db.SaveChangesAsync();
+                var auditCount = await db.AuditLogEntries.CountAsync();
+                foreach (var role in Enum.GetValues<EditorRole>())
+                    await Assert.ThrowsAsync<CommentAccessDeniedException>(() =>
+                        commentService.UpdateTextAsync(targeted.Id, "Foreign edit", other.Id, role));
+                Assert.Equal(auditCount, await db.AuditLogEntries.CountAsync());
+                Assert.Equal(targeted.CommentText, (await commentService.GetForEntryAsync(entryId)).Single(c => c.Id == targeted.Id).CommentText);
+                var ownEdit = await commentService.UpdateTextAsync(targeted.Id, "Author revision", editorId, EditorRole.SuperAdmin);
+                Assert.Equal("Author revision", ownEdit!.CommentText);
                 await commentService.AddAsync(entryId, new("Reply from another editor") { ReplyToCommentId = targeted.Id }, other.Id);
                 Assert.True(await db.Notifications.AnyAsync(n => n.EntryId == entryId && n.RecipientEditorId == editorId && n.TriggeredByEditorId == other.Id));
                 var referenceController = new Chiniseapp.Api.Controllers.ReferenceMaterialController(

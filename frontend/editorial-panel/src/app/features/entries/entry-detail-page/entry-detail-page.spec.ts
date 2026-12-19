@@ -63,6 +63,21 @@ class CollaborationServiceStub {
 }
 
 describe('EntryDetailPage status confirmation', () => {
+  it('limits comment editing to the author even for management roles', () => {
+    const auth = TestBed.inject(AuthService);
+    const editor = vi.spyOn(auth, 'editor');
+    const comment = {id: 31, authorEditorId: 7, commentText: 'Original'} as any;
+    for (const role of ['Editor','ZhEditor','KaEditor','DeputyChiefEditor','ChiefEditor','SuperAdmin']) {
+      editor.mockReturnValue({id: 9, role} as any);
+      expect(component.canEditComment(comment)).toBe(false);
+      component.startCommentEdit(comment);
+      expect(component.editingCommentId()).toBeNull();
+      editor.mockReturnValue({id: 7, role} as any);
+      expect(component.canEditComment(comment)).toBe(true);
+    }
+    component.startCommentEdit(comment);
+    expect(component.editingCommentId()).toBe(31);
+  });
   it('toggles reading tools on a second click without entering edit mode', () => {
     const node=new FormGroup({definition:new FormControl('ტექსტი')});
     component.activateEditorNode(node);

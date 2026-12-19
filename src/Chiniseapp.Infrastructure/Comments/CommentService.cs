@@ -116,7 +116,8 @@ public class CommentService(ChiniseDbContext db, IScoringService scoringService,
             return null;
         }
 
-        EnsureCanModify(comment, requestingEditorId, requestingRole);
+        if (comment.AuthorEditorId != requestingEditorId)
+            throw new CommentAccessDeniedException();
 
         var text = newText?.Trim();
         if (string.IsNullOrWhiteSpace(text))

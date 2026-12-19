@@ -1521,6 +1521,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   startCommentEdit(comment: CommentSummary): void {
+    if (!this.canEditComment(comment)) return;
     this.editingCommentId.set(comment.id);
     this.editingCommentText.set(comment.commentText);
   }
@@ -1532,7 +1533,8 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   saveCommentEdit(): void {
     const id = this.editingCommentId();
     const text = this.editingCommentText().trim();
-    if (!id || !text) return;
+    const comment = this.comments().find(item => item.id === id);
+    if (!id || !text || !comment || !this.canEditComment(comment)) return;
 
     this.collaboration.updateComment(id, text).subscribe({
       next: (updated) => {
@@ -1572,7 +1574,11 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   canEditComment(comment: CommentSummary): boolean {
-    return comment.authorEditorId === this.auth.editor()?.id || this.canManageComments();
+    return comment.authorEditorId === this.auth.editor()?.id;
+  }
+
+  canArchiveComment(comment: CommentSummary): boolean {
+    return this.canEditComment(comment) || this.canManageComments();
   }
 
   addSupportMaterial(): void {

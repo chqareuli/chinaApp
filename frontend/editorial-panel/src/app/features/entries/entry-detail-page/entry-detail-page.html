@@ -1499,14 +1499,16 @@
                                     [links]="comment.entryLinks ?? null"
                                   />
                                 </p>
-                                @if (canEditComment(comment)) {
+                                @if (canArchiveComment(comment)) {
                                   <div class="inline-actions">
+                                    @if (canEditComment(comment)) {
                                     <button
                                       class="text-button"
                                       type="button"
                                       (click)="startCommentEdit(comment)"
                                     >
                                        {{ uiText('text_794de81438c3') }} </button>
+                                    }
                                     @if (pendingCommentDeleteId() === comment.id) {
                                       <span> {{ uiText('text_20e8dc9ce25b') }} </span>
                                       <button

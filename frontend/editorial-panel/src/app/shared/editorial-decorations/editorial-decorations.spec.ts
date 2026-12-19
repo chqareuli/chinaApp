@@ -121,6 +121,27 @@ describe('EditorialDecorations live preview', () => {
 });
 
 describe('EditorialDecorations XR linking', () => {
+  it('sends only API reference fields when inserting and editing an inline target suffix', () => {
+    component.textControl = new FormControl('წინ (იხ. 史记 _1) შემდეგ');
+    component.textField = document.createElement('textarea');
+    component.textField.value = component.textControl.value!;
+    component.textField.setSelectionRange(4, 16);
+    component.ngOnChanges();
+    component.openXrAdd();
+    component.selectTarget({ id: 73, lemma: '史记' } as any);
+    component.xrDraft.controls.targetSuffix.setValue('1');
+    component.saveXr();
+    const allowed = ['id','type','label','target','targetEntryId','targetEntryLemma','displayText','placement','textOffset','textField','targets'];
+    for (const suffix of ['1', 'II 2']) {
+      component.openXrEdit(0);
+      component.xrDraft.controls.targetSuffix.setValue(suffix);
+      component.saveXr();
+      const wire = JSON.parse(JSON.stringify(component.crossReferences.getRawValue()[0]));
+      expect(Object.keys(wire).sort()).toEqual(allowed.sort());
+      expect(wire.targets[0].displayText).toBe('史记 '+suffix);
+      expect(component.textControl.value!.slice(wire.textOffset, wire.textOffset + wire.displayText.length)).toBe(wire.displayText);
+    }
+  });
   it('keeps legacy illustration links editable while omitting the type from new links', () => {
     expect(component.xrTypes.some(type=>type.value==='illustration')).toBe(false);
     component.crossReferences.push(fb.group({id:[71],type:['illustration'],label:['იხ. სურ.'],target:['中国'],targetEntryId:[4],targetEntryLemma:['中国'],displayText:['იხ. სურ. 中国'],placement:['Attached']}));

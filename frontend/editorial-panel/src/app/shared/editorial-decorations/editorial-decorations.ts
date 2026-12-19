@@ -532,8 +532,10 @@ export class EditorialDecorations implements OnChanges {
         offset = this.insertText(inlineText);
       }
     }
+    // targetSuffix is editor state; the API accepts only the reference contract.
+    const { targetSuffix: _targetSuffix, ...reference } = value;
     const payload = {
-      ...value,
+      ...reference,
       label,
       target: targets[0].target,
       targetEntryId: targets[0].targetEntryId,
