@@ -1,5 +1,7 @@
 # XR save and comment author editing — 2026-12-19
 
+Completed in the combined release `988e3b03338507454c3ea026addbe9b4be73bc33` at 18:07:34 Asia/Tbilisi; see `deployment-feedback-2026-12-19.md`. The morning package below was superseded and must not be deployed. The pending instructions below are historical.
+
 Message: `1a289d5542142e27`, attachment `KOMENTARI_01.jpg`. Public_UI message `1a289d73aa587f1c` was informational only.
 
 Implementation commit: `a5d79f0e2ac0e40cd302b9a3df42d021bc234add`, pushed and verified on `origin/codex/angular-ui`.

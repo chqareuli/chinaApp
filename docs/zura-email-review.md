@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-19 18:07 Asia/Tbilisi — combined release completed
+
+- Messages `1a289d5542142e27` and `1a28e1f24fb7f9f3` are now handled. Deployed the exact pushed implementation commit `988e3b03338507454c3ea026addbe9b4be73bc33`, including the morning `a5d79f0` fixes, at 18:07:34 Asia/Tbilisi. No separate morning release was applied.
+- All 208 frontend and 423 backend tests passed, zero skips, including PostgreSQL. Clean Git-archive builds and runtime catalogues passed.
+- Release/backup: `git-988e3b033385-20261219T140730Z`. Independently verified server revision and source archive commit, active API/nginx, valid database/media backups, externally served `main-MY7VKVPO.js` HTTP 200, and API/database health. Deployment script verified every new served frontend asset and backend file hash.
+- See `deployment-feedback-2026-12-19.md`. Existing unrelated workspace documentation remains untouched. Do not reapply these requests unless new feedback raises another issue.
+
 ## 2026-12-19 18:01 Asia/Tbilisi — follow-up implementation
 
 - Read new message `1a28e1f24fb7f9f3`, received 2026-12-19 11:44:57 UTC. Body says only the attached issues remain and other tests passed. Read the complete original `CHINESE_GE_Editorial_Panel_Technical_Assignment_2026-12-19.docx` text and inspected its embedded screenshot.
@@ -11,7 +18,7 @@ Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then depl
 - New item 7: status changes now count alongside content edits/comments as prior GE participation. Retained GEL-review-only notification events, self/inactive/cancelled exclusion, and no GE alerts for Ready comments or publication.
 - New item 9: a new unsaved entry (ID 0) has no saved-incomplete warning; persisted incomplete entries retain their lexical-content warnings on save/reopen.
 - New item 10: exact positive `#ID` search is accepted by frontend/server and supported by both the editorial list and header suggestions; existing stage/editor/author filters and viewing scope are retained.
-- SSH recovered; baseline still `77b8586` / `git-77b858678945-20261217T140325Z`, and no morning deploy log exists. Prepare one combined pushed-commit release containing morning and evening fixes. Both feedback messages remain pending deployment verification.
+- SSH recovered; baseline was still `77b8586` / `git-77b858678945-20261217T140325Z`, and no morning deploy log existed. One combined pushed-commit release containing morning and evening fixes was subsequently deployed and verified; see completion above.
 
 ## 2026-12-19 10:00 Asia/Tbilisi — new feedback
 
