@@ -11,7 +11,8 @@ Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then depl
 - Reproduced the save blocker in code: `targetSuffix`, an editor-only field introduced with target clarification, leaked into new XR form values. The API deliberately rejects unmapped DTO properties. Removed that field from the saved reference contract while retaining it in display text/target offsets.
 - Restricted comment text editing to its author in both frontend and backend, including privileged roles. Existing archive moderation permissions are preserved separately.
 - Server baseline verified as `77b85867894593a869e835f4475f776a1fe00afd`, release marker `git-77b858678945-20261217T140325Z`. Read-only production inspection confirmed entry 683 has a direct sense with a style marker; no production entries were modified.
-- Validation and Git-only delivery in progress; message `1a289d5542142e27` remains pending until deployment is verified.
+- Validation passed: 199 frontend / 418 backend tests, zero skips, including PostgreSQL; runtime catalogues passed. Implementation `a5d79f0e2ac0e40cd302b9a3df42d021bc234add` is committed, pushed and remote-verified. Clean Git-archive builds succeeded.
+- SCP and subsequent SSH connections timed out before release upload/switch. External frontend/API/database remain healthy on `77b8586` (`main-WMAEJKHZ.js`). Message `1a289d5542142e27` remains pending deployment; resume using `deployment-xr-comments-2026-12-19.md`. Do not reimplement these fixes.
 
 ## 2026-12-18 18:00 Asia/Tbilisi
 
