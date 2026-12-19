@@ -322,8 +322,9 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         // Includes new_entry (unlike the main list) per the 5.2 search algorithm.
         var entries = db.Entries.AsQueryable();
 
-        var matches = await entries
-            .Where(e => EF.Functions.Like(e.SearchNormalizedTitle, normalized + "%"))
+        var matches = await (EntryListQuery.TryGetEntryId(query, out var entryId)
+                ? entries.Where(e => e.Id == entryId)
+                : entries.Where(e => EF.Functions.Like(e.SearchNormalizedTitle, normalized + "%")))
             .OrderBy(e => e.Lemma.Length)
             .ThenBy(e => e.StatusPriority)
             .ThenByDescending(e => e.UpdatedAtUtc)

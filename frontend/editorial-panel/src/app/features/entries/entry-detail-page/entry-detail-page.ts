@@ -2009,6 +2009,11 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   private updateSavedValidation(item: EntryDetail): void {
+    if (!item.id) {
+      this.validationIssues.set([]);
+      this.draftWarning.set(null);
+      return;
+    }
     const issues = item.validationIssues?.map(i => ({ ...i, message: serverUiText(i.message) }))
       ?? entryStructureIssues(this.toSaveRequest(item.rowVersion), this.vocabularies());
     this.validationIssues.set(issues);

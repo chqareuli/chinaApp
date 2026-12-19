@@ -7,8 +7,17 @@ namespace Chiniseapp.Application.Entries;
 
 public static class EntryListQuery
 {
+    public static bool TryGetEntryId(string value, out int id)
+    {
+        var term = value.Trim();
+        id = 0;
+        return term.Length > 1 && term[0] == '#' && term.AsSpan(1).IndexOfAnyExceptInRange('0', '9') < 0
+            && int.TryParse(term.AsSpan(1), out id) && id > 0;
+    }
+
     public static bool CanSearchContent(string value)
     {
+        if (TryGetEntryId(value, out _)) return true;
         var letters = 0;
         foreach (var rune in value.EnumerateRunes())
         {
@@ -31,6 +40,7 @@ public static class EntryListQuery
         if (!string.IsNullOrWhiteSpace(filter.Query))
         {
             var term = filter.Query.Trim();
+            if (TryGetEntryId(term, out var entryId)) return query.Where(e => e.Id == entryId);
             var normalized = TitleNormalizer.Normalize(term);
             query = query.Where(e => e.SearchNormalizedTitle.Contains(normalized)
                 || (e.Pinyin != null && e.Pinyin.Contains(term))

@@ -4,6 +4,15 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-19 18:01 Asia/Tbilisi — follow-up implementation
+
+- Read new message `1a28e1f24fb7f9f3`, received 2026-12-19 11:44:57 UTC. Body says only the attached issues remain and other tests passed. Read the complete original `CHINESE_GE_Editorial_Panel_Technical_Assignment_2026-12-19.docx` text and inspected its embedded screenshot.
+- Items 1/2/8 are covered by the already tested morning implementation `a5d79f0` and existing XR-only sense validation. Chose the explicitly acceptable author-only comment editing alternative; Reply remains a separate comment under its actual author. Did not reopen confirmed items 3–6.
+- New item 7: status changes now count alongside content edits/comments as prior GE participation. Retained GEL-review-only notification events, self/inactive/cancelled exclusion, and no GE alerts for Ready comments or publication.
+- New item 9: a new unsaved entry (ID 0) has no saved-incomplete warning; persisted incomplete entries retain their lexical-content warnings on save/reopen.
+- New item 10: exact positive `#ID` search is accepted by frontend/server and supported by both the editorial list and header suggestions; existing stage/editor/author filters and viewing scope are retained.
+- SSH recovered; baseline still `77b8586` / `git-77b858678945-20261217T140325Z`, and no morning deploy log exists. Prepare one combined pushed-commit release containing morning and evening fixes. Both feedback messages remain pending deployment verification.
+
 ## 2026-12-19 10:00 Asia/Tbilisi — new feedback
 
 - Read new message `1a289d73aa587f1c` (Public_UI, 2026-12-18 15:48:29 UTC) and its HTML prototype attachment. Sender explicitly describes an unfinished plan sent for information only. Recorded as informational/handled; no implementation requested.

@@ -56,6 +56,8 @@ public class OpenItemsPostgresTests
             var row=await db.Entries.SingleAsync(e=>e.Id==created.Id);
             foreach(var i in new[]{1,2,4}) db.AuditLogEntries.Add(new AuditLogEntry {EntityType=nameof(Entry),EntityId=row.Id,
                 Action=i==1?AuditAction.ContentEdited:AuditAction.CommentAdded,PerformedByEditorId=people[i].Id,PerformedAtUtc=DateTime.UtcNow.AddMinutes(-5)});
+            db.AuditLogEntries.Add(new AuditLogEntry {EntityType=nameof(Entry),EntityId=row.Id,
+                Action=AuditAction.StatusChanged,PerformedByEditorId=people[3].Id,PerformedAtUtc=DateTime.UtcNow.AddMinutes(-10)});
             await db.SaveChangesAsync();
             var notifications=scope.ServiceProvider.GetRequiredService<INotificationService>();
             async Task<int[]> Notify(EntryStatus status,string type,int actor,string? detail=null)
@@ -67,13 +69,20 @@ public class OpenItemsPostgresTests
                 return await db.Notifications.Select(n=>n.RecipientEditorId).OrderBy(id=>id).ToArrayAsync();
             }
             foreach(var action in new[]{nameof(AuditAction.StatusChanged),nameof(AuditAction.ContentEdited),nameof(AuditAction.CommentAdded)})
-                Assert.Equal(new[]{people[1].Id,people[2].Id},await Notify(EntryStatus.KaReview,action,people[0].Id));
+                Assert.Equal(new[]{people[1].Id,people[2].Id,people[3].Id},await Notify(EntryStatus.KaReview,action,people[0].Id));
             foreach(var status in new[]{EntryStatus.NewEntry,EntryStatus.ZhReview,EntryStatus.Ready,EntryStatus.Published,EntryStatus.Archived})
-                Assert.Empty(await Notify(status,nameof(AuditAction.ContentEdited),people[0].Id));
+                foreach(var action in new[]{nameof(AuditAction.StatusChanged),nameof(AuditAction.CommentAdded),nameof(AuditAction.ContentEdited)})
+                    Assert.Empty(await Notify(status,action,people[0].Id));
             Assert.DoesNotContain(people[1].Id,await Notify(EntryStatus.KaReview,nameof(AuditAction.CommentAdded),people[1].Id));
             Assert.Empty(await Notify(EntryStatus.KaReview,nameof(AuditAction.ContentEdited),people[0].Id,"Comment archived · 评论已归档"));
 
             var target=await entries.CreateAsync(new("不下","bùxià"),people[0].Id,EditorRole.Editor);
+            foreach (var role in Enum.GetValues<EditorRole>())
+            {
+                var byId = await entries.GetFilteredListAsync(new(Query:$"#{target.Id}"), role);
+                Assert.Equal(target.Id, Assert.Single(byId.Items).Id);
+                Assert.Equal(target.Id, Assert.Single(await entries.SearchAsync($"#{target.Id}", 6, role)).Id);
+            }
             var draft=await entries.CreateAsync(new("草稿","cǎogǎo"),people[0].Id,EditorRole.Editor);
             Assert.Contains(draft.ValidationIssues,i=>i.Message==EntryValidationMessages.EmptyEntry);
             const string display="(ასევე 不下 1)";

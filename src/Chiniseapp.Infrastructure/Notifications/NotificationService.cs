@@ -44,7 +44,7 @@ public class NotificationService(ChiniseDbContext db) : INotificationService
         {
             var priorGeContributors = await db.AuditLogEntries
                 .Where(a => a.EntityType == nameof(Entry) && a.EntityId == entry.Id &&
-                    (a.Action == AuditAction.ContentEdited || a.Action == AuditAction.CommentAdded))
+                    (a.Action == AuditAction.ContentEdited || a.Action == AuditAction.CommentAdded || a.Action == AuditAction.StatusChanged))
                 .Select(a => a.PerformedByEditorId).Distinct().ToListAsync(ct);
             recipientIds.UnionWith(geEditors.Where(e => e.IsActive && !e.IsCancelled && e.Id != actingEditorId &&
                 priorGeContributors.Contains(e.Id)).Select(e => e.Id));

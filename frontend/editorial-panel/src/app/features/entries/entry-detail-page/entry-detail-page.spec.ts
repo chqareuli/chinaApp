@@ -114,6 +114,20 @@ describe('EntryDetailPage status confirmation', () => {
     (component as any).populateEntryForm(entry);
     expect(component.draftWarning()).toBe(component.validationText.SavedIncomplete);
   });
+  it('hides saved warnings on an unsaved form, then shows lexical-content issues after its first save', () => {
+    (component as any).populateEntryForm({...entry,id:0,lemma:'',pinyins:[],rowVersion:0});
+    expect(component.draftWarning()).toBeNull();
+    expect(component.validationIssues()).toEqual([]);
+    expect(component.validationBannerTitle()).toBeNull();
+    (component as any).populateEntryForm({...entry,id:0,lemma:'草稿'});
+    expect(component.draftWarning()).toBeNull();
+    // A successful first save returns a persisted ID, as does reopening it.
+    for (let i=0;i<2;i++) {
+      (component as any).populateEntryForm(entry);
+      expect(component.draftWarning()).toBe(component.validationText.SavedIncomplete);
+      expect(component.validationIssues().some(issue=>issue.message===component.validationText.EmptyEntry)).toBe(true);
+    }
+  });
   it('saves and reloads separate pronunciation choices and numbers only shared pronunciations', () => {
     const model = {...entry,pinyins:[{id:1,value:'dīdā',order:0},{id:2,value:'dīdādī',order:1}],homonyms:[
       {id:80,text:'',pinyinIds:[],gramGroups:[],directSenses:[]},

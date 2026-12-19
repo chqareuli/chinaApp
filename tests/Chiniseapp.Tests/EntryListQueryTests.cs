@@ -13,6 +13,10 @@ public class EntryListQueryTests
     [InlineData("a1", false)]
     [InlineData("12", false)]
     [InlineData("ქ", false)]
+    [InlineData("#680", true)]
+    [InlineData(" #000680 ", true)]
+    [InlineData("#0", false)]
+    [InlineData("#2147483648", false)]
     public void SearchRequiresHanOrTwoLetters(string text, bool expected) =>
         Assert.Equal(expected, EntryListQuery.CanSearchContent(text));
 
@@ -24,6 +28,16 @@ public class EntryListQueryTests
 
     private static Entry[] Find(EntryListFilter filter, EditorRole role = EditorRole.Editor) =>
         EntryListQuery.Filter(Entries.AsQueryable(), Array.Empty<Segment>().AsQueryable(), filter, role).ToArray();
+
+    [Fact]
+    public void IdSearchIsExactAndKeepsStageAndEditorFilters()
+    {
+        Assert.Equal([2], Find(new(Query:" #2 ")).Select(e=>e.Id));
+        Assert.Empty(Find(new(Query:"#2", Status:EntryStatus.Published)));
+        Assert.Empty(Find(new(Query:"#2", EditorId:8)));
+        Assert.Empty(Find(new(Query:"#1", ExcludeDrafts:true)));
+        Assert.Empty(Find(new(Query:"#680")));
+    }
 
     [Fact]
     public void GeorgianEditorCanFindPublishedEntries() =>
