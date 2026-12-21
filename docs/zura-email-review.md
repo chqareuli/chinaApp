@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-21 18:10 Asia/Tbilisi — release and data repair completed
+
+- Messages `1a298571772ceb5f` and `1a298599914a4817` are handled. Tested commit `46d11b70700e4aae729ea56a5a50369f70302c64` was pushed/remote-verified and built exclusively from its Git archive. Deployed at 18:09:47 Asia/Tbilisi; guarded entry-271 repair committed at 18:10:00.
+- Release/backup: `git-46d11b70700e-20261221T140942Z`. Verified exact revision/source archive commit, active API/nginx, valid release/pre-repair database and media backups, external HTTP 200 serving `main-QW7SAIN5.js`, and API/database health. Release script checked every new served asset and backend hash. Committed maintenance wrapper retained before/after entry snapshots and SQL log; log confirms the closing bracket insertion and COMMIT.
+- 213 frontend / 424 backend tests passed, zero skips, including exact maintenance SQL refusal/idempotency and real JSON/XML verification in PostgreSQL. An additional local comparison of production before/after snapshots was not completed because subsequent SSH/SCP connections timed out; snapshots remain on the server. See `deployment-persisted-xr-2026-12-21.md` for evidence and limits.
+- Archive explanation is recorded in `comment-archive-behavior.md`; existing moderator/author permissions remain pending any future explicit product decision. No message was sent to Zura. Unrelated workspace documents are preserved.
+
 ## 2026-12-21 18:00 Asia/Tbilisi — revised export and color feedback
 
 - Read new messages `1a298571772ceb5f` (11:22:46 UTC) and forward `1a298599914a4817` (11:25:29 UTC), complete revised Word assignment and embedded screenshot, plus `chinese-ge.json` and `chinese-ge.xml`. Both messages contain identical extracted attachment content. Sender confirms structure frames are fixed; do not reopen them.
@@ -11,7 +18,7 @@ Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then depl
 - The current stage select now receives the same status class and palette rules as its options, including disabled selects; all six stage colors are covered by the shared selectors.
 - Archive is functioning as designed in the supplied DE/SV screenshot. The revised request asks for explanation/agreement before changing the feature. Recorded purpose, retained read-only visibility, author/moderator permissions and lack of restore in `comment-archive-behavior.md`; no archive permission change/removal and no email/WhatsApp message sent.
 - Validation: 213 frontend / 424 backend tests passed, zero skips. The isolated PostgreSQL rehearsal executes the exact SQL, verifies fail-closed behavior after an editorial change, idempotency, row-version bump, target identity/UTF-16 ranges and real JSON/XML output. Runtime catalogues passed (763 admin / 129 public).
-- Commit/push, release and guarded data repair pending verification.
+- Commit/push, release and guarded data repair subsequently completed and verified as recorded above.
 
 ## 2026-12-21 10:13 Asia/Tbilisi — release completed
 
