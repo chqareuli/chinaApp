@@ -34,7 +34,7 @@ export class CollaborationService {
   }
 
   deleteComment(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiBaseUrl}/comments/${id}`);
+    return this.http.post<void>(`${this.apiBaseUrl}/comments/${id}/archive`, {});
   }
 
   getSupportMaterials(entryId: number): Observable<SupportMaterialSummary[]> {

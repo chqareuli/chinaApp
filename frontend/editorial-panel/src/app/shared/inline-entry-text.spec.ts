@@ -4,6 +4,17 @@ import { InlineEntryText } from './inline-entry-text';
 import { EntrySearchHighlight } from './entry-search-highlight';
 
 describe('InlineEntryText', () => {
+  it.each(['(ასევე 不下','ასევე 不下)','(ასევე 不下)'])('does not duplicate an existing bracket on either end: %s', body => {
+    TestBed.configureTestingModule({providers:[provideRouter([])]});
+    const fixture=TestBed.createComponent(InlineEntryText);
+    fixture.componentRef.setInput('body',body);
+    fixture.componentRef.setInput('references',[{placement:'Inline',textField:'definition',textOffset:0,displayText:body,targetEntryId:73,
+      targets:[{displayText:'不下',textOffset:body.indexOf('不下'),targetEntryId:73}]}]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.reference-start').length).toBe(body.startsWith('(')?0:1);
+    expect(fixture.nativeElement.querySelectorAll('.reference-end').length).toBe(body.endsWith(')')?0:1);
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/word/73');
+  });
   it('formats typed and legacy abbreviations without changing text or link offsets', () => {
     TestBed.configureTestingModule({providers:[provideRouter([])]});
     const fixture=TestBed.createComponent(InlineEntryText);

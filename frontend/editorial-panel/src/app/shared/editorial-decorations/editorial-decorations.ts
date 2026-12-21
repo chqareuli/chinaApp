@@ -473,10 +473,10 @@ export class EditorialDecorations implements OnChanges {
         ? original.label
         : (this.xrTypes.find((item) => item.value === value.type)?.label ?? uiText('text_2822b8ca3a75'));
     const opening = original ? /^\s*([（(])/.exec(oldText)?.[1] ?? '' : '(';
-    const closing = original ? /([）)])\s*$/.exec(oldText)?.[1] ?? '' : ')';
+    const closing = opening === '（' ? '）' : opening ? ')' : '';
     let inlineText =
       oldTargets.length && original?.type === value.type
-        ? oldText.slice(0, oldTargets[0].textOffset)
+        ? oldText.slice(0, oldTargets[0].textOffset).replace(/^\s*[（(]+\s*/, opening)
         : label
           ? opening + label + ' '
           : opening;
@@ -505,7 +505,7 @@ export class EditorialDecorations implements OnChanges {
     });
     if (oldTargets.length) {
       const last = oldTargets[oldTargets.length - 1];
-      inlineText += oldText.slice(last.textOffset + last.displayText.length);
+      inlineText += oldText.slice(last.textOffset + last.displayText.length).replace(/[）)]+\s*$/, '') + closing;
     } else { inlineText += closing; }
     let offset = editing === null ? this.insertText(inlineText) : null;
     let editedGroup: FormGroup | null = null;

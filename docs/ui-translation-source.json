@@ -2,6 +2,17 @@
   "description": "Runtime UI translation keys and source locations. Article content is excluded.",
   "items": [
     {
+      "id": "comments_archive_help",
+      "currentText": "Archiving retains the comment here as read-only context. Authors may archive their own; chief/deputy editors and supervisors may archive others. Restore is not available. · 归档后评论仍在此处保留为只读记录。作者可归档自己的评论，主编、副主编和主管可归档他人的评论。暂不支持恢复。",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/features/entries/entry-detail-page/entry-detail-page.html",
+          "context": "Comment archive purpose, permissions, visibility and restore availability"
+        }
+      ]
+    },
+    {
       "id": "text_97a9d3ebf024",
       "currentText": "ჩინურ-ქართული ლექსიკონი — Chinese.ge",
       "translation": "",

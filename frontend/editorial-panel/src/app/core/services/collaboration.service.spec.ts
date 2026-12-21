@@ -51,11 +51,12 @@ describe('CollaborationService editorial notes', () => {
     });
   });
 
-  it('deletes a comment with DELETE', () => {
+  it('archives a comment through the archive endpoint', () => {
     service.deleteComment(23).subscribe();
 
-    const request = http.expectOne('/api/comments/23');
-    expect(request.request.method).toBe('DELETE');
+    const request = http.expectOne('/api/comments/23/archive');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({});
     request.flush(null);
   });
 

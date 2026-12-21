@@ -269,9 +269,9 @@ export class InlineEntryText {
       }
       const end = start + reference.displayText.length;
       const token = reference.displayText.trim();
-      const wrapped = /^[（(]/u.test(token) && /[）)]$/u.test(token) ||
-        /[（(]\s*$/u.test(body.slice(0, start)) && /^\s*[）)]/u.test(body.slice(end));
-      return [{start, end, wrapped}];
+      const opening = /^[（(]/u.test(token) || /[（(]\s*$/u.test(body.slice(0, start));
+      const closing = /[）)]$/u.test(token) || /^\s*[）)]/u.test(body.slice(end));
+      return [{start, end, opening, closing}];
     });
     const formatted: typeof parts = [];
     let sourceOffset = 0;
@@ -282,10 +282,10 @@ export class InlineEntryText {
       for (let i = 0; i < cuts.length - 1; i++) formatted.push({...part,
         text: part.text.slice(cuts[i]-sourceOffset, cuts[i+1]-sourceOffset),
         referenceText: referenceRanges.some(r => cuts[i] >= r.start && cuts[i+1] <= r.end),
-        referenceStart: referenceRanges.some(r => !r.wrapped && cuts[i] === r.start),
-        referenceEnd: referenceRanges.some(r => !r.wrapped && cuts[i+1] === r.end),
-        referenceSpaceBefore: referenceRanges.some(r => !r.wrapped && cuts[i] === r.start && !/\s/u.test(body[r.start-1] || '')),
-        referenceSpaceAfter: referenceRanges.some(r => !r.wrapped && cuts[i+1] === r.end && !/\s/u.test(body[r.end] || ''))});
+        referenceStart: referenceRanges.some(r => !r.opening && cuts[i] === r.start),
+        referenceEnd: referenceRanges.some(r => !r.closing && cuts[i+1] === r.end),
+        referenceSpaceBefore: referenceRanges.some(r => !r.opening && cuts[i] === r.start && !/\s/u.test(body[r.start-1] || '')),
+        referenceSpaceAfter: referenceRanges.some(r => !r.closing && cuts[i+1] === r.end && !/\s/u.test(body[r.end] || ''))});
       sourceOffset = end;
     }
     if (this.field() === 'zh') return highlightRuns(formatted, this.searchHighlight.query());

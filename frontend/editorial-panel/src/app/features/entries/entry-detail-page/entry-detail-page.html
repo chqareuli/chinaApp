@@ -1149,7 +1149,7 @@
         }
 
         @if (structureKind() === 'sense') {
-          <section class="scope direct-structure">
+          <section class="scope direct-structure" [class.shared-sense-scope]="rootSenses.length > 1 && (entryForm.controls.markers.length > 0 || entryForm.controls.crossReferences.length > 0)">
             @if (!canEditFields() && (entryForm.controls.markers.length || entryForm.controls.crossReferences.length)) {
               <div class="direct-sense-markers">
                 <app-editorial-decorations
@@ -1389,6 +1389,7 @@
             }
 
             @if (notesTab() === 'comments') {
+              <p class="text-small text-muted">{{ uiText('comments_archive_help') }}</p>
               <div
                 class="entry-notes-body"
                 [class.notes-pinned]="commentsPinned()"
@@ -1431,6 +1432,9 @@
                                   <span class="viz-badge comment-role" [attr.data-role]="commentRole(comment.authorRole)">{{
                                     commentRole(comment.authorRole)
                                   }}</span>
+                                }
+                                @if (comment.status === 'Archived') {
+                                  <span class="viz-badge">{{ uiText('text_5a86d5e5dac6') }}</span>
                                 }
                                 @if (comment.replyToCommentId) {
                                   @if (replyParent(comment.replyToCommentId); as parent) {

@@ -4,6 +4,23 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-21 10:02 Asia/Tbilisi — new follow-up
+
+- Read message `1a294db1976c6edf` (Validation, received 2026-12-20 19:08:20 UTC), its complete original `CHINESE_GE_Editorial_Panel_Technical_Assignment_2026-12-20.docx` and embedded archive/layout screenshots. Sender confirms previous items 2/7/8/9/10 passed; only XR brackets, comment archive behavior and structure frames require attention. Did not reopen other completed feedback.
+- Read-only server baseline verified as `988e3b03338507454c3ea026addbe9b4be73bc33`, marker `git-988e3b033385-20261219T140730Z`. Entry 271's stored XR has an opening bracket and no closing bracket. XR edits now repair the outer pair, recalculate target offsets and preserve target IDs; rendering handles independently present opening/closing brackets without doubling them. JSON/XML export regressions check UTF-16 lengths and the closing bracket after `ref` inside `xr`.
+- Archive root cause: frontend sent DELETE `/comments/{id}` but server exposes POST `/comments/{id}/archive`. Corrected the request. Archiving retains read-only comment text in the thread with an Archived badge; it is not deletion. Author may archive own; Chief/Deputy Chief/Super Admin may archive others. Repeated archive is idempotent; archived text cannot be edited. Restore is not exposed. Added bilingual UI explanation; existing permission boundaries retained and covered by PostgreSQL tests.
+- Structure frames: direct root groups/senses no longer inherit an orange homograph border or padding. Real H blocks keep their orange frames; multiple root senses with shared markers/XR get a shared purple frame. Nested POS/sense/example frames remain.
+- Validation: 213 frontend and 423 backend tests passed, zero skips including isolated PostgreSQL. Runtime catalogue check passed (763 admin / 129 public). Styles compile. A representative local visual preview was attempted but browser localhost access timed out and file navigation was blocked; no completed browser visual acceptance is claimed.
+- Git-only release in progress; message remains pending deployment verification.
+
+## 2026-12-20 18:03 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. All five matching messages are already handled, latest `1a28e1f24fb7f9f3`; no new unprocessed feedback. No code changes, Git delivery or deployment required.
+
+## 2026-12-20 10:02 Asia/Tbilisi
+
+- Checked Gmail after the baseline timestamp. All five matching messages are already handled, latest `1a28e1f24fb7f9f3`; no new unprocessed feedback. No code changes, Git delivery or deployment required.
+
 ## 2026-12-19 18:07 Asia/Tbilisi — combined release completed
 
 - Messages `1a289d5542142e27` and `1a28e1f24fb7f9f3` are now handled. Deployed the exact pushed implementation commit `988e3b03338507454c3ea026addbe9b4be73bc33`, including the morning `a5d79f0` fixes, at 18:07:34 Asia/Tbilisi. No separate morning release was applied.

@@ -130,6 +130,22 @@ public class StructuredEntryPostgresTests
                 Assert.Equal(targeted.CommentText, (await commentService.GetForEntryAsync(entryId)).Single(c => c.Id == targeted.Id).CommentText);
                 var ownEdit = await commentService.UpdateTextAsync(targeted.Id, "Author revision", editorId, EditorRole.SuperAdmin);
                 Assert.Equal("Author revision", ownEdit!.CommentText);
+                var archivable = await commentService.AddAsync(entryId, new("Archive regression"), editorId);
+                foreach (var role in Enum.GetValues<EditorRole>().Where(r => r is not (EditorRole.SuperAdmin or EditorRole.ChiefEditor or EditorRole.DeputyChiefEditor)))
+                    await Assert.ThrowsAsync<CommentAccessDeniedException>(() => commentService.ArchiveAsync(archivable.Id, other.Id, role));
+                Assert.True(await commentService.ArchiveAsync(archivable.Id, editorId, EditorRole.Editor));
+                Assert.Equal("Archived", (await commentService.GetForEntryAsync(entryId)).Single(c=>c.Id==archivable.Id).Status);
+                Assert.Equal("Archive regression", (await commentService.GetForEntryAsync(entryId)).Single(c=>c.Id==archivable.Id).CommentText);
+                var archiveAudits = await db.AuditLogEntries.CountAsync();
+                Assert.True(await commentService.ArchiveAsync(archivable.Id, editorId, EditorRole.Editor));
+                Assert.Equal(archiveAudits, await db.AuditLogEntries.CountAsync());
+                await Assert.ThrowsAsync<CommentAccessDeniedException>(() => commentService.UpdateTextAsync(archivable.Id,"Archived rewrite",editorId,EditorRole.SuperAdmin));
+                foreach (var role in new[]{EditorRole.SuperAdmin,EditorRole.ChiefEditor,EditorRole.DeputyChiefEditor})
+                {
+                    var moderated=await commentService.AddAsync(entryId,new("Moderated comment"),editorId);
+                    Assert.True(await commentService.ArchiveAsync(moderated.Id,other.Id,role));
+                    Assert.Equal("Archived",(await commentService.GetForEntryAsync(entryId)).Single(c=>c.Id==moderated.Id).Status);
+                }
                 await commentService.AddAsync(entryId, new("Reply from another editor") { ReplyToCommentId = targeted.Id }, other.Id);
                 Assert.True(await db.Notifications.AnyAsync(n => n.EntryId == entryId && n.RecipientEditorId == editorId && n.TriggeredByEditorId == other.Id));
                 var referenceController = new Chiniseapp.Api.Controllers.ReferenceMaterialController(

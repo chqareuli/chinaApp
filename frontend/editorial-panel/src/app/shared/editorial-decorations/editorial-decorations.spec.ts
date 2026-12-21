@@ -121,6 +121,25 @@ describe('EditorialDecorations live preview', () => {
 });
 
 describe('EditorialDecorations XR linking', () => {
+  it.each(['(ასევე 不下', '((ასევე 不下))'])('repairs malformed outer brackets and keeps linked target identities: %s', initial => {
+    const targetId='saved-target';
+    component.textControl=new FormControl('წინ '+initial+' შემდეგ');
+    component.textField=document.createElement('textarea');
+    component.crossReferences.push(fb.group({id:[5378],type:['seeAlso'],label:['ასევე'],target:['不下'],targetEntryId:[73],targetEntryLemma:['不下'],
+      displayText:[initial],placement:['Inline'],textField:['definition'],textOffset:[4],
+      targets:[[{id:targetId,target:'不下',targetEntryId:73,targetEntryLemma:'不下',displayText:'不下',textOffset:initial.indexOf('不下')}]]}));
+    component.ngOnChanges();
+    for (const suffix of ['1','2','𠀀','']) {
+      component.openXrEdit(0);component.xrDraft.controls.targetSuffix.setValue(suffix);component.saveXr();
+      const saved=component.crossReferences.at(0).getRawValue();
+      const expected='(ასევე 不下'+(suffix?' '+suffix:'')+')';
+      expect(saved.displayText).toBe(expected);
+      expect(component.textControl.value).toBe('წინ '+expected+' შემდეგ');
+      expect(saved.targets[0].id).toBe(targetId);
+      expect(saved.targetEntryId).toBe(73);
+      expect(expected.slice(saved.targets[0].textOffset,saved.targets[0].textOffset+saved.targets[0].displayText.length)).toBe(saved.targets[0].displayText);
+    }
+  });
   it('sends only API reference fields when inserting and editing an inline target suffix', () => {
     component.textControl = new FormControl('წინ (იხ. 史记 _1) შემდეგ');
     component.textField = document.createElement('textarea');

@@ -35,7 +35,7 @@ public class CommentsController(ICommentService commentService) : ControllerBase
         }
     }
 
-    /// <summary>Only the comment's own author, or a Chief Editor/Super Admin, may edit it.</summary>
+    /// <summary>Only the comment's author may edit an unarchived comment.</summary>
     [HttpPut("{id:int}")]
     public async Task<ActionResult<CommentSummary>> Update(int id, UpdateCommentRequest request, CancellationToken ct)
     {
@@ -54,7 +54,7 @@ public class CommentsController(ICommentService commentService) : ControllerBase
         }
     }
 
-    /// <summary>Only the comment's own author, or a Chief Editor/Super Admin, may archive it.</summary>
+    /// <summary>The author, Chief/Deputy Chief Editor or Super Admin may archive it. The retained comment stays readable; restore is not exposed.</summary>
     [HttpPost("{id:int}/archive")]
     public async Task<IActionResult> Archive(int id, CancellationToken ct)
     {

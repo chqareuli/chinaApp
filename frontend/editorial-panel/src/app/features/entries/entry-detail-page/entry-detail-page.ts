@@ -1565,7 +1565,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
       )
       .subscribe({
         next: () => {
-          this.comments.update((comments) => comments.filter((item) => item.id !== id));
+          this.comments.update((comments) => comments.map((item) => item.id === id ? {...item, status: 'Archived'} : item));
           this.pendingCommentDeleteId.set(null);
         },
         error: (error: HttpErrorResponse) =>
@@ -1574,11 +1574,11 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   }
 
   canEditComment(comment: CommentSummary): boolean {
-    return comment.authorEditorId === this.auth.editor()?.id;
+    return comment.status !== 'Archived' && comment.authorEditorId === this.auth.editor()?.id;
   }
 
   canArchiveComment(comment: CommentSummary): boolean {
-    return this.canEditComment(comment) || this.canManageComments();
+    return comment.status !== 'Archived' && (this.canEditComment(comment) || this.canManageComments());
   }
 
   addSupportMaterial(): void {

@@ -26,6 +26,8 @@ public class EntryExportTests
         var reference=XDocument.Parse(EntryExportSerializer.Xml([entry])).Descendants(Tei+"ref").Single();
         Assert.Equal(targetText,reference.Value);
         Assert.Equal("#entry-73",reference.Attribute("target")!.Value);
+        Assert.Equal(display, reference.Parent!.Value);
+        Assert.Equal(")", Assert.IsType<XText>(reference.NextNode).Value);
     }
     private static readonly XNamespace Tei = "http://www.tei-c.org/ns/1.0";
     private static EntryDetail Entry() => new(1, "测试", null, "Ready", null, "Private editor", DateTime.UtcNow, DateTime.UtcNow, 1, [], new(true, []));

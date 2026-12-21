@@ -116,7 +116,7 @@ public class CommentService(ChiniseDbContext db, IScoringService scoringService,
             return null;
         }
 
-        if (comment.AuthorEditorId != requestingEditorId)
+        if (comment.Status == CommentStatus.Archived || comment.AuthorEditorId != requestingEditorId)
             throw new CommentAccessDeniedException();
 
         var text = newText?.Trim();
@@ -151,6 +151,8 @@ public class CommentService(ChiniseDbContext db, IScoringService scoringService,
         }
 
         EnsureCanModify(comment, requestingEditorId, requestingRole);
+
+        if (comment.Status == CommentStatus.Archived) return true;
 
         var previousStatus = comment.Status.ToString();
         comment.Status = CommentStatus.Archived;

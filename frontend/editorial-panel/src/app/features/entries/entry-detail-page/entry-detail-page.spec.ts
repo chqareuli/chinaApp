@@ -850,7 +850,8 @@ describe('EntryDetailPage status confirmation', () => {
     expect(component.supportLanguageLabel('Chinese')).toBe('Chinese · 中文');
   });
 
-  it('does not delete a comment until deletion is confirmed', () => {
+  it('archives a comment only after confirmation and retains its read-only thread context', () => {
+    component.comments.set([{id:31,authorEditorId:7,commentText:'Keep for context',status:'Open'} as any]);
     component.requestCommentDelete(31);
 
     expect(component.pendingCommentDeleteId()).toBe(31);
@@ -860,6 +861,10 @@ describe('EntryDetailPage status confirmation', () => {
 
     expect(collaborationService.deletedComments).toEqual([31]);
     expect(component.pendingCommentDeleteId()).toBeNull();
+    expect(component.comments()[0].status).toBe('Archived');
+    expect(component.comments()[0].commentText).toBe('Keep for context');
+    expect(component.canArchiveComment(component.comments()[0])).toBe(false);
+    expect(component.canEditComment(component.comments()[0])).toBe(false);
   });
 
   it('does not delete support material until deletion is confirmed', () => {
