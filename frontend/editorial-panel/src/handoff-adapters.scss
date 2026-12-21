@@ -1632,8 +1632,8 @@
   font-size: 1em;
   font-weight: 700;
 }
-select .status-new { color: #737780; }
-select .status-archived { color: #c0b094; }
+select .status-new, .handoff-ui #cx-entry-v2 .editor-nav select.stage-select.status-new { color: #737780; }
+select .status-archived, .handoff-ui #cx-entry-v2 .editor-nav select.stage-select.status-archived { color: #c0b094; }
 
 .handoff-ui .viz-badge[data-role] {
   color: #fff;
@@ -1646,10 +1646,10 @@ select .status-archived { color: #c0b094; }
 .handoff-ui .viz-badge[data-role='EC'] { background: #3f47cb; border-radius: 8px; }
 .handoff-ui .viz-badge[data-role='SV'] { background: #9a6924; border-radius: 8px; }
 .structure-node[id^='segment-'] { scroll-margin-top: 112px; }
-select .status-zh { color: #a62c2b; }
-select .status-ka { color: #286fac; }
-select .status-ready { color: #23743f; }
-select .status-published { color: #1a1c1f; }
+select .status-zh, .handoff-ui #cx-entry-v2 .editor-nav select.stage-select.status-zh { color: #a62c2b; }
+select .status-ka, .handoff-ui #cx-entry-v2 .editor-nav select.stage-select.status-ka { color: #286fac; }
+select .status-ready, .handoff-ui #cx-entry-v2 .editor-nav select.stage-select.status-ready { color: #23743f; }
+select .status-published, .handoff-ui #cx-entry-v2 .editor-nav select.stage-select.status-published { color: #1a1c1f; }
 
 .handoff-ui [hidden] { display: none !important; }
 #cx-entry-v2 .save-notice {

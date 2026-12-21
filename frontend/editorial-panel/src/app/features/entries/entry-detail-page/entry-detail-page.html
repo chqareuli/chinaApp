@@ -86,6 +86,7 @@
         <select
           #stage
           class="form-select stage-select"
+          [class]="stageClass(item.status)"
           [attr.aria-label]="uiText('text_0a3b1c161478')"
           [title]="uiText('text_cdec6077b6aa')"
           [value]="item.status"

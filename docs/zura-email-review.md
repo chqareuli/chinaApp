@@ -4,6 +4,15 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-21 18:00 Asia/Tbilisi — revised export and color feedback
+
+- Read new messages `1a298571772ceb5f` (11:22:46 UTC) and forward `1a298599914a4817` (11:25:29 UTC), complete revised Word assignment and embedded screenshot, plus `chinese-ge.json` and `chinese-ge.xml`. Both messages contain identical extracted attachment content. Sender confirms structure frames are fixed; do not reopen them.
+- Export attachments still contain entry 271's previously stored malformed XR, not a new editor save failure. Morning code fixes edit/save behavior but deliberately did not rewrite old content. Added a narrowly scoped, idempotent SQL maintenance script for this exact entry/segment/target/text snapshot; changed content/target/positions/media abort it. It inserts only the closing parenthesis, preserves target ID/text/offsets, bumps the entry row version, and preserves editor attribution. The committed wrapper requires the deployed pushed commit, full database backup and before/after row snapshots.
+- The current stage select now receives the same status class and palette rules as its options, including disabled selects; all six stage colors are covered by the shared selectors.
+- Archive is functioning as designed in the supplied DE/SV screenshot. The revised request asks for explanation/agreement before changing the feature. Recorded purpose, retained read-only visibility, author/moderator permissions and lack of restore in `comment-archive-behavior.md`; no archive permission change/removal and no email/WhatsApp message sent.
+- Validation: 213 frontend / 424 backend tests passed, zero skips. The isolated PostgreSQL rehearsal executes the exact SQL, verifies fail-closed behavior after an editorial change, idempotency, row-version bump, target identity/UTF-16 ranges and real JSON/XML output. Runtime catalogues passed (763 admin / 129 public).
+- Commit/push, release and guarded data repair pending verification.
+
 ## 2026-12-21 10:13 Asia/Tbilisi — release completed
 
 - Message `1a294db1976c6edf` is handled. Tested implementation commit `cfa101b21130f3a4dc9a3127447bcf84f93f9a4e` was pushed/remote-verified, built from a clean Git archive and deployed at 10:13:11 Asia/Tbilisi.

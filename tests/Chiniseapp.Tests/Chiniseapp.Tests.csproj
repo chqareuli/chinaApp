@@ -21,6 +21,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Update="Fixtures/legacy-reviewed-articles.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../deploy/repair-entry-271-bracket.sql" Link="Fixtures/repair-entry-271-bracket.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
