@@ -4,6 +4,12 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-21 10:13 Asia/Tbilisi — release completed
+
+- Message `1a294db1976c6edf` is handled. Tested implementation commit `cfa101b21130f3a4dc9a3127447bcf84f93f9a4e` was pushed/remote-verified, built from a clean Git archive and deployed at 10:13:11 Asia/Tbilisi.
+- Release/backup: `git-cfa101b21130-20261221T061306Z`. Confirmed exact deployed revision/source archive commit, every new served asset and backend hash through the release script, valid database/media backups, active API/nginx, external HTTP 200 serving `main-LXAQOM4Z.js`, and API/database `ok` / `reachable`.
+- 213 frontend and 423 backend tests passed, zero skips. See `deployment-brackets-archive-2026-12-21.md`. No production entry/comment content was edited as a test; malformed existing XR text is repaired when that XR is edited/saved. Existing unrelated local documentation is preserved.
+
 ## 2026-12-21 10:02 Asia/Tbilisi — new follow-up
 
 - Read message `1a294db1976c6edf` (Validation, received 2026-12-20 19:08:20 UTC), its complete original `CHINESE_GE_Editorial_Panel_Technical_Assignment_2026-12-20.docx` and embedded archive/layout screenshots. Sender confirms previous items 2/7/8/9/10 passed; only XR brackets, comment archive behavior and structure frames require attention. Did not reopen other completed feedback.
@@ -11,7 +17,7 @@ Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then depl
 - Archive root cause: frontend sent DELETE `/comments/{id}` but server exposes POST `/comments/{id}/archive`. Corrected the request. Archiving retains read-only comment text in the thread with an Archived badge; it is not deletion. Author may archive own; Chief/Deputy Chief/Super Admin may archive others. Repeated archive is idempotent; archived text cannot be edited. Restore is not exposed. Added bilingual UI explanation; existing permission boundaries retained and covered by PostgreSQL tests.
 - Structure frames: direct root groups/senses no longer inherit an orange homograph border or padding. Real H blocks keep their orange frames; multiple root senses with shared markers/XR get a shared purple frame. Nested POS/sense/example frames remain.
 - Validation: 213 frontend and 423 backend tests passed, zero skips including isolated PostgreSQL. Runtime catalogue check passed (763 admin / 129 public). Styles compile. A representative local visual preview was attempted but browser localhost access timed out and file navigation was blocked; no completed browser visual acceptance is claimed.
-- Git-only release in progress; message remains pending deployment verification.
+- Git-only release subsequently completed and verified; see completion above.
 
 ## 2026-12-20 18:03 Asia/Tbilisi
 
