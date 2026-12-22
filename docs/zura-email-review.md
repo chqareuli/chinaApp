@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-22 10:15 Asia/Tbilisi — work links deployed; pilot pending
+
+- Name-link/history-participation part of message `1a29a56b0ad46cdc` is completed. Exact pushed implementation `3081a5385f63d68f79f6f3686f898aca806ed417` was built from its Git archive and deployed at 10:15:57 Asia/Tbilisi.
+- Release/backup: `git-3081a5385f63-20261222T061552Z`. Verified exact revision/source archive commit, every served asset/backend hash through the deployment script, active API/nginx, valid database/media backups, external HTTP 200 serving `main-37XS2PPT.js`, and API/database health. Entry counts/stages remain 26 New Entry / 22 ZhReview / 53 KaReview / 254 Ready / 10 Published / 12 Archived (377 total), proving no bulk reset/import was applied.
+- Validation: 217 frontend / 424 backend tests, zero skips, catalogue checks and clean release builds passed. See `deployment-work-links-2026-12-22.md`.
+- HSK part remains pending direct user decision and source/parser review, with the concrete impact/conflict manifest in `hsk1-pilot-preflight-2026-12-22.md` / `.json`. Do not treat email reference as blanket approval to archive/replace all articles. Do not re-read/reimplement completed parts or repeat unchanged pilot findings on routine polling. No emails or WhatsApp messages sent; unrelated workspace files preserved.
+
 ## 2026-12-22 09:56 Asia/Tbilisi — editor work links and HSK request
 
 - Read new message `1a29a56b0ad46cdc` (Validation, December 21 20:41:39 UTC), complete original Word assignment and embedded screenshot, and the supplied HSK workbook using a typed read-only reader. Sender confirms XML/JSON and stage colors are fixed; do not reopen these.
@@ -12,7 +19,7 @@ Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then depl
 - 217 frontend / 424 backend tests passed, zero skips including PostgreSQL prior-stage participation/list-summary consistency. Runtime catalogues passed (763 admin / 129 public).
 - HSK pilot is a separate bulk archive/import request: no data applied. Read-only preflight found 300 unique supplied words, 295 exact legacy source matches, 5 missing exact titles, 269 parser proposals requiring review and 26 blocked parses. Current panel has 377 entries (365 active / 12 archived); 6 title conflicts have existing comments/history/links and one has media. Full per-word manifest and impact report are in `hsk1-pilot-preflight-2026-12-22.json` / `.md`.
 - Bulk archive/replacement exceeds routine feedback fixes and comes only from email reference material; prepare a concrete plan and obtain a direct user decision before applying it. Missing source/parser cases also need resolution. No articles were archived, replaced, imported or moved to a new stage; the existing importer was not run on the live database.
-- UI commit/push/deploy pending. Message is partially processed; do not reimplement the UI or repeat source extraction on routine polling. Pilot remains pending user decision/source review. No email or WhatsApp was sent.
+- UI commit/push/deploy subsequently completed as recorded above. Message is partially processed; do not reimplement the UI or repeat source extraction on routine polling. Pilot remains pending user decision/source review. No email or WhatsApp was sent.
 
 ## 2026-12-21 18:10 Asia/Tbilisi — release and data repair completed
 
