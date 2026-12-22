@@ -4,6 +4,12 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-22 12:19 Asia/Tbilisi — editor-name underlines removed
+
+- Direct user request: remove underlines from newly linked editor names. Removed hover/focus underlines from shared editor work links and entry metadata links; routes, identity colors and pointer behavior unchanged.
+- Pushed implementation `3eb5b7a8c0edf12911c4cf1c9d455e8c4bee9309`; built frontend and published backend from that exact Git archive. Production builds passed with existing budget/dependency warnings. No new tests for this CSS-only change.
+- Established release script completed at 08:19:01 UTC. Release/backup `git-3eb5b7a8c0ed-20261222T081857Z`, main asset `main-FMM7352R.js`. Verified baseline, source/package hashes, served files and backups. Independent follow-up confirmed deployed revision, active API/nginx, healthy database and 377 archived articles. No HSK import or data changes.
+
 ## 2026-12-22 12:07 Asia/Tbilisi — authorized archive completed
 
 - User requested another attempt; SSH recovered. Before execution, independently confirmed API active, unchanged 365 active / 12 archived and source archive commit `8f5c243ab26c47af3336c887d7b78b475f4c70e9`. No earlier archive backup existed.
