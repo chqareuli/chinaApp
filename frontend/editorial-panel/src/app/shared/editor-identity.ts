@@ -86,7 +86,7 @@ export class EditorDirectory {
         color: #4b4da7;
       }
       .work-link { color:inherit; text-decoration:none; cursor:pointer; }
-      .work-link:hover, .work-link:focus-visible { color:inherit; text-decoration:underline; }
+      .work-link:hover, .work-link:focus-visible { color:inherit; text-decoration:none; }
       button {
         font: inherit;
         border: 0;
