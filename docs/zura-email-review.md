@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## Direct user follow-up — archive authorized, execution blocked by SSH
+
+- User explicitly approved archiving the old current-panel articles: “კარგი გადავიტანოთ ძველები არქივში მაშინ”. Archive authorization is now satisfied; do not ask again. HSK import/source corrections remain separate and have not been applied.
+- Fresh read-only server count confirmed 377 total, 365 active and 12 archived. Prepared guarded administrative maintenance in `deploy/archive-existing-2026-12-22.sql` / `.sh`, pushed through commit `8f5c243ab26c47af3336c887d7b78b475f4c70e9` (remote verified). It preserves editorial ownership/content/dependencies, records status history, takes database/media backups and rehearses on a restored database before apply.
+- First shell syntax check stopped before execution because Git archive exported CRLF. Added scoped Git attributes for Unix line endings and pushed the correction. Subsequent upload/execution and multiple independent state-check attempts failed with SSH connection/banner timeouts. No successful archive execution, rehearsal, new backup or service-health verification is claimed. Last confirmed data state is 365 active / 12 archived. Before retrying, inspect current counts, service state and any archive backup/log directory; never blindly repeat an uncertain operation.
+- The runtime release remains `3081a5385f63d68f79f6f3686f898aca806ed417`; newer commits contain maintenance/documentation only. Resume the authorized archive once SSH is available, then record actual outcomes. Do not report completion until independently verified.
+
 ## 2026-12-22 10:15 Asia/Tbilisi — work links deployed; pilot pending
 
 - Name-link/history-participation part of message `1a29a56b0ad46cdc` is completed. Exact pushed implementation `3081a5385f63d68f79f6f3686f898aca806ed417` was built from its Git archive and deployed at 10:15:57 Asia/Tbilisi.
