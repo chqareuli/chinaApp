@@ -41,7 +41,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
                 var type=filter.ScoreKind=="main"?ScoreType.Main:ScoreType.Additional;
                 query=query.Where(e=>e.Status!=EntryStatus.Archived && db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==workEditor && s.ScoreType==type));
             }
-            else query=query.Where(e=>e.CreatedByEditorId==workEditor || db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==workEditor) || db.AuditLogEntries.Any(a=>a.EntityType==nameof(Entry) && a.EntityId==e.Id && a.PerformedByEditorId==workEditor && a.Action==AuditAction.ContentEdited));
+            else query=EditorWorkQuery.ForEditor(query,db.ScoreEntries,db.AuditLogEntries,db.Comments,workEditor);
         }
         var total = await query.CountAsync(ct);
         var entries = await EntryListQuery.Sort(query, filter.Sort)
@@ -399,6 +399,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
                     .ToList()))
         {
             Pinyins = forms.Pinyins, ComplexForms = forms.ComplexForms,
+            MainAuthorEditorId = entry.MainAuthorEditorId, LastEditorEditorId = entry.LastEditorEditorId,
             Markers = tree.Markers, CrossReferences = tree.CrossReferences,
             GramGroups = tree.GramGroups, DirectPoses = tree.DirectPoses, Senses = tree.Senses,
             ValidationIssues = await StructureIssuesAsync(tree, forms, ct)

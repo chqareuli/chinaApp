@@ -75,6 +75,12 @@ public class OpenItemsPostgresTests
                     Assert.Empty(await Notify(status,action,people[0].Id));
             Assert.DoesNotContain(people[1].Id,await Notify(EntryStatus.KaReview,nameof(AuditAction.CommentAdded),people[1].Id));
             Assert.Empty(await Notify(EntryStatus.KaReview,nameof(AuditAction.ContentEdited),people[0].Id,"Comment archived · 评论已归档"));
+            // A previous stage-only colleague remains in the work list after another editor takes over.
+            var priorWork=await entries.GetFilteredListAsync(new(WorkEditorId:people[3].Id),EditorRole.Editor);
+            Assert.Equal(created.Id,Assert.Single(priorWork.Items).Id);
+            Assert.NotEqual(people[3].Id,row.LastEditorEditorId);
+            var workSummary=await scope.ServiceProvider.GetRequiredService<Chiniseapp.Application.Accounting.IAccountingService>().GetEditorDetailAsync(people[3].Id);
+            Assert.Equal(1,workSummary!.EntriesByStatus.Values.Sum());
 
             var target=await entries.CreateAsync(new("不下","bùxià"),people[0].Id,EditorRole.Editor);
             foreach (var role in Enum.GetValues<EditorRole>())

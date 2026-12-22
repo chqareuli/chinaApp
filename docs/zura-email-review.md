@@ -4,6 +4,16 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-22 09:56 Asia/Tbilisi — editor work links and HSK request
+
+- Read new message `1a29a56b0ad46cdc` (Validation, December 21 20:41:39 UTC), complete original Word assignment and embedded screenshot, and the supplied HSK workbook using a typed read-only reader. Sender confirms XML/JSON and stage colors are fixed; do not reopen these.
+- Implemented work-summary links in home author/editor columns, the message conversation heading (not the left conversation selector), notification Quick View, Editorial Work names, and entry author/editor metadata. Links use stable IDs and the existing colleague profile/work dialog, preserve name colors, and underline on hover/focus. Entry detail now returns author/editor IDs; unknown IDs remain plain text.
+- Unified work-list/detail participation to include creation, main/current editor, scores, comments and prior entry history. Work remains visible after another editor becomes the last editor. Existing authorization and score/archive rules are unchanged.
+- 217 frontend / 424 backend tests passed, zero skips including PostgreSQL prior-stage participation/list-summary consistency. Runtime catalogues passed (763 admin / 129 public).
+- HSK pilot is a separate bulk archive/import request: no data applied. Read-only preflight found 300 unique supplied words, 295 exact legacy source matches, 5 missing exact titles, 269 parser proposals requiring review and 26 blocked parses. Current panel has 377 entries (365 active / 12 archived); 6 title conflicts have existing comments/history/links and one has media. Full per-word manifest and impact report are in `hsk1-pilot-preflight-2026-12-22.json` / `.md`.
+- Bulk archive/replacement exceeds routine feedback fixes and comes only from email reference material; prepare a concrete plan and obtain a direct user decision before applying it. Missing source/parser cases also need resolution. No articles were archived, replaced, imported or moved to a new stage; the existing importer was not run on the live database.
+- UI commit/push/deploy pending. Message is partially processed; do not reimplement the UI or repeat source extraction on routine polling. Pilot remains pending user decision/source review. No email or WhatsApp was sent.
+
 ## 2026-12-21 18:10 Asia/Tbilisi — release and data repair completed
 
 - Messages `1a298571772ceb5f` and `1a298599914a4817` are handled. Tested commit `46d11b70700e4aae729ea56a5a50369f70302c64` was pushed/remote-verified and built exclusively from its Git archive. Deployed at 18:09:47 Asia/Tbilisi; guarded entry-271 repair committed at 18:10:00.

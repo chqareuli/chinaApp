@@ -1,4 +1,5 @@
 using Chiniseapp.Application.Accounting;
+using Chiniseapp.Application.Entries;
 using Chiniseapp.Domain.Enums;
 using Chiniseapp.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -20,19 +21,21 @@ public class AccountingService(ChiniseDbContext db) : IAccountingService
             counts.FirstOrDefault(c => c.EditorId == editorId && c.ScoreType == type)?.Count ?? 0;
 
         var work = await db.Entries
-            .Select(e => new { e.Id, e.CreatedByEditorId }).ToListAsync(ct);
+            .Select(e => new { e.Id, e.CreatedByEditorId, e.MainAuthorEditorId, e.LastEditorEditorId }).ToListAsync(ct);
         var scored = await db.ScoreEntries
             .Select(s => new { s.EntryId, s.EditorId }).Distinct().ToListAsync(ct);
-        var contributors = await db.AuditLogEntries.Where(a => a.EntityType == "Entry" && a.Action == AuditAction.ContentEdited)
+        var contributors = await db.AuditLogEntries.Where(a => a.EntityType == "Entry")
             .Select(a => new { EntryId = a.EntityId, EditorId = a.PerformedByEditorId }).Distinct().ToListAsync(ct);
+        var commenters = await db.Comments.Select(c=>new {c.EntryId,EditorId=c.AuthorEditorId}).Distinct().ToListAsync(ct);
 
         return editors
             .Select(e => new EditorScoreSummary(
                 e.Id, e.DisplayName, e.Role.ToString(),
                 CountFor(e.Id, ScoreType.Main),
                 CountFor(e.Id, ScoreType.Additional))
-                { TotalEntries = work.Where(w => w.CreatedByEditorId == e.Id).Select(w => w.Id)
+                { TotalEntries = work.Where(w => w.CreatedByEditorId == e.Id || w.MainAuthorEditorId == e.Id || w.LastEditorEditorId == e.Id).Select(w => w.Id)
                     .Concat(scored.Where(s => s.EditorId == e.Id).Select(s => s.EntryId))
+                    .Concat(commenters.Where(s=>s.EditorId==e.Id && work.Any(w=>w.Id==s.EntryId)).Select(s=>s.EntryId))
                     .Concat(contributors.Where(s => s.EditorId == e.Id && work.Any(w => w.Id == s.EntryId)).Select(s => s.EntryId)).Distinct().Count() })
             .ToList();
     }
@@ -78,9 +81,7 @@ public class AccountingService(ChiniseDbContext db) : IAccountingService
 
         return new EditorAccountingDetail(
             editor.Id, editor.DisplayName, editor.Email, editor.Role.ToString(), editor.CreatedAtUtc, scoresByStatus)
-        { EntriesByStatus = await db.Entries.Where(e=>
-            e.CreatedByEditorId==editorId || db.ScoreEntries.Any(s=>s.EntryId==e.Id && s.EditorId==editorId) ||
-            db.AuditLogEntries.Any(a=>a.EntityType=="Entry" && a.EntityId==e.Id && a.PerformedByEditorId==editorId && a.Action==AuditAction.ContentEdited))
+        { EntriesByStatus = await EditorWorkQuery.ForEditor(db.Entries,db.ScoreEntries,db.AuditLogEntries,db.Comments,editorId)
             .GroupBy(e=>e.Status).Select(g=>new {Status=g.Key,Count=g.Count()}).ToDictionaryAsync(x=>x.Status.ToString(),x=>x.Count,ct) };
     }
 }

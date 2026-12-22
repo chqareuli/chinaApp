@@ -188,6 +188,8 @@
 }
 
 .handoff-ui #cx-entry-v2 {
+  .editor-work-link { text-decoration:none; cursor:pointer; }
+  .editor-work-link:hover, .editor-work-link:focus-visible { text-decoration:underline; }
   fieldset {
     min-width: 0;
     border: 0;

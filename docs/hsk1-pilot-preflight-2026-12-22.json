@@ -1,0 +1,4691 @@
+{
+  "messageId": "1a29a56b0ad46cdc",
+  "preparedAt": "2026-12-22",
+  "mode": "read-only-preflight",
+  "workbook": "HSK_3_0_Chinese_Vocabulary_Levels_1_to_6.xlsx",
+  "workbookSha256": "9880909f9f2f72a28e575cc2dfa3c47c0bde5803ab786e901178ac33c8e6231d",
+  "sheet": "HSK 1",
+  "range": "B6:K35",
+  "requested": 300,
+  "sourceDatabase": "old_dictionary on 116.203.24.175 (read-only)",
+  "destination": "chiniseapp on 178.104.138.129",
+  "destinationEntries": 377,
+  "wouldArchive": 365,
+  "alreadyArchived": 12,
+  "sourceMatches": 295,
+  "missing": [
+    "电影院",
+    "那边",
+    "星期日",
+    "星期天",
+    "中学生"
+  ],
+  "ambiguous": [],
+  "parserProposals": 269,
+  "parserBlocked": 26,
+  "titleConflicts": 6,
+  "requestedStage": "ZhReview",
+  "requestedLastEditor": {
+    "id": 1,
+    "displayName": "ზურა მ."
+  },
+  "applied": false,
+  "approval": "Bulk archive/import exceeds the standing fix-and-deploy scope; user confirmation and missing/blocked source resolution are required before changing data.",
+  "sourceSnapshotSha256": "37b8d6b3b226e80fb9c8d2786c415f95dea04a160922d45425dedf4c3fdb1b50",
+  "words": [
+    {
+      "order": 1,
+      "cell": "B6",
+      "lemma": "爱",
+      "sourceIds": [
+        "6405"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 2,
+      "cell": "C6",
+      "lemma": "八",
+      "sourceIds": [
+        "1091"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 3,
+      "cell": "D6",
+      "lemma": "爸爸",
+      "sourceIds": [
+        "6337"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 4,
+      "cell": "E6",
+      "lemma": "吧",
+      "sourceIds": [
+        "1501"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 5,
+      "cell": "F6",
+      "lemma": "白天",
+      "sourceIds": [
+        "15790"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 6,
+      "cell": "G6",
+      "lemma": "百",
+      "sourceIds": [
+        "6339"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 7,
+      "cell": "H6",
+      "lemma": "半",
+      "sourceIds": [
+        "3191"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 8,
+      "cell": "I6",
+      "lemma": "包子",
+      "sourceIds": [
+        "3200"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 9,
+      "cell": "J6",
+      "lemma": "杯子",
+      "sourceIds": [
+        "4548"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 10,
+      "cell": "K6",
+      "lemma": "本",
+      "sourceIds": [
+        "4533"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 11,
+      "cell": "B7",
+      "lemma": "边",
+      "sourceIds": [
+        "18222"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 12,
+      "cell": "C7",
+      "lemma": "病",
+      "sourceIds": [
+        "19547"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 13,
+      "cell": "D7",
+      "lemma": "不",
+      "sourceIds": [
+        "4787"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 14,
+      "cell": "E7",
+      "lemma": "不客气",
+      "sourceIds": [
+        "5134"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 15,
+      "cell": "F7",
+      "lemma": "不要",
+      "sourceIds": [
+        "20640"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 16,
+      "cell": "G7",
+      "lemma": "菜",
+      "sourceIds": [
+        "10242"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 17,
+      "cell": "H7",
+      "lemma": "茶",
+      "sourceIds": [
+        "10418"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 18,
+      "cell": "I7",
+      "lemma": "唱",
+      "sourceIds": [
+        "22662"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 19,
+      "cell": "J7",
+      "lemma": "超市",
+      "sourceIds": [
+        "13719"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 20,
+      "cell": "K7",
+      "lemma": "车",
+      "sourceIds": [
+        "22804"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 21,
+      "cell": "B8",
+      "lemma": "吃",
+      "sourceIds": [
+        "13771"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 22,
+      "cell": "C8",
+      "lemma": "出租车",
+      "sourceIds": [
+        "31662"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 23,
+      "cell": "D8",
+      "lemma": "穿",
+      "sourceIds": [
+        "13810"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 24,
+      "cell": "E8",
+      "lemma": "打电话",
+      "sourceIds": [
+        "32504"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 25,
+      "cell": "F8",
+      "lemma": "大",
+      "sourceIds": [
+        "13368"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnsupportedSharedSenseDecorations",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 26,
+      "cell": "G8",
+      "lemma": "大家",
+      "sourceIds": [
+        "13372"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 27,
+      "cell": "H8",
+      "lemma": "大学",
+      "sourceIds": [
+        "27795"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 28,
+      "cell": "I8",
+      "lemma": "大学生",
+      "sourceIds": [
+        "39502"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 29,
+      "cell": "J8",
+      "lemma": "到",
+      "sourceIds": [
+        "9837"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 30,
+      "cell": "K8",
+      "lemma": "的",
+      "sourceIds": [
+        "13139"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 31,
+      "cell": "B9",
+      "lemma": "第",
+      "sourceIds": [
+        "28772"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 32,
+      "cell": "C9",
+      "lemma": "弟弟",
+      "sourceIds": [
+        "4687"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 33,
+      "cell": "D9",
+      "lemma": "点",
+      "sourceIds": [
+        "13378"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [
+        {
+          "id": 66,
+          "status": "ready",
+          "dependencies": {
+            "id": 66,
+            "lemma": "点",
+            "media": 0,
+            "scores": 2,
+            "status": "ready",
+            "history": 4,
+            "comments": 1,
+            "incomingLinks": 0,
+            "legacyImportKeys": [
+              "legacy-import:chinese-ge-116-203-24-175:13378"
+            ],
+            "targetedComments": 0
+          }
+        }
+      ],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 34,
+      "cell": "E9",
+      "lemma": "店",
+      "sourceIds": [
+        "29070"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 35,
+      "cell": "F9",
+      "lemma": "电话",
+      "sourceIds": [
+        "13351"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 36,
+      "cell": "G9",
+      "lemma": "电脑",
+      "sourceIds": [
+        "1525"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 37,
+      "cell": "H9",
+      "lemma": "电视",
+      "sourceIds": [
+        "7028"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 38,
+      "cell": "I9",
+      "lemma": "电影",
+      "sourceIds": [
+        "1734"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 39,
+      "cell": "J9",
+      "lemma": "电影院",
+      "sourceIds": [],
+      "sourceMatch": "missing",
+      "parser": "not-run",
+      "issues": [],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 40,
+      "cell": "K9",
+      "lemma": "东西",
+      "sourceIds": [
+        "3129"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "InvalidReferenceDelimiter",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 41,
+      "cell": "B10",
+      "lemma": "都",
+      "sourceIds": [
+        "9892"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 42,
+      "cell": "C10",
+      "lemma": "读",
+      "sourceIds": [
+        "4648"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 43,
+      "cell": "D10",
+      "lemma": "读书",
+      "sourceIds": [
+        "29441"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 44,
+      "cell": "E10",
+      "lemma": "对",
+      "sourceIds": [
+        "13993"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 45,
+      "cell": "F10",
+      "lemma": "对不起",
+      "sourceIds": [
+        "13995"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 46,
+      "cell": "G10",
+      "lemma": "多",
+      "sourceIds": [
+        "9710"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidReferenceDelimiter",
+        "UnparsedExampleText",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 47,
+      "cell": "H10",
+      "lemma": "多少",
+      "sourceIds": [
+        "9708"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 48,
+      "cell": "I10",
+      "lemma": "儿子",
+      "sourceIds": [
+        "9751"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 49,
+      "cell": "J10",
+      "lemma": "二",
+      "sourceIds": [
+        "9752"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 50,
+      "cell": "K10",
+      "lemma": "饭",
+      "sourceIds": [
+        "30653"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 51,
+      "cell": "B11",
+      "lemma": "饭店",
+      "sourceIds": [
+        "30655"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 52,
+      "cell": "C11",
+      "lemma": "房间",
+      "sourceIds": [
+        "4583"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 53,
+      "cell": "D11",
+      "lemma": "非常",
+      "sourceIds": [
+        "4140"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 54,
+      "cell": "E11",
+      "lemma": "飞机",
+      "sourceIds": [
+        "9245"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 55,
+      "cell": "F11",
+      "lemma": "分",
+      "sourceIds": [
+        "10328"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [
+        {
+          "id": 64,
+          "status": "ready",
+          "dependencies": {
+            "id": 64,
+            "lemma": "分",
+            "media": 0,
+            "scores": 2,
+            "status": "ready",
+            "history": 4,
+            "comments": 1,
+            "incomingLinks": 5,
+            "legacyImportKeys": [
+              "legacy-import:chinese-ge-116-203-24-175:10328"
+            ],
+            "targetedComments": 0
+          }
+        }
+      ],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 56,
+      "cell": "G11",
+      "lemma": "分钟",
+      "sourceIds": [
+        "43491"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 57,
+      "cell": "H11",
+      "lemma": "高兴",
+      "sourceIds": [
+        "9775"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 58,
+      "cell": "I11",
+      "lemma": "歌",
+      "sourceIds": [
+        "30785"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 59,
+      "cell": "J11",
+      "lemma": "哥哥",
+      "sourceIds": [
+        "4587"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 60,
+      "cell": "K11",
+      "lemma": "个",
+      "sourceIds": [
+        "14234"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 61,
+      "cell": "B12",
+      "lemma": "给",
+      "sourceIds": [
+        "9778"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 62,
+      "cell": "C12",
+      "lemma": "公司",
+      "sourceIds": [
+        "181"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 63,
+      "cell": "D12",
+      "lemma": "工作",
+      "sourceIds": [
+        "9815"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 64,
+      "cell": "E12",
+      "lemma": "狗",
+      "sourceIds": [
+        "10251"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 65,
+      "cell": "F12",
+      "lemma": "贵",
+      "sourceIds": [
+        "4620"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [
+        {
+          "id": 588,
+          "status": "ka_review",
+          "dependencies": {
+            "id": 588,
+            "lemma": "贵",
+            "media": 0,
+            "scores": 1,
+            "status": "ka_review",
+            "history": 1,
+            "comments": 2,
+            "incomingLinks": 2,
+            "legacyImportKeys": [
+              "legacy-import:chinese-ge-116-203-24-175:4620"
+            ],
+            "targetedComments": 0
+          }
+        }
+      ],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 66,
+      "cell": "G12",
+      "lemma": "国",
+      "sourceIds": [
+        "29328"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 67,
+      "cell": "H12",
+      "lemma": "还",
+      "sourceIds": [
+        "14348"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 68,
+      "cell": "I12",
+      "lemma": "孩子",
+      "sourceIds": [
+        "9781"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 69,
+      "cell": "J12",
+      "lemma": "汉语",
+      "sourceIds": [
+        "1123"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 70,
+      "cell": "K12",
+      "lemma": "汉字",
+      "sourceIds": [
+        "6225"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 71,
+      "cell": "B13",
+      "lemma": "好",
+      "sourceIds": [
+        "5820"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 72,
+      "cell": "C13",
+      "lemma": "好吃",
+      "sourceIds": [
+        "14259"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 73,
+      "cell": "D13",
+      "lemma": "好看",
+      "sourceIds": [
+        "28795"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 74,
+      "cell": "E13",
+      "lemma": "好听",
+      "sourceIds": [
+        "3216"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 75,
+      "cell": "F13",
+      "lemma": "好玩儿",
+      "sourceIds": [
+        "28775"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 76,
+      "cell": "G13",
+      "lemma": "号",
+      "sourceIds": [
+        "14261"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 77,
+      "cell": "H13",
+      "lemma": "喝",
+      "sourceIds": [
+        "14267"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 78,
+      "cell": "I13",
+      "lemma": "和",
+      "sourceIds": [
+        "14268"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [
+        {
+          "id": 1,
+          "status": "archived",
+          "dependencies": {
+            "id": 1,
+            "lemma": "和",
+            "media": 1,
+            "scores": 2,
+            "status": "archived",
+            "history": 45,
+            "comments": 6,
+            "incomingLinks": 0,
+            "legacyImportKeys": [],
+            "targetedComments": 0
+          }
+        }
+      ],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 79,
+      "cell": "J13",
+      "lemma": "很",
+      "sourceIds": [
+        "9794"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 80,
+      "cell": "K13",
+      "lemma": "后",
+      "sourceIds": [
+        "28001"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 81,
+      "cell": "B14",
+      "lemma": "回",
+      "sourceIds": [
+        "1209"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "HomographPronunciationNeedsReview",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 82,
+      "cell": "C14",
+      "lemma": "会",
+      "sourceIds": [
+        "8139"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 83,
+      "cell": "D14",
+      "lemma": "火车",
+      "sourceIds": [
+        "1213"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 84,
+      "cell": "E14",
+      "lemma": "鸡蛋",
+      "sourceIds": [
+        "1210"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 85,
+      "cell": "F14",
+      "lemma": "几",
+      "sourceIds": [
+        "6427"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 86,
+      "cell": "G14",
+      "lemma": "家",
+      "sourceIds": [
+        "6046"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 87,
+      "cell": "H14",
+      "lemma": "家人",
+      "sourceIds": [
+        "50915"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 88,
+      "cell": "I14",
+      "lemma": "见",
+      "sourceIds": [
+        "24565"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 89,
+      "cell": "J14",
+      "lemma": "件",
+      "sourceIds": [
+        "6340"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 90,
+      "cell": "K14",
+      "lemma": "饺子",
+      "sourceIds": [
+        "9844"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 91,
+      "cell": "B15",
+      "lemma": "叫",
+      "sourceIds": [
+        "6435"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 92,
+      "cell": "C15",
+      "lemma": "姐姐",
+      "sourceIds": [
+        "1255"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 93,
+      "cell": "D15",
+      "lemma": "今年",
+      "sourceIds": [
+        "25601"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 94,
+      "cell": "E15",
+      "lemma": "今天",
+      "sourceIds": [
+        "1256"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 95,
+      "cell": "F15",
+      "lemma": "九",
+      "sourceIds": [
+        "1193"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 96,
+      "cell": "G15",
+      "lemma": "觉得",
+      "sourceIds": [
+        "1274"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 97,
+      "cell": "H15",
+      "lemma": "开",
+      "sourceIds": [
+        "1281"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 98,
+      "cell": "I15",
+      "lemma": "开车",
+      "sourceIds": [
+        "26889"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 99,
+      "cell": "J15",
+      "lemma": "看",
+      "sourceIds": [
+        "6462"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 100,
+      "cell": "K15",
+      "lemma": "看病",
+      "sourceIds": [
+        "27031"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 101,
+      "cell": "B16",
+      "lemma": "看见",
+      "sourceIds": [
+        "1280"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 102,
+      "cell": "C16",
+      "lemma": "可以",
+      "sourceIds": [
+        "6459"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 103,
+      "cell": "D16",
+      "lemma": "课",
+      "sourceIds": [
+        "1296"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 104,
+      "cell": "E16",
+      "lemma": "口",
+      "sourceIds": [
+        "6479"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 105,
+      "cell": "F16",
+      "lemma": "块",
+      "sourceIds": [
+        "1324"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 106,
+      "cell": "G16",
+      "lemma": "来",
+      "sourceIds": [
+        "2843"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 107,
+      "cell": "H16",
+      "lemma": "老师",
+      "sourceIds": [
+        "6644"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 108,
+      "cell": "I16",
+      "lemma": "了",
+      "sourceIds": [
+        "75087"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 109,
+      "cell": "J16",
+      "lemma": "冷",
+      "sourceIds": [
+        "1532"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnparsedExampleText",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 110,
+      "cell": "K16",
+      "lemma": "里",
+      "sourceIds": [
+        "6720"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 111,
+      "cell": "B17",
+      "lemma": "两",
+      "sourceIds": [
+        "1572"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 112,
+      "cell": "C17",
+      "lemma": "零",
+      "sourceIds": [
+        "1573"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 113,
+      "cell": "D17",
+      "lemma": "六",
+      "sourceIds": [
+        "6736"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "HomographPronunciationNeedsReview",
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 114,
+      "cell": "E17",
+      "lemma": "妈妈",
+      "sourceIds": [
+        "1833"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 115,
+      "cell": "F17",
+      "lemma": "吗",
+      "sourceIds": [
+        "7153"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 116,
+      "cell": "G17",
+      "lemma": "买",
+      "sourceIds": [
+        "7154"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 117,
+      "cell": "H17",
+      "lemma": "卖",
+      "sourceIds": [
+        "2151"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 118,
+      "cell": "I17",
+      "lemma": "忙",
+      "sourceIds": [
+        "2254"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 119,
+      "cell": "J17",
+      "lemma": "猫",
+      "sourceIds": [
+        "6976"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 120,
+      "cell": "K17",
+      "lemma": "没关系",
+      "sourceIds": [
+        "6986"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 121,
+      "cell": "B18",
+      "lemma": "没事",
+      "sourceIds": [
+        "2274"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 122,
+      "cell": "C18",
+      "lemma": "没有",
+      "sourceIds": [
+        "7507"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnparsedExampleText",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 123,
+      "cell": "D18",
+      "lemma": "妹妹",
+      "sourceIds": [
+        "1774"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 124,
+      "cell": "E18",
+      "lemma": "们",
+      "sourceIds": [
+        "25118"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 125,
+      "cell": "F18",
+      "lemma": "米饭",
+      "sourceIds": [
+        "7522"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 126,
+      "cell": "G18",
+      "lemma": "面包",
+      "sourceIds": [
+        "2463"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 127,
+      "cell": "H18",
+      "lemma": "面条儿",
+      "sourceIds": [
+        "2504"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 128,
+      "cell": "I18",
+      "lemma": "明年",
+      "sourceIds": [
+        "7743"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 129,
+      "cell": "J18",
+      "lemma": "明天",
+      "sourceIds": [
+        "7772"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 130,
+      "cell": "K18",
+      "lemma": "名字",
+      "sourceIds": [
+        "2677"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 131,
+      "cell": "B19",
+      "lemma": "哪",
+      "sourceIds": [
+        "2905"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 132,
+      "cell": "C19",
+      "lemma": "哪个",
+      "sourceIds": [
+        "2867"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 133,
+      "cell": "D19",
+      "lemma": "哪里",
+      "sourceIds": [
+        "2906"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 134,
+      "cell": "E19",
+      "lemma": "哪儿",
+      "sourceIds": [
+        "2868"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 135,
+      "cell": "F19",
+      "lemma": "哪些",
+      "sourceIds": [
+        "8040"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 136,
+      "cell": "G19",
+      "lemma": "那",
+      "sourceIds": [
+        "8068"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 137,
+      "cell": "H19",
+      "lemma": "那边",
+      "sourceIds": [],
+      "sourceMatch": "missing",
+      "parser": "not-run",
+      "issues": [],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 138,
+      "cell": "I19",
+      "lemma": "那个",
+      "sourceIds": [
+        "2909"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 139,
+      "cell": "J19",
+      "lemma": "那里",
+      "sourceIds": [
+        "8044"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 140,
+      "cell": "K19",
+      "lemma": "那儿",
+      "sourceIds": [
+        "8042"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 141,
+      "cell": "B20",
+      "lemma": "那些",
+      "sourceIds": [
+        "8045"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 142,
+      "cell": "C20",
+      "lemma": "男",
+      "sourceIds": [
+        "8352"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 143,
+      "cell": "D20",
+      "lemma": "男朋友",
+      "sourceIds": [
+        "8375"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 144,
+      "cell": "E20",
+      "lemma": "呢",
+      "sourceIds": [
+        "8500"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 145,
+      "cell": "F20",
+      "lemma": "能",
+      "sourceIds": [
+        "3355"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 146,
+      "cell": "G20",
+      "lemma": "你",
+      "sourceIds": [
+        "3376"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 147,
+      "cell": "H20",
+      "lemma": "你好",
+      "sourceIds": [
+        "8528"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 148,
+      "cell": "I20",
+      "lemma": "你们",
+      "sourceIds": [
+        "5292"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 149,
+      "cell": "J20",
+      "lemma": "年",
+      "sourceIds": [
+        "8561"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 150,
+      "cell": "K20",
+      "lemma": "您",
+      "sourceIds": [
+        "8761"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 151,
+      "cell": "B21",
+      "lemma": "牛奶",
+      "sourceIds": [
+        "8801"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 152,
+      "cell": "C21",
+      "lemma": "女",
+      "sourceIds": [
+        "3288"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 153,
+      "cell": "D21",
+      "lemma": "女儿",
+      "sourceIds": [
+        "3244"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 154,
+      "cell": "E21",
+      "lemma": "女朋友",
+      "sourceIds": [
+        "3259"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 155,
+      "cell": "F21",
+      "lemma": "女士",
+      "sourceIds": [
+        "3266"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 156,
+      "cell": "G21",
+      "lemma": "朋友",
+      "sourceIds": [
+        "9271"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 157,
+      "cell": "H21",
+      "lemma": "便宜",
+      "sourceIds": [
+        "9296"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 158,
+      "cell": "I21",
+      "lemma": "漂亮",
+      "sourceIds": [
+        "9838"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 159,
+      "cell": "J21",
+      "lemma": "苹果",
+      "sourceIds": [
+        "4096"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 160,
+      "cell": "K21",
+      "lemma": "七",
+      "sourceIds": [
+        "4123"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 161,
+      "cell": "B22",
+      "lemma": "起床",
+      "sourceIds": [
+        "9336"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 162,
+      "cell": "C22",
+      "lemma": "千",
+      "sourceIds": [
+        "4572"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 163,
+      "cell": "D22",
+      "lemma": "前",
+      "sourceIds": [
+        "23761"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 164,
+      "cell": "E22",
+      "lemma": "钱",
+      "sourceIds": [
+        "9545"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 165,
+      "cell": "F22",
+      "lemma": "请",
+      "sourceIds": [
+        "9549"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 166,
+      "cell": "G22",
+      "lemma": "请问",
+      "sourceIds": [
+        "23132"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 167,
+      "cell": "H22",
+      "lemma": "去",
+      "sourceIds": [
+        "9550"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 168,
+      "cell": "I22",
+      "lemma": "去年",
+      "sourceIds": [
+        "4486"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 169,
+      "cell": "J22",
+      "lemma": "热",
+      "sourceIds": [
+        "4458"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "MissingDefinitionTerminator",
+        "UnparsedExampleText",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 170,
+      "cell": "K22",
+      "lemma": "人",
+      "sourceIds": [
+        "4440"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 171,
+      "cell": "B23",
+      "lemma": "认识",
+      "sourceIds": [
+        "4531"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 172,
+      "cell": "C23",
+      "lemma": "日",
+      "sourceIds": [
+        "4560"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 173,
+      "cell": "D23",
+      "lemma": "三",
+      "sourceIds": [
+        "4425"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 174,
+      "cell": "E23",
+      "lemma": "商店",
+      "sourceIds": [
+        "9591"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 175,
+      "cell": "F23",
+      "lemma": "上",
+      "sourceIds": [
+        "9773"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 176,
+      "cell": "G23",
+      "lemma": "上班",
+      "sourceIds": [
+        "20350"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 177,
+      "cell": "H23",
+      "lemma": "上课",
+      "sourceIds": [
+        "20322"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 178,
+      "cell": "I23",
+      "lemma": "上午",
+      "sourceIds": [
+        "4434"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 179,
+      "cell": "J23",
+      "lemma": "上学",
+      "sourceIds": [
+        "19895"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 180,
+      "cell": "K23",
+      "lemma": "少",
+      "sourceIds": [
+        "4607"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 181,
+      "cell": "B24",
+      "lemma": "谁",
+      "sourceIds": [
+        "4605"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 182,
+      "cell": "C24",
+      "lemma": "什么",
+      "sourceIds": [
+        "9725"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 183,
+      "cell": "D24",
+      "lemma": "生病",
+      "sourceIds": [
+        "4437"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 184,
+      "cell": "E24",
+      "lemma": "十",
+      "sourceIds": [
+        "9789"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 185,
+      "cell": "F24",
+      "lemma": "时候",
+      "sourceIds": [
+        "9790"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 186,
+      "cell": "G24",
+      "lemma": "时间",
+      "sourceIds": [
+        "9792"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 187,
+      "cell": "H24",
+      "lemma": "事",
+      "sourceIds": [
+        "22461"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 188,
+      "cell": "I24",
+      "lemma": "是",
+      "sourceIds": [
+        "4830"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [
+        {
+          "id": 61,
+          "status": "ready",
+          "dependencies": {
+            "id": 61,
+            "lemma": "是",
+            "media": 0,
+            "scores": 2,
+            "status": "ready",
+            "history": 4,
+            "comments": 1,
+            "incomingLinks": 6,
+            "legacyImportKeys": [
+              "legacy-import:chinese-ge-116-203-24-175:4830"
+            ],
+            "targetedComments": 0
+          }
+        }
+      ],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 189,
+      "cell": "J24",
+      "lemma": "手机",
+      "sourceIds": [
+        "8067"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 190,
+      "cell": "K24",
+      "lemma": "书",
+      "sourceIds": [
+        "9818"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 191,
+      "cell": "B25",
+      "lemma": "书店",
+      "sourceIds": [
+        "21685"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 192,
+      "cell": "C25",
+      "lemma": "水",
+      "sourceIds": [
+        "6326"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 193,
+      "cell": "D25",
+      "lemma": "水果",
+      "sourceIds": [
+        "7935"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 194,
+      "cell": "E25",
+      "lemma": "睡",
+      "sourceIds": [
+        "21480"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 195,
+      "cell": "F25",
+      "lemma": "睡觉",
+      "sourceIds": [
+        "6328"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 196,
+      "cell": "G25",
+      "lemma": "说",
+      "sourceIds": [
+        "4685"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 197,
+      "cell": "H25",
+      "lemma": "说话",
+      "sourceIds": [
+        "5882"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "InvalidReferenceDelimiter",
+        "MissingDefinitionTerminator",
+        "IncompleteExample",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 198,
+      "cell": "I25",
+      "lemma": "四",
+      "sourceIds": [
+        "6330"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 199,
+      "cell": "J25",
+      "lemma": "岁",
+      "sourceIds": [
+        "1125"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 200,
+      "cell": "K25",
+      "lemma": "他",
+      "sourceIds": [
+        "1127"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 201,
+      "cell": "B26",
+      "lemma": "它",
+      "sourceIds": [
+        "1129"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 202,
+      "cell": "C26",
+      "lemma": "她",
+      "sourceIds": [
+        "1131"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 203,
+      "cell": "D26",
+      "lemma": "他们",
+      "sourceIds": [
+        "20792"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 204,
+      "cell": "E26",
+      "lemma": "它们",
+      "sourceIds": [
+        "20796"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 205,
+      "cell": "F26",
+      "lemma": "她们",
+      "sourceIds": [
+        "20795"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 206,
+      "cell": "G26",
+      "lemma": "太",
+      "sourceIds": [
+        "9854"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 207,
+      "cell": "H26",
+      "lemma": "天",
+      "sourceIds": [
+        "7277"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 208,
+      "cell": "I26",
+      "lemma": "天气",
+      "sourceIds": [
+        "1097"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 209,
+      "cell": "J26",
+      "lemma": "听",
+      "sourceIds": [
+        "453"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "InvalidSenseSequence",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 210,
+      "cell": "K26",
+      "lemma": "听见",
+      "sourceIds": [
+        "20150"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 211,
+      "cell": "B27",
+      "lemma": "同学",
+      "sourceIds": [
+        "1100"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 212,
+      "cell": "C27",
+      "lemma": "外",
+      "sourceIds": [
+        "8733"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 213,
+      "cell": "D27",
+      "lemma": "外边",
+      "sourceIds": [
+        "3545"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 214,
+      "cell": "E27",
+      "lemma": "玩",
+      "sourceIds": [
+        "8850"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 215,
+      "cell": "F27",
+      "lemma": "晚",
+      "sourceIds": [
+        "19273"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 216,
+      "cell": "G27",
+      "lemma": "晚饭",
+      "sourceIds": [
+        "19278"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 217,
+      "cell": "H27",
+      "lemma": "晚上",
+      "sourceIds": [
+        "6303"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 218,
+      "cell": "I27",
+      "lemma": "喂",
+      "sourceIds": [
+        "6308"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 219,
+      "cell": "J27",
+      "lemma": "问",
+      "sourceIds": [
+        "6305"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 220,
+      "cell": "K27",
+      "lemma": "问题",
+      "sourceIds": [
+        "5804"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 221,
+      "cell": "B28",
+      "lemma": "我",
+      "sourceIds": [
+        "6310"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 222,
+      "cell": "C28",
+      "lemma": "我们",
+      "sourceIds": [
+        "1109"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 223,
+      "cell": "D28",
+      "lemma": "五",
+      "sourceIds": [
+        "8018"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 224,
+      "cell": "E28",
+      "lemma": "午饭",
+      "sourceIds": [
+        "13501"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 225,
+      "cell": "F28",
+      "lemma": "喜欢",
+      "sourceIds": [
+        "6313"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 226,
+      "cell": "G28",
+      "lemma": "下",
+      "sourceIds": [
+        "6320"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "InvalidSenseSequence",
+        "UnassignedPrefix",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 227,
+      "cell": "H28",
+      "lemma": "下雨",
+      "sourceIds": [
+        "6317"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 228,
+      "cell": "I28",
+      "lemma": "下班",
+      "sourceIds": [
+        "54024"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 229,
+      "cell": "J28",
+      "lemma": "下课",
+      "sourceIds": [
+        "55055"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 230,
+      "cell": "K28",
+      "lemma": "下午",
+      "sourceIds": [
+        "6316"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 231,
+      "cell": "B29",
+      "lemma": "先生",
+      "sourceIds": [
+        "1132"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 232,
+      "cell": "C29",
+      "lemma": "现在",
+      "sourceIds": [
+        "6332"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 233,
+      "cell": "D29",
+      "lemma": "想",
+      "sourceIds": [
+        "1147"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 234,
+      "cell": "E29",
+      "lemma": "小",
+      "sourceIds": [
+        "6347"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 235,
+      "cell": "F29",
+      "lemma": "小朋友",
+      "sourceIds": [
+        "18588"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 236,
+      "cell": "G29",
+      "lemma": "小时",
+      "sourceIds": [
+        "6346"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 237,
+      "cell": "H29",
+      "lemma": "小学",
+      "sourceIds": [
+        "18619"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 238,
+      "cell": "I29",
+      "lemma": "小学生",
+      "sourceIds": [
+        "78016"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 239,
+      "cell": "J29",
+      "lemma": "些",
+      "sourceIds": [
+        "1155"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 240,
+      "cell": "K29",
+      "lemma": "写",
+      "sourceIds": [
+        "1156"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 241,
+      "cell": "B30",
+      "lemma": "谢谢",
+      "sourceIds": [
+        "983"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 242,
+      "cell": "C30",
+      "lemma": "新",
+      "sourceIds": [
+        "1157"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 243,
+      "cell": "D30",
+      "lemma": "星期",
+      "sourceIds": [
+        "1161"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 244,
+      "cell": "E30",
+      "lemma": "星期日",
+      "sourceIds": [],
+      "sourceMatch": "missing",
+      "parser": "not-run",
+      "issues": [],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 245,
+      "cell": "F30",
+      "lemma": "星期天",
+      "sourceIds": [],
+      "sourceMatch": "missing",
+      "parser": "not-run",
+      "issues": [],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 246,
+      "cell": "G30",
+      "lemma": "休息",
+      "sourceIds": [
+        "1163"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 247,
+      "cell": "H30",
+      "lemma": "学",
+      "sourceIds": [
+        "19740"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 248,
+      "cell": "I30",
+      "lemma": "学生",
+      "sourceIds": [
+        "1166"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 249,
+      "cell": "J30",
+      "lemma": "学习",
+      "sourceIds": [
+        "1169"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 250,
+      "cell": "K30",
+      "lemma": "学校",
+      "sourceIds": [
+        "6354"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 251,
+      "cell": "B31",
+      "lemma": "雪",
+      "sourceIds": [
+        "6357"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 252,
+      "cell": "C31",
+      "lemma": "要",
+      "sourceIds": [
+        "6360"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 253,
+      "cell": "D31",
+      "lemma": "也",
+      "sourceIds": [
+        "1171"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 254,
+      "cell": "E31",
+      "lemma": "一",
+      "sourceIds": [
+        "6387"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "InvalidReferenceDelimiter",
+        "HomographPronunciationNeedsReview",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 255,
+      "cell": "F31",
+      "lemma": "衣服",
+      "sourceIds": [
+        "6361"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 256,
+      "cell": "G31",
+      "lemma": "医生",
+      "sourceIds": [
+        "1179"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 257,
+      "cell": "H31",
+      "lemma": "医院",
+      "sourceIds": [
+        "1172"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 258,
+      "cell": "I31",
+      "lemma": "一半",
+      "sourceIds": [
+        "57182"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 259,
+      "cell": "J31",
+      "lemma": "一下",
+      "sourceIds": [
+        "18067"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 260,
+      "cell": "K31",
+      "lemma": "椅子",
+      "sourceIds": [
+        "6366"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 261,
+      "cell": "B32",
+      "lemma": "一点儿",
+      "sourceIds": [
+        "18291"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 262,
+      "cell": "C32",
+      "lemma": "一些",
+      "sourceIds": [
+        "18063"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 263,
+      "cell": "D32",
+      "lemma": "有",
+      "sourceIds": [
+        "1196"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [
+        {
+          "id": 584,
+          "status": "ka_review",
+          "dependencies": {
+            "id": 584,
+            "lemma": "有",
+            "media": 0,
+            "scores": 1,
+            "status": "ka_review",
+            "history": 1,
+            "comments": 47,
+            "incomingLinks": 2,
+            "legacyImportKeys": [
+              "legacy-import:chinese-ge-116-203-24-175:1196"
+            ],
+            "targetedComments": 0
+          }
+        }
+      ],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 264,
+      "cell": "E32",
+      "lemma": "有的",
+      "sourceIds": [
+        "83198"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 265,
+      "cell": "F32",
+      "lemma": "有点儿",
+      "sourceIds": [
+        "17243"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 266,
+      "cell": "G32",
+      "lemma": "有些",
+      "sourceIds": [
+        "83311"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 267,
+      "cell": "H32",
+      "lemma": "雨",
+      "sourceIds": [
+        "14401"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 268,
+      "cell": "I32",
+      "lemma": "元",
+      "sourceIds": [
+        "1680"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 269,
+      "cell": "J32",
+      "lemma": "月",
+      "sourceIds": [
+        "1197"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 270,
+      "cell": "K32",
+      "lemma": "再",
+      "sourceIds": [
+        "1201"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 271,
+      "cell": "B33",
+      "lemma": "在",
+      "sourceIds": [
+        "6382"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 272,
+      "cell": "C33",
+      "lemma": "再见",
+      "sourceIds": [
+        "9740"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 273,
+      "cell": "D33",
+      "lemma": "早",
+      "sourceIds": [
+        "16079"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 274,
+      "cell": "E33",
+      "lemma": "早饭",
+      "sourceIds": [
+        "13333"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 275,
+      "cell": "F33",
+      "lemma": "早上",
+      "sourceIds": [
+        "1199"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 276,
+      "cell": "G33",
+      "lemma": "怎么",
+      "sourceIds": [
+        "6381"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 277,
+      "cell": "H33",
+      "lemma": "怎么样",
+      "sourceIds": [
+        "1202"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 278,
+      "cell": "I33",
+      "lemma": "找",
+      "sourceIds": [
+        "1214"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 279,
+      "cell": "J33",
+      "lemma": "这",
+      "sourceIds": [
+        "6397"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "IncompleteExample",
+        "DuplicatePosGroupsNeedReview",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 280,
+      "cell": "K33",
+      "lemma": "这边",
+      "sourceIds": [
+        "15698"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 281,
+      "cell": "B34",
+      "lemma": "这个",
+      "sourceIds": [
+        "15696"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnparsedExampleText",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 282,
+      "cell": "C34",
+      "lemma": "这里",
+      "sourceIds": [
+        "15695"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 283,
+      "cell": "D34",
+      "lemma": "这儿",
+      "sourceIds": [
+        "6396"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 284,
+      "cell": "E34",
+      "lemma": "这些",
+      "sourceIds": [
+        "15692"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 285,
+      "cell": "F34",
+      "lemma": "真",
+      "sourceIds": [
+        "6400"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "UnparsedExampleText",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 286,
+      "cell": "G34",
+      "lemma": "正在",
+      "sourceIds": [
+        "6399"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 287,
+      "cell": "H34",
+      "lemma": "只",
+      "sourceIds": [
+        "1218"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 288,
+      "cell": "I34",
+      "lemma": "知道",
+      "sourceIds": [
+        "6398"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 289,
+      "cell": "J34",
+      "lemma": "中国",
+      "sourceIds": [
+        "1225"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 290,
+      "cell": "K34",
+      "lemma": "中文",
+      "sourceIds": [
+        "4958"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 291,
+      "cell": "B35",
+      "lemma": "中午",
+      "sourceIds": [
+        "6403"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 292,
+      "cell": "C35",
+      "lemma": "中学",
+      "sourceIds": [
+        "15100"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 293,
+      "cell": "D35",
+      "lemma": "中学生",
+      "sourceIds": [],
+      "sourceMatch": "missing",
+      "parser": "not-run",
+      "issues": [],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 294,
+      "cell": "E35",
+      "lemma": "住",
+      "sourceIds": [
+        "1233"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 295,
+      "cell": "F35",
+      "lemma": "桌子",
+      "sourceIds": [
+        "6410"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 296,
+      "cell": "G35",
+      "lemma": "字",
+      "sourceIds": [
+        "1236"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 297,
+      "cell": "H35",
+      "lemma": "昨天",
+      "sourceIds": [
+        "1244"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 298,
+      "cell": "I35",
+      "lemma": "坐",
+      "sourceIds": [
+        "6421"
+      ],
+      "sourceMatch": "exact",
+      "parser": "blocked",
+      "issues": [
+        "UnassignedPrefix",
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 299,
+      "cell": "J35",
+      "lemma": "做",
+      "sourceIds": [
+        "1247"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    },
+    {
+      "order": 300,
+      "cell": "K35",
+      "lemma": "做饭",
+      "sourceIds": [
+        "8610"
+      ],
+      "sourceMatch": "exact",
+      "parser": "proposal-needs-review",
+      "issues": [
+        "MissingDefinitionTerminator",
+        "StagingDraftNeedsEditorialReview"
+      ],
+      "existingEntries": [],
+      "sourcePictureBytes": 0
+    }
+  ]
+}

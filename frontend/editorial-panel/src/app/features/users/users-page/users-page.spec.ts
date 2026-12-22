@@ -1,8 +1,8 @@
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { AccountingService } from '../../../core/services/accounting.service';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { BehaviorSubject, of } from 'rxjs';
 import {
   CreateEditorRequest,
   EditorListItem,
@@ -44,12 +44,15 @@ describe('UsersPage reference design', () => {
   let fixture: ComponentFixture<UsersPage>;
   let page: UsersPage;
   let service: ServiceStub;
+  let query: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   beforeEach(async () => {
     service = new ServiceStub();
+    query = new BehaviorSubject(convertToParamMap({}));
     await TestBed.configureTestingModule({
       imports: [UsersPage],
       providers: [
         provideRouter([]),
+        { provide: ActivatedRoute, useValue: {queryParamMap:query} },
         { provide: AuthService, useValue: { editor: () => ({ role: 'SuperAdmin' }) } },
         { provide: AccountingService, useValue: { getEditorDetail: () => of(null) } },
         { provide: EditorsService, useValue: service },
@@ -58,6 +61,18 @@ describe('UsersPage reference design', () => {
     fixture = TestBed.createComponent(UsersPage);
     page = fixture.componentInstance;
     fixture.detectChanges();
+  });
+  it('opens the requested work summary when the colleague is not the current account', () => {
+    page.editors.set([editor]);query.next(convertToParamMap({workEditorId:String(editor.id)}));
+    fixture.detectChanges();expect(page.profile()?.id).toBe(editor.id);
+    expect(fixture.nativeElement.querySelector('.editor-profile-dialog')).not.toBeNull();
+    query.next(convertToParamMap({}));fixture.detectChanges();expect(page.profile()).toBeNull();
+  });
+  it('resolves a direct work link after the editor directory finishes loading', () => {
+    vi.spyOn(service,'list').mockReturnValue(of([editor]));
+    query.next(convertToParamMap({workEditorId:String(editor.id)}));
+    const routed=TestBed.createComponent(UsersPage);routed.detectChanges();
+    expect(routed.componentInstance.profile()?.id).toBe(editor.id);
   });
   it('uses all seven reference fields and English–Chinese labels', () => {
     page.toggleCreate();

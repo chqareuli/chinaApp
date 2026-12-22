@@ -1,5 +1,6 @@
 import { uiText } from '../../../core/i18n/ui-text';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { getStatusMeta } from '../../../shared/status-badge/status-badge';
 import { EditorIdentity, EditorDirectory } from '../../../shared/editor-identity';
 import { DatePipe } from '@angular/common';
@@ -8,6 +9,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   OnInit,
   signal,
@@ -55,6 +57,10 @@ export class UsersPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly accounting = inject(AccountingService);
   private readonly directory = inject(EditorDirectory);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
+  private requestedWorkEditor: number | null = null;
   readonly profile = signal<EditorListItem | null>(null);
   readonly work = signal<EditorAccountingDetail | null>(null);
   readonly workError = signal('');
@@ -178,13 +184,30 @@ export class UsersPage implements OnInit {
     isSupervisor: [false],
   });
   ngOnInit(): void {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      const previous = this.requestedWorkEditor;
+      const id = Number(params.get('workEditorId'));
+      this.requestedWorkEditor = Number.isSafeInteger(id) && id > 0 ? id : null;
+      if (previous && !this.requestedWorkEditor) this.profile.set(null);
+      this.openRequestedWork();
+    });
     this.service
       .list()
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (items) => this.editors.set(items),
+        next: (items) => { this.editors.set(items); this.openRequestedWork(); },
         error: () => this.error.set(uiText('text_864b880a8351')),
       });
+  }
+  private openRequestedWork(): void {
+    const editor = this.editors().find(item => item.id === this.requestedWorkEditor);
+    if (editor && this.profile()?.id !== editor.id) this.openProfile(editor);
+  }
+  closeProfile(): void {
+    this.profile.set(null);
+    if (this.requestedWorkEditor) void this.router.navigate([], {
+      relativeTo: this.route, queryParams: {workEditorId:null}, queryParamsHandling:'merge',
+    });
   }
   roleFor(e: EditorListItem): EditorRole {
     return e.editorialRole || e.role;

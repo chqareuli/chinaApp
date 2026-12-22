@@ -353,10 +353,14 @@
           > {{ uiText('text_3660db45f50e') }} <strong class="entry-number">#{{ item.id }}</strong></span
         ><span class="meta-separator">|</span
         ><span
-          > {{ uiText('text_ba746f6a670f') }} <strong class="entry-person">{{ item.mainAuthorDisplayName || '—' }}</strong></span
+          > {{ uiText('text_ba746f6a670f') }} @if (item.mainAuthorEditorId) {
+            <a class="entry-person editor-work-link" [routerLink]="['/adminpanel/users']" [queryParams]="{workEditorId:item.mainAuthorEditorId}"><strong>{{ item.mainAuthorDisplayName }}</strong></a>
+          } @else { <strong class="entry-person">{{ item.mainAuthorDisplayName || '—' }}</strong> }</span
         ><span class="meta-separator">|</span
         ><span
-          > {{ uiText('text_01cbd8ca66dc') }} <strong class="entry-person">{{ item.lastEditorDisplayName }}</strong></span
+          > {{ uiText('text_01cbd8ca66dc') }} @if (item.lastEditorEditorId) {
+            <a class="entry-person editor-work-link" [routerLink]="['/adminpanel/users']" [queryParams]="{workEditorId:item.lastEditorEditorId}"><strong>{{ item.lastEditorDisplayName }}</strong></a>
+          } @else { <strong class="entry-person">{{ item.lastEditorDisplayName }}</strong> }</span
         ><span>{{ item.updatedAtUtc | date: 'yyyy-MM-dd HH:mm' : '+0400' }}</span
         ><button
           class="btn btn-ghost history-toggle"

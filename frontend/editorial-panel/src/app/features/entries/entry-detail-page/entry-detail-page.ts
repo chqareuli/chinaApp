@@ -22,7 +22,7 @@ import {
   QueryList,
 } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   catchError,
@@ -81,6 +81,7 @@ type EntryNotesTab = 'reference' | 'comments' | 'support';
 @Component({
   selector: 'app-entry-detail-page',
   imports: [
+    RouterLink,
     EditorialValidationBanner,
     DatePipe,
     DecimalPipe,

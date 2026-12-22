@@ -3,6 +3,7 @@ import { catchError, of } from 'rxjs';
 import { EditorsService } from '../core/services/editors.service';
 import { EditorListItem } from '../core/models/admin.models';
 import { editorRoleCodes } from '../core/models/auth.models';
+import { RouterLink } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class EditorDirectory {
@@ -23,13 +24,19 @@ export class EditorDirectory {
 }
 @Component({
   selector: 'app-editor-identity',
+  imports: [RouterLink],
   template: `<span class="person" [class.team]="team()"
     ><span class="roles">
       @for (code of codes(); track code) {
         <span class="viz-badge" [attr.data-role]="code">{{ code }}</span>
       }
     </span>
-    @if (clickable()) {
+    @if (workLink() && workEditorId()) {
+      <a class="names work-link" [routerLink]="['/adminpanel/users']" [queryParams]="{ workEditorId: workEditorId() }">
+        <strong>{{ display() }}</strong>
+        @if (team() && person()?.chineseName) { <strong lang="zh">{{ person()?.chineseName }}</strong> }
+      </a>
+    } @else if (clickable()) {
       <button type="button" (click)="activate.emit()">
         <strong>{{ display() }}</strong>
         @if (team() && person()?.chineseName) {
@@ -78,6 +85,8 @@ export class EditorDirectory {
       .team {
         color: #4b4da7;
       }
+      .work-link { color:inherit; text-decoration:none; cursor:pointer; }
+      .work-link:hover, .work-link:focus-visible { color:inherit; text-decoration:underline; }
       button {
         font: inherit;
         border: 0;
@@ -97,6 +106,8 @@ export class EditorIdentity {
   readonly role = input('');
   readonly team = input(false);
   readonly clickable = input(false);
+  readonly workLink = input(false);
+  readonly workEditorId = computed(() => this.editor()?.id || this.id() || this.person()?.id || null);
   readonly activate = output<void>();
   private readonly directory = inject(EditorDirectory);
   constructor() {

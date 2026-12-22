@@ -115,7 +115,7 @@
     <section class="cge-thread" [attr.aria-label]="uiText('text_48798928ed7c')">
       @if (selectedEditor(); as editor) {
         <div class="cge-thread-header">
-          <div class="cge-thread-person"><app-editor-identity [editor]="editor" /></div>
+          <div class="cge-thread-person"><app-editor-identity [editor]="editor" [workLink]="true" /></div>
           <span class="text-small">{{ editor.id === 0 ? uiText('text_6e9779f4c08e') : uiText('text_641eb1dea033') }}</span>
         </div>
         <div #messageList class="cge-message-list" aria-live="polite">

@@ -109,6 +109,8 @@ public record EntryDetail(
     List<HomonymDto> Homonyms,
     EntryCapabilities Capabilities)
 {
+    public int? MainAuthorEditorId { get; init; }
+    public int LastEditorEditorId { get; init; }
     public List<EntryValidationIssue> ValidationIssues { get; init; } = [];
     public List<MarkerDto> Markers { get; init; } = [];
     public List<CrossReferenceDto> CrossReferences { get; init; } = [];
