@@ -4,7 +4,14 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
-## Direct user follow-up — archive authorized, execution blocked by SSH
+## 2026-12-22 12:07 Asia/Tbilisi — authorized archive completed
+
+- User requested another attempt; SSH recovered. Before execution, independently confirmed API active, unchanged 365 active / 12 archived and source archive commit `8f5c243ab26c47af3336c887d7b78b475f4c70e9`. No earlier archive backup existed.
+- Executed that exact pushed maintenance commit, after shell syntax validation. Full database and media backup: `/opt/chiniseapp/backups/archive-existing-20261222T080744Z`. Database dump catalogue and media archive integrity were checked successfully.
+- Restored the database dump into an isolated rehearsal database; exact SQL passed with UPDATE 365 / INSERT 365 and all preservation assertions. Rehearsal database was dropped. Production transaction then passed the same assertions and committed at 08:07:49 UTC: 365 newly archived, 12 previously archived unchanged, 377 total archived / zero active. Each newly archived entry received a status-history record. No article content, author/last-editor ownership, scores, comments, media or references were changed by the maintenance SQL. No HSK import was performed.
+- API was stopped during backup/apply and restarted. Initial health retry briefly received 502 during startup, then succeeded. Independent follow-up confirmed API/nginx active, `ok` / `reachable` database health, rehearsal/apply logs each committed and all 377 articles archived. Runtime binary revision remains `3081a5385f63d68f79f6f3686f898aca806ed417`; maintenance source revision is the separate pushed commit above. Archive task is complete; do not rerun the guarded one-time script or ask for archive authorization again. HSK missing-source/parser work remains pending separately.
+
+## Direct user follow-up — archive authorized, execution initially blocked by SSH
 
 - User explicitly approved archiving the old current-panel articles: “კარგი გადავიტანოთ ძველები არქივში მაშინ”. Archive authorization is now satisfied; do not ask again. HSK import/source corrections remain separate and have not been applied.
 - Fresh read-only server count confirmed 377 total, 365 active and 12 archived. Prepared guarded administrative maintenance in `deploy/archive-existing-2026-12-22.sql` / `.sh`, pushed through commit `8f5c243ab26c47af3336c887d7b78b475f4c70e9` (remote verified). It preserves editorial ownership/content/dependencies, records status history, takes database/media backups and rehearses on a restored database before apply.
