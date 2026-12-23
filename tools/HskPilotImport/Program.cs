@@ -27,6 +27,25 @@ if (sources.Count!=301 || sources.Select(s=>s.SourceId).Distinct().Count()!=301 
     throw new InvalidDataException("Expected 295 HSK sources plus six unique supporting articles");
 var parsed=sources.Select(s=>LegacySemanticParser.Parse(s,true)).ToList();
 if(parsed.Any(p=>p.ProposedContent is null)) throw new InvalidDataException("Blocked source: "+string.Join(',',parsed.Where(p=>p.ProposedContent is null).Select(p=>p.Source.Word)));
+parsed=parsed.Select(p=>
+{
+    var tree=p.ProposedContent!;
+    var unique=new List<FormItemDto>();var orders=new Dictionary<int,int>();
+    foreach(var form in tree.Pinyins??[])
+    {
+        var index=unique.FindIndex(f=>string.Equals(f.Value.Normalize(),form.Value.Trim().Normalize(),StringComparison.OrdinalIgnoreCase));
+        if(index<0){index=unique.Count;unique.Add(new(null,form.Value.Trim(),index));}
+        else p.Issues.Add(new("EquivalentPinyinMerged","migration",0,form.Value));
+        orders[form.Order]=index;
+    }
+    tree=tree with {Pinyins=unique,Homonyms=tree.Homonyms.Select(h=>h with {
+        PinyinOrder=h.PinyinOrder is int order?orders[order]:null,
+        PinyinOrders=h.PinyinOrders.Select(o=>orders[o]).Distinct().ToList()}).ToList()};
+    var probe=new Entry();
+    try{EntryTreeMapper.SaveForms(probe,tree.Pinyins,tree.ComplexForms);_ = EntryTreeMapper.LinkPronunciations(tree,EntryTreeMapper.ReadForms(probe));}
+    catch(Exception error){throw new InvalidDataException("Lexical-form preflight failed: "+p.Source.Word,error);}
+    return p with {ProposedContent=tree};
+}).ToList();
 if(sources.Any(s=>s.SourceMetadata is { } m && m.TryGetProperty("pictureBytes",out var p) && p.GetInt64()!=0))
     throw new InvalidDataException("Binary source media requires a separate reviewed mapping");
 using var provider=new ServiceCollection().AddInfrastructure(new ConfigurationBuilder().AddEnvironmentVariables().Build()).BuildServiceProvider();
