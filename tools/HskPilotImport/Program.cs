@@ -14,8 +14,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-if (args.Length != 4 || args[0] != "--apply")
-    throw new ArgumentException("Usage: HskPilotImport --apply source.json manifest.json report.json (rehearse on a database copy first)");
+// --replace-all deletes EVERY destination entry (with its comments, scores, media rows) and
+// reimports the batch in the same transaction. The manifest pins the expected row counts.
+var replaceAll = args.Length == 4 && args[0] == "--replace-all";
+if (args.Length != 4 || (args[0] != "--apply" && !replaceAll))
+    throw new ArgumentException("Usage: HskPilotImport --apply|--replace-all source.json manifest.json report.json (rehearse on a database copy first)");
 var json = new JsonSerializerOptions(JsonSerializerDefaults.Web) { WriteIndented=true, Encoder=JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 var bytes = await File.ReadAllBytesAsync(args[1]);
 var plan = JsonSerializer.Deserialize<Plan>(await File.ReadAllTextAsync(args[2]),json)!;
@@ -23,7 +26,7 @@ if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(plan.SourceSha256,String
     throw new InvalidDataException("Source snapshot hash does not match committed manifest");
 var sources = JsonSerializer.Deserialize<List<LegacyArticle>>(bytes,json)!;
 if (sources.Count!=301 || sources.Select(s=>s.SourceId).Distinct().Count()!=301 || sources.Select(s=>s.Word).Distinct().Count()!=301 ||
-    plan.Reuse.Count!=7 || plan.Supporting.Count!=6 || !plan.Supporting.All(w=>sources.Any(s=>s.Word==w)))
+    plan.Reuse.Count!=(replaceAll?0:7) || (plan.Delete is not null)!=replaceAll || plan.Supporting.Count!=6 || !plan.Supporting.All(w=>sources.Any(s=>s.Word==w)))
     throw new InvalidDataException("Expected 295 HSK sources plus six unique supporting articles");
 var parsed=sources.Select(s=>LegacySemanticParser.Parse(s,true)).ToList();
 if(parsed.Any(p=>p.ProposedContent is null)) throw new InvalidDataException("Blocked source: "+string.Join(',',parsed.Where(p=>p.ProposedContent is null).Select(p=>p.Source.Word)));
@@ -55,10 +58,23 @@ var service=scope.ServiceProvider.GetRequiredService<IEntryService>();
 await using var tx=await db.Database.BeginTransactionAsync();
 await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(712403120)");
 await db.Database.ExecuteSqlRawAsync("LOCK TABLE entries IN EXCLUSIVE MODE");
-const string batch="hsk1-pilot-20261223-295-plus-6";
+var batch=replaceAll?"hsk1-reimport-20261223-replace-all-301":"hsk1-pilot-20261223-295-plus-6";
 if(await db.AuditLogEntries.AnyAsync(a=>a.EntityType=="LegacyHskPilot" && a.Notes==batch))
     throw new InvalidDataException("Batch already applied; inspect prior receipt instead of repeating");
 if(!await db.Editors.AnyAsync(e=>e.Id==1&&e.IsActive&&e.Role==EditorRole.SuperAdmin))throw new InvalidDataException("Expected active editor 1");
+DeleteCounts? deleted=null;
+if(replaceAll)
+{
+    deleted=await Counts();
+    if(deleted!=plan.Delete)throw new InvalidDataException($"Destination changed since approval: expected {plan.Delete}, found {deleted}");
+    var retained=await Retained();
+    // Audit history, editors, direct messages and vocabularies are retained. Media files stay on disk.
+    await db.Database.ExecuteSqlRawAsync("DELETE FROM media_assets WHERE entry_id IS NOT NULL");
+    await db.Database.ExecuteSqlRawAsync("DELETE FROM comments");
+    await db.Database.ExecuteSqlRawAsync("DELETE FROM entries");
+    if(await Counts()!=new DeleteCounts(0,0,0,0,0))throw new InvalidDataException("Deletion incomplete");
+    if(await Retained()!=retained)throw new InvalidDataException("Deletion touched retained data");
+}
 var initial=await db.Entries.AsNoTracking().OrderBy(e=>e.Id).ToListAsync();
 var preserved=JsonSerializer.Serialize(initial.Where(e=>!plan.Reuse.Values.Contains(e.Id)),json);
 var dependenciesBefore=await Dependencies();
@@ -149,13 +165,17 @@ if(doc.Root?.Element(tei+"text")?.Element(tei+"body")?.Elements(tei+"entryFree")
 foreach(var word in plan.Supporting)if(!linked.Any(l=>l.To==word))throw new InvalidDataException("No verified incoming test link for "+word);
 var report=new {batch,mode="apply",total=301,newEntries=items.Count(i=>!i.Reused),preservedExisting=items.Where(i=>i.Reused).Select(i=>new{i.Entry.Id,i.Entry.Lemma}),
     sourceSha256=plan.SourceSha256,sourceRows=items.Select(i=>new{i.Parsed.Source.SourceId,i.Entry.Id,i.Entry.Lemma,reused=i.Reused}),
-    testLinks=linked.Where(l=>plan.Supporting.Contains(l.To)).Distinct().ToList(),unresolved,
+    testLinks=linked.Where(l=>plan.Supporting.Contains(l.To)).Distinct().ToList(),unresolved,deleted,
     jsonExportCount=301,teiExportCount=301,initialTotal=initial.Count,finalTotal=await db.Entries.CountAsync()};
 await File.WriteAllTextAsync(args[3],JsonSerializer.Serialize(report,json));
 await File.WriteAllBytesAsync(args[3]+".json-export.json",exported);await File.WriteAllTextAsync(args[3]+".tei.xml",xml);
 await tx.CommitAsync();Console.WriteLine($"HSK_PILOT_SUCCESS total=301 new={items.Count(i=>!i.Reused)} preserved={items.Count(i=>i.Reused)}");
+async Task<DeleteCounts> Counts()=>new(await db.Entries.CountAsync(),await db.Segments.CountAsync(),await db.Comments.CountAsync(),
+    await db.ScoreEntries.CountAsync(),await db.MediaAssets.CountAsync());
+async Task<string> Retained()=>$"{await db.AuditLogEntries.CountAsync()}/{await db.Editors.CountAsync()}/{await db.ControlledVocabularies.CountAsync()}/{await db.DirectMessages.CountAsync()}";
 async Task<string> Dependencies()=>JsonSerializer.Serialize(new {segments=await db.Segments.AsNoTracking().Where(s=>plan.Reuse.Values.Contains(s.EntryId)).OrderBy(s=>s.Id).ToListAsync(),
     comments=await db.Comments.AsNoTracking().OrderBy(c=>c.Id).ToListAsync(),media=await db.MediaAssets.AsNoTracking().OrderBy(m=>m.Id).ToListAsync(),
     scores=await db.ScoreEntries.AsNoTracking().OrderBy(s=>s.Id).ToListAsync()},json);
-record Plan(string SourceSha256,Dictionary<string,int> Reuse,List<string> Supporting);
+record Plan(string SourceSha256,Dictionary<string,int> Reuse,List<string> Supporting,DeleteCounts? Delete=null);
+record DeleteCounts(int Entries,int Segments,int Comments,int Scores,int Media);
 record Link(string From,int FromId,string To,int ToId);

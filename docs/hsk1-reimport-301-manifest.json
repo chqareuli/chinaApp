@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "91585dd0eae50c830e833bdaa7f8473c939e20041ad9259a3dd81c5a56f23819",
+  "reuse": {},
+  "supporting": [
+    "老",
+    "玩儿",
+    "外国",
+    "旧",
+    "天性",
+    "去留"
+  ],
+  "delete": {
+    "entries": 673,
+    "segments": 26532,
+    "comments": 598,
+    "scores": 508,
+    "media": 32
+  }
+}

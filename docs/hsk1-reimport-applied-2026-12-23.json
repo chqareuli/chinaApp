@@ -1,0 +1,4561 @@
+{
+  "batch": "hsk1-reimport-20261223-replace-all-301",
+  "mode": "apply",
+  "total": 301,
+  "newEntries": 301,
+  "preservedExisting": [],
+  "sourceSha256": "91585dd0eae50c830e833bdaa7f8473c939e20041ad9259a3dd81c5a56f23819",
+  "sourceRows": [
+    {
+      "sourceId": "6405",
+      "id": 987,
+      "lemma": "爱",
+      "reused": false
+    },
+    {
+      "sourceId": "1091",
+      "id": 988,
+      "lemma": "八",
+      "reused": false
+    },
+    {
+      "sourceId": "6337",
+      "id": 989,
+      "lemma": "爸爸",
+      "reused": false
+    },
+    {
+      "sourceId": "1501",
+      "id": 990,
+      "lemma": "吧",
+      "reused": false
+    },
+    {
+      "sourceId": "15790",
+      "id": 991,
+      "lemma": "白天",
+      "reused": false
+    },
+    {
+      "sourceId": "6339",
+      "id": 992,
+      "lemma": "百",
+      "reused": false
+    },
+    {
+      "sourceId": "3191",
+      "id": 993,
+      "lemma": "半",
+      "reused": false
+    },
+    {
+      "sourceId": "3200",
+      "id": 994,
+      "lemma": "包子",
+      "reused": false
+    },
+    {
+      "sourceId": "4548",
+      "id": 995,
+      "lemma": "杯子",
+      "reused": false
+    },
+    {
+      "sourceId": "4533",
+      "id": 996,
+      "lemma": "本",
+      "reused": false
+    },
+    {
+      "sourceId": "18222",
+      "id": 997,
+      "lemma": "边",
+      "reused": false
+    },
+    {
+      "sourceId": "19547",
+      "id": 998,
+      "lemma": "病",
+      "reused": false
+    },
+    {
+      "sourceId": "4787",
+      "id": 999,
+      "lemma": "不",
+      "reused": false
+    },
+    {
+      "sourceId": "5134",
+      "id": 1000,
+      "lemma": "不客气",
+      "reused": false
+    },
+    {
+      "sourceId": "20640",
+      "id": 1001,
+      "lemma": "不要",
+      "reused": false
+    },
+    {
+      "sourceId": "10242",
+      "id": 1002,
+      "lemma": "菜",
+      "reused": false
+    },
+    {
+      "sourceId": "10418",
+      "id": 1003,
+      "lemma": "茶",
+      "reused": false
+    },
+    {
+      "sourceId": "22662",
+      "id": 1004,
+      "lemma": "唱",
+      "reused": false
+    },
+    {
+      "sourceId": "13719",
+      "id": 1005,
+      "lemma": "超市",
+      "reused": false
+    },
+    {
+      "sourceId": "22804",
+      "id": 1006,
+      "lemma": "车",
+      "reused": false
+    },
+    {
+      "sourceId": "13771",
+      "id": 1007,
+      "lemma": "吃",
+      "reused": false
+    },
+    {
+      "sourceId": "31662",
+      "id": 1008,
+      "lemma": "出租车",
+      "reused": false
+    },
+    {
+      "sourceId": "13810",
+      "id": 1009,
+      "lemma": "穿",
+      "reused": false
+    },
+    {
+      "sourceId": "32504",
+      "id": 1010,
+      "lemma": "打电话",
+      "reused": false
+    },
+    {
+      "sourceId": "13368",
+      "id": 1011,
+      "lemma": "大",
+      "reused": false
+    },
+    {
+      "sourceId": "13372",
+      "id": 1012,
+      "lemma": "大家",
+      "reused": false
+    },
+    {
+      "sourceId": "27795",
+      "id": 1013,
+      "lemma": "大学",
+      "reused": false
+    },
+    {
+      "sourceId": "39502",
+      "id": 1014,
+      "lemma": "大学生",
+      "reused": false
+    },
+    {
+      "sourceId": "9837",
+      "id": 1015,
+      "lemma": "到",
+      "reused": false
+    },
+    {
+      "sourceId": "13139",
+      "id": 1016,
+      "lemma": "的",
+      "reused": false
+    },
+    {
+      "sourceId": "28772",
+      "id": 1017,
+      "lemma": "第",
+      "reused": false
+    },
+    {
+      "sourceId": "4687",
+      "id": 1018,
+      "lemma": "弟弟",
+      "reused": false
+    },
+    {
+      "sourceId": "13378",
+      "id": 1019,
+      "lemma": "点",
+      "reused": false
+    },
+    {
+      "sourceId": "29070",
+      "id": 1020,
+      "lemma": "店",
+      "reused": false
+    },
+    {
+      "sourceId": "13351",
+      "id": 1021,
+      "lemma": "电话",
+      "reused": false
+    },
+    {
+      "sourceId": "1525",
+      "id": 1022,
+      "lemma": "电脑",
+      "reused": false
+    },
+    {
+      "sourceId": "7028",
+      "id": 1023,
+      "lemma": "电视",
+      "reused": false
+    },
+    {
+      "sourceId": "1734",
+      "id": 1024,
+      "lemma": "电影",
+      "reused": false
+    },
+    {
+      "sourceId": "3129",
+      "id": 1025,
+      "lemma": "东西",
+      "reused": false
+    },
+    {
+      "sourceId": "9892",
+      "id": 1026,
+      "lemma": "都",
+      "reused": false
+    },
+    {
+      "sourceId": "4648",
+      "id": 1027,
+      "lemma": "读",
+      "reused": false
+    },
+    {
+      "sourceId": "29441",
+      "id": 1028,
+      "lemma": "读书",
+      "reused": false
+    },
+    {
+      "sourceId": "13993",
+      "id": 1029,
+      "lemma": "对",
+      "reused": false
+    },
+    {
+      "sourceId": "13995",
+      "id": 1030,
+      "lemma": "对不起",
+      "reused": false
+    },
+    {
+      "sourceId": "9710",
+      "id": 1031,
+      "lemma": "多",
+      "reused": false
+    },
+    {
+      "sourceId": "9708",
+      "id": 1032,
+      "lemma": "多少",
+      "reused": false
+    },
+    {
+      "sourceId": "9751",
+      "id": 1033,
+      "lemma": "儿子",
+      "reused": false
+    },
+    {
+      "sourceId": "9752",
+      "id": 1034,
+      "lemma": "二",
+      "reused": false
+    },
+    {
+      "sourceId": "30653",
+      "id": 1035,
+      "lemma": "饭",
+      "reused": false
+    },
+    {
+      "sourceId": "30655",
+      "id": 1036,
+      "lemma": "饭店",
+      "reused": false
+    },
+    {
+      "sourceId": "4583",
+      "id": 1037,
+      "lemma": "房间",
+      "reused": false
+    },
+    {
+      "sourceId": "4140",
+      "id": 1038,
+      "lemma": "非常",
+      "reused": false
+    },
+    {
+      "sourceId": "9245",
+      "id": 1039,
+      "lemma": "飞机",
+      "reused": false
+    },
+    {
+      "sourceId": "10328",
+      "id": 1040,
+      "lemma": "分",
+      "reused": false
+    },
+    {
+      "sourceId": "43491",
+      "id": 1041,
+      "lemma": "分钟",
+      "reused": false
+    },
+    {
+      "sourceId": "9775",
+      "id": 1042,
+      "lemma": "高兴",
+      "reused": false
+    },
+    {
+      "sourceId": "30785",
+      "id": 1043,
+      "lemma": "歌",
+      "reused": false
+    },
+    {
+      "sourceId": "4587",
+      "id": 1044,
+      "lemma": "哥哥",
+      "reused": false
+    },
+    {
+      "sourceId": "14234",
+      "id": 1045,
+      "lemma": "个",
+      "reused": false
+    },
+    {
+      "sourceId": "9778",
+      "id": 1046,
+      "lemma": "给",
+      "reused": false
+    },
+    {
+      "sourceId": "181",
+      "id": 1047,
+      "lemma": "公司",
+      "reused": false
+    },
+    {
+      "sourceId": "9815",
+      "id": 1048,
+      "lemma": "工作",
+      "reused": false
+    },
+    {
+      "sourceId": "10251",
+      "id": 1049,
+      "lemma": "狗",
+      "reused": false
+    },
+    {
+      "sourceId": "4620",
+      "id": 1050,
+      "lemma": "贵",
+      "reused": false
+    },
+    {
+      "sourceId": "29328",
+      "id": 1051,
+      "lemma": "国",
+      "reused": false
+    },
+    {
+      "sourceId": "14348",
+      "id": 1052,
+      "lemma": "还",
+      "reused": false
+    },
+    {
+      "sourceId": "9781",
+      "id": 1053,
+      "lemma": "孩子",
+      "reused": false
+    },
+    {
+      "sourceId": "1123",
+      "id": 1054,
+      "lemma": "汉语",
+      "reused": false
+    },
+    {
+      "sourceId": "6225",
+      "id": 1055,
+      "lemma": "汉字",
+      "reused": false
+    },
+    {
+      "sourceId": "5820",
+      "id": 1056,
+      "lemma": "好",
+      "reused": false
+    },
+    {
+      "sourceId": "14259",
+      "id": 1057,
+      "lemma": "好吃",
+      "reused": false
+    },
+    {
+      "sourceId": "28795",
+      "id": 1058,
+      "lemma": "好看",
+      "reused": false
+    },
+    {
+      "sourceId": "3216",
+      "id": 1059,
+      "lemma": "好听",
+      "reused": false
+    },
+    {
+      "sourceId": "28775",
+      "id": 1060,
+      "lemma": "好玩儿",
+      "reused": false
+    },
+    {
+      "sourceId": "14261",
+      "id": 1061,
+      "lemma": "号",
+      "reused": false
+    },
+    {
+      "sourceId": "14267",
+      "id": 1062,
+      "lemma": "喝",
+      "reused": false
+    },
+    {
+      "sourceId": "14268",
+      "id": 1063,
+      "lemma": "和",
+      "reused": false
+    },
+    {
+      "sourceId": "9794",
+      "id": 1064,
+      "lemma": "很",
+      "reused": false
+    },
+    {
+      "sourceId": "28001",
+      "id": 1065,
+      "lemma": "后",
+      "reused": false
+    },
+    {
+      "sourceId": "1209",
+      "id": 1066,
+      "lemma": "回",
+      "reused": false
+    },
+    {
+      "sourceId": "8139",
+      "id": 1067,
+      "lemma": "会",
+      "reused": false
+    },
+    {
+      "sourceId": "1213",
+      "id": 1068,
+      "lemma": "火车",
+      "reused": false
+    },
+    {
+      "sourceId": "1210",
+      "id": 1069,
+      "lemma": "鸡蛋",
+      "reused": false
+    },
+    {
+      "sourceId": "6427",
+      "id": 1070,
+      "lemma": "几",
+      "reused": false
+    },
+    {
+      "sourceId": "6046",
+      "id": 1071,
+      "lemma": "家",
+      "reused": false
+    },
+    {
+      "sourceId": "50915",
+      "id": 1072,
+      "lemma": "家人",
+      "reused": false
+    },
+    {
+      "sourceId": "24565",
+      "id": 1073,
+      "lemma": "见",
+      "reused": false
+    },
+    {
+      "sourceId": "6340",
+      "id": 1074,
+      "lemma": "件",
+      "reused": false
+    },
+    {
+      "sourceId": "9844",
+      "id": 1075,
+      "lemma": "饺子",
+      "reused": false
+    },
+    {
+      "sourceId": "6435",
+      "id": 1076,
+      "lemma": "叫",
+      "reused": false
+    },
+    {
+      "sourceId": "1255",
+      "id": 1077,
+      "lemma": "姐姐",
+      "reused": false
+    },
+    {
+      "sourceId": "25601",
+      "id": 1078,
+      "lemma": "今年",
+      "reused": false
+    },
+    {
+      "sourceId": "1256",
+      "id": 1079,
+      "lemma": "今天",
+      "reused": false
+    },
+    {
+      "sourceId": "1193",
+      "id": 1080,
+      "lemma": "九",
+      "reused": false
+    },
+    {
+      "sourceId": "1274",
+      "id": 1081,
+      "lemma": "觉得",
+      "reused": false
+    },
+    {
+      "sourceId": "1281",
+      "id": 1082,
+      "lemma": "开",
+      "reused": false
+    },
+    {
+      "sourceId": "26889",
+      "id": 1083,
+      "lemma": "开车",
+      "reused": false
+    },
+    {
+      "sourceId": "6462",
+      "id": 1084,
+      "lemma": "看",
+      "reused": false
+    },
+    {
+      "sourceId": "27031",
+      "id": 1085,
+      "lemma": "看病",
+      "reused": false
+    },
+    {
+      "sourceId": "1280",
+      "id": 1086,
+      "lemma": "看见",
+      "reused": false
+    },
+    {
+      "sourceId": "6459",
+      "id": 1087,
+      "lemma": "可以",
+      "reused": false
+    },
+    {
+      "sourceId": "1296",
+      "id": 1088,
+      "lemma": "课",
+      "reused": false
+    },
+    {
+      "sourceId": "6479",
+      "id": 1089,
+      "lemma": "口",
+      "reused": false
+    },
+    {
+      "sourceId": "1324",
+      "id": 1090,
+      "lemma": "块",
+      "reused": false
+    },
+    {
+      "sourceId": "2843",
+      "id": 1091,
+      "lemma": "来",
+      "reused": false
+    },
+    {
+      "sourceId": "6644",
+      "id": 1092,
+      "lemma": "老师",
+      "reused": false
+    },
+    {
+      "sourceId": "75087",
+      "id": 1093,
+      "lemma": "了",
+      "reused": false
+    },
+    {
+      "sourceId": "1532",
+      "id": 1094,
+      "lemma": "冷",
+      "reused": false
+    },
+    {
+      "sourceId": "6720",
+      "id": 1095,
+      "lemma": "里",
+      "reused": false
+    },
+    {
+      "sourceId": "1572",
+      "id": 1096,
+      "lemma": "两",
+      "reused": false
+    },
+    {
+      "sourceId": "1573",
+      "id": 1097,
+      "lemma": "零",
+      "reused": false
+    },
+    {
+      "sourceId": "6736",
+      "id": 1098,
+      "lemma": "六",
+      "reused": false
+    },
+    {
+      "sourceId": "1833",
+      "id": 1099,
+      "lemma": "妈妈",
+      "reused": false
+    },
+    {
+      "sourceId": "7153",
+      "id": 1100,
+      "lemma": "吗",
+      "reused": false
+    },
+    {
+      "sourceId": "7154",
+      "id": 1101,
+      "lemma": "买",
+      "reused": false
+    },
+    {
+      "sourceId": "2151",
+      "id": 1102,
+      "lemma": "卖",
+      "reused": false
+    },
+    {
+      "sourceId": "2254",
+      "id": 1103,
+      "lemma": "忙",
+      "reused": false
+    },
+    {
+      "sourceId": "6976",
+      "id": 1104,
+      "lemma": "猫",
+      "reused": false
+    },
+    {
+      "sourceId": "6986",
+      "id": 1105,
+      "lemma": "没关系",
+      "reused": false
+    },
+    {
+      "sourceId": "2274",
+      "id": 1106,
+      "lemma": "没事",
+      "reused": false
+    },
+    {
+      "sourceId": "7507",
+      "id": 1107,
+      "lemma": "没有",
+      "reused": false
+    },
+    {
+      "sourceId": "1774",
+      "id": 1108,
+      "lemma": "妹妹",
+      "reused": false
+    },
+    {
+      "sourceId": "25118",
+      "id": 1109,
+      "lemma": "们",
+      "reused": false
+    },
+    {
+      "sourceId": "7522",
+      "id": 1110,
+      "lemma": "米饭",
+      "reused": false
+    },
+    {
+      "sourceId": "2463",
+      "id": 1111,
+      "lemma": "面包",
+      "reused": false
+    },
+    {
+      "sourceId": "2504",
+      "id": 1112,
+      "lemma": "面条儿",
+      "reused": false
+    },
+    {
+      "sourceId": "7743",
+      "id": 1113,
+      "lemma": "明年",
+      "reused": false
+    },
+    {
+      "sourceId": "7772",
+      "id": 1114,
+      "lemma": "明天",
+      "reused": false
+    },
+    {
+      "sourceId": "2677",
+      "id": 1115,
+      "lemma": "名字",
+      "reused": false
+    },
+    {
+      "sourceId": "2905",
+      "id": 1116,
+      "lemma": "哪",
+      "reused": false
+    },
+    {
+      "sourceId": "2867",
+      "id": 1117,
+      "lemma": "哪个",
+      "reused": false
+    },
+    {
+      "sourceId": "2906",
+      "id": 1118,
+      "lemma": "哪里",
+      "reused": false
+    },
+    {
+      "sourceId": "2868",
+      "id": 1119,
+      "lemma": "哪儿",
+      "reused": false
+    },
+    {
+      "sourceId": "8040",
+      "id": 1120,
+      "lemma": "哪些",
+      "reused": false
+    },
+    {
+      "sourceId": "8068",
+      "id": 1121,
+      "lemma": "那",
+      "reused": false
+    },
+    {
+      "sourceId": "2909",
+      "id": 1122,
+      "lemma": "那个",
+      "reused": false
+    },
+    {
+      "sourceId": "8044",
+      "id": 1123,
+      "lemma": "那里",
+      "reused": false
+    },
+    {
+      "sourceId": "8042",
+      "id": 1124,
+      "lemma": "那儿",
+      "reused": false
+    },
+    {
+      "sourceId": "8045",
+      "id": 1125,
+      "lemma": "那些",
+      "reused": false
+    },
+    {
+      "sourceId": "8352",
+      "id": 1126,
+      "lemma": "男",
+      "reused": false
+    },
+    {
+      "sourceId": "8375",
+      "id": 1127,
+      "lemma": "男朋友",
+      "reused": false
+    },
+    {
+      "sourceId": "8500",
+      "id": 1128,
+      "lemma": "呢",
+      "reused": false
+    },
+    {
+      "sourceId": "3355",
+      "id": 1129,
+      "lemma": "能",
+      "reused": false
+    },
+    {
+      "sourceId": "3376",
+      "id": 1130,
+      "lemma": "你",
+      "reused": false
+    },
+    {
+      "sourceId": "8528",
+      "id": 1131,
+      "lemma": "你好",
+      "reused": false
+    },
+    {
+      "sourceId": "5292",
+      "id": 1132,
+      "lemma": "你们",
+      "reused": false
+    },
+    {
+      "sourceId": "8561",
+      "id": 1133,
+      "lemma": "年",
+      "reused": false
+    },
+    {
+      "sourceId": "8761",
+      "id": 1134,
+      "lemma": "您",
+      "reused": false
+    },
+    {
+      "sourceId": "8801",
+      "id": 1135,
+      "lemma": "牛奶",
+      "reused": false
+    },
+    {
+      "sourceId": "3288",
+      "id": 1136,
+      "lemma": "女",
+      "reused": false
+    },
+    {
+      "sourceId": "3244",
+      "id": 1137,
+      "lemma": "女儿",
+      "reused": false
+    },
+    {
+      "sourceId": "3259",
+      "id": 1138,
+      "lemma": "女朋友",
+      "reused": false
+    },
+    {
+      "sourceId": "3266",
+      "id": 1139,
+      "lemma": "女士",
+      "reused": false
+    },
+    {
+      "sourceId": "9271",
+      "id": 1140,
+      "lemma": "朋友",
+      "reused": false
+    },
+    {
+      "sourceId": "9296",
+      "id": 1141,
+      "lemma": "便宜",
+      "reused": false
+    },
+    {
+      "sourceId": "9838",
+      "id": 1142,
+      "lemma": "漂亮",
+      "reused": false
+    },
+    {
+      "sourceId": "4096",
+      "id": 1143,
+      "lemma": "苹果",
+      "reused": false
+    },
+    {
+      "sourceId": "4123",
+      "id": 1144,
+      "lemma": "七",
+      "reused": false
+    },
+    {
+      "sourceId": "9336",
+      "id": 1145,
+      "lemma": "起床",
+      "reused": false
+    },
+    {
+      "sourceId": "4572",
+      "id": 1146,
+      "lemma": "千",
+      "reused": false
+    },
+    {
+      "sourceId": "23761",
+      "id": 1147,
+      "lemma": "前",
+      "reused": false
+    },
+    {
+      "sourceId": "9545",
+      "id": 1148,
+      "lemma": "钱",
+      "reused": false
+    },
+    {
+      "sourceId": "9549",
+      "id": 1149,
+      "lemma": "请",
+      "reused": false
+    },
+    {
+      "sourceId": "23132",
+      "id": 1150,
+      "lemma": "请问",
+      "reused": false
+    },
+    {
+      "sourceId": "9550",
+      "id": 1151,
+      "lemma": "去",
+      "reused": false
+    },
+    {
+      "sourceId": "4486",
+      "id": 1152,
+      "lemma": "去年",
+      "reused": false
+    },
+    {
+      "sourceId": "4458",
+      "id": 1153,
+      "lemma": "热",
+      "reused": false
+    },
+    {
+      "sourceId": "4440",
+      "id": 1154,
+      "lemma": "人",
+      "reused": false
+    },
+    {
+      "sourceId": "4531",
+      "id": 1155,
+      "lemma": "认识",
+      "reused": false
+    },
+    {
+      "sourceId": "4560",
+      "id": 1156,
+      "lemma": "日",
+      "reused": false
+    },
+    {
+      "sourceId": "4425",
+      "id": 1157,
+      "lemma": "三",
+      "reused": false
+    },
+    {
+      "sourceId": "9591",
+      "id": 1158,
+      "lemma": "商店",
+      "reused": false
+    },
+    {
+      "sourceId": "9773",
+      "id": 1159,
+      "lemma": "上",
+      "reused": false
+    },
+    {
+      "sourceId": "20350",
+      "id": 1160,
+      "lemma": "上班",
+      "reused": false
+    },
+    {
+      "sourceId": "20322",
+      "id": 1161,
+      "lemma": "上课",
+      "reused": false
+    },
+    {
+      "sourceId": "4434",
+      "id": 1162,
+      "lemma": "上午",
+      "reused": false
+    },
+    {
+      "sourceId": "19895",
+      "id": 1163,
+      "lemma": "上学",
+      "reused": false
+    },
+    {
+      "sourceId": "4607",
+      "id": 1164,
+      "lemma": "少",
+      "reused": false
+    },
+    {
+      "sourceId": "4605",
+      "id": 1165,
+      "lemma": "谁",
+      "reused": false
+    },
+    {
+      "sourceId": "9725",
+      "id": 1166,
+      "lemma": "什么",
+      "reused": false
+    },
+    {
+      "sourceId": "4437",
+      "id": 1167,
+      "lemma": "生病",
+      "reused": false
+    },
+    {
+      "sourceId": "9789",
+      "id": 1168,
+      "lemma": "十",
+      "reused": false
+    },
+    {
+      "sourceId": "9790",
+      "id": 1169,
+      "lemma": "时候",
+      "reused": false
+    },
+    {
+      "sourceId": "9792",
+      "id": 1170,
+      "lemma": "时间",
+      "reused": false
+    },
+    {
+      "sourceId": "22461",
+      "id": 1171,
+      "lemma": "事",
+      "reused": false
+    },
+    {
+      "sourceId": "4830",
+      "id": 1172,
+      "lemma": "是",
+      "reused": false
+    },
+    {
+      "sourceId": "8067",
+      "id": 1173,
+      "lemma": "手机",
+      "reused": false
+    },
+    {
+      "sourceId": "9818",
+      "id": 1174,
+      "lemma": "书",
+      "reused": false
+    },
+    {
+      "sourceId": "21685",
+      "id": 1175,
+      "lemma": "书店",
+      "reused": false
+    },
+    {
+      "sourceId": "6326",
+      "id": 1176,
+      "lemma": "水",
+      "reused": false
+    },
+    {
+      "sourceId": "7935",
+      "id": 1177,
+      "lemma": "水果",
+      "reused": false
+    },
+    {
+      "sourceId": "21480",
+      "id": 1178,
+      "lemma": "睡",
+      "reused": false
+    },
+    {
+      "sourceId": "6328",
+      "id": 1179,
+      "lemma": "睡觉",
+      "reused": false
+    },
+    {
+      "sourceId": "4685",
+      "id": 1180,
+      "lemma": "说",
+      "reused": false
+    },
+    {
+      "sourceId": "5882",
+      "id": 1181,
+      "lemma": "说话",
+      "reused": false
+    },
+    {
+      "sourceId": "6330",
+      "id": 1182,
+      "lemma": "四",
+      "reused": false
+    },
+    {
+      "sourceId": "1125",
+      "id": 1183,
+      "lemma": "岁",
+      "reused": false
+    },
+    {
+      "sourceId": "1127",
+      "id": 1184,
+      "lemma": "他",
+      "reused": false
+    },
+    {
+      "sourceId": "1129",
+      "id": 1185,
+      "lemma": "它",
+      "reused": false
+    },
+    {
+      "sourceId": "1131",
+      "id": 1186,
+      "lemma": "她",
+      "reused": false
+    },
+    {
+      "sourceId": "20792",
+      "id": 1187,
+      "lemma": "他们",
+      "reused": false
+    },
+    {
+      "sourceId": "20796",
+      "id": 1188,
+      "lemma": "它们",
+      "reused": false
+    },
+    {
+      "sourceId": "20795",
+      "id": 1189,
+      "lemma": "她们",
+      "reused": false
+    },
+    {
+      "sourceId": "9854",
+      "id": 1190,
+      "lemma": "太",
+      "reused": false
+    },
+    {
+      "sourceId": "7277",
+      "id": 1191,
+      "lemma": "天",
+      "reused": false
+    },
+    {
+      "sourceId": "1097",
+      "id": 1192,
+      "lemma": "天气",
+      "reused": false
+    },
+    {
+      "sourceId": "453",
+      "id": 1193,
+      "lemma": "听",
+      "reused": false
+    },
+    {
+      "sourceId": "20150",
+      "id": 1194,
+      "lemma": "听见",
+      "reused": false
+    },
+    {
+      "sourceId": "1100",
+      "id": 1195,
+      "lemma": "同学",
+      "reused": false
+    },
+    {
+      "sourceId": "8733",
+      "id": 1196,
+      "lemma": "外",
+      "reused": false
+    },
+    {
+      "sourceId": "3545",
+      "id": 1197,
+      "lemma": "外边",
+      "reused": false
+    },
+    {
+      "sourceId": "8850",
+      "id": 1198,
+      "lemma": "玩",
+      "reused": false
+    },
+    {
+      "sourceId": "19273",
+      "id": 1199,
+      "lemma": "晚",
+      "reused": false
+    },
+    {
+      "sourceId": "19278",
+      "id": 1200,
+      "lemma": "晚饭",
+      "reused": false
+    },
+    {
+      "sourceId": "6303",
+      "id": 1201,
+      "lemma": "晚上",
+      "reused": false
+    },
+    {
+      "sourceId": "6308",
+      "id": 1202,
+      "lemma": "喂",
+      "reused": false
+    },
+    {
+      "sourceId": "6305",
+      "id": 1203,
+      "lemma": "问",
+      "reused": false
+    },
+    {
+      "sourceId": "5804",
+      "id": 1204,
+      "lemma": "问题",
+      "reused": false
+    },
+    {
+      "sourceId": "6310",
+      "id": 1205,
+      "lemma": "我",
+      "reused": false
+    },
+    {
+      "sourceId": "1109",
+      "id": 1206,
+      "lemma": "我们",
+      "reused": false
+    },
+    {
+      "sourceId": "8018",
+      "id": 1207,
+      "lemma": "五",
+      "reused": false
+    },
+    {
+      "sourceId": "13501",
+      "id": 1208,
+      "lemma": "午饭",
+      "reused": false
+    },
+    {
+      "sourceId": "6313",
+      "id": 1209,
+      "lemma": "喜欢",
+      "reused": false
+    },
+    {
+      "sourceId": "6320",
+      "id": 1210,
+      "lemma": "下",
+      "reused": false
+    },
+    {
+      "sourceId": "6317",
+      "id": 1211,
+      "lemma": "下雨",
+      "reused": false
+    },
+    {
+      "sourceId": "54024",
+      "id": 1212,
+      "lemma": "下班",
+      "reused": false
+    },
+    {
+      "sourceId": "55055",
+      "id": 1213,
+      "lemma": "下课",
+      "reused": false
+    },
+    {
+      "sourceId": "6316",
+      "id": 1214,
+      "lemma": "下午",
+      "reused": false
+    },
+    {
+      "sourceId": "1132",
+      "id": 1215,
+      "lemma": "先生",
+      "reused": false
+    },
+    {
+      "sourceId": "6332",
+      "id": 1216,
+      "lemma": "现在",
+      "reused": false
+    },
+    {
+      "sourceId": "1147",
+      "id": 1217,
+      "lemma": "想",
+      "reused": false
+    },
+    {
+      "sourceId": "6347",
+      "id": 1218,
+      "lemma": "小",
+      "reused": false
+    },
+    {
+      "sourceId": "18588",
+      "id": 1219,
+      "lemma": "小朋友",
+      "reused": false
+    },
+    {
+      "sourceId": "6346",
+      "id": 1220,
+      "lemma": "小时",
+      "reused": false
+    },
+    {
+      "sourceId": "18619",
+      "id": 1221,
+      "lemma": "小学",
+      "reused": false
+    },
+    {
+      "sourceId": "78016",
+      "id": 1222,
+      "lemma": "小学生",
+      "reused": false
+    },
+    {
+      "sourceId": "1155",
+      "id": 1223,
+      "lemma": "些",
+      "reused": false
+    },
+    {
+      "sourceId": "1156",
+      "id": 1224,
+      "lemma": "写",
+      "reused": false
+    },
+    {
+      "sourceId": "983",
+      "id": 1225,
+      "lemma": "谢谢",
+      "reused": false
+    },
+    {
+      "sourceId": "1157",
+      "id": 1226,
+      "lemma": "新",
+      "reused": false
+    },
+    {
+      "sourceId": "1161",
+      "id": 1227,
+      "lemma": "星期",
+      "reused": false
+    },
+    {
+      "sourceId": "1163",
+      "id": 1228,
+      "lemma": "休息",
+      "reused": false
+    },
+    {
+      "sourceId": "19740",
+      "id": 1229,
+      "lemma": "学",
+      "reused": false
+    },
+    {
+      "sourceId": "1166",
+      "id": 1230,
+      "lemma": "学生",
+      "reused": false
+    },
+    {
+      "sourceId": "1169",
+      "id": 1231,
+      "lemma": "学习",
+      "reused": false
+    },
+    {
+      "sourceId": "6354",
+      "id": 1232,
+      "lemma": "学校",
+      "reused": false
+    },
+    {
+      "sourceId": "6357",
+      "id": 1233,
+      "lemma": "雪",
+      "reused": false
+    },
+    {
+      "sourceId": "6360",
+      "id": 1234,
+      "lemma": "要",
+      "reused": false
+    },
+    {
+      "sourceId": "1171",
+      "id": 1235,
+      "lemma": "也",
+      "reused": false
+    },
+    {
+      "sourceId": "6387",
+      "id": 1236,
+      "lemma": "一",
+      "reused": false
+    },
+    {
+      "sourceId": "6361",
+      "id": 1237,
+      "lemma": "衣服",
+      "reused": false
+    },
+    {
+      "sourceId": "1179",
+      "id": 1238,
+      "lemma": "医生",
+      "reused": false
+    },
+    {
+      "sourceId": "1172",
+      "id": 1239,
+      "lemma": "医院",
+      "reused": false
+    },
+    {
+      "sourceId": "57182",
+      "id": 1240,
+      "lemma": "一半",
+      "reused": false
+    },
+    {
+      "sourceId": "18067",
+      "id": 1241,
+      "lemma": "一下",
+      "reused": false
+    },
+    {
+      "sourceId": "6366",
+      "id": 1242,
+      "lemma": "椅子",
+      "reused": false
+    },
+    {
+      "sourceId": "18291",
+      "id": 1243,
+      "lemma": "一点儿",
+      "reused": false
+    },
+    {
+      "sourceId": "18063",
+      "id": 1244,
+      "lemma": "一些",
+      "reused": false
+    },
+    {
+      "sourceId": "1196",
+      "id": 1245,
+      "lemma": "有",
+      "reused": false
+    },
+    {
+      "sourceId": "83198",
+      "id": 1246,
+      "lemma": "有的",
+      "reused": false
+    },
+    {
+      "sourceId": "17243",
+      "id": 1247,
+      "lemma": "有点儿",
+      "reused": false
+    },
+    {
+      "sourceId": "83311",
+      "id": 1248,
+      "lemma": "有些",
+      "reused": false
+    },
+    {
+      "sourceId": "14401",
+      "id": 1249,
+      "lemma": "雨",
+      "reused": false
+    },
+    {
+      "sourceId": "1680",
+      "id": 1250,
+      "lemma": "元",
+      "reused": false
+    },
+    {
+      "sourceId": "1197",
+      "id": 1251,
+      "lemma": "月",
+      "reused": false
+    },
+    {
+      "sourceId": "1201",
+      "id": 1252,
+      "lemma": "再",
+      "reused": false
+    },
+    {
+      "sourceId": "6382",
+      "id": 1253,
+      "lemma": "在",
+      "reused": false
+    },
+    {
+      "sourceId": "9740",
+      "id": 1254,
+      "lemma": "再见",
+      "reused": false
+    },
+    {
+      "sourceId": "16079",
+      "id": 1255,
+      "lemma": "早",
+      "reused": false
+    },
+    {
+      "sourceId": "13333",
+      "id": 1256,
+      "lemma": "早饭",
+      "reused": false
+    },
+    {
+      "sourceId": "1199",
+      "id": 1257,
+      "lemma": "早上",
+      "reused": false
+    },
+    {
+      "sourceId": "6381",
+      "id": 1258,
+      "lemma": "怎么",
+      "reused": false
+    },
+    {
+      "sourceId": "1202",
+      "id": 1259,
+      "lemma": "怎么样",
+      "reused": false
+    },
+    {
+      "sourceId": "1214",
+      "id": 1260,
+      "lemma": "找",
+      "reused": false
+    },
+    {
+      "sourceId": "6397",
+      "id": 1261,
+      "lemma": "这",
+      "reused": false
+    },
+    {
+      "sourceId": "15698",
+      "id": 1262,
+      "lemma": "这边",
+      "reused": false
+    },
+    {
+      "sourceId": "15696",
+      "id": 1263,
+      "lemma": "这个",
+      "reused": false
+    },
+    {
+      "sourceId": "15695",
+      "id": 1264,
+      "lemma": "这里",
+      "reused": false
+    },
+    {
+      "sourceId": "6396",
+      "id": 1265,
+      "lemma": "这儿",
+      "reused": false
+    },
+    {
+      "sourceId": "15692",
+      "id": 1266,
+      "lemma": "这些",
+      "reused": false
+    },
+    {
+      "sourceId": "6400",
+      "id": 1267,
+      "lemma": "真",
+      "reused": false
+    },
+    {
+      "sourceId": "6399",
+      "id": 1268,
+      "lemma": "正在",
+      "reused": false
+    },
+    {
+      "sourceId": "1218",
+      "id": 1269,
+      "lemma": "只",
+      "reused": false
+    },
+    {
+      "sourceId": "6398",
+      "id": 1270,
+      "lemma": "知道",
+      "reused": false
+    },
+    {
+      "sourceId": "1225",
+      "id": 1271,
+      "lemma": "中国",
+      "reused": false
+    },
+    {
+      "sourceId": "4958",
+      "id": 1272,
+      "lemma": "中文",
+      "reused": false
+    },
+    {
+      "sourceId": "6403",
+      "id": 1273,
+      "lemma": "中午",
+      "reused": false
+    },
+    {
+      "sourceId": "15100",
+      "id": 1274,
+      "lemma": "中学",
+      "reused": false
+    },
+    {
+      "sourceId": "1233",
+      "id": 1275,
+      "lemma": "住",
+      "reused": false
+    },
+    {
+      "sourceId": "6410",
+      "id": 1276,
+      "lemma": "桌子",
+      "reused": false
+    },
+    {
+      "sourceId": "1236",
+      "id": 1277,
+      "lemma": "字",
+      "reused": false
+    },
+    {
+      "sourceId": "1244",
+      "id": 1278,
+      "lemma": "昨天",
+      "reused": false
+    },
+    {
+      "sourceId": "6421",
+      "id": 1279,
+      "lemma": "坐",
+      "reused": false
+    },
+    {
+      "sourceId": "1247",
+      "id": 1280,
+      "lemma": "做",
+      "reused": false
+    },
+    {
+      "sourceId": "8610",
+      "id": 1281,
+      "lemma": "做饭",
+      "reused": false
+    },
+    {
+      "sourceId": "8078",
+      "id": 1282,
+      "lemma": "老",
+      "reused": false
+    },
+    {
+      "sourceId": "92196",
+      "id": 1283,
+      "lemma": "玩儿",
+      "reused": false
+    },
+    {
+      "sourceId": "3531",
+      "id": 1284,
+      "lemma": "外国",
+      "reused": false
+    },
+    {
+      "sourceId": "6445",
+      "id": 1285,
+      "lemma": "旧",
+      "reused": false
+    },
+    {
+      "sourceId": "7505",
+      "id": 1286,
+      "lemma": "天性",
+      "reused": false
+    },
+    {
+      "sourceId": "66406",
+      "id": 1287,
+      "lemma": "去留",
+      "reused": false
+    }
+  ],
+  "testLinks": [
+    {
+      "from": "国",
+      "fromId": 1051,
+      "to": "外国",
+      "toId": 1284
+    },
+    {
+      "from": "去",
+      "fromId": 1151,
+      "to": "去留",
+      "toId": 1287
+    },
+    {
+      "from": "少",
+      "fromId": 1164,
+      "to": "老",
+      "toId": 1282
+    },
+    {
+      "from": "天",
+      "fromId": 1191,
+      "to": "天性",
+      "toId": 1286
+    },
+    {
+      "from": "外",
+      "fromId": 1196,
+      "to": "外国",
+      "toId": 1284
+    },
+    {
+      "from": "玩",
+      "fromId": 1198,
+      "to": "玩儿",
+      "toId": 1283
+    },
+    {
+      "from": "小",
+      "fromId": 1218,
+      "to": "老",
+      "toId": 1282
+    },
+    {
+      "from": "新",
+      "fromId": 1226,
+      "to": "老",
+      "toId": 1282
+    },
+    {
+      "from": "新",
+      "fromId": 1226,
+      "to": "旧",
+      "toId": 1285
+    }
+  ],
+  "unresolved": [
+    {
+      "from": "爱",
+      "target": "母爱"
+    },
+    {
+      "from": "吧",
+      "target": "泡吧"
+    },
+    {
+      "from": "吧",
+      "target": "网吧"
+    },
+    {
+      "from": "吧",
+      "target": "氧吧"
+    },
+    {
+      "from": "吧",
+      "target": "酒吧"
+    },
+    {
+      "from": "吧",
+      "target": "吧女"
+    },
+    {
+      "from": "百",
+      "target": "百货"
+    },
+    {
+      "from": "包子",
+      "target": "煮包子"
+    },
+    {
+      "from": "本",
+      "target": "草本"
+    },
+    {
+      "from": "本",
+      "target": "木本"
+    },
+    {
+      "from": "本",
+      "target": "末"
+    },
+    {
+      "from": "本",
+      "target": "本部"
+    },
+    {
+      "from": "本",
+      "target": "本性"
+    },
+    {
+      "from": "本",
+      "target": "户口"
+    },
+    {
+      "from": "本",
+      "target": "抄本"
+    },
+    {
+      "from": "本",
+      "target": "剧本"
+    },
+    {
+      "from": "本",
+      "target": "善本"
+    },
+    {
+      "from": "本",
+      "target": "刻本"
+    },
+    {
+      "from": "本",
+      "target": "考本"
+    },
+    {
+      "from": "边",
+      "target": "边城"
+    },
+    {
+      "from": "边",
+      "target": "身边"
+    },
+    {
+      "from": "边",
+      "target": "边干边学"
+    },
+    {
+      "from": "边",
+      "target": "左边"
+    },
+    {
+      "from": "边",
+      "target": "上边"
+    },
+    {
+      "from": "边",
+      "target": "里边"
+    },
+    {
+      "from": "病",
+      "target": "大病"
+    },
+    {
+      "from": "病",
+      "target": "重病"
+    },
+    {
+      "from": "病",
+      "target": "常见"
+    },
+    {
+      "from": "病",
+      "target": "职业"
+    },
+    {
+      "from": "病",
+      "target": "弊病"
+    },
+    {
+      "from": "病",
+      "target": "通病"
+    },
+    {
+      "from": "不",
+      "target": "不自在"
+    },
+    {
+      "from": "不客气",
+      "target": "不用谢"
+    },
+    {
+      "from": "不客气",
+      "target": "不用了"
+    },
+    {
+      "from": "不客气",
+      "target": "别客气"
+    },
+    {
+      "from": "菜",
+      "target": "点菜"
+    },
+    {
+      "from": "菜",
+      "target": "油菜"
+    },
+    {
+      "from": "茶",
+      "target": "红茶"
+    },
+    {
+      "from": "茶",
+      "target": "绿茶"
+    },
+    {
+      "from": "茶",
+      "target": "龙井茶"
+    },
+    {
+      "from": "茶",
+      "target": "花茶"
+    },
+    {
+      "from": "茶",
+      "target": "奶茶"
+    },
+    {
+      "from": "茶",
+      "target": "品茶"
+    },
+    {
+      "from": "茶",
+      "target": "茶油"
+    },
+    {
+      "from": "茶",
+      "target": "茶花儿"
+    },
+    {
+      "from": "茶",
+      "target": "茶色"
+    },
+    {
+      "from": "唱",
+      "target": "独唱"
+    },
+    {
+      "from": "唱",
+      "target": "合唱"
+    },
+    {
+      "from": "唱",
+      "target": "唱儿"
+    },
+    {
+      "from": "车",
+      "target": "装车"
+    },
+    {
+      "from": "车",
+      "target": "卸车"
+    },
+    {
+      "from": "车",
+      "target": "纺车"
+    },
+    {
+      "from": "车",
+      "target": "滑车"
+    },
+    {
+      "from": "车",
+      "target": "水车"
+    },
+    {
+      "from": "车",
+      "target": "象棋"
+    },
+    {
+      "from": "吃",
+      "target": "吃力"
+    },
+    {
+      "from": "吃",
+      "target": "吃劲儿"
+    },
+    {
+      "from": "出租车",
+      "target": "出租汽车"
+    },
+    {
+      "from": "大",
+      "target": "大吃一惊"
+    },
+    {
+      "from": "大学",
+      "target": "四书"
+    },
+    {
+      "from": "到",
+      "target": "说到做到"
+    },
+    {
+      "from": "到",
+      "target": "周到"
+    },
+    {
+      "from": "的",
+      "target": "得"
+    },
+    {
+      "from": "的",
+      "target": "的确良"
+    },
+    {
+      "from": "的",
+      "target": "目的"
+    },
+    {
+      "from": "第",
+      "target": "及第"
+    },
+    {
+      "from": "第",
+      "target": "府第"
+    },
+    {
+      "from": "点",
+      "target": "优点"
+    },
+    {
+      "from": "点",
+      "target": "点菜"
+    },
+    {
+      "from": "点",
+      "target": "踮"
+    },
+    {
+      "from": "点",
+      "target": "误点"
+    },
+    {
+      "from": "点",
+      "target": "云板"
+    },
+    {
+      "from": "点",
+      "target": "更"
+    },
+    {
+      "from": "电话",
+      "target": "移动"
+    },
+    {
+      "from": "电脑",
+      "target": "台式机"
+    },
+    {
+      "from": "电脑",
+      "target": "个人数字助理"
+    },
+    {
+      "from": "电脑",
+      "target": "个人"
+    },
+    {
+      "from": "电视",
+      "target": "电视电影"
+    },
+    {
+      "from": "电视",
+      "target": "可视电话"
+    },
+    {
+      "from": "电影",
+      "target": "全景宽银幕电影"
+    },
+    {
+      "from": "读",
+      "target": "逗"
+    },
+    {
+      "from": "对",
+      "target": "对答"
+    },
+    {
+      "from": "对",
+      "target": "对事不对人"
+    },
+    {
+      "from": "对",
+      "target": "对症下药"
+    },
+    {
+      "from": "对",
+      "target": "对劲"
+    },
+    {
+      "from": "对",
+      "target": "对心思"
+    },
+    {
+      "from": "对",
+      "target": "对脾气"
+    },
+    {
+      "from": "对",
+      "target": "对质"
+    },
+    {
+      "from": "对",
+      "target": "校对"
+    },
+    {
+      "from": "对",
+      "target": "对表"
+    },
+    {
+      "from": "对",
+      "target": "对账"
+    },
+    {
+      "from": "对",
+      "target": "对半"
+    },
+    {
+      "from": "对",
+      "target": "对岸"
+    },
+    {
+      "from": "对",
+      "target": "对方"
+    },
+    {
+      "from": "对",
+      "target": "对手"
+    },
+    {
+      "from": "对",
+      "target": "作对"
+    },
+    {
+      "from": "对",
+      "target": "对外"
+    },
+    {
+      "from": "对",
+      "target": "对调"
+    },
+    {
+      "from": "对",
+      "target": "对流"
+    },
+    {
+      "from": "对",
+      "target": "对立"
+    },
+    {
+      "from": "对",
+      "target": "对抗"
+    },
+    {
+      "from": "对",
+      "target": "对唱"
+    },
+    {
+      "from": "对不起",
+      "target": "对不住"
+    },
+    {
+      "from": "对不起",
+      "target": "对得起"
+    },
+    {
+      "from": "多",
+      "target": "寡"
+    },
+    {
+      "from": "多",
+      "target": "多心"
+    },
+    {
+      "from": "多",
+      "target": "多嘴"
+    },
+    {
+      "from": "二",
+      "target": "二百五"
+    },
+    {
+      "from": "饭",
+      "target": "干饭"
+    },
+    {
+      "from": "饭",
+      "target": "稀饭"
+    },
+    {
+      "from": "分",
+      "target": "合"
+    },
+    {
+      "from": "分",
+      "target": "分米"
+    },
+    {
+      "from": "分",
+      "target": "分升"
+    },
+    {
+      "from": "分",
+      "target": "圆"
+    },
+    {
+      "from": "分",
+      "target": "秒"
+    },
+    {
+      "from": "分",
+      "target": "本分"
+    },
+    {
+      "from": "分",
+      "target": "过分"
+    },
+    {
+      "from": "高兴",
+      "target": "伤心"
+    },
+    {
+      "from": "个",
+      "target": "个体"
+    },
+    {
+      "from": "给",
+      "target": "家给人足"
+    },
+    {
+      "from": "工作",
+      "target": "机床"
+    },
+    {
+      "from": "贵",
+      "target": "贱"
+    },
+    {
+      "from": "贵",
+      "target": "贱"
+    },
+    {
+      "from": "国",
+      "target": "诸侯"
+    },
+    {
+      "from": "国",
+      "target": "强国"
+    },
+    {
+      "from": "国",
+      "target": "国内"
+    },
+    {
+      "from": "国",
+      "target": "祖国"
+    },
+    {
+      "from": "国",
+      "target": "爱国"
+    },
+    {
+      "from": "国",
+      "target": "国手"
+    },
+    {
+      "from": "国",
+      "target": "国色"
+    },
+    {
+      "from": "国",
+      "target": "国民党"
+    },
+    {
+      "from": "国",
+      "target": "国花"
+    },
+    {
+      "from": "国",
+      "target": "国徽"
+    },
+    {
+      "from": "国",
+      "target": "国旗"
+    },
+    {
+      "from": "国",
+      "target": "国画"
+    },
+    {
+      "from": "国",
+      "target": "国产"
+    },
+    {
+      "from": "国",
+      "target": "国术"
+    },
+    {
+      "from": "国",
+      "target": "国药"
+    },
+    {
+      "from": "还",
+      "target": "还乡"
+    },
+    {
+      "from": "还",
+      "target": "还俗"
+    },
+    {
+      "from": "还",
+      "target": "偿还"
+    },
+    {
+      "from": "还",
+      "target": "以眼还眼"
+    },
+    {
+      "from": "还",
+      "target": "以牙还牙"
+    },
+    {
+      "from": "还",
+      "target": "还嘴"
+    },
+    {
+      "from": "还",
+      "target": "还手"
+    },
+    {
+      "from": "还",
+      "target": "还击"
+    },
+    {
+      "from": "还",
+      "target": "还价"
+    },
+    {
+      "from": "还",
+      "target": "还礼"
+    },
+    {
+      "from": "汉语",
+      "target": "汉语拼音"
+    },
+    {
+      "from": "汉字",
+      "target": "繁体字"
+    },
+    {
+      "from": "汉字",
+      "target": "简体字"
+    },
+    {
+      "from": "汉字",
+      "target": "日本汉字"
+    },
+    {
+      "from": "汉字",
+      "target": "假名"
+    },
+    {
+      "from": "好",
+      "target": "坏"
+    },
+    {
+      "from": "好",
+      "target": "恶"
+    },
+    {
+      "from": "好听",
+      "target": "难听"
+    },
+    {
+      "from": "号",
+      "target": "号叫"
+    },
+    {
+      "from": "号",
+      "target": "呼号"
+    },
+    {
+      "from": "号",
+      "target": "绰号"
+    },
+    {
+      "from": "号",
+      "target": "国号"
+    },
+    {
+      "from": "号",
+      "target": "年号"
+    },
+    {
+      "from": "号",
+      "target": "分号"
+    },
+    {
+      "from": "号",
+      "target": "记号"
+    },
+    {
+      "from": "号",
+      "target": "挂号"
+    },
+    {
+      "from": "号",
+      "target": "编号"
+    },
+    {
+      "from": "号",
+      "target": "彩号儿"
+    },
+    {
+      "from": "号",
+      "target": "号脉"
+    },
+    {
+      "from": "喝",
+      "target": "嗬"
+    },
+    {
+      "from": "喝",
+      "target": "喝问"
+    },
+    {
+      "from": "和",
+      "target": "柔和"
+    },
+    {
+      "from": "和",
+      "target": "和颜悦色"
+    },
+    {
+      "from": "和",
+      "target": "心平气和"
+    },
+    {
+      "from": "和",
+      "target": "风和日丽"
+    },
+    {
+      "from": "和",
+      "target": "和衷共济"
+    },
+    {
+      "from": "和",
+      "target": "讲和"
+    },
+    {
+      "from": "和",
+      "target": "媾和"
+    },
+    {
+      "from": "和",
+      "target": "和棋"
+    },
+    {
+      "from": "和",
+      "target": "和局"
+    },
+    {
+      "from": "和",
+      "target": "和盘托出"
+    },
+    {
+      "from": "和",
+      "target": "和服"
+    },
+    {
+      "from": "和",
+      "target": "和面"
+    },
+    {
+      "from": "很",
+      "target": "狠"
+    },
+    {
+      "from": "后",
+      "target": "后门"
+    },
+    {
+      "from": "后",
+      "target": "后排"
+    },
+    {
+      "from": "后",
+      "target": "后轮"
+    },
+    {
+      "from": "后",
+      "target": "见后"
+    },
+    {
+      "from": "后",
+      "target": "后天"
+    },
+    {
+      "from": "后",
+      "target": "日后"
+    },
+    {
+      "from": "后",
+      "target": "后辈"
+    },
+    {
+      "from": "后",
+      "target": "先"
+    },
+    {
+      "from": "后",
+      "target": "后排"
+    },
+    {
+      "from": "后",
+      "target": "无后"
+    },
+    {
+      "from": "后",
+      "target": "皇后"
+    },
+    {
+      "from": "后",
+      "target": "后妃"
+    },
+    {
+      "from": "回",
+      "target": "峰回路转"
+    },
+    {
+      "from": "回",
+      "target": "回国"
+    },
+    {
+      "from": "回",
+      "target": "回家"
+    },
+    {
+      "from": "回",
+      "target": "回电"
+    },
+    {
+      "from": "回",
+      "target": "回信"
+    },
+    {
+      "from": "回",
+      "target": "回族"
+    },
+    {
+      "from": "会",
+      "target": "帮会"
+    },
+    {
+      "from": "会",
+      "target": "协会"
+    },
+    {
+      "from": "会",
+      "target": "工会"
+    },
+    {
+      "from": "会",
+      "target": "庙会"
+    },
+    {
+      "from": "会",
+      "target": "都会"
+    },
+    {
+      "from": "会",
+      "target": "省会"
+    },
+    {
+      "from": "会",
+      "target": "机会"
+    },
+    {
+      "from": "会",
+      "target": "聚会"
+    },
+    {
+      "from": "会",
+      "target": "误会"
+    },
+    {
+      "from": "会",
+      "target": "会计"
+    },
+    {
+      "from": "火车",
+      "target": "机车"
+    },
+    {
+      "from": "鸡蛋",
+      "target": "鸡蛋羹"
+    },
+    {
+      "from": "家",
+      "target": "家史"
+    },
+    {
+      "from": "家",
+      "target": "回家"
+    },
+    {
+      "from": "家",
+      "target": "船家"
+    },
+    {
+      "from": "家",
+      "target": "农家"
+    },
+    {
+      "from": "家",
+      "target": "渔家"
+    },
+    {
+      "from": "家",
+      "target": "厂家"
+    },
+    {
+      "from": "家",
+      "target": "行家"
+    },
+    {
+      "from": "家",
+      "target": "政治家"
+    },
+    {
+      "from": "家",
+      "target": "科学"
+    },
+    {
+      "from": "家",
+      "target": "语言学"
+    },
+    {
+      "from": "家",
+      "target": "作曲"
+    },
+    {
+      "from": "家",
+      "target": "艺术"
+    },
+    {
+      "from": "家",
+      "target": "活动"
+    },
+    {
+      "from": "家",
+      "target": "儒家"
+    },
+    {
+      "from": "家",
+      "target": "法家"
+    },
+    {
+      "from": "家",
+      "target": "百家争鸣"
+    },
+    {
+      "from": "家",
+      "target": "一家之言"
+    },
+    {
+      "from": "家",
+      "target": "家母"
+    },
+    {
+      "from": "家",
+      "target": "家兄"
+    },
+    {
+      "from": "家",
+      "target": "家父"
+    },
+    {
+      "from": "家",
+      "target": "对家"
+    },
+    {
+      "from": "家",
+      "target": "上家儿"
+    },
+    {
+      "from": "家",
+      "target": "庄家"
+    },
+    {
+      "from": "家",
+      "target": "野"
+    },
+    {
+      "from": "家",
+      "target": "家畜"
+    },
+    {
+      "from": "家",
+      "target": "家禽"
+    },
+    {
+      "from": "家",
+      "target": "价"
+    },
+    {
+      "from": "见",
+      "target": "成见"
+    },
+    {
+      "from": "见",
+      "target": "见解"
+    },
+    {
+      "from": "见",
+      "target": "固执己见"
+    },
+    {
+      "from": "见",
+      "target": "罕见"
+    },
+    {
+      "from": "见",
+      "target": "喜闻乐见"
+    },
+    {
+      "from": "见",
+      "target": "视而不见"
+    },
+    {
+      "from": "见",
+      "target": "见效"
+    },
+    {
+      "from": "见",
+      "target": "见上"
+    },
+    {
+      "from": "见",
+      "target": "见下"
+    },
+    {
+      "from": "见",
+      "target": "接见"
+    },
+    {
+      "from": "见",
+      "target": "见告"
+    },
+    {
+      "from": "见",
+      "target": "见教"
+    },
+    {
+      "from": "见",
+      "target": "见谅"
+    },
+    {
+      "from": "见",
+      "target": "现"
+    },
+    {
+      "from": "饺子",
+      "target": "角子"
+    },
+    {
+      "from": "叫",
+      "target": "叫驴"
+    },
+    {
+      "from": "叫",
+      "target": "教"
+    },
+    {
+      "from": "觉得",
+      "target": "觉乎"
+    },
+    {
+      "from": "开",
+      "target": "开路"
+    },
+    {
+      "from": "开",
+      "target": "开矿"
+    },
+    {
+      "from": "开",
+      "target": "开禁"
+    },
+    {
+      "from": "开",
+      "target": "开枪"
+    },
+    {
+      "from": "开",
+      "target": "开馆"
+    },
+    {
+      "from": "开",
+      "target": "开拍"
+    },
+    {
+      "from": "开",
+      "target": "开学"
+    },
+    {
+      "from": "开",
+      "target": "开演"
+    },
+    {
+      "from": "开",
+      "target": "开会"
+    },
+    {
+      "from": "开",
+      "target": "开价儿"
+    },
+    {
+      "from": "开",
+      "target": "开尔文"
+    },
+    {
+      "from": "开",
+      "target": "拉开"
+    },
+    {
+      "from": "看",
+      "target": "看跌"
+    },
+    {
+      "from": "课",
+      "target": "卜课"
+    },
+    {
+      "from": "口",
+      "target": "漱口"
+    },
+    {
+      "from": "口",
+      "target": "山口"
+    },
+    {
+      "from": "口",
+      "target": "河口"
+    },
+    {
+      "from": "口",
+      "target": "口轻"
+    },
+    {
+      "from": "口",
+      "target": "归口"
+    },
+    {
+      "from": "块",
+      "target": "金块"
+    },
+    {
+      "from": "块",
+      "target": "冰块儿"
+    },
+    {
+      "from": "块",
+      "target": "血块"
+    },
+    {
+      "from": "来",
+      "target": "来往"
+    },
+    {
+      "from": "来",
+      "target": "来宾"
+    },
+    {
+      "from": "来",
+      "target": "来信"
+    },
+    {
+      "from": "来",
+      "target": "来自"
+    },
+    {
+      "from": "来",
+      "target": "胡来"
+    },
+    {
+      "from": "来",
+      "target": "谈得来"
+    },
+    {
+      "from": "来",
+      "target": "从来"
+    },
+    {
+      "from": "来",
+      "target": "向来"
+    },
+    {
+      "from": "来",
+      "target": "近来"
+    },
+    {
+      "from": "来",
+      "target": "来年"
+    },
+    {
+      "from": "来",
+      "target": "来日方长"
+    },
+    {
+      "from": "来",
+      "target": "出来"
+    },
+    {
+      "from": "来",
+      "target": "回来"
+    },
+    {
+      "from": "来",
+      "target": "上来"
+    },
+    {
+      "from": "了",
+      "target": "了账"
+    },
+    {
+      "from": "了",
+      "target": "了结"
+    },
+    {
+      "from": "了",
+      "target": "不了了之"
+    },
+    {
+      "from": "了",
+      "target": "没完没了"
+    },
+    {
+      "from": "了",
+      "target": "受不了"
+    },
+    {
+      "from": "了",
+      "target": "明了"
+    },
+    {
+      "from": "了",
+      "target": "了然"
+    },
+    {
+      "from": "了",
+      "target": "了解"
+    },
+    {
+      "from": "了",
+      "target": "了如指掌"
+    },
+    {
+      "from": "冷",
+      "target": "冷清"
+    },
+    {
+      "from": "冷",
+      "target": "冷字"
+    },
+    {
+      "from": "冷",
+      "target": "冷僻字"
+    },
+    {
+      "from": "冷",
+      "target": "冷货"
+    },
+    {
+      "from": "冷",
+      "target": "冷门货"
+    },
+    {
+      "from": "里",
+      "target": "邻"
+    },
+    {
+      "from": "里",
+      "target": "丈"
+    },
+    {
+      "from": "两",
+      "target": "两利"
+    },
+    {
+      "from": "两",
+      "target": "两败俱伤"
+    },
+    {
+      "from": "两",
+      "target": "市斤"
+    },
+    {
+      "from": "零",
+      "target": "零落"
+    },
+    {
+      "from": "零",
+      "target": "整"
+    },
+    {
+      "from": "六",
+      "target": "工尺"
+    },
+    {
+      "from": "吗",
+      "target": "干吗"
+    },
+    {
+      "from": "吗",
+      "target": "吗啡"
+    },
+    {
+      "from": "卖",
+      "target": "卖劲儿"
+    },
+    {
+      "from": "卖",
+      "target": "卖弄"
+    },
+    {
+      "from": "忙",
+      "target": "闲"
+    },
+    {
+      "from": "猫",
+      "target": "猫腰"
+    },
+    {
+      "from": "没事",
+      "target": "没事儿"
+    },
+    {
+      "from": "们",
+      "target": "乡亲"
+    },
+    {
+      "from": "们",
+      "target": "人们"
+    },
+    {
+      "from": "面包",
+      "target": "面包渣儿"
+    },
+    {
+      "from": "男",
+      "target": "男爵"
+    },
+    {
+      "from": "男朋友",
+      "target": "男友"
+    },
+    {
+      "from": "呢",
+      "target": "毛呢"
+    },
+    {
+      "from": "能",
+      "target": "无所不能"
+    },
+    {
+      "from": "能",
+      "target": "耐"
+    },
+    {
+      "from": "年",
+      "target": "闰年"
+    },
+    {
+      "from": "年",
+      "target": "全年"
+    },
+    {
+      "from": "年",
+      "target": "年产量"
+    },
+    {
+      "from": "年",
+      "target": "老年"
+    },
+    {
+      "from": "年",
+      "target": "童年"
+    },
+    {
+      "from": "年",
+      "target": "丰年"
+    },
+    {
+      "from": "年",
+      "target": "过年"
+    },
+    {
+      "from": "年",
+      "target": "年货"
+    },
+    {
+      "from": "年",
+      "target": "年兄"
+    },
+    {
+      "from": "年",
+      "target": "年谊"
+    },
+    {
+      "from": "女朋友",
+      "target": "女友"
+    },
+    {
+      "from": "便宜",
+      "target": "便宜行事"
+    },
+    {
+      "from": "便宜",
+      "target": "好处"
+    },
+    {
+      "from": "便宜",
+      "target": "讨便宜"
+    },
+    {
+      "from": "便宜",
+      "target": "占便宜"
+    },
+    {
+      "from": "七",
+      "target": "断七"
+    },
+    {
+      "from": "千",
+      "target": "秋千"
+    },
+    {
+      "from": "前",
+      "target": "前院儿"
+    },
+    {
+      "from": "前",
+      "target": "前轮"
+    },
+    {
+      "from": "前",
+      "target": "山前"
+    },
+    {
+      "from": "前",
+      "target": "前程"
+    },
+    {
+      "from": "前",
+      "target": "先行篇"
+    },
+    {
+      "from": "前",
+      "target": "前传"
+    },
+    {
+      "from": "前",
+      "target": "前线"
+    },
+    {
+      "from": "前",
+      "target": "勇往直前"
+    },
+    {
+      "from": "钱",
+      "target": "铜钱"
+    },
+    {
+      "from": "钱",
+      "target": "有钱有势"
+    },
+    {
+      "from": "钱",
+      "target": "车钱"
+    },
+    {
+      "from": "钱",
+      "target": "纸钱儿"
+    },
+    {
+      "from": "钱",
+      "target": "榆钱儿"
+    },
+    {
+      "from": "请",
+      "target": "请客"
+    },
+    {
+      "from": "去",
+      "target": "去路"
+    },
+    {
+      "from": "去",
+      "target": "去向"
+    },
+    {
+      "from": "去",
+      "target": "军事化"
+    },
+    {
+      "from": "去",
+      "target": "去病"
+    },
+    {
+      "from": "去",
+      "target": "去火"
+    },
+    {
+      "from": "去",
+      "target": "去皮"
+    },
+    {
+      "from": "去",
+      "target": "去国"
+    },
+    {
+      "from": "去",
+      "target": "去职"
+    },
+    {
+      "from": "去",
+      "target": "去世"
+    },
+    {
+      "from": "去",
+      "target": "去声"
+    },
+    {
+      "from": "去",
+      "target": "大势"
+    },
+    {
+      "from": "去年",
+      "target": "上年"
+    },
+    {
+      "from": "热",
+      "target": "热货"
+    },
+    {
+      "from": "热",
+      "target": "热闹"
+    },
+    {
+      "from": "热",
+      "target": "热核"
+    },
+    {
+      "from": "人",
+      "target": "男人"
+    },
+    {
+      "from": "人",
+      "target": "女人"
+    },
+    {
+      "from": "人",
+      "target": "南方"
+    },
+    {
+      "from": "人",
+      "target": "北方"
+    },
+    {
+      "from": "人",
+      "target": "自己"
+    },
+    {
+      "from": "人",
+      "target": "人们"
+    },
+    {
+      "from": "人",
+      "target": "人类"
+    },
+    {
+      "from": "人",
+      "target": "人所共知"
+    },
+    {
+      "from": "人",
+      "target": "工人"
+    },
+    {
+      "from": "人",
+      "target": "军人"
+    },
+    {
+      "from": "日",
+      "target": "日出"
+    },
+    {
+      "from": "日",
+      "target": "夜"
+    },
+    {
+      "from": "日",
+      "target": "单日"
+    },
+    {
+      "from": "日",
+      "target": "日复一日"
+    },
+    {
+      "from": "日",
+      "target": "今日"
+    },
+    {
+      "from": "日",
+      "target": "明日"
+    },
+    {
+      "from": "日",
+      "target": "日班"
+    },
+    {
+      "from": "日",
+      "target": "日场"
+    },
+    {
+      "from": "日",
+      "target": "日日夜夜"
+    },
+    {
+      "from": "日",
+      "target": "夜以继日"
+    },
+    {
+      "from": "日",
+      "target": "日甚一日"
+    },
+    {
+      "from": "日",
+      "target": "日记"
+    },
+    {
+      "from": "日",
+      "target": "日新月异"
+    },
+    {
+      "from": "日",
+      "target": "往日"
+    },
+    {
+      "from": "日",
+      "target": "来日"
+    },
+    {
+      "from": "日",
+      "target": "昔日"
+    },
+    {
+      "from": "日",
+      "target": "春日"
+    },
+    {
+      "from": "日",
+      "target": "生日"
+    },
+    {
+      "from": "日",
+      "target": "节日"
+    },
+    {
+      "from": "日",
+      "target": "假日"
+    },
+    {
+      "from": "日",
+      "target": "日语"
+    },
+    {
+      "from": "日",
+      "target": "日圆"
+    },
+    {
+      "from": "上",
+      "target": "上部"
+    },
+    {
+      "from": "上",
+      "target": "上等"
+    },
+    {
+      "from": "上",
+      "target": "上级"
+    },
+    {
+      "from": "上",
+      "target": "上品"
+    },
+    {
+      "from": "上",
+      "target": "上次"
+    },
+    {
+      "from": "上",
+      "target": "上半"
+    },
+    {
+      "from": "上",
+      "target": "上谕"
+    },
+    {
+      "from": "上",
+      "target": "上街"
+    },
+    {
+      "from": "上",
+      "target": "上岗"
+    },
+    {
+      "from": "上",
+      "target": "上升"
+    },
+    {
+      "from": "上",
+      "target": "上进"
+    },
+    {
+      "from": "上",
+      "target": "上菜"
+    },
+    {
+      "from": "上",
+      "target": "刺刀"
+    },
+    {
+      "from": "上",
+      "target": "上水"
+    },
+    {
+      "from": "上",
+      "target": "上货"
+    },
+    {
+      "from": "上",
+      "target": "上书"
+    },
+    {
+      "from": "上",
+      "target": "上缴"
+    },
+    {
+      "from": "上",
+      "target": "上报"
+    },
+    {
+      "from": "上",
+      "target": "上账"
+    },
+    {
+      "from": "上",
+      "target": "上年纪"
+    },
+    {
+      "from": "上",
+      "target": "上声"
+    },
+    {
+      "from": "上",
+      "target": "工尺"
+    },
+    {
+      "from": "上",
+      "target": "事实上"
+    },
+    {
+      "from": "上",
+      "target": "理论"
+    },
+    {
+      "from": "上班",
+      "target": "上班儿"
+    },
+    {
+      "from": "事",
+      "target": "事儿"
+    },
+    {
+      "from": "事",
+      "target": "出事"
+    },
+    {
+      "from": "是",
+      "target": "是古非今"
+    },
+    {
+      "from": "是",
+      "target": "非"
+    },
+    {
+      "from": "是",
+      "target": "非"
+    },
+    {
+      "from": "是",
+      "target": "是非"
+    },
+    {
+      "from": "手机",
+      "target": "座机"
+    },
+    {
+      "from": "手机",
+      "target": "短信息"
+    },
+    {
+      "from": "书",
+      "target": "丛书"
+    },
+    {
+      "from": "书",
+      "target": "新书"
+    },
+    {
+      "from": "书",
+      "target": "古书"
+    },
+    {
+      "from": "书",
+      "target": "楷书"
+    },
+    {
+      "from": "书",
+      "target": "隶书"
+    },
+    {
+      "from": "书",
+      "target": "家书"
+    },
+    {
+      "from": "书",
+      "target": "书札"
+    },
+    {
+      "from": "书",
+      "target": "证书"
+    },
+    {
+      "from": "书",
+      "target": "保证"
+    },
+    {
+      "from": "书",
+      "target": "说明书"
+    },
+    {
+      "from": "书",
+      "target": "挑战"
+    },
+    {
+      "from": "书",
+      "target": "白皮书"
+    },
+    {
+      "from": "书",
+      "target": "书法"
+    },
+    {
+      "from": "书",
+      "target": "大书特书"
+    },
+    {
+      "from": "水",
+      "target": "汽水"
+    },
+    {
+      "from": "水",
+      "target": "外水"
+    },
+    {
+      "from": "水果",
+      "target": "果食主义"
+    },
+    {
+      "from": "说",
+      "target": "悦"
+    },
+    {
+      "from": "四",
+      "target": "工尺"
+    },
+    {
+      "from": "岁",
+      "target": "歉岁"
+    },
+    {
+      "from": "岁",
+      "target": "丰岁"
+    },
+    {
+      "from": "他",
+      "target": "他人"
+    },
+    {
+      "from": "他",
+      "target": "他乡"
+    },
+    {
+      "from": "他",
+      "target": "他日"
+    },
+    {
+      "from": "太",
+      "target": "太空"
+    },
+    {
+      "from": "太",
+      "target": "太学"
+    },
+    {
+      "from": "太",
+      "target": "太湖"
+    },
+    {
+      "from": "太",
+      "target": "太古"
+    },
+    {
+      "from": "天",
+      "target": "天国"
+    },
+    {
+      "from": "天",
+      "target": "天堂"
+    },
+    {
+      "from": "天",
+      "target": "天棚"
+    },
+    {
+      "from": "天",
+      "target": "天窗"
+    },
+    {
+      "from": "天",
+      "target": "天桥"
+    },
+    {
+      "from": "天",
+      "target": "冷天"
+    },
+    {
+      "from": "天",
+      "target": "三伏天"
+    },
+    {
+      "from": "天",
+      "target": "雨天"
+    },
+    {
+      "from": "天",
+      "target": "天资"
+    },
+    {
+      "from": "天",
+      "target": "天足"
+    },
+    {
+      "from": "天",
+      "target": "人定胜天"
+    },
+    {
+      "from": "天气",
+      "target": "天气预报"
+    },
+    {
+      "from": "听",
+      "target": "言听计从"
+    },
+    {
+      "from": "听",
+      "target": "听其自然"
+    },
+    {
+      "from": "听",
+      "target": "听政"
+    },
+    {
+      "from": "听",
+      "target": "听讼"
+    },
+    {
+      "from": "听",
+      "target": "听装"
+    },
+    {
+      "from": "外",
+      "target": "内"
+    },
+    {
+      "from": "外",
+      "target": "外表"
+    },
+    {
+      "from": "外",
+      "target": "外伤"
+    },
+    {
+      "from": "外",
+      "target": "出外"
+    },
+    {
+      "from": "外",
+      "target": "课外"
+    },
+    {
+      "from": "外",
+      "target": "外流"
+    },
+    {
+      "from": "外",
+      "target": "海外"
+    },
+    {
+      "from": "外",
+      "target": "塞外"
+    },
+    {
+      "from": "外",
+      "target": "外地"
+    },
+    {
+      "from": "外",
+      "target": "外埠"
+    },
+    {
+      "from": "外",
+      "target": "外省"
+    },
+    {
+      "from": "外",
+      "target": "老外"
+    },
+    {
+      "from": "外",
+      "target": "外文"
+    },
+    {
+      "from": "外",
+      "target": "中外"
+    },
+    {
+      "from": "外",
+      "target": "对外贸易"
+    },
+    {
+      "from": "外",
+      "target": "外孙"
+    },
+    {
+      "from": "外",
+      "target": "外祖父"
+    },
+    {
+      "from": "外",
+      "target": "外甥"
+    },
+    {
+      "from": "外",
+      "target": "外校"
+    },
+    {
+      "from": "外",
+      "target": "见外"
+    },
+    {
+      "from": "外",
+      "target": "外人"
+    },
+    {
+      "from": "外",
+      "target": "外号"
+    },
+    {
+      "from": "外",
+      "target": "外传"
+    },
+    {
+      "from": "外",
+      "target": "外加"
+    },
+    {
+      "from": "外",
+      "target": "外带"
+    },
+    {
+      "from": "外边",
+      "target": "里边儿"
+    },
+    {
+      "from": "玩",
+      "target": "玩弄"
+    },
+    {
+      "from": "玩",
+      "target": "玩世不恭"
+    },
+    {
+      "from": "玩",
+      "target": "古玩"
+    },
+    {
+      "from": "喂",
+      "target": "喂球"
+    },
+    {
+      "from": "问",
+      "target": "答"
+    },
+    {
+      "from": "问",
+      "target": "过问"
+    },
+    {
+      "from": "问",
+      "target": "不闻不问"
+    },
+    {
+      "from": "问",
+      "target": "音问"
+    },
+    {
+      "from": "问题",
+      "target": "提"
+    },
+    {
+      "from": "问题",
+      "target": "回答"
+    },
+    {
+      "from": "五",
+      "target": "五星红旗"
+    },
+    {
+      "from": "五",
+      "target": "工尺"
+    },
+    {
+      "from": "下",
+      "target": "上有老"
+    },
+    {
+      "from": "下",
+      "target": "下有小"
+    },
+    {
+      "from": "下",
+      "target": "下部"
+    },
+    {
+      "from": "下",
+      "target": "下游"
+    },
+    {
+      "from": "下",
+      "target": "下等"
+    },
+    {
+      "from": "下",
+      "target": "下级"
+    },
+    {
+      "from": "下",
+      "target": "下策"
+    },
+    {
+      "from": "下",
+      "target": "下策"
+    },
+    {
+      "from": "下",
+      "target": "下次"
+    },
+    {
+      "from": "下",
+      "target": "下不为例"
+    },
+    {
+      "from": "下",
+      "target": "下达"
+    },
+    {
+      "from": "下",
+      "target": "下行"
+    },
+    {
+      "from": "下",
+      "target": "名下"
+    },
+    {
+      "from": "下",
+      "target": "时下"
+    },
+    {
+      "from": "下",
+      "target": "年下"
+    },
+    {
+      "from": "下",
+      "target": "节下"
+    },
+    {
+      "from": "下",
+      "target": "四下"
+    },
+    {
+      "from": "下",
+      "target": "两下"
+    },
+    {
+      "from": "下",
+      "target": "下山"
+    },
+    {
+      "from": "下",
+      "target": "战书"
+    },
+    {
+      "from": "下",
+      "target": "下乡"
+    },
+    {
+      "from": "下",
+      "target": "下毒"
+    },
+    {
+      "from": "下",
+      "target": "本钱"
+    },
+    {
+      "from": "下",
+      "target": "下种"
+    },
+    {
+      "from": "下",
+      "target": "围棋"
+    },
+    {
+      "from": "下",
+      "target": "下装"
+    },
+    {
+      "from": "下",
+      "target": "定义"
+    },
+    {
+      "from": "下",
+      "target": "下笔"
+    },
+    {
+      "from": "下",
+      "target": "下工夫"
+    },
+    {
+      "from": "下",
+      "target": "对症下药"
+    },
+    {
+      "from": "下",
+      "target": "相持不下"
+    },
+    {
+      "from": "下",
+      "target": "下儿"
+    },
+    {
+      "from": "下",
+      "target": "下子"
+    },
+    {
+      "from": "下班",
+      "target": "下班儿"
+    },
+    {
+      "from": "小",
+      "target": "上有老"
+    },
+    {
+      "from": "小",
+      "target": "下有小"
+    },
+    {
+      "from": "小",
+      "target": "小三儿"
+    },
+    {
+      "from": "小",
+      "target": "小弟"
+    },
+    {
+      "from": "小",
+      "target": "小牛"
+    },
+    {
+      "from": "小",
+      "target": "小女"
+    },
+    {
+      "from": "小",
+      "target": "小坐"
+    },
+    {
+      "from": "些",
+      "target": "那么些"
+    },
+    {
+      "from": "写",
+      "target": "写生"
+    },
+    {
+      "from": "新",
+      "target": "尝鲜"
+    },
+    {
+      "from": "新",
+      "target": "改过自新"
+    },
+    {
+      "from": "新",
+      "target": "耳目一新"
+    },
+    {
+      "from": "新",
+      "target": "花样翻新"
+    },
+    {
+      "from": "新",
+      "target": "推陈出新"
+    },
+    {
+      "from": "学",
+      "target": "博学"
+    },
+    {
+      "from": "学",
+      "target": "数学"
+    },
+    {
+      "from": "学",
+      "target": "文学"
+    },
+    {
+      "from": "雪",
+      "target": "初雪"
+    },
+    {
+      "from": "雪",
+      "target": "雪山"
+    },
+    {
+      "from": "雪",
+      "target": "雪花"
+    },
+    {
+      "from": "雪",
+      "target": "雪白"
+    },
+    {
+      "from": "雪",
+      "target": "雪亮"
+    },
+    {
+      "from": "雪",
+      "target": "昭雪"
+    },
+    {
+      "from": "雪",
+      "target": "雪耻"
+    },
+    {
+      "from": "雪",
+      "target": "雪恨"
+    },
+    {
+      "from": "雪",
+      "target": "洗雪"
+    },
+    {
+      "from": "要",
+      "target": "要求"
+    },
+    {
+      "from": "要",
+      "target": "要挟"
+    },
+    {
+      "from": "要",
+      "target": "邀"
+    },
+    {
+      "from": "要",
+      "target": "要账"
+    },
+    {
+      "from": "也",
+      "target": "天下为公"
+    },
+    {
+      "from": "一",
+      "target": "一见如故"
+    },
+    {
+      "from": "一",
+      "target": "一路平安"
+    },
+    {
+      "from": "一",
+      "target": "一心一意"
+    },
+    {
+      "from": "一",
+      "target": "工尺"
+    },
+    {
+      "from": "医院",
+      "target": "方舱医院"
+    },
+    {
+      "from": "一半",
+      "target": "一半儿"
+    },
+    {
+      "from": "一下",
+      "target": "一下子"
+    },
+    {
+      "from": "元",
+      "target": "多元"
+    },
+    {
+      "from": "元",
+      "target": "一元论"
+    },
+    {
+      "from": "元",
+      "target": "二元论"
+    },
+    {
+      "from": "元",
+      "target": "单元"
+    },
+    {
+      "from": "元",
+      "target": "元旦"
+    },
+    {
+      "from": "元",
+      "target": "元月"
+    },
+    {
+      "from": "元",
+      "target": "元年"
+    },
+    {
+      "from": "元",
+      "target": "纪元"
+    },
+    {
+      "from": "元",
+      "target": "元恶"
+    },
+    {
+      "from": "元",
+      "target": "元帅"
+    },
+    {
+      "from": "元",
+      "target": "元首"
+    },
+    {
+      "from": "元",
+      "target": "元老"
+    },
+    {
+      "from": "元",
+      "target": "元勋"
+    },
+    {
+      "from": "元",
+      "target": "元凶"
+    },
+    {
+      "from": "元",
+      "target": "状元"
+    },
+    {
+      "from": "元",
+      "target": "元素"
+    },
+    {
+      "from": "元",
+      "target": "元音"
+    },
+    {
+      "from": "元",
+      "target": "圆"
+    },
+    {
+      "from": "元",
+      "target": "美元"
+    },
+    {
+      "from": "元",
+      "target": "圆"
+    },
+    {
+      "from": "月",
+      "target": "月食"
+    },
+    {
+      "from": "月",
+      "target": "月光"
+    },
+    {
+      "from": "月",
+      "target": "月刊"
+    },
+    {
+      "from": "月",
+      "target": "月饼"
+    },
+    {
+      "from": "月",
+      "target": "月琴"
+    },
+    {
+      "from": "在",
+      "target": "在职"
+    },
+    {
+      "from": "在",
+      "target": "在所不辞"
+    },
+    {
+      "from": "在",
+      "target": "在所不惜"
+    },
+    {
+      "from": "再见",
+      "target": "再会"
+    },
+    {
+      "from": "这些",
+      "target": "这些个"
+    },
+    {
+      "from": "真",
+      "target": "假"
+    },
+    {
+      "from": "真",
+      "target": "伪"
+    },
+    {
+      "from": "真",
+      "target": "千真万确"
+    },
+    {
+      "from": "真",
+      "target": "真书"
+    },
+    {
+      "from": "真",
+      "target": "写真"
+    },
+    {
+      "from": "真",
+      "target": "传真"
+    },
+    {
+      "from": "真",
+      "target": "返璞归真"
+    },
+    {
+      "from": "只",
+      "target": "只言片语"
+    },
+    {
+      "from": "中国",
+      "target": "国画"
+    },
+    {
+      "from": "中国",
+      "target": "象棋"
+    },
+    {
+      "from": "中国",
+      "target": "广交会"
+    },
+    {
+      "from": "中文",
+      "target": "外文"
+    },
+    {
+      "from": "中学",
+      "target": "高中"
+    },
+    {
+      "from": "中学",
+      "target": "西学"
+    },
+    {
+      "from": "住",
+      "target": "住手"
+    },
+    {
+      "from": "住",
+      "target": "住嘴"
+    },
+    {
+      "from": "住",
+      "target": "站住"
+    },
+    {
+      "from": "字",
+      "target": "字形"
+    },
+    {
+      "from": "字",
+      "target": "字义"
+    },
+    {
+      "from": "字",
+      "target": "待字闺中"
+    },
+    {
+      "from": "坐",
+      "target": "坐力"
+    },
+    {
+      "from": "坐",
+      "target": "坐果"
+    },
+    {
+      "from": "坐",
+      "target": "反坐"
+    },
+    {
+      "from": "坐",
+      "target": "座"
+    },
+    {
+      "from": "做",
+      "target": "做文章"
+    },
+    {
+      "from": "做",
+      "target": "做寿"
+    },
+    {
+      "from": "做",
+      "target": "做样子"
+    },
+    {
+      "from": "老",
+      "target": "幼"
+    },
+    {
+      "from": "老",
+      "target": "显老"
+    },
+    {
+      "from": "老",
+      "target": "嫩"
+    },
+    {
+      "from": "老",
+      "target": "嫩"
+    },
+    {
+      "from": "老",
+      "target": "老红军"
+    },
+    {
+      "from": "老",
+      "target": "老黄牛"
+    },
+    {
+      "from": "老",
+      "target": "老化"
+    },
+    {
+      "from": "老",
+      "target": "老大"
+    },
+    {
+      "from": "老",
+      "target": "老鼠"
+    },
+    {
+      "from": "老",
+      "target": "老虎"
+    },
+    {
+      "from": "老",
+      "target": "老玉米"
+    },
+    {
+      "from": "外国",
+      "target": "外语"
+    },
+    {
+      "from": "旧",
+      "target": "旧书"
+    },
+    {
+      "from": "旧",
+      "target": "旧都"
+    },
+    {
+      "from": "旧",
+      "target": "故旧"
+    },
+    {
+      "from": "旧",
+      "target": "念旧"
+    }
+  ],
+  "deleted": {
+    "entries": 673,
+    "segments": 26532,
+    "comments": 598,
+    "scores": 508,
+    "media": 32
+  },
+  "jsonExportCount": 301,
+  "teiExportCount": 301,
+  "initialTotal": 0,
+  "finalTotal": 301
+}
