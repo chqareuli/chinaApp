@@ -4,6 +4,14 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-23 10:11 Asia/Tbilisi — parser release completed; HSK import still pending
+
+- New message `1a29f090f27e0194` has been reviewed and its actionable parser changes completed. Pushed commit `4dffe3cec139dec4a38d369092fba0b3012bd65a` was built from its exact Git archive and deployed at 06:11:44 UTC. Release/backup: `git-4dffe3cec139-20261223T061140Z`.
+- Exact deployed revision, served assets/backend hashes, active API/nginx and healthy database verified. Backend 420 passed / 14 PostgreSQL tests skipped, frontend production build/backend publish passed. See `deployment-hsk-parser-2026-12-23.md` for hashes, evidence and limits.
+- New report and normalization list are complete in `hsk1-parser-review-2026-12-23.md` / `.json`: 294 proposals, one blocked 没有 #7507, five missing exact source titles, additional warnings on 26 proposed rows. Do not report 294 as approved/imported articles. No import or source database edit occurred. No email was sent.
+- Independent live counts are now 377 Archived / 2 New Entry. Their provenance was not inspected: optional backup-dump/media reinspection failed when subsequent SSH connections timed out. Successful deployment and prior independent health/revision/count verification are confirmed; do not assert the two drafts were created by this run or already existed before it. Existing archive task remains complete; never rearchive new drafts under the old one-time authorization.
+- Do not reimplement completed parser/UI work or repeat unchanged findings on routine polling. Continue only for fresh relevant feedback, resolved source blockers or an explicit new user request. HSK import remains a separate pending workflow.
+
 ## 2026-12-23 10:02 Asia/Tbilisi — new parser review, implementation verified locally
 
 - New message `1a29f090f27e0194`, received December 22 at 18:34:46 UTC. Read body, complete original `HSK_1_Parser_Findings_Grouped.docx` and all three embedded screenshots. New feedback explicitly reopens the HSK source parser: candidate sense numbers 1–30, sequential renumbering, neutral-pinyin separator normalization, link/marker scopes and regression checks after the editor's source corrections. Do not reopen older UI work or repeat the completed bulk archive.
