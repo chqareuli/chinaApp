@@ -89,7 +89,9 @@ foreach(var p in parsed)
     var markers=tree.Markers.Concat(tree.Homonyms.SelectMany(h=>h.Markers)).Concat(groups.SelectMany(g=>g.Markers))
         .Concat(senses.SelectMany(s=>s.Markers.Concat(s.Examples.SelectMany(e=>e.Markers))));
     foreach(var marker in markers)if(!vocab.Any(v=>v.Category.ToString()==marker.Category&&v.Code==marker.Value))
-        throw new InvalidDataException($"Unknown marker {source.Word} {marker.Category}:{marker.Value}");
+        // A review-stage import preserves the source's exact marker instead of
+        // inventing a controlled-vocabulary mapping or silently dropping it.
+        p.Issues.Add(new("UnknownVocabularyNeedsReview","migration",0,$"{marker.Category}:{marker.Value}"));
     foreach(var group in groups)if(!vocab.Any(v=>v.Category==VocabularyCategory.Pos&&v.Code==group.Pos))throw new InvalidDataException("Unknown POS "+source.Word);
     var now=DateTime.UtcNow;
     var entry=new Entry { Lemma=source.Word.Trim(),Pinyin=source.Transcription,SearchNormalizedTitle=TitleNormalizer.Normalize(source.Word.Trim()),
