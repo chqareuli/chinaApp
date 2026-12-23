@@ -1,0 +1,927 @@
+{
+  "messageId": "1a29f090f27e0194",
+  "sourceRead": "2026-12-23",
+  "parserVersion": "0.4-complex",
+  "applied": false,
+  "attachmentSha256": "35393f5e070aedce61cdf663f8612928680e159c2139e008fd5d5fb4a2dc669f",
+  "inputSha256": "93148c0e28869755a55960295a6f966203b4d48440847d5e5faa347724e74908",
+  "requested": 300,
+  "found": 295,
+  "missing": [
+    "电影院",
+    "那边",
+    "星期日",
+    "星期天",
+    "中学生"
+  ],
+  "beforeProposals": 286,
+  "afterProposals": 294,
+  "sourceChanged": [
+    "病",
+    "大",
+    "多",
+    "二",
+    "饺子",
+    "冷",
+    "哪里",
+    "那个",
+    "钱",
+    "去",
+    "热",
+    "日",
+    "谁",
+    "事",
+    "书",
+    "听",
+    "玩",
+    "下",
+    "这",
+    "这个",
+    "真",
+    "坐"
+  ],
+  "normalizations": [
+    {
+      "word": "课",
+      "sourceId": "1296",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 563,
+          "fragment": "4 → 3"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "热",
+      "sourceId": "4458",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 117,
+          "fragment": "3 → 2"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 167,
+          "fragment": "4 → 3"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 235,
+          "fragment": "5 → 4"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "少",
+      "sourceId": "4607",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 430,
+          "fragment": "4 → 3"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 533,
+          "fragment": "3 → 4"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "下",
+      "sourceId": "6320",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 975,
+          "fragment": "5 → 4"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1277,
+          "fragment": "6 → 5"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1581,
+          "fragment": "7 → 6"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1745,
+          "fragment": "8 → 7"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1920,
+          "fragment": "9 → 8"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 2024,
+          "fragment": "10 → 9"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 2181,
+          "fragment": "11 → 10"
+        }
+      ],
+      "review": []
+    }
+  ],
+  "newlyProposedByParser": [
+    "大",
+    "号",
+    "课",
+    "热",
+    "少",
+    "事",
+    "玩",
+    "下"
+  ],
+  "remainingBlocked": [
+    {
+      "word": "没有",
+      "sourceId": "7507",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": false,
+      "changes": [],
+      "review": [
+        {
+          "code": "UnparsedExampleText",
+          "field": "translation",
+          "offset": 0,
+          "fragment": ".. თუ არა: "
+        }
+      ]
+    }
+  ],
+  "previous26": [
+    {
+      "word": "病",
+      "sourceId": "19547",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "大",
+      "sourceId": "13368",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "多",
+      "sourceId": "9710",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "二",
+      "sourceId": "9752",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "号",
+      "sourceId": "14261",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "饺子",
+      "sourceId": "9844",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "课",
+      "sourceId": "1296",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 563,
+          "fragment": "4 → 3"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "冷",
+      "sourceId": "1532",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "没有",
+      "sourceId": "7507",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": false,
+      "changes": [],
+      "review": [
+        {
+          "code": "UnparsedExampleText",
+          "field": "translation",
+          "offset": 0,
+          "fragment": ".. თუ არა: "
+        }
+      ]
+    },
+    {
+      "word": "哪里",
+      "sourceId": "2906",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "那个",
+      "sourceId": "2909",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "钱",
+      "sourceId": "9545",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "去",
+      "sourceId": "9550",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "热",
+      "sourceId": "4458",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 117,
+          "fragment": "3 → 2"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 167,
+          "fragment": "4 → 3"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 235,
+          "fragment": "5 → 4"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "日",
+      "sourceId": "4560",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "少",
+      "sourceId": "4607",
+      "sourceChanged": false,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 430,
+          "fragment": "4 → 3"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 533,
+          "fragment": "3 → 4"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "谁",
+      "sourceId": "4605",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "事",
+      "sourceId": "22461",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "书",
+      "sourceId": "9818",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "听",
+      "sourceId": "453",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "玩",
+      "sourceId": "8850",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "下",
+      "sourceId": "6320",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": false,
+      "proposed": true,
+      "changes": [
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 975,
+          "fragment": "5 → 4"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1277,
+          "fragment": "6 → 5"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1581,
+          "fragment": "7 → 6"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1745,
+          "fragment": "8 → 7"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 1920,
+          "fragment": "9 → 8"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 2024,
+          "fragment": "10 → 9"
+        },
+        {
+          "code": "RenumberedSense",
+          "field": "translation",
+          "offset": 2181,
+          "fragment": "11 → 10"
+        }
+      ],
+      "review": []
+    },
+    {
+      "word": "这",
+      "sourceId": "6397",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "这个",
+      "sourceId": "15696",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "真",
+      "sourceId": "6400",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    },
+    {
+      "word": "坐",
+      "sourceId": "6421",
+      "sourceChanged": true,
+      "previouslyBlocked": true,
+      "oldParserOnFreshSource": true,
+      "proposed": true,
+      "changes": [],
+      "review": []
+    }
+  ],
+  "otherWarnings": [
+    {
+      "word": "菜",
+      "sourceId": "10242",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " გვარი - ცაი (Cài)"
+        }
+      ]
+    },
+    {
+      "word": "打电话",
+      "sourceId": "32504",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": "იხ. 电话"
+        }
+      ]
+    },
+    {
+      "word": "东西",
+      "sourceId": "3129",
+      "review": [
+        {
+          "code": "InvalidReferenceDelimiter",
+          "field": "workingSet",
+          "offset": 2173,
+          "fragment": "**"
+        },
+        {
+          "code": "InvalidReferenceDelimiter",
+          "field": "workingSet",
+          "offset": 2209,
+          "fragment": "***"
+        }
+      ]
+    },
+    {
+      "word": "都",
+      "sourceId": "9892",
+      "review": [
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 0,
+          "fragment": "dōu"
+        },
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 664,
+          "fragment": "dū"
+        }
+      ]
+    },
+    {
+      "word": "多少",
+      "sourceId": "9708",
+      "review": [
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 514,
+          "fragment": "duōshao"
+        }
+      ]
+    },
+    {
+      "word": "分",
+      "sourceId": "10328",
+      "review": [
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 3054,
+          "fragment": "fèn"
+        }
+      ]
+    },
+    {
+      "word": "给",
+      "sourceId": "9778",
+      "review": [
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 2488,
+          "fragment": "jǐ"
+        }
+      ]
+    },
+    {
+      "word": "回",
+      "sourceId": "1209",
+      "review": [
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 1188,
+          "fragment": "Huí"
+        },
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " [ზმნის დამხმარე სუფიქსი, რომელიც მოქმედების უკუმიმართულებაზე მიგვანიშნებს] 带回 უკან წამოღება 赎回 გამოსყიდვა 杂志阅后请放回原处。 როდესაც ჟურნალის კითხვას დაამთავრებთ, გთხოვთ უკან (ძველ ადგილზე, საიდანაც აიღეთ, იქ) დააბრუნოთ."
+        },
+        {
+          "code": "HomographPronunciationNeedsReview",
+          "field": "translation",
+          "offset": 1239,
+          "fragment": "//. huí"
+        }
+      ]
+    },
+    {
+      "word": "见",
+      "sourceId": "24565",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " [გამოიყენება ზმნის წინ თავაზიანი თხოვნის გამოსახატავად] 见告 (იხ. 见告 )  见教 (იხ. 见教 )  见谅 (იხ. 见谅)  见示 გთხოვთ მაჩვენოთ; გთხოვთ შემატყობინოთ. "
+        }
+      ]
+    },
+    {
+      "word": "开",
+      "sourceId": "1281",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " 〈简〉 (იხ. 开尔文) "
+        }
+      ]
+    },
+    {
+      "word": "里",
+      "sourceId": "6720",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " 〈古〉 ლი - ძველი ჩინეთის ადმინისტრაციული ერთეული [1_ ლი მოიცავდა 5_ ლინს (იხ. 邻 III]:. "
+        }
+      ]
+    },
+    {
+      "word": "两",
+      "sourceId": "1572",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " ძველი ლიანგი (旧市两) [1_ ძველი ლიანგი ტოლია 0.0625 ძინის ანუ 31.25 გრამის (16_ ძველი ლიანგი უტოლდება 1_ ძინს):. "
+        }
+      ]
+    },
+    {
+      "word": "六",
+      "sourceId": "6736",
+      "review": [
+        {
+          "code": "HomographPronunciationNeedsReview",
+          "field": "translation",
+          "offset": 6,
+          "fragment": "六 1"
+        },
+        {
+          "code": "HomographPronunciationNeedsReview",
+          "field": "translation",
+          "offset": 219,
+          "fragment": "六 2"
+        },
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " [ძირითადად გვხვდება ადგილების სახელწოდებებში] 六安 ლუანი (ანხუის პროვინციაში მდებარე მთისა და ოლქის სახელწოდება) 六合 ლუხე (ძიანგსუს პროვინციის ერთ-ერთი ოლქის დასახელება)"
+        }
+      ]
+    },
+    {
+      "word": "吗",
+      "sourceId": "7153",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " იხ. 吗啡"
+        }
+      ]
+    },
+    {
+      "word": "们",
+      "sourceId": "25118",
+      "review": [
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 0,
+          "fragment": "men"
+        }
+      ]
+    },
+    {
+      "word": "哪",
+      "sourceId": "2905",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " 〈口〉 იგივეა, რაც nǎ1_ "
+        }
+      ]
+    },
+    {
+      "word": "千",
+      "sourceId": "4572",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " იხ. 秋千"
+        }
+      ]
+    },
+    {
+      "word": "前",
+      "sourceId": "23761",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " იგივეა, რაც 前线 "
+        }
+      ]
+    },
+    {
+      "word": "说话",
+      "sourceId": "5882",
+      "review": [
+        {
+          "code": "InvalidReferenceDelimiter",
+          "field": "workingSet",
+          "offset": 1321,
+          "fragment": "**"
+        },
+        {
+          "code": "InvalidReferenceDelimiter",
+          "field": "workingSet",
+          "offset": 1412,
+          "fragment": "***"
+        },
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": "｛shuō//huà｝ "
+        },
+        {
+          "code": "IncompleteExample",
+          "field": "translation",
+          "offset": 0,
+          "fragment": "｛shuōhuà｝ "
+        }
+      ]
+    },
+    {
+      "word": "他",
+      "sourceId": "1127",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " [წინადადებაში ასრულებს უმნიშვნელო დამატების ან განუსაზღვრელი მითითების  როლს, ხაზს უსვამს ქმედებას ან ნათქვამს იუმორისტულ ელფერს სძენს]  好好睡他一觉 ერთი კარგად გამოიძინე 唱他几句 რამდენიმე ფრაზის წამღერება 咱们喝他几杯去。 წავიდეთ, რამდენიმე ჭიქა დავლიოთ. 你写他两三本书,就出名了。ერთი ორი-სამი წიგნი დაწერე და მაშინვე გაითქვამ სახელს. "
+        }
+      ]
+    },
+    {
+      "word": "问",
+      "sourceId": "6305",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " 【中医】 (დიაგნოზის დასმის ოთხ მეთოდიდან ერთ-ერთი) გამოკითხვა (გამოჰკითხავს), გამოკვლევა (პაციენტისა) "
+        }
+      ]
+    },
+    {
+      "word": "要",
+      "sourceId": "6360",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " მოთხოვნა (მოითხოვს); საჭიროება; დაჭირვება 这活儿要不了这么多人。 ამ საქმეს ამდენი ადამიანი არ სჭირდება. 这项任务要十天才能完成。 ამ დავალების დასრულებას ათი დღე დასჭირდება. 我做件上衣要多少布? ერთი ქურთუკის შესაკერად რამდენი ნაჭერი დამჭირდება? "
+        }
+      ]
+    },
+    {
+      "word": "一",
+      "sourceId": "6387",
+      "review": [
+        {
+          "code": "InvalidReferenceDelimiter",
+          "field": "workingSet",
+          "offset": 8402,
+          "fragment": "****"
+        },
+        {
+          "code": "HomographPronunciationNeedsReview",
+          "field": "translation",
+          "offset": 3556,
+          "fragment": "一2"
+        },
+        {
+          "code": "HomographPronunciationMissingFromHeader",
+          "field": "translation",
+          "offset": 3650,
+          "fragment": "შენიშვნა"
+        }
+      ]
+    },
+    {
+      "word": "一半",
+      "sourceId": "57182",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": "(იგივეა, რაც 一半儿)"
+        }
+      ]
+    },
+    {
+      "word": "有",
+      "sourceId": "1196",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " [გამოიყენება შედგენილ რიცხვით სახელებში, ბოლო თანრიგის გამოსაყოფად, ისევე როგორც _又 _5] 三十有五年 ოცდათხუთმეტი წელი"
+        }
+      ]
+    },
+    {
+      "word": "做饭",
+      "sourceId": "8610",
+      "review": [
+        {
+          "code": "MissingDefinitionTerminator",
+          "field": "translation",
+          "offset": 0,
+          "fragment": " (საჭმლის) მომზადება; მზადება; გამზადება 做饭的 მზარეული\r\n\r\n"
+        }
+      ]
+    }
+  ]
+}

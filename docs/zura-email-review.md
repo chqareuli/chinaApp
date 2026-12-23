@@ -4,6 +4,15 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-23 10:02 Asia/Tbilisi — new parser review, implementation verified locally
+
+- New message `1a29f090f27e0194`, received December 22 at 18:34:46 UTC. Read body, complete original `HSK_1_Parser_Findings_Grouped.docx` and all three embedded screenshots. New feedback explicitly reopens the HSK source parser: candidate sense numbers 1–30, sequential renumbering, neutral-pinyin separator normalization, link/marker scopes and regression checks after the editor's source corrections. Do not reopen older UI work or repeat the completed bulk archive.
+- Re-extracted exactly the same 300 requested source words using a read-only source transaction. Still 295 exact matches / five missing. Source changed for 22 articles compared with December 22; distinguish editor changes from parser behavior.
+- Implemented complex parser version 0.4: reported sequential renumbering without modifying source, 31+ numbers left as text, `//·pinyin` normalization at homograph/POS boundary, corrected reference swallowing of the next sense number before `(`, explicit POS versus homograph link scope, pronunciation header mismatch warning, and empty terminal reference delimiter handling. Original source objects remain unchanged.
+- Added ten executable regression cases covering numbering/context, missing first number refusal, neutral pinyin, swallowed-number repair, four structural link/marker scopes and terminal separator behavior. Backend suite: 420 passed / 14 PostgreSQL tests skipped because local test connection is unset; all parser tests passed. No frontend sources changed.
+- Same fresh source: old parser 286 proposals, revised parser 294 proposals; no previously proposed article became blocked. Newly proposed through parser fixes: 大, 号, 课, 热, 少, 事, 玩, 下. Automatic renumbering list: 课, 热, 少, 下. Current source already has the pinyin slash corrections, so no fresh `//` normalization is claimed for those rows. **没有 #7507** remains blocked (`.. თუ არა:`); 26 proposed articles still have additional warnings and every proposal requires editorial review. Full reviewer-facing Georgian and machine-readable reports: `hsk1-parser-review-2026-12-23.md` / `.json`.
+- No database import or source edits performed. Existing six-ID replacement / CHT-review assignment/export workflow remains separate. Git release outcome will be recorded after the exact pushed-commit deployment; do not claim deployment from this entry alone. Do not send email.
+
 ## 2026-12-22 12:19 Asia/Tbilisi — editor-name underlines removed
 
 - Direct user request: remove underlines from newly linked editor names. Removed hover/focus underlines from shared editor work links and entry metadata links; routes, identity colors and pointer behavior unchanged.

@@ -15,7 +15,7 @@ public static class LegacySemanticParser
     private static readonly Regex Links = Rx(@"\(?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>[^():{}〈【]+)\)?");
     private static readonly Regex Chinese = Rx(@"[\u3400-\u9fff][\u3400-\u9fff，、。！？；：“”《》〈〉·…]*");
     private static readonly Regex Pos = Rx(@"(?<!\S)[名动形副代量数介连助叹象缀素音](?!\S)");
-    private static readonly Regex Number = Rx(@"(?<!\S)(?<n>\d{1,2})(?!\S)");
+    private static readonly Regex Number = Rx(@"(?<!\S)(?<n>30|[12][0-9]|[1-9])(?!\S)");
 
     public static LegacyParseResult Parse(LegacyArticle source, bool complex = false)
     {
@@ -56,7 +56,10 @@ public static class LegacySemanticParser
                 if (!Chinese.IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+$").IsMatch(pronunciation))
                     foreach (var reading in pronunciations)
                         if (!pinyins.Any(p => p.Value.Normalize() == reading.Value.Normalize()))
+                        {
+                            issues.Add(new("HomographPronunciationMissingFromHeader", "translation", match.Index, reading.Value));
                             pinyins.Add(new(null, reading.Value, pinyins.Count));
+                        }
                 var linkedOrders = pronunciations.Select(p => pinyins.FindIndex(existing => existing.Value.Normalize() == p.Value.Normalize()))
                     .Where(index => index >= 0).ToList();
                 var order = pinyins.FindIndex(p => p.Value.Normalize() == pronunciation.Normalize());
@@ -66,7 +69,19 @@ public static class LegacySemanticParser
                 var localSenses = new List<SenseDto>();
                 var localMarkers = new List<MarkerDto>();
                 var localReferences = new List<CrossReferenceDto>();
-                ParseScope(text[(match.Index + match.Length)..end], localGroups, localSenses, issues, complex, localMarkers, localReferences);
+                var homographBody = text[(match.Index + match.Length)..end];
+                var neutralReading = Rx(@"^\s*(?://\s*)?(?<reading>·[a-zA-Z\u00c0-\u024f\u0300-\u036f]+)(?=\s+[名动形副代量数介连助叹象缀素音]\s)").Match(homographBody);
+                if (neutralReading.Success)
+                {
+                    var reading = neutralReading.Groups["reading"].Value;
+                    if (neutralReading.Value.Contains("//"))
+                        issues.Add(new("NormalizedPinyinSeparator", "translation", match.Index + match.Length, neutralReading.Value + " → " + reading));
+                    order = pinyins.FindIndex(p => p.Value.Normalize() == reading.Normalize());
+                    if (order < 0) { order = pinyins.Count; pinyins.Add(new(null, reading, order)); }
+                    linkedOrders = [];
+                    homographBody = " " + homographBody[neutralReading.Length..];
+                }
+                ParseScope(homographBody, localGroups, localSenses, issues, complex, localMarkers, localReferences, homographScope: true);
                 homonyms.Add(new HomonymDto(null) { Text = label, PinyinOrder = order < 0 ? null : order,
                     PinyinOrders = linkedOrders.Count > 1 ? linkedOrders : [],
                     Markers = localMarkers, CrossReferences = localReferences,
@@ -90,7 +105,7 @@ public static class LegacySemanticParser
     }
 
     private static void ParseScope(string text, List<GramGroupDto> groups, List<SenseDto> direct,
-        List<LegacyIssue> issues, bool complex, List<MarkerDto> scopeMarkers, List<CrossReferenceDto> scopeReferences)
+        List<LegacyIssue> issues, bool complex, List<MarkerDto> scopeMarkers, List<CrossReferenceDto> scopeReferences, bool homographScope = false)
     {
         // Roman labels precede POS, and never establish homograph identity.
         var roman = Rx(@"(?<!\S)(?:VIII|VII|III|VI|IV|IX|II|V|X|I)(?=\s+[名动形副代量数介连助叹象缀素音]\s)");
@@ -107,7 +122,8 @@ public static class LegacySemanticParser
                 scopeMarkers.AddRange(leadingMarkers);
                 // A link preceding the first POS in the legacy display belongs
                 // beside that POS in the compact editor, rather than Entry markers.
-                leadingPosReferences.AddRange(leadingReferences);
+                if (homographScope) scopeReferences.AddRange(leadingReferences);
+                else leadingPosReferences.AddRange(leadingReferences);
                 text = text[prefixEnd..];
             }
         }
@@ -165,13 +181,31 @@ public static class LegacySemanticParser
                 });
                 var firstGroup = groups.Count == groupsBeforeBlock;
                 if (firstGroup) groupMarkers.InsertRange(0, prefixMarkers);
+                var groupReferences = firstGroup ? prefixReferences : new List<CrossReferenceDto>();
+                if (complex)
+                {
+                    // References immediately after POS belong to that POS, before any sense.
+                    var firstNumber = Number.Match(body);
+                    var prefixEnd = firstNumber.Success ? firstNumber.Index : 0;
+                    if (prefixEnd > 0)
+                    {
+                        var attachedMarkers = new List<MarkerDto>();
+                        var attachedReferences = new List<CrossReferenceDto>();
+                        if (string.IsNullOrWhiteSpace(Decorations(body[..prefixEnd], attachedMarkers, attachedReferences, issues, complex: true)))
+                        {
+                            groupMarkers.AddRange(attachedMarkers);
+                            groupReferences.AddRange(attachedReferences);
+                            body = " " + body[prefixEnd..];
+                        }
+                    }
+                }
                 var senses = ParseSenses(repeatedPosPrefix + body, issues, complex);
                 if (sharedInsertion)
                     senses = senses.Select(sense => PrefixInsertion(sense)).ToList();
                 groups.Add(new GramGroupDto
                 {
                     Number = groups.Count + 1, Pos = matches[i].Value,
-                    Markers = groupMarkers, CrossReferences = firstGroup ? prefixReferences : [],
+                    Markers = groupMarkers, CrossReferences = groupReferences,
                     Senses = senses
                 });
                 repeatedPosPrefix = "";
@@ -220,7 +254,8 @@ public static class LegacySemanticParser
         for (var i = 0; i < numbers.Count; i++)
         {
             if (int.Parse(numbers[i].Value) != i + 1)
-                issues.Add(new("InvalidSenseSequence", "translation", 0, body));
+                issues.Add(new(complex ? "RenumberedSense" : "InvalidSenseSequence", "translation", numbers[i].Index,
+                    complex ? $"{numbers[i].Value} → {i + 1}" : body));
             var start = numbers[i].Index + numbers[i].Length;
             var end = i + 1 < numbers.Count ? numbers[i + 1].Index : body.Length;
             result.Add(ParseSense(body[start..end], i + 1, issues, complex));
@@ -343,7 +378,7 @@ public static class LegacySemanticParser
         return text;
     }
 
-    private const string Target = @"[\u3400-\u9fff]+(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[(),，:.]|$))?";
+    private const string Target = @"[\u3400-\u9fff]+(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
     private static readonly Regex ComplexLinks = Rx(
         @"(?:\(\s*)?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>" +
         Target + @"(?:\s*[,，]\s*" + Target + @")*)(?:\s*\))?");

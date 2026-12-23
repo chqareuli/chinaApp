@@ -146,6 +146,12 @@ public static class LegacyParser
         foreach (Match match in ReferenceDelimiters.Matches(raw))
         {
             groups[current] += raw[offset..match.Index];
+            if (Regex.IsMatch(raw[match.Index..], @"^(?:\*{2,3}\s*)+$", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2)))
+            {
+                issues.Add(new("IgnoredTrailingReferenceDelimiter", "workingSet", match.Index, raw[match.Index..]));
+                offset = raw.Length;
+                break;
+            }
             var length = match.Length;
             if (length > 5 || !seen.Add(length) || length <= current + 1)
             {
