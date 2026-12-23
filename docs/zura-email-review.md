@@ -4,7 +4,15 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
-## Direct user follow-up — 295 HSK + six linked articles authorized; clone outcome blocked by SSH
+## 2026-12-23 13:53 Asia/Tbilisi — authorized 295 + six import completed
+
+- Directly authorized pilot **completed** at 09:53:30 UTC from pushed tool commit `c4f5fc174a391f814b51bedd558498ee5f4001a4`. All 301 source items are represented in CHT-review / editor 1: 294 newly created and seven existing IDs retained, including user-required **大 #691**. Existing segment content/forms/comments/media/scores and history were not replaced. Do not rerun this batch or repeat the old archive operation.
+- Verified restored-copy rehearsal, repeat guard, production transaction, JSON/TEI exports (301 each), database/media backups, exact persisted test links, final counts and healthy public/local services. Details and artifact hashes: `hsk1-pilot-applied-2026-12-23.md` / `.json`.
+- Six supporting targets: 老 #981, 玩儿 #982, 外国 #983, 旧 #984, 天性 #985, 去留 #986. Exact source-to-target IDs are in the receipt/test table. Live counts: 673 total, 301 ZhReview, 371 Archived, one New Entry (unrelated 流星 #692). 大 #691 is ZhReview/editor 1 with original content retained.
+- App binary revision remains `4dffe3cec139dec4a38d369092fba0b3012bd65a`; frontend/backend runtime source is unchanged and pushed. The maintenance tool is the separate pushed commit above. No claim of browser click/download acceptance is made; persisted target IDs, serializers and service health were independently verified.
+- Remaining editorial warnings are preserved in source/migration audits, including one unlisted marker and 625 unresolved reference occurrences outside the small linked-target scope. Five originally missing HSK exact source titles remain absent from the pilot. Do not silently import the remaining linked graph or invent missing text/IDs. No email sent; unrelated workspace documents preserved. Routine monitoring should remain quiet unless fresh feedback changes the task.
+
+## Direct user follow-up — 295 HSK + six linked articles authorized; clone outcome initially blocked by SSH
 
 - User explicitly selected **295 + 6** via clarification. This authorizes the batch, not only six articles. Do not ask for this scope/permission again. It does not authorize importing the entire linked graph or rearchiving unrelated new drafts.
 - Rechecked 没有 #7507 from the old source: editor changed it and deployed parser 0.4 now produces a proposal with only the universal editorial-review flag. Then freshly extracted 295 HSK sources plus six supporting articles: **老, 玩儿, 外国, 旧, 天性, 去留**. All 301 parse; direct source picture-byte counts are zero. Full source/metadata snapshot is retained at ignored `tmp/zura-20261223/pilot301-input.json` (12,958,221 bytes), SHA256 `f94fa310943922a8aa6e633df33739b7a7f3812da7f5ac98ceb76601f329bc14`.
