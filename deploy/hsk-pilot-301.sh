@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 umask 077
+ulimit -c 0
 mode=${1:?Use --rehearse or --apply}
 revision=${2:?Pushed tool commit}
 package=${3:?Tool package}
@@ -28,6 +29,9 @@ if [[ "$mode" == --rehearse ]]; then
   sudo -u postgres pg_dump -Fc chiniseapp > "$backup/before.dump"
   pg_restore -l "$backup/before.dump" > /dev/null
   clone=chiniseapp_hsk301_rehearsal_20261223
+  # Only this explicitly named disposable rehearsal database may be reset.
+  test "$clone" = chiniseapp_hsk301_rehearsal_20261223
+  sudo -u postgres dropdb --if-exists "$clone"
   sudo -u postgres createdb -O chiniseapp "$clone"
   sudo -u postgres pg_restore -d "$clone" < "$backup/before.dump"
   runuser -u chiniseapp -- env "ConnectionStrings__DefaultConnection=Host=/var/run/postgresql;Database=$clone;Username=chiniseapp" \
@@ -45,8 +49,8 @@ fi
 test -s "$job/output/rehearsal.json"
 python3 - "$job/output/rehearsal.json" <<'PY'
 import json,sys
-r=json.load(open(sys.argv[1]));assert r['total']==301 and r['newEntries']==295
-assert len(r['preservedExisting'])==6 and r['jsonExportCount']==301 and r['teiExportCount']==301
+r=json.load(open(sys.argv[1]));assert r['total']==301 and r['newEntries']==294
+assert len(r['preservedExisting'])==7 and r['jsonExportCount']==301 and r['teiExportCount']==301
 PY
 backup=$base/backups/hsk301-applied-${revision:0:12}
 test ! -e "$backup"

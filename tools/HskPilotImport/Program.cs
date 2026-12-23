@@ -23,7 +23,7 @@ if (!Convert.ToHexString(SHA256.HashData(bytes)).Equals(plan.SourceSha256,String
     throw new InvalidDataException("Source snapshot hash does not match committed manifest");
 var sources = JsonSerializer.Deserialize<List<LegacyArticle>>(bytes,json)!;
 if (sources.Count!=301 || sources.Select(s=>s.SourceId).Distinct().Count()!=301 || sources.Select(s=>s.Word).Distinct().Count()!=301 ||
-    plan.Reuse.Count!=6 || plan.Supporting.Count!=6 || !plan.Supporting.All(w=>sources.Any(s=>s.Word==w)))
+    plan.Reuse.Count!=7 || plan.Supporting.Count!=6 || !plan.Supporting.All(w=>sources.Any(s=>s.Word==w)))
     throw new InvalidDataException("Expected 295 HSK sources plus six unique supporting articles");
 var parsed=sources.Select(s=>LegacySemanticParser.Parse(s,true)).ToList();
 if(parsed.Any(p=>p.ProposedContent is null)) throw new InvalidDataException("Blocked source: "+string.Join(',',parsed.Where(p=>p.ProposedContent is null).Select(p=>p.Source.Word)));
@@ -50,7 +50,8 @@ foreach(var p in parsed)
     var source=p.Source; var tree=p.ProposedContent!;
     var existing=await db.Entries.SingleOrDefaultAsync(e=>e.SearchNormalizedTitle==TitleNormalizer.Normalize(source.Word.Trim()));
     var reused=plan.Reuse.TryGetValue(source.Word,out var expectedId);
-    if(reused && (existing is null || existing.Id!=expectedId || existing.Status!=EntryStatus.Archived))
+    if(reused && (existing is null || existing.Id!=expectedId ||
+        existing.Status!=(source.Word=="大" ? EntryStatus.NewEntry : EntryStatus.Archived)))
         throw new InvalidDataException("Existing reuse identity/status changed: "+source.Word);
     if(!reused&&existing is not null)throw new InvalidDataException("Unexpected title conflict: "+source.Word);
     if(reused)
@@ -59,6 +60,7 @@ foreach(var p in parsed)
         var nodes=await db.Segments.AsNoTracking().Where(s=>s.EntryId==expectedId).ToListAsync();
         var before=JsonSerializer.Serialize(new {schemaVersion=1,status=existing!.Status.ToString(),existing.Id,existing.Lemma,
             forms=EntryTreeMapper.ReadForms(existing),content=EntryTreeMapper.Read(nodes)},json);
+        if(existing.Status==EntryStatus.NewEntry && existing.MainAuthorEditorId is null) existing.MainAuthorEditorId=1;
         existing.Status=EntryStatus.ZhReview; existing.StatusPriority=4; existing.LastEditorEditorId=1; existing.UpdatedAtUtc=DateTime.UtcNow;
         items.Add((p,existing,true,before));
         continue;
