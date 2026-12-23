@@ -144,7 +144,8 @@ var media=await db.MediaAssets.AsNoTracking().Where(m=>m.EntryId!=null&&ids.Cont
 var exported=JsonSerializer.SerializeToUtf8Bytes(details.Select(d=>EntryExportSerializer.DictionaryContent(d,media)),json);
 if(JsonDocument.Parse(exported).RootElement.GetArrayLength()!=301)throw new InvalidDataException("JSON export count failed");
 var xml=EntryExportSerializer.Xml(details,media);var doc=XDocument.Parse(xml);
-if(doc.Descendants(XName.Get("entryFree","http://www.tei-c.org/ns/1.0")).Count()!=301)throw new InvalidDataException("TEI export count failed");
+XNamespace tei="http://www.tei-c.org/ns/1.0";
+if(doc.Root?.Element(tei+"text")?.Element(tei+"body")?.Elements(tei+"entryFree").Count()!=301)throw new InvalidDataException("TEI export count failed");
 foreach(var word in plan.Supporting)if(!linked.Any(l=>l.To==word))throw new InvalidDataException("No verified incoming test link for "+word);
 var report=new {batch,mode="apply",total=301,newEntries=items.Count(i=>!i.Reused),preservedExisting=items.Where(i=>i.Reused).Select(i=>new{i.Entry.Id,i.Entry.Lemma}),
     sourceSha256=plan.SourceSha256,sourceRows=items.Select(i=>new{i.Parsed.Source.SourceId,i.Entry.Id,i.Entry.Lemma,reused=i.Reused}),
