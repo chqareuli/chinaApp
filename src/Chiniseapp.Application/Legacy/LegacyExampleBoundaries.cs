@@ -8,7 +8,7 @@ internal static class LegacyExampleBoundaries
     // A Chinese run can contain ASCII punctuation, digits and Latin letters internally.
     // Supplementary CJK characters consist of two UTF-16 code units.
     private const string Chinese = @"(?:[\u3400-\u9fff\u3000-\u303f\uff01-\uff65]|[\ud840-\ud87f][\udc00-\udfff])";
-    private static readonly Regex Run = Rx("(?<![^\\s(（\"“])" + Chinese + @"(?:[^\s\u10a0-\u10ff]*" + Chinese + @")?[!?.,;]*");
+    private static readonly Regex Run = Rx("(?:(?<![^\\s(（\"“])|(?<=——))" + Chinese + @"(?:[^\s\u10a0-\u10ff]*" + Chinese + @")?[!?.,;]*");
 
     public static List<(int Index, int Length)> Find(string text, Regex links)
     {
@@ -37,11 +37,13 @@ internal static class LegacyExampleBoundaries
             var end = start + match.Length;
             if (start > 0 && text[start - 1] is '(' or '（' or '《' or '"' or '“') start--;
             if (end < text.Length && text[end] is ')' or '）' or '"' or '”') end++;
+            while (end < text.Length && text[end] is '.' or '!' or '?' or '。' or '！' or '？') end++;
             if (runs.Count > 0)
             {
                 var previous = runs[^1];
                 var previousEnd = previous.Index + previous.Length;
-                if (previousEnd <= start && string.IsNullOrWhiteSpace(text[previousEnd..start]))
+                if (previousEnd <= start && (string.IsNullOrWhiteSpace(text[previousEnd..start]) ||
+                    Rx(@"^\s*——\s*$").IsMatch(text[previousEnd..start])))
                 {
                     runs[^1] = (previous.Index, end - previous.Index);
                     continue;

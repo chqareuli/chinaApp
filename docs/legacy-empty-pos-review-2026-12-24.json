@@ -1,0 +1,415 @@
+{
+  "mode": "read-only",
+  "sourceCandidates": 816,
+  "emptySlots": 51,
+  "findings": [
+    {
+      "sourceId": "599",
+      "word": "嗒",
+      "pos": "素",
+      "offset": 249,
+      "fragment": "素 :.",
+      "context": " მანქანების კაკუნი (ჭახაჭუხი) {tà} 素 :."
+    },
+    {
+      "sourceId": "1156",
+      "word": "写",
+      "pos": "素",
+      "offset": 728,
+      "fragment": "素 :.",
+      "context": " ესკიზის გაკეთება; იხ. 写生 :. {xiè} 素 :."
+    },
+    {
+      "sourceId": "1695",
+      "word": "柚",
+      "pos": "素",
+      "offset": 6,
+      "fragment": "素 ",
+      "context": "{yóu} 素 {yòu}  იგივეა, რაც 柚子"
+    },
+    {
+      "sourceId": "1785",
+      "word": "坷",
+      "pos": "素",
+      "offset": 5,
+      "fragment": "素 ",
+      "context": "{kē} 素 {kě} 音 იხ. 坎坷"
+    },
+    {
+      "sourceId": "2111",
+      "word": "体",
+      "pos": "素",
+      "offset": 5,
+      "fragment": "素 ",
+      "context": "{tī} 素 {tǐ} I 名 1 სხეული; სხეულის ნაწილი; "
+    },
+    {
+      "sourceId": "5235",
+      "word": "拉",
+      "pos": "音",
+      "offset": 2912,
+      "fragment": "音 :. ",
+      "context": " :. {là 1} იგივეა, რაც 落 :. {là 2} 音 :. {là 3} 音 იგივეა, რაც 拉拉蛄 :."
+    },
+    {
+      "sourceId": "6245",
+      "word": "似",
+      "pos": "素",
+      "offset": 806,
+      "fragment": "素 :.",
+      "context": "რთი მეორეზე სწრაფად მუშაობს. {shi} 素 :."
+    },
+    {
+      "sourceId": "7555",
+      "word": "压",
+      "pos": "素",
+      "offset": 1603,
+      "fragment": "素 :.",
+      "context": " II 名 წნევა: 血压 სისხლის წნევა {yà} 素 :."
+    },
+    {
+      "sourceId": "8073",
+      "word": "南",
+      "pos": "音",
+      "offset": 353,
+      "fragment": "音 :.",
+      "context": "უქტი:. 3 გვარი - ნანი (Nán):. {nā} 音 :."
+    },
+    {
+      "sourceId": "9848",
+      "word": "节",
+      "pos": "素",
+      "offset": 6,
+      "fragment": "素 ",
+      "context": "{jiē} 素 {jié 1} I 名 1 სახსარი; შესახსრება; "
+    },
+    {
+      "sourceId": "11355",
+      "word": "莴",
+      "pos": "素",
+      "offset": 0,
+      "fragment": "素 :.",
+      "context": "素 :."
+    },
+    {
+      "sourceId": "11693",
+      "word": "痳",
+      "pos": "素",
+      "offset": 2,
+      "fragment": "素 :. ",
+      "context": "I 素 :. II  名 〈旧〉 იგივეა, რაც 麻 :."
+    },
+    {
+      "sourceId": "12337",
+      "word": "浅",
+      "pos": "音",
+      "offset": 9,
+      "fragment": "音 :. ",
+      "context": "{jiān 1} 音 :. {jiān 2} 动 [ითქმის წყლის ხმის შესახ"
+    },
+    {
+      "sourceId": "12812",
+      "word": "派",
+      "pos": "音",
+      "offset": 1906,
+      "fragment": "音 :.",
+      "context": "水果派 ხილის ღვეზელი (ნამცხვარი) {pā} 音 :."
+    },
+    {
+      "sourceId": "13487",
+      "word": "哈",
+      "pos": "音",
+      "offset": 838,
+      "fragment": "音 :.",
+      "context": "უქსეს. II 名 გვარი - ხა (Hǎ):. {hà} 音 :."
+    },
+    {
+      "sourceId": "14771",
+      "word": "琢",
+      "pos": "素",
+      "offset": 198,
+      "fragment": "素 :.",
+      "context": ". 精雕细琢)   琢石 ქვის გაპრიალება {zuó} 素 :."
+    },
+    {
+      "sourceId": "16170",
+      "word": "咱",
+      "pos": "素",
+      "offset": 5,
+      "fragment": "素 :. ",
+      "context": "{zá} 素 :. {zán} 代 1 [აღნიშნავს ერთად თავად მო"
+    },
+    {
+      "sourceId": "16375",
+      "word": "膀",
+      "pos": "音",
+      "offset": 207,
+      "fragment": "音 :.",
+      "context": "უპებული, შესივებული (რაიმე) {páng} 音 :."
+    },
+    {
+      "sourceId": "17014",
+      "word": "委",
+      "pos": "音",
+      "offset": 1201,
+      "fragment": "音 :.",
+      "context": "ომისია, საბჭო:. 党委 (იხ. 党委)  {wēi} 音 :."
+    },
+    {
+      "sourceId": "17861",
+      "word": "呷",
+      "pos": "音",
+      "offset": 5,
+      "fragment": "音 :. ",
+      "context": "{gā} 音 :. {xiā} 动 〈方〉 მოსმა (მოსვამს); მოწრუპ"
+    },
+    {
+      "sourceId": "18876",
+      "word": "什",
+      "pos": "音",
+      "offset": 7,
+      "fragment": "音 :. ",
+      "context": "{shén} 音 :. {shí} I 数 〈书〉 [გამოიყენება წილადებშ"
+    },
+    {
+      "sourceId": "19757",
+      "word": "稍",
+      "pos": "音",
+      "offset": 469,
+      "fragment": "音 :.",
+      "context": ". II 名 გვარი - შაო (Shāo):. {shào} 音 :."
+    },
+    {
+      "sourceId": "20654",
+      "word": "缩",
+      "pos": "音",
+      "offset": 5,
+      "fragment": "音 :. ",
+      "context": "{sù} 音 :. {suō} 动 1 შეკუმშვა (შეკუმშავს, შეიკ"
+    },
+    {
+      "sourceId": "20809",
+      "word": "踏",
+      "pos": "素",
+      "offset": 5,
+      "fragment": "素 ",
+      "context": "{tā} 素 {tà} 动 1 ფეხის დადგმა (დაადგამს), დ"
+    },
+    {
+      "sourceId": "21662",
+      "word": "悄",
+      "pos": "音",
+      "offset": 7,
+      "fragment": "音 ",
+      "context": "{qiāo} 音 {qiǎo} 形 1 ჩუმი; უხმო, უხმაურო; ხმა"
+    },
+    {
+      "sourceId": "22374",
+      "word": "券",
+      "pos": "素",
+      "offset": 111,
+      "fragment": "素 ",
+      "context": "ბილეთი; უფასო ბილეთი; კუპონი {券 2} 素 {xuàn}  (ასევე quàn) იგივეა, რაც 拱券"
+    },
+    {
+      "sourceId": "23746",
+      "word": "脉",
+      "pos": "音",
+      "offset": 301,
+      "fragment": "音 :.",
+      "context": "ოვანი ძარღვი  矿脉 (იხ.  矿脉) {mò}    音 :."
+    },
+    {
+      "sourceId": "25799",
+      "word": "蔓",
+      "pos": "素",
+      "offset": 145,
+      "fragment": "素 :.",
+      "context": " - ვანი (Wàn):. {mán} 音 _ :. {màn} 素 :."
+    },
+    {
+      "sourceId": "26411",
+      "word": "埋",
+      "pos": "素",
+      "offset": 360,
+      "fragment": "素 :.",
+      "context": "ბულ სასაფლაოზეა დაკრძალული.  {mán} 素 :."
+    },
+    {
+      "sourceId": "26666",
+      "word": "豁",
+      "pos": "素",
+      "offset": 612,
+      "fragment": "素 :.",
+      "context": " გადასახადებისგან); გაუქმება {huá} 素 :."
+    },
+    {
+      "sourceId": "26878",
+      "word": "咯",
+      "pos": "音",
+      "offset": 214,
+      "fragment": "音 ",
+      "context": "把鱼刺咯出来 თევზის ფხის ამოხველება {gē} 音 {luò, lo} 助 [გამოიყენება წინადადები"
+    },
+    {
+      "sourceId": "29020",
+      "word": "潦",
+      "pos": "素",
+      "offset": 78,
+      "fragment": "素 ",
+      "context": " წვიმა:. 2 გუბე; ტბორი (ქუჩებში):. 素 {liáo, liǎo} (სიტყვათა შეთანხმებებშ"
+    },
+    {
+      "sourceId": "29843",
+      "word": "骨",
+      "pos": "音",
+      "offset": 5,
+      "fragment": "音 ",
+      "context": "{gū} 音 {ɡǔ} 名 1 ძვალი: 兽骨 ცხოველის ძვალი 鱼"
+    },
+    {
+      "sourceId": "29958",
+      "word": "估",
+      "pos": "素",
+      "offset": 244,
+      "fragment": "素 :.",
+      "context": "ებით რამხელა მოსავალი იქნება? {gù} 素 :."
+    },
+    {
+      "sourceId": "30537",
+      "word": "格",
+      "pos": "音",
+      "offset": 1054,
+      "fragment": "音 :.",
+      "context": ", ბრძოლის დაწყება 格斗 (იხ. 格斗) {gē} 音 :."
+    },
+    {
+      "sourceId": "30965",
+      "word": "岗",
+      "pos": "音",
+      "offset": 405,
+      "fragment": "音 :.",
+      "context": ")  5 გვარი - კანგი (Gǎnɡ):. {gàng} 音 :."
+    },
+    {
+      "sourceId": "31283",
+      "word": "嘎",
+      "pos": "音",
+      "offset": 129,
+      "fragment": "音 ",
+      "context": "მანქანამ ღრჭიალით დაამუხრუჭა. {gá} 音 {ɡǎ} იგივეა, რაც 玍 :."
+    },
+    {
+      "sourceId": "39956",
+      "word": "澹",
+      "pos": "音",
+      "offset": 35,
+      "fragment": "音 :.",
+      "context": "{dàn} 形 〈书〉 წყნარი, მშვიდი:. {tán} 音 :."
+    },
+    {
+      "sourceId": "40115",
+      "word": "叨",
+      "pos": "音",
+      "offset": 6,
+      "fragment": "音 ",
+      "context": "{dāo} 音 {dáo} 音 {tāo} 动  1   〈书〉,〈套〉 პატივი"
+    },
+    {
+      "sourceId": "40115",
+      "word": "叨",
+      "pos": "音",
+      "offset": 14,
+      "fragment": "音 ",
+      "context": "{dāo} 音 {dáo} 音 {tāo} 动  1   〈书〉,〈套〉 პატივის ღირსი "
+    },
+    {
+      "sourceId": "41172",
+      "word": "玎",
+      "pos": "音",
+      "offset": 0,
+      "fragment": "音 :.",
+      "context": "音 :."
+    },
+    {
+      "sourceId": "45543",
+      "word": "毂",
+      "pos": "音",
+      "offset": 5,
+      "fragment": "音  ",
+      "context": "{gū} 音  {ɡǔ} 名 თვლის მორგვი, მილისი:."
+    },
+    {
+      "sourceId": "46209",
+      "word": "桄",
+      "pos": "音",
+      "offset": 8,
+      "fragment": "音 :. ",
+      "context": "{guāng} 音 :. {guàng} I 名 (桄儿) ძაფის კოჭა: 线桄儿 ძა"
+    },
+    {
+      "sourceId": "56882",
+      "word": "哩",
+      "pos": "音",
+      "offset": 6,
+      "fragment": "音   ",
+      "context": "{lī}  音   {lǐ} 〈旧〉იგივეა, რაც 英里:.  {li} 助 〈方"
+    },
+    {
+      "sourceId": "58932",
+      "word": "偻",
+      "pos": "素",
+      "offset": 0,
+      "fragment": "素 ",
+      "context": "素 {lóu 1} 佝偻病 (იხ. 佝偻病) {lóu 2}  偻儸 ("
+    },
+    {
+      "sourceId": "75257",
+      "word": "MARKS",
+      "pos": "素",
+      "offset": 284,
+      "fragment": "素   ",
+      "context": "   量   数   介   连   助   叹   象   缀   素   音  :.   4 〈褒〉〈多褒〉〈本〉〈贬〉〈多贬〉〈常贬〉〈插〉〈"
+    },
+    {
+      "sourceId": "75283",
+      "word": "尉",
+      "pos": "音",
+      "offset": 256,
+      "fragment": "音 :.",
+      "context": "სი:. 3 გვარი - ვეი    (Wèi):. {yù} 音 :."
+    },
+    {
+      "sourceId": "85060",
+      "word": "挓",
+      "pos": "音",
+      "offset": 0,
+      "fragment": "音 :.",
+      "context": "音 :."
+    },
+    {
+      "sourceId": "85663",
+      "word": "蓁",
+      "pos": "音",
+      "offset": 2,
+      "fragment": "音 ",
+      "context": "I 音 II 名 იგივეა, რაც 榛 :."
+    },
+    {
+      "sourceId": "91811",
+      "word": "T-heavy-STRUCTURE",
+      "pos": "音",
+      "offset": 563,
+      "fragment": "音 :. ",
+      "context": "ექსიკონი 和服 (იხ. 和服 _II _2) {hé 4} 音 :. {hè} 动 1 ხმის (აყოლება) სიმღერა:. 2"
+    },
+    {
+      "sourceId": "91820",
+      "word": "T-STRUCTURE-1",
+      "pos": "音",
+      "offset": 210,
+      "fragment": "音 :.",
+      "context": "აშტატე რაოდენობების კონტროლი {控 2} 音 :."
+    }
+  ]
+}

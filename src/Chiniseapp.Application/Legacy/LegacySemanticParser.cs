@@ -23,6 +23,7 @@ public static class LegacySemanticParser
         var issues = baseline.Issues.Where(i => i.Field is "workingSet" or "comment" ||
             i.Code is "MissingHeadword" or "EmptyTranslation" or "UnmatchedBracket").ToList();
         var text = (source.Translation ?? "").Replace('\u00a0', ' ').Replace('　', ' ').Replace('：', ':');
+        if (complex) text = text.Replace('｛', '{').Replace('｝', '}');
         if (complex)
             text = Rx(@"\([^()]*\)").Replace(text, match =>
                 Rx(@"იხ\.|ასევე|იგივეა").IsMatch(match.Value) ? Markers.Replace(match.Value, "") : match.Value);
@@ -53,7 +54,7 @@ public static class LegacySemanticParser
                 var label = match.Groups["label"].Value.Trim();
                 var pronunciation = Rx(@"\s+\d+$").Replace(label, "");
                 var pronunciations = Forms(pronunciation);
-                if (!Chinese.IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+$").IsMatch(pronunciation))
+                if (!Chinese.IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+(?://[\p{L}\p{M}\s;'’-]+)*$").IsMatch(pronunciation))
                     foreach (var reading in pronunciations)
                         if (!pinyins.Any(p => p.Value.Normalize() == reading.Value.Normalize()))
                         {
@@ -258,7 +259,7 @@ public static class LegacySemanticParser
                     complex ? $"{numbers[i].Value} → {i + 1}" : body));
             var start = numbers[i].Index + numbers[i].Length;
             var end = i + 1 < numbers.Count ? numbers[i + 1].Index : body.Length;
-            result.Add(ParseSense(body[start..end], i + 1, issues, complex));
+            result.Add(ParseSense(body[start..end], i + 1, issues, complex, numbered: true));
         }
         if (complex && result.Count > 0)
         {
@@ -270,13 +271,28 @@ public static class LegacySemanticParser
         return result;
     }
 
-    private static SenseDto ParseSense(string raw, int number, List<LegacyIssue> issues, bool complex)
+    private static SenseDto ParseSense(string raw, int number, List<LegacyIssue> issues, bool complex, bool numbered = false)
     {
         // The workbook uses : for examples and :. for a definition with no examples.
         var colon = complex ? TopLevelColon(raw) : raw.IndexOf(':');
         var definition = colon < 0 ? raw : raw[..colon];
         var examplesRaw = colon < 0 || raw[(colon + 1)..].Trim() == "." ? "" : raw[(colon + 1)..];
-        if (complex && colon < 0)
+        if (complex && colon < 0 && numbered)
+        {
+            var candidates = LegacyExampleBoundaries.Find(raw, ComplexLinks);
+            // Infer only a clear numbered Georgian definition followed by at least
+            // two complete Chinese sentences with Georgian translations. A single
+            // Chinese term inside a definition is not enough evidence.
+            if (candidates.Count >= 2 && Rx(@"[\u10a0-\u10ff]").IsMatch(raw[..candidates[0].Index]) &&
+                candidates.Take(2).All(c => Rx(@"[。！？?!]").IsMatch(raw.Substring(c.Index, c.Length))) &&
+                candidates.Select((c, i) => raw[(c.Index+c.Length)..(i+1<candidates.Count?candidates[i+1].Index:raw.Length)])
+                    .All(ka => Rx(@"[\u10a0-\u10ff]").IsMatch(ka)))
+            {
+                definition = raw[..candidates[0].Index]; examplesRaw = raw[candidates[0].Index..];
+                issues.Add(new("InferredDefinitionBoundary", "translation", candidates[0].Index, definition.Trim()));
+            }
+        }
+        if (complex && colon < 0 && examplesRaw.Length == 0)
         {
             var bracketExample = Rx(@"^\s*\[[^\]]+\]\s*(?=[\u3400-\u9fff])").Match(raw);
             if (bracketExample.Success)
@@ -351,9 +367,10 @@ public static class LegacySemanticParser
             var targets = new List<CrossReferenceTargetDto>();
             var display = m.Value.Trim();
             var displayCursor = 0;
-            foreach (var part in m.Groups["body"].Value.Split([',', '，'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+            var parts = complex ? Rx(@"\s+[,，]\s+").Split(m.Groups["body"].Value) : m.Groups["body"].Value.Split([',', '，']);
+            foreach (var part in parts.Select(p => p.Trim()).Where(p => p.Length > 0))
             {
-                var han = Rx(@"[\u3400-\u9fff]+").Matches(part);
+                var han = Rx(complex ? @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*" : @"[\u3400-\u9fff]+").Matches(part);
                 if (han.Count != 1)
                 {
                     issues.Add(new("InvalidCrossReference", "translation", 0, m.Value));
@@ -378,10 +395,10 @@ public static class LegacySemanticParser
         return text;
     }
 
-    private const string Target = @"[\u3400-\u9fff]+(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
+    private const string Target = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
     private static readonly Regex ComplexLinks = Rx(
         @"(?:\(\s*)?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>" +
-        Target + @"(?:\s*[,，]\s*" + Target + @")*)(?:\s*\))?");
+        Target + @"(?:\s+[,，]\s+" + Target + @")*)(?:\s*\))?");
 
     private static int TopLevelColon(string text)
     {

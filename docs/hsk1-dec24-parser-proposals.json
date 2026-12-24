@@ -1,0 +1,709 @@
+{
+  "messageId": "1a2a44dd40d64147",
+  "mode": "read-only-proposals",
+  "applied": false,
+  "parserVersion": "0.5-complex",
+  "sourceSha256": "91585dd0eae50c830e833bdaa7f8473c939e20041ad9259a3dd81c5a56f23819",
+  "attachedJsonCount": 301,
+  "batchCount": 301,
+  "beforeProposed": 301,
+  "afterProposed": 301,
+  "changedArticles": [
+    {
+      "word": "的",
+      "sourceId": "13139",
+      "attachedExportId": 1016,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 3,
+      "afterHomographs": 3,
+      "issues": []
+    },
+    {
+      "word": "还",
+      "sourceId": "14348",
+      "attachedExportId": 1052,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 2,
+      "afterHomographs": 2,
+      "issues": []
+    },
+    {
+      "word": "没关系",
+      "sourceId": "6986",
+      "attachedExportId": 1105,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 0,
+      "afterHomographs": 0,
+      "issues": []
+    },
+    {
+      "word": "没有",
+      "sourceId": "7507",
+      "attachedExportId": 1107,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 2,
+      "afterHomographs": 2,
+      "issues": []
+    },
+    {
+      "word": "哪里",
+      "sourceId": "2906",
+      "attachedExportId": 1118,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 0,
+      "afterHomographs": 0,
+      "issues": []
+    },
+    {
+      "word": "能",
+      "sourceId": "3355",
+      "attachedExportId": 1129,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 2,
+      "afterHomographs": 2,
+      "issues": []
+    },
+    {
+      "word": "什么",
+      "sourceId": "9725",
+      "attachedExportId": 1166,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 0,
+      "afterHomographs": 0,
+      "issues": []
+    },
+    {
+      "word": "说话",
+      "sourceId": "5882",
+      "attachedExportId": 1181,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 0,
+      "afterHomographs": 2,
+      "issues": [
+        {
+          "code": "InvalidReferenceDelimiter",
+          "fragment": "**"
+        },
+        {
+          "code": "InvalidReferenceDelimiter",
+          "fragment": "***"
+        }
+      ]
+    },
+    {
+      "word": "下",
+      "sourceId": "6320",
+      "attachedExportId": 1210,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 4,
+      "afterHomographs": 4,
+      "issues": [
+        {
+          "code": "RenumberedSense",
+          "fragment": "5 → 4"
+        },
+        {
+          "code": "RenumberedSense",
+          "fragment": "6 → 5"
+        },
+        {
+          "code": "RenumberedSense",
+          "fragment": "7 → 6"
+        },
+        {
+          "code": "RenumberedSense",
+          "fragment": "8 → 7"
+        },
+        {
+          "code": "RenumberedSense",
+          "fragment": "9 → 8"
+        },
+        {
+          "code": "RenumberedSense",
+          "fragment": "10 → 9"
+        },
+        {
+          "code": "RenumberedSense",
+          "fragment": "11 → 10"
+        }
+      ]
+    },
+    {
+      "word": "小",
+      "sourceId": "6347",
+      "attachedExportId": 1218,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 0,
+      "afterHomographs": 0,
+      "issues": []
+    },
+    {
+      "word": "要",
+      "sourceId": "6360",
+      "attachedExportId": 1234,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 4,
+      "afterHomographs": 4,
+      "issues": [
+        {
+          "code": "InferredDefinitionBoundary",
+          "fragment": "მოთხოვნა (მოითხოვს); საჭიროება; დაჭირვება"
+        },
+        {
+          "code": "MissingDefinitionTerminator",
+          "fragment": " მოთხოვნა (მოითხოვს); საჭიროება; დაჭირვება 这活儿要不了这么多人。 ამ საქმეს ამდენი ადამიანი არ სჭირდება. 这项任务要十天才能完成。 ამ დავალების დასრულებას ათი დღე დასჭირდება. 我做件上衣要多少布"
+        }
+      ]
+    },
+    {
+      "word": "在",
+      "sourceId": "6382",
+      "attachedExportId": 1253,
+      "changed": true,
+      "beforeProposed": true,
+      "afterProposed": true,
+      "beforeHomographs": 0,
+      "afterHomographs": 0,
+      "issues": []
+    }
+  ],
+  "regressions": [],
+  "dialogue": {
+    "requested": 54,
+    "read": 54,
+    "beforeProposed": 53,
+    "afterProposed": 53,
+    "changed": [
+      {
+        "word": "为什么",
+        "sourceId": "6304",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "不怎么样",
+        "sourceId": "34838",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "没什么",
+        "sourceId": "7497",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "在",
+        "sourceId": "6382",
+        "attachedExportId": 1253,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "诸",
+        "sourceId": "15001",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 2,
+        "afterHomographs": 2,
+        "issues": []
+      },
+      {
+        "word": "什么",
+        "sourceId": "9725",
+        "attachedExportId": 1166,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "恰恰",
+        "sourceId": "23982",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "听说",
+        "sourceId": "20176",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "没戏",
+        "sourceId": "2280",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "凑合",
+        "sourceId": "13909",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "麻烦",
+        "sourceId": "9722",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "今宵",
+        "sourceId": "52689",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "当然",
+        "sourceId": "13970",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "左不过",
+        "sourceId": "88364",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "没关系",
+        "sourceId": "6986",
+        "attachedExportId": 1105,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "吃得",
+        "sourceId": "36795",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "没事儿",
+        "sourceId": "25604",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "彼此",
+        "sourceId": "9702",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "唉",
+        "sourceId": "8358",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 2,
+        "afterHomographs": 2,
+        "issues": []
+      },
+      {
+        "word": "不价",
+        "sourceId": "34614",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "哪儿的话",
+        "sourceId": "2866",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "够戗",
+        "sourceId": "37713",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "没",
+        "sourceId": "2203",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 4,
+        "afterHomographs": 4,
+        "issues": [
+          {
+            "code": "HomographPronunciationMissingFromHeader",
+            "fragment": "mò"
+          },
+          {
+            "code": "MissingDefinitionTerminator",
+            "fragment": " იგივეა, რაც 没奈何 (იხ. 没奈何)"
+          }
+        ]
+      },
+      {
+        "word": "争取",
+        "sourceId": "13211",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "勉强",
+        "sourceId": "12475",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "全",
+        "sourceId": "22310",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "的",
+        "sourceId": "13139",
+        "attachedExportId": 1016,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 3,
+        "afterHomographs": 3,
+        "issues": []
+      },
+      {
+        "word": "晓得",
+        "sourceId": "18543",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "唵",
+        "sourceId": "31822",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 4,
+        "afterHomographs": 4,
+        "issues": []
+      },
+      {
+        "word": "能",
+        "sourceId": "3355",
+        "attachedExportId": 1129,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 2,
+        "afterHomographs": 2,
+        "issues": []
+      },
+      {
+        "word": "没有",
+        "sourceId": "7507",
+        "attachedExportId": 1107,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 2,
+        "afterHomographs": 2,
+        "issues": []
+      },
+      {
+        "word": "马马虎虎",
+        "sourceId": "924",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "遵命",
+        "sourceId": "14493",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "瞧见",
+        "sourceId": "65366",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "没门儿",
+        "sourceId": "7365",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "过奖",
+        "sourceId": "13482",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "哪里",
+        "sourceId": "2906",
+        "attachedExportId": 1118,
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "行",
+        "sourceId": "10258",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 4,
+        "afterHomographs": 4,
+        "issues": []
+      },
+      {
+        "word": "姓",
+        "sourceId": "1170",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "主食",
+        "sourceId": "14962",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "哪能",
+        "sourceId": "8038",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "还好",
+        "sourceId": "46718",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "拍",
+        "sourceId": "12803",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": [
+          {
+            "code": "RenumberedSense",
+            "fragment": "2 → 3"
+          }
+        ]
+      },
+      {
+        "word": "毛",
+        "sourceId": "25682",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 3,
+        "afterHomographs": 3,
+        "issues": []
+      },
+      {
+        "word": "确实",
+        "sourceId": "12912",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      },
+      {
+        "word": "就是",
+        "sourceId": "26182",
+        "changed": true,
+        "beforeProposed": true,
+        "afterProposed": true,
+        "beforeHomographs": 0,
+        "afterHomographs": 0,
+        "issues": []
+      }
+    ],
+    "blocked": [
+      {
+        "word": "屁",
+        "sourceId": "25217",
+        "changed": false,
+        "beforeProposed": false,
+        "afterProposed": false,
+        "issues": [
+          {
+            "code": "UnparsedExampleText",
+            "fragment": " არაფერი (არაფერია); ჩემი ფეხები (ჩემი ფეხებია): "
+          }
+        ]
+      }
+    ]
+  },
+  "emptyPos": {
+    "sourceCandidates": 816,
+    "emptySlots": 51,
+    "uniqueTitles": 50,
+    "lexicalSlots": 48,
+    "lexicalTitles": 47,
+    "technicalTitles": [
+      "MARKS",
+      "T-heavy-STRUCTURE",
+      "T-STRUCTURE-1"
+    ]
+  }
+}
