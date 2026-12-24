@@ -1,0 +1,66 @@
+{
+  "batch": "hsk1-correction-20261224-parser05-12",
+  "importBatch": "hsk1-reimport-20261223-replace-all-301",
+  "entries": [
+    {
+      "id": 1016,
+      "sourceId": "13139",
+      "lemma": "的"
+    },
+    {
+      "id": 1052,
+      "sourceId": "14348",
+      "lemma": "还"
+    },
+    {
+      "id": 1105,
+      "sourceId": "6986",
+      "lemma": "没关系"
+    },
+    {
+      "id": 1107,
+      "sourceId": "7507",
+      "lemma": "没有"
+    },
+    {
+      "id": 1118,
+      "sourceId": "2906",
+      "lemma": "哪里"
+    },
+    {
+      "id": 1129,
+      "sourceId": "3355",
+      "lemma": "能"
+    },
+    {
+      "id": 1166,
+      "sourceId": "9725",
+      "lemma": "什么"
+    },
+    {
+      "id": 1181,
+      "sourceId": "5882",
+      "lemma": "说话"
+    },
+    {
+      "id": 1210,
+      "sourceId": "6320",
+      "lemma": "下"
+    },
+    {
+      "id": 1218,
+      "sourceId": "6347",
+      "lemma": "小"
+    },
+    {
+      "id": 1234,
+      "sourceId": "6360",
+      "lemma": "要"
+    },
+    {
+      "id": 1253,
+      "sourceId": "6382",
+      "lemma": "在"
+    }
+  ]
+}
