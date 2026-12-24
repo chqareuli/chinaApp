@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-24 — parser 0.5 and plan pushed; code deployment pending SSH recovery
+
+- Message `1a2a44dd40d64147` review, source audit and clearly specified parser changes are implemented/tested and pushed as **`31b1e036c9a81559ea7fe9845af40cd7505c6839`**. Do not reread/reimplement those completed parts on routine polling. The new plan is `hsk1-next-steps-2026-12-24.md`; lists/reports are linked there.
+- Clean frontend production build/backend publish succeeded; API version matches that exact commit. Backend suite **432 passed / 15 skipped**, zero failures. See `deployment-hsk-parser-2026-12-24.md` for reproducible build paths and the pending release procedure.
+- **Deployment is not complete**: after reading the real newer baseline `1401186` / `git-140118664d76-20261223T140744Z`, baseline-file downloads and several reconnects failed with SSH timeouts. Candidate release script was never run. Public health remains HTTP 200 / `ok` / `reachable`. Current article data was not modified, deleted or reimported by this run.
+- Remaining authorized next action is the exact pushed **code-only** release after SSH recovers and baseline is reconciled; no new permission is needed for that tested deployment. Recheck current Git/server revisions, obtain actual baseline hashes, use the prepared local builder, established backups/rollback/verification and record actual outcome. Do not claim deployment from tests/build success alone. Do not apply parser proposals to live articles or run replace-all from this email: the requested safe in-place correction plan is ready for review first. No outgoing messages sent.
+
 ## 2026-12-24 10:04 Asia/Tbilisi — new 301-entry audit and next-step plan
 
 - New message `1a2a44dd40d64147`, received December 23 at 19:07:54 UTC. Read complete body, original Word `CHINESE_GE_HSK1_301_Reimport_Audit.docx`, all four embedded screenshots, and full supplied JSON/XML. Both attachments contain 301 top-level entries with matching ID sets. Sender confirms the six links and previously fixed cases; do not reopen them. 一's note and omitted link-internal style markers are explicitly accepted in the new document.
