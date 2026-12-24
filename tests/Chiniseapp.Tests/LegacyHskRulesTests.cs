@@ -18,11 +18,11 @@ public class LegacyHskRulesTests
     }
 
     [Fact]
-    public void MissingFirstNumberRemainsBlocked()
+    public void MissingFirstNumberIsInferredWithReviewIssue()
     {
         var result = LegacySemanticParser.Parse(new("test", "二", "名 უნომრო განმარტება:. 2 მეორე:."), true);
-        Assert.Null(result.ProposedContent);
-        Assert.Contains(result.Issues, i => i.Code == "UnassignedPrefix");
+        Assert.Equal(new[] { "უნომრო განმარტება", "მეორე" }, result.ProposedContent!.GramGroups.Single().Senses.Select(s => s.Definition));
+        Assert.Contains(result.Issues, i => i.Code == "InferredFirstSenseNumber");
     }
 
     [Theory]

@@ -26,7 +26,7 @@ foreach (var group in results.GroupBy(r => r.Source.Word.Trim().Replace('，', '
 results = results.Select(r => r.Issues.Any(i => i.Code == "DuplicateHeadword") ? r with { ProposedContent = null } : r).ToList();
 var report = new
 {
-    parserVersion = args.Length == 2 ? "0.1" : args[2] == "--complex" ? "0.5-complex" : "0.2-semantic",
+    parserVersion = args.Length == 2 ? "0.1" : args[2] == "--complex" ? "0.6-complex" : "0.2-semantic",
     mode = "dry-run", total = results.Count,
     proposed = results.Count(r => r.ProposedContent is not null),
     requiresReview = results.Count(r => r.RequiresReview),
