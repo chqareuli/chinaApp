@@ -72,4 +72,16 @@ public class LegacyDecemberAuditTests
         var tree=LegacySemanticParser.Parse(new("review","词","(ასევე 中国 , 中文) 名 განმარტება:."),true).ProposedContent!;
         Assert.Equal(new[]{"中国","中文"},tree.GramGroups.Single().CrossReferences.Single().Targets.Select(t=>t.Target));
     }
+
+    [Theory]
+    [InlineData("纸烟, 卷烟")]
+    [InlineData("纸烟 ,卷烟")]
+    [InlineData("纸烟， 卷烟")]
+    public void CommaSpacedOnOneSideStillSeparatesReferenceTargets(string body)
+    {
+        // Real sources such as 香烟 and 前任 space only one side; losing the second
+        // target there blocked the article or silently dropped the link.
+        var tree=LegacySemanticParser.Parse(new("review","词",$"(ასევე {body}) 名 განმარტება:."),true).ProposedContent!;
+        Assert.Equal(new[]{"纸烟","卷烟"},tree.GramGroups.Single().CrossReferences.Single().Targets.Select(t=>t.Target));
+    }
 }

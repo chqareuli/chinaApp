@@ -367,7 +367,7 @@ public static class LegacySemanticParser
             var targets = new List<CrossReferenceTargetDto>();
             var display = m.Value.Trim();
             var displayCursor = 0;
-            var parts = complex ? Rx(@"\s+[,，]\s+").Split(m.Groups["body"].Value) : m.Groups["body"].Value.Split([',', '，']);
+            var parts = complex ? Rx(@"\s+[,，]\s*|[,，]\s+").Split(m.Groups["body"].Value) : m.Groups["body"].Value.Split([',', '，']);
             foreach (var part in parts.Select(p => p.Trim()).Where(p => p.Length > 0))
             {
                 var han = Rx(complex ? @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*" : @"[\u3400-\u9fff]+").Matches(part);
@@ -398,7 +398,7 @@ public static class LegacySemanticParser
     private const string Target = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
     private static readonly Regex ComplexLinks = Rx(
         @"(?:\(\s*)?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>" +
-        Target + @"(?:\s+[,，]\s+" + Target + @")*)(?:\s*\))?");
+        Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)(?:\s*\))?");
 
     private static int TopLevelColon(string text)
     {
