@@ -1,6 +1,8 @@
-# Parser 0.5 release candidate — deployment blocked by SSH
+# Parser 0.5 release candidate — historical receipt, superseded by parser 0.6
 
-**Not deployed. No article data was changed by this run.**
+**Evening update:** the newer user release `47e973ccdef97fec217d662fd7fcb847014f91fd` is already deployed as `git-47e973ccdef9-20261224T085259Z` and includes the earlier `31b1e03` changes. Source archive, backend hashes, release backups and service/database health were independently verified. Do not deploy the older candidate or run its pending builder now. The twelve-entry correction has an existing report, but row-level reinspection was blocked by subsequent SSH timeouts; see `zura-email-review.md` for exact evidence and limits. This heartbeat performed no code/data deployment.
+
+The remainder records the **morning** candidate state: it had not then been deployed, and that run changed no article data.
 
 - New feedback message: `1a2a44dd40d64147`, received December 23 at 19:07:54 UTC. Plan and human review lists: [next steps](hsk1-next-steps-2026-12-24.md), [per-article proposals](hsk1-dec24-parser-proposals.json), [empty POS list](legacy-empty-pos-review-2026-12-24.json).
 - Tested implementation commit **`31b1e036c9a81559ea7fe9845af40cd7505c6839`**, pushed and remote-verified on `codex/angular-ui`. The newer user API/reimport work `6c324ee` / `1401186` was preserved by fast-forwarding before editing. Only two Application parser source files changed; no frontend or schema/data migration changed.
