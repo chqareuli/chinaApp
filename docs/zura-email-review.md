@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-26 18:04 Asia/Tbilisi — diamond color deployed and verified
+
+- Message **`1a2b1f135a3eaaf8`** completed. ◊ now displays as **#7A8494** in shared Georgian article/definition rendering and rich-editor markup. No source/data/parser/export rewrite. Do not reopen the old migration feedback from this small color request.
+- Tested commit **`87f3d4bc983146ddcfb5cad255df12ca00769ecd`** was pushed/remote-verified, clean-built and deployed at **14:04:57 UTC**. Release/backup `git-87f3d4bc9831-20261226T140452Z`. Full frontend suite 221 passed / zero skips, frontend production build and backend publish passed. Backend source unchanged; no backend test rerun. See `deployment-diamond-color-2026-12-26.md` for hashes and evidence.
+- Independently confirmed exact server/source archive revision, public index/new main asset bytes (`main-KL652XUY.js`), active API/nginx, valid database/media backups, local/public `ok` / `reachable` and public HTTP 200. Before/after full entries/segments row digests and stage-count output matched byte-for-byte: article data unchanged. No authenticated browser acceptance claim; exact glyph color and text/link preservation were component-tested.
+- No email/WhatsApp messages sent, no imports/archive operations or old parser fixes rerun. Unrelated local documentation remains preserved. Await only new feedback; unchanged routine polling stays quiet.
+
 ## 2026-12-26 18:00 Asia/Tbilisi — diamond symbol color request implemented/tested
 
 - New message `1a2b1f135a3eaaf8` (Re: Validation), December 26 at 10:41:42 UTC. Read the complete new plain-text body; no attachments. Request only: display the existing **◊** symbol in Georgian article text as **#7A8494**, for visual review while the editor continues source corrections. Do not reopen old parser/import work or modify article data.
