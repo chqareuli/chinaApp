@@ -4,6 +4,49 @@ import { InlineEntryText } from './inline-entry-text';
 import { EntrySearchHighlight } from './entry-search-highlight';
 
 describe('InlineEntryText', () => {
+  it.each(['definition', 'ka'])('colors only diamonds in %s while preserving text and reference offsets', field => {
+    TestBed.configureTestingModule({providers:[provideRouter([])]});
+    const fixture=TestBed.createComponent(InlineEntryText);
+    const body='◊ ქართული ტექსტი ◊ იხ. 贵';
+    fixture.componentRef.setInput('field',field);
+    fixture.componentRef.setInput('body',body);
+    fixture.componentRef.setInput('references',[{placement:'Inline',textField:field,textOffset:body.indexOf('იხ. 贵'),displayText:'იხ. 贵',targetEntryId:588,
+      targets:[{displayText:'贵',textOffset:4,targetEntryId:588}]}]);
+    fixture.detectChanges();
+    const symbols=fixture.nativeElement.querySelectorAll('.diamond-symbol');
+    expect(symbols.length).toBe(2);
+    for(const symbol of symbols){expect(symbol.textContent).toBe('◊');expect(getComputedStyle(symbol).color).toBe('rgb(122, 132, 148)');}
+    expect(fixture.nativeElement.textContent).toBe(body);
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/word/588');
+    expect(fixture.nativeElement.querySelector('a').textContent).toBe('贵');
+  });
+
+  it('keeps diamond color during search highlighting without coloring surrounding Georgian text', () => {
+    TestBed.configureTestingModule({providers:[provideRouter([])]});
+    const fixture=TestBed.createComponent(InlineEntryText);
+    fixture.componentRef.setInput('body','ტექსტი ◊ თარგმანი');
+    TestBed.inject(EntrySearchHighlight).query.set('◊');fixture.detectChanges();
+    const highlighted=fixture.nativeElement.querySelector('.diamond-symbol mark');
+    expect(getComputedStyle(highlighted).color).toBe('rgb(122, 132, 148)');
+    expect(fixture.nativeElement.querySelector('.diamond-symbol').textContent).toBe('◊');
+    expect(fixture.nativeElement.textContent).toBe('ტექსტი ◊ თარგმანი');
+  });
+
+  it('preserves reference boundaries when a diamond splits its blue label', () => {
+    TestBed.configureTestingModule({providers:[provideRouter([])]});
+    const fixture=TestBed.createComponent(InlineEntryText);
+    const body='იხ. ◊ 贵';
+    fixture.componentRef.setInput('body',body);
+    fixture.componentRef.setInput('references',[{placement:'Inline',textField:'definition',textOffset:0,displayText:body,targetEntryId:588,
+      targets:[{displayText:'贵',textOffset:body.indexOf('贵'),targetEntryId:588}]}]);
+    fixture.detectChanges();
+    expect(getComputedStyle(fixture.nativeElement.querySelector('.diamond-symbol')).color).toBe('rgb(122, 132, 148)');
+    expect(fixture.nativeElement.querySelectorAll('.reference-start').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('.reference-end').length).toBe(1);
+    expect(fixture.nativeElement.querySelector('a').textContent).toBe('贵');
+    expect(fixture.nativeElement.textContent).toBe(body);
+  });
+
   it.each(['(ასევე 不下','ასევე 不下)','(ასევე 不下)'])('does not duplicate an existing bracket on either end: %s', body => {
     TestBed.configureTestingModule({providers:[provideRouter([])]});
     const fixture=TestBed.createComponent(InlineEntryText);

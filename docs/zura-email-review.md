@@ -4,6 +4,13 @@ User-confirmed baseline: all older requests are completed. Monitor only emails r
 
 Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then deploy that exact pushed commit. Never deploy uncommitted workspace changes. The automation prompt has been updated accordingly.
 
+## 2026-12-26 18:00 Asia/Tbilisi — diamond symbol color request implemented/tested
+
+- New message `1a2b1f135a3eaaf8` (Re: Validation), December 26 at 10:41:42 UTC. Read the complete new plain-text body; no attachments. Request only: display the existing **◊** symbol in Georgian article text as **#7A8494**, for visual review while the editor continues source corrections. Do not reopen old parser/import work or modify article data.
+- Shared `InlineEntryText` now isolates the glyph into a display-only colored run in definitions/Georgian translations. The same renderer supplies public/editorial display and rich-editor cloned markup. Preserves body text, annotation/image offsets, hyperlinks, one-time reference brackets/spaces and search highlighting; no source/export/database text is rewritten.
+- Four new regression cases verify exact computed RGB, unchanged text/target links, search-highlight color and split reference boundaries. Full frontend suite **221 passed**, zero failures/skips. Backend source unchanged; no backend tests rerun for this renderer-only change.
+- Independently confirmed current actual server baseline: `47e973ccdef97fec217d662fd7fcb847014f91fd`, marker `git-47e973ccdef9-20261224T085259Z`. Captured/downloaded current frontend/backend SHA256 baseline files under `tmp/zura-20261226/`. Preserve the newer existing public API/parser/correction code. Commit/push and exact clean-build release outcome will be recorded after completion; do not claim deployment from this entry alone. No email sent; unrelated local documentation preserved.
+
 ## 2026-12-24 evening — newer parser release verified; old deployment blocker resolved
 
 - Gmail has no new message after handled `1a2a44dd40d64147`; no older feedback was reopened. Checked the previously authorized pending release and found newer user-pushed/deployed work: `5d6df78` (reference comma spacing), `826a532` (in-place twelve-entry correction), and **`47e973ccdef97fec217d662fd7fcb847014f91fd`** (parser 0.6). Fast-forwarded the local branch while preserving unrelated local documentation.
