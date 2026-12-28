@@ -28,6 +28,8 @@ public record CrossReferenceTargetDto(string? Id, string Target, int? TargetEntr
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? TargetSegmentId { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Clarification { get; init; }
 }
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public record FormItemDto(int? Id, string Value, int Order);

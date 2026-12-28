@@ -121,6 +121,38 @@ describe('EditorialDecorations live preview', () => {
 });
 
 describe('EditorialDecorations XR linking', () => {
+  it('keeps a custom link label and independent clarification across save, reopen and target edits', () => {
+    component.openXrAdd();
+    component.xrDraft.controls.type.setValue('seeAlso');
+    component.selectTarget({id:73,lemma:'飞行'} as any);
+    component.xrDraft.controls.targetDisplayText.setValue('飞行记录仪');
+    component.xrDraft.controls.targetSuffix.setValue('II 2');
+    component.saveXr();
+    component.openXrEdit(0);
+    expect(component.xrDraft.controls.targetDisplayText.value).toBe('飞行记录仪');
+    expect(component.xrDraft.controls.targetSuffix.value).toBe('II 2');
+    component.xrDraft.controls.targetSuffix.setValue('');
+    component.saveXr();
+    component.openXrEdit(0);
+    expect(component.xrDraft.controls.targetDisplayText.value).toBe('飞行记录仪');
+    expect(component.xrDraft.controls.targetSuffix.value).toBe('');
+    const saved=component.crossReferences.at(0).getRawValue();
+    expect(saved.targets[0].displayText).toBe('飞行记录仪');
+    expect(saved.targets[0].targetEntryId).toBe(73);
+    expect(saved.targets[0].target).toBe('飞行');
+    expect(saved).not.toHaveProperty('targetDisplayText');
+  });
+  it('preserves an existing custom display label that starts with the target lemma and its segment anchor', () => {
+    const text='(ასევე 飞行记录仪)';
+    component.crossReferences.push(fb.group({id:[71],type:['seeAlso'],label:['ასევე'],target:['飞行'],targetEntryId:[73],targetEntryLemma:['飞行'],displayText:[text],placement:['Attached'],
+      targets:[[{id:'saved',target:'飞行',targetEntryId:73,targetEntryLemma:'飞行',targetSegmentId:91,displayText:'飞行记录仪',textOffset:text.indexOf('飞行')}]]}));
+    component.openXrEdit(0);
+    expect(component.xrDraft.controls.targetDisplayText.value).toBe('飞行记录仪');
+    expect(component.xrDraft.controls.targetSuffix.value).toBe('');
+    component.saveXr();
+    expect(component.crossReferences.at(0).getRawValue().targets[0].targetSegmentId).toBe(91);
+    expect(component.crossReferences.at(0).getRawValue().displayText).toBe(text);
+  });
   it.each(['(ასევე 不下', '((ასევე 不下))'])('repairs malformed outer brackets and keeps linked target identities: %s', initial => {
     const targetId='saved-target';
     component.textControl=new FormControl('წინ '+initial+' შემდეგ');

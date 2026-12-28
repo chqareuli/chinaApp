@@ -1,10 +1,15 @@
 using Chiniseapp.Application.Entries;
+using System.Text.RegularExpressions;
 
 namespace Chiniseapp.Application.Legacy;
 
 internal static class LegacyDisplayText
 {
     private static string Text(string text) => text.Replace("_", "");
+    // The old renderer used this CJK stroke only to start examples beginning
+    // with a number or quotation mark. Keep real occurrences of 丶 unchanged.
+    private static string ExampleText(string text) => Regex.Replace(text,
+        "(?<!\\S)丶(?=[0-9\"'“‘])", "", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
 
     private static CrossReferenceDto Reference(CrossReferenceDto reference, string? field)
     {
@@ -28,7 +33,7 @@ internal static class LegacyDisplayText
         CrossReferences = sense.CrossReferences.Select(r => Reference(r, r.Placement == "Inline" ? sense.Definition : null)).ToList(),
         Examples = sense.Examples.Select(e => e with
         {
-            Zh = Text(e.Zh), Ka = Text(e.Ka),
+            Zh = Text(ExampleText(e.Zh)), Ka = Text(e.Ka),
             CrossReferences = e.CrossReferences.Select(r => Reference(r, r.Placement == "Inline" ? e.Ka : null)).ToList()
         }).ToList()
     };

@@ -8,6 +8,33 @@ namespace Chiniseapp.Tests;
 
 public class GroupedCrossReferenceTests
 {
+    [Fact]
+    public void CustomLabelAndClarificationSurvivePersistenceAndExportsWithoutChangingDestination()
+    {
+        var reference = Group([new(null, "飞行", 73, "飞行", "飞行记录仪 II 2", 0) { Clarification = "II 2" }]);
+        var request = new SaveEntryContentRequest(null, null, [], 0) {
+            Senses = [new(1, reference.DisplayText!, []) { CrossReferences = [reference] }]
+        };
+        var parsed = JsonSerializer.Deserialize<SaveEntryContentRequest>(JsonSerializer.Serialize(request, Json), Json)!;
+        var mapper = new EntryTreeMapper(1, [], DateTime.UtcNow);
+        mapper.Apply(parsed);
+        var saved = EntryTreeMapper.Read(Persist(mapper));
+        var target = saved.Senses[0].CrossReferences[0].Targets[0];
+        Assert.Equal("飞行记录仪 II 2", target.DisplayText);
+        Assert.Equal("II 2", target.Clarification);
+        Assert.Equal(73, target.TargetEntryId);
+        Assert.Equal("飞行", target.Target);
+        var entry = new EntryDetail(1, "黑匣子", null, "Ready", null, "Editor", DateTime.UtcNow, DateTime.UtcNow, 1, [], new(true, [])) { Senses = saved.Senses };
+        var json = JsonSerializer.SerializeToElement(EntryExportSerializer.DictionaryContent(entry), Json);
+        var exported = json.GetProperty("senses")[0].GetProperty("crossReferences")[0].GetProperty("targets")[0];
+        Assert.Equal("飞行记录仪 II 2", exported.GetProperty("displayText").GetString());
+        Assert.Equal(73, exported.GetProperty("targetEntryId").GetInt32());
+        Assert.Equal("II 2", exported.GetProperty("clarification").GetString());
+        var link = XDocument.Parse(EntryExportSerializer.Xml([entry])).Descendants(Tei + "ref").Single();
+        Assert.Equal("#entry-73", link.Attribute("target")!.Value);
+        Assert.Equal("飞行记录仪 II 2", link.Value);
+    }
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly XNamespace Tei = "http://www.tei-c.org/ns/1.0";
 

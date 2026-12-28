@@ -216,6 +216,7 @@ export class EditorialDecorations implements OnChanges {
     targetEntryLemma: [null as string | null],
     displayText: ['', Validators.maxLength(500)],
     targetSuffix: ['', Validators.maxLength(200)],
+    targetDisplayText: ['', Validators.maxLength(500)],
     placement: ['Standalone', Validators.required],
   });
 
@@ -347,6 +348,7 @@ export class EditorialDecorations implements OnChanges {
       targetEntryLemma: null,
       displayText: '',
       targetSuffix: '',
+      targetDisplayText: '',
       placement: this.textControl && this.textField ? 'Inline' : 'Attached',
     });
     this.xrSuggestions.set([]);
@@ -371,7 +373,8 @@ export class EditorialDecorations implements OnChanges {
       targetEntryId: grouped.length > 1 ? null : (grouped[0]?.targetEntryId ?? item.targetEntryId ?? null),
       targetEntryLemma: grouped.length > 1 ? null : (grouped[0]?.targetEntryLemma ?? item.targetEntryLemma ?? null),
       displayText: item.displayText ?? '',
-      targetSuffix: grouped.length > 1 ? '' : (singleDisplay.startsWith(lemma) ? singleDisplay.slice(lemma.length).trim() : ''),
+      targetSuffix: grouped.length > 1 ? '' : this.targetSuffix(grouped[0] ?? { target: lemma, displayText: singleDisplay } as CrossReferenceTarget),
+      targetDisplayText: grouped.length > 1 ? '' : this.targetLabel(grouped[0] ?? { target: lemma, displayText: singleDisplay } as CrossReferenceTarget),
       placement: item.placement ?? 'Standalone',
     });
     this.xrSuggestions.set([]);
@@ -396,29 +399,44 @@ export class EditorialDecorations implements OnChanges {
       targetEntryId: entry.id,
       targetEntryLemma: entry.lemma,
       targetSuffix: '',
+      targetDisplayText: '',
     });
     this.xrSuggestions.set([]);
   }
 
   private targetSuffix(target: CrossReferenceTarget): string {
     const lemma = target.targetEntryLemma || target.target;
-    return target.displayText.startsWith(lemma) ? target.displayText.slice(lemma.length).trim() : '';
+    return target.clarification ?? (target.displayText.startsWith(lemma + ' ') ? target.displayText.slice(lemma.length).trim() : '');
+  }
+
+  private targetLabel(target: CrossReferenceTarget): string {
+    const suffix = this.targetSuffix(target);
+    const label = suffix ? target.displayText.slice(0, -(suffix.length + 1)) : target.displayText;
+    return label === (target.targetEntryLemma || target.target) ? '' : label;
   }
 
   addXrTarget(): boolean {
+    if (this.xrDraft.invalid) {
+      this.xrDraft.markAllAsTouched();
+      return false;
+    }
     const value = this.xrDraft.getRawValue();
     if (!value.targetEntryId || !value.target?.trim()) {
       this.xrError.set(validationText.SelectExistingTarget);
       return false;
     }
     const targets = [...this.xrTargets()];
-    const old = this.editingTarget === null ? null : targets[this.editingTarget];
+    const originalTargets = this.xrEditingIndex() === null ? [] : this.crossReferences.at(this.xrEditingIndex()!).getRawValue().targets ?? [];
+    const old = this.editingTarget === null ? originalTargets.find((t: CrossReferenceTarget) => t.id === this.singleTargetId) : targets[this.editingTarget];
     const target: CrossReferenceTarget = {
+      ...(old ?? {}),
+      targetSegmentId: old?.targetEntryId === value.targetEntryId ? old?.targetSegmentId : undefined,
       id: old?.id ?? this.singleTargetId,
       target: value.target.trim(),
       targetEntryId: value.targetEntryId,
       targetEntryLemma: value.targetEntryLemma,
-      displayText: value.target.trim() + (value.targetSuffix?.trim() ? ' ' + value.targetSuffix.trim() : ''),
+      displayText: (value.targetDisplayText?.trim() || value.target.trim()) + (value.targetSuffix?.trim() ? ' ' + value.targetSuffix.trim() : ''),
+      clarification: value.targetSuffix?.trim() || '',
       textOffset: 0,
     };
     if (this.editingTarget === null) targets.push(target);
@@ -426,7 +444,7 @@ export class EditorialDecorations implements OnChanges {
     this.xrTargets.set(targets);
     this.editingTarget = null;
     this.singleTargetId = null;
-    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null, targetSuffix: '' });
+    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null, targetSuffix: '', targetDisplayText: '' });
     this.xrError.set('');
     this.xrSuggestions.set([]);
     return true;
@@ -434,12 +452,12 @@ export class EditorialDecorations implements OnChanges {
   editXrTarget(index: number): void {
     const target = this.xrTargets()[index];
     this.editingTarget = index;
-    this.xrDraft.patchValue({ ...target, targetSuffix: this.targetSuffix(target) });
+    this.xrDraft.patchValue({ ...target, targetSuffix: this.targetSuffix(target), targetDisplayText: this.targetLabel(target) });
   }
   removeXrTarget(index: number): void {
     this.xrTargets.update((targets) => targets.filter((_, i) => i !== index));
     this.editingTarget = null;
-    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null });
+    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null, targetSuffix: '', targetDisplayText: '' });
   }
   moveXrTarget(index: number, delta: number): void {
     const targets = [...this.xrTargets()],
@@ -448,7 +466,7 @@ export class EditorialDecorations implements OnChanges {
     [targets[index], targets[next]] = [targets[next], targets[index]];
     this.xrTargets.set(targets);
     this.editingTarget = null;
-    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null });
+    this.xrDraft.patchValue({ target: '', targetEntryId: null, targetEntryLemma: null, targetSuffix: '', targetDisplayText: '' });
   }
 
   saveXr(): void {
@@ -533,7 +551,7 @@ export class EditorialDecorations implements OnChanges {
       }
     }
     // targetSuffix is editor state; the API accepts only the reference contract.
-    const { targetSuffix: _targetSuffix, ...reference } = value;
+    const { targetSuffix: _targetSuffix, targetDisplayText: _targetDisplayText, ...reference } = value;
     const payload = {
       ...reference,
       label,

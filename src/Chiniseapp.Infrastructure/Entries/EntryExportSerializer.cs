@@ -67,7 +67,7 @@ public static class EntryExportSerializer
     private static IEnumerable<object> References(List<CrossReferenceDto> refs, bool onlyXr = false) => refs.Select(r => (object)new {
         r.Id, r.Type, r.Label, r.Target, r.TargetEntryId, r.TargetEntryLemma, r.DisplayText, r.Placement,
         r.TextOffset, TextLength = r.Placement == "Inline" ? (int?)ReferenceText(r).Length : null,
-        Targets = r.Targets.Select(t => new { t.Id, t.Target, t.TargetEntryId, t.TargetEntryLemma, t.DisplayText, t.TextOffset, TextLength = t.DisplayText.Length }),
+        Targets = r.Targets.Select(t => new { t.Id, t.Target, t.TargetEntryId, t.TargetEntryLemma, t.DisplayText, t.Clarification, t.TextOffset, TextLength = t.DisplayText.Length }),
         TextField = onlyXr && r.TextField == "definition" ? "displayText" : r.TextField
     });
     public static bool IsCrossReferenceOnly(SenseDto s)

@@ -4,6 +4,27 @@ namespace Chiniseapp.Tests;
 
 public class LegacyDecemberAuditTests
 {
+    [Theory]
+    [InlineData("丶1914年奥匈", "1914年奥匈")]
+    [InlineData("丶“你好”", "“你好”")]
+    [InlineData("丶字", "丶字")]
+    public void OldNumericOrQuotedExampleSentinelsAreRemovedOnlyFromTheProposal(string zh, string expected)
+    {
+        var source = $"名 განმარტება: {zh} თარგმანი";
+        var result = LegacySemanticParser.Parse(new("review", "词", source), true);
+        var example = Assert.Single(result.ProposedContent!.GramGroups.Single().Senses.Single().Examples);
+        Assert.Equal(expected, example.Zh);
+        Assert.Equal(source, result.Source.Translation);
+    }
+
+    [Fact]
+    public void CommaSeparatedDomainAndStyleCodesAlreadyBecomeSeparateMarkers()
+    {
+        var result = LegacySemanticParser.Parse(new("review", "词", "名 【解，物】 〈成 , 俚〉 განმარტება:."), true);
+        var markers = result.ProposedContent!.GramGroups.Single().Markers;
+        Assert.Equal(new[] { "解", "物", "成", "俚" }, markers.Select(m => m.Value));
+    }
+
     [Fact]
     public void FullwidthHomographsPreserveDoubleSlashPronunciationExactly()
     {

@@ -18,7 +18,9 @@ public static class CrossReferenceRules
         {
             if (target.TargetEntryId is <= 0 || string.IsNullOrWhiteSpace(target.Target) && target.TargetEntryId is not > 0 ||
                 target.TargetSegmentId is <= 0 || target.TargetSegmentId.HasValue && target.TargetEntryId is not > 0 ||
-                string.IsNullOrEmpty(target.DisplayText) || target.TextOffset < cursor || target.TextOffset > text.Length - target.DisplayText.Length ||
+                string.IsNullOrEmpty(target.DisplayText) || target.Clarification is { Length: > 200 } ||
+                !string.IsNullOrEmpty(target.Clarification) && !target.DisplayText.EndsWith(" " + target.Clarification, StringComparison.Ordinal) ||
+                target.TextOffset < cursor || target.TextOffset > text.Length - target.DisplayText.Length ||
                 !text.AsSpan(target.TextOffset, target.DisplayText.Length).SequenceEqual(target.DisplayText.AsSpan()) ||
                 target.Id is not null && !ids.Add(target.Id))
                 throw new EntryValidationException($"Cross-reference {reference.Id}: invalid, duplicate or overlapping target. Preserve its original text and review the target list.");

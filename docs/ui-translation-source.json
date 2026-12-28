@@ -9882,6 +9882,17 @@
           "context": "Requested editorial open-item fix"
         }
       ]
+    },
+    {
+      "id": "xr_target_display_text",
+      "currentText": "ბმულზე ნაჩვენები ტექსტი (არასავალდებულო) · Link display text (optional) · 链接显示文本（可选）",
+      "translation": "",
+      "occurrences": [
+        {
+          "file": "frontend/editorial-panel/src/app/shared/editorial-decorations/editorial-decorations.html",
+          "context": "Optional custom cross-reference label"
+        }
+      ]
     }
   ]
 }

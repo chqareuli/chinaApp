@@ -1,0 +1,25 @@
+# December 28 feedback reviewed December 29
+
+Sources: Gmail `1a2bdcaa762cb7ec` (2026-12-28 17:54:33 UTC), its original XLSX, DOCX and combined-XR text attachment; follow-up `1a2be48fc44cddf7` (20:12:58 UTC). Originals were downloaded read-only under ignored `tmp/zura-20261229/`. No emails were sent.
+
+## Implemented
+
+- The XR editor has an optional **ბმულზე ნაჩვენები ტექსტი** field. Select the existing destination article first; the label can differ from its lemma. Blank uses the selected lemma. Example: select **飞行**, type **飞行记录仪**, choose seeAlso. The destination remains the selected entry ID.
+- Existing custom labels survive opening and saving, including labels starting with the destination lemma. Clarification remains a separate editor field. Optional `targets[].clarification` metadata in the existing JSON attributes preserves that distinction after reload; `displayText` retains the entire visible target text, including its clarification, for compatibility with existing rendering/export. No database schema migration is required. Existing metadata-free suffixes separated from the lemma by whitespace remain editable.
+- Editing a label retains an existing segment anchor for the same destination and clears that anchor when changing destination. The UI-only form controls are excluded from the API reference object.
+- JSON/TEI retain custom visible text and the destination ID. A persistence/serialization regression uses **黑匣子 → 飞行**, label **飞行记录仪 II 2**. Tests use fixtures, not a new live article/import.
+- Complex staging proposals remove the legacy **丶** sentinel from Chinese examples only when followed by a digit or quotation mark. Raw source remains unchanged; real occurrences such as **丶字** remain. This does not rewrite current entries.
+- Comma-separated style/domain labels already split and trim correctly. A regression verifies **【解，物】 〈成 , 俚〉** produces four markers. No duplicate implementation or source correction was made.
+
+## Reviewed scope and remaining decisions
+
+- Workbook: read typed cell values, completion flags, notes and colors. Completed/green items are not new repair instructions. Source text in this workbook is a December 24 snapshot, not proof of current production content. Do not rerun old corrections.
+- Combined-XR material mixes simple label/destination pairs, several aliases to one destination, pinyin variants, nested illustration links, suffixes and multiple destinations. The new editor supports explicit custom-label authoring. **Automatic parser conversion of the full combined-XR list is not completed**; it needs staging-only classification and destination resolution, preserving ambiguous cases for review. Never assume that the displayed form exists as its own article. No imports or bulk replacements were run.
+- Chinese inside Georgian definitions (e.g. 外甥打灯笼,照舅, 忌讳, 蠡, 阳春白雪, 永嘉, 术数, 藏头诗, 子午卯酉) is intentional per the new notes. Do not automatically move those fragments into examples. Existing staging display cleanup already removes neutralizing underscores; no live rewrite was requested here.
+- Shared notes across meanings (**一把手**, and the already discussed **一**) need an agreed placement/model; do not silently assign them to one sense.
+- Annex destinations such as **中国历史年代简表** need a future annex/page model and ID routing. No placeholder entry or broken link was created.
+- **略知一二** has a special quoted dialogue; the author explicitly requests discussion/manual correction. Do not force a guessed split. **呵** is marked completed in the workbook; do not reopen it based on the old error column.
+- Supplementary-character reference **𬨎** and mixed Latin/Han **X射线** require dedicated parser review beyond the already supplementary-aware example boundary scanner. Not claimed fixed by this release.
+- Unfinished/removed source entries must remain excluded from any future import. In particular **采** is marked unfinished, and **天作孽，犹可违；自作孽，不可活** is not authorization to restore an unfinished article.
+
+Validation: 223 frontend tests passed; 452 backend tests passed, 15 PostgreSQL integration tests skipped because the test database was not configured. UI catalogue check passed. Production clean-build/deployment evidence is recorded separately. This report does not claim authenticated browser acceptance or live article data changes.

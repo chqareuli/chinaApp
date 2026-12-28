@@ -124,6 +124,7 @@ export interface CrossReferenceTarget {
   target: string;
   targetEntryId: number | null;
   targetSegmentId?: number | null;
+  clarification?: string | null;
   targetEntryLemma: string | null;
   displayText: string;
   textOffset: number;
