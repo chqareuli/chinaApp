@@ -240,7 +240,12 @@ Delivery rule confirmed by the user on 2026-12-15: test, commit, push, then depl
 - Updated the team dialog to retain archived entry counts, show score dashes, exclude archived scores from score totals, show the same bilingual explanation, and color stage counts and dashes consistently.
 - Validation: 7 UsersPage tests passed, including an archived-score regression case. Production build passed with existing initial-bundle and entry-detail stylesheet budget warnings.
 - Initially local; deployed on 2026-12-14 at 11:45:50 Asia/Tbilisi following explicit user instruction. Code commit `e641f94` pushed to `origin/codex/angular-ui`; see `deployment-team-work-2026-12-14.md`. Earlier emails were inventoried, but their complete attachment history was not individually re-audited in this review.
-## 2026-12-29 03:24 Asia/Tbilisi — new feedback implemented; release in preparation
+## 2026-12-29 03:23 Asia/Tbilisi — custom-label release completed and verified
+
+- Deployed pushed implementation **`0735744ce732c8d3a42a96f1a76db995766b5283`** from its clean Git archive. Release/backup `git-0735744ce732-20261228T232256Z`, completed at 23:23:01 UTC / 03:23:01 Asia/Tbilisi. Independently verified exact server/source commit, served main bytes, all backend hashes, active API/nginx, valid database/media backups and public HTTP 200 / database reachable. Entries/segments before/after digests matched: article data unchanged. See `deployment-custom-xr-labels-2026-12-29.md`.
+- Follow-up **`1a2be48fc44cddf7` handled**. First message **`1a2bdcaa762cb7ec` reviewed**: clear custom-label/sentinel requirements delivered and existing marker splitting verified; full combined-XR automatic conversion, shared-note/annex design, exceptional dialogue and mixed/supplementary reference parsing remain explicitly open in `validation-review-2026-12-29.md`. Do not reapply delivered changes, re-audit green/completed rows or import anything. Resume only the remaining staging/design work when actionable; no automatic bulk update is authorized by these emails.
+
+## 2026-12-29 03:21 Asia/Tbilisi — implementation history; subsequently deployed above
 
 - New messages `1a2bdcaa762cb7ec` and `1a2be48fc44cddf7` read, including all three supported attachments. Completed workbook items were skipped. See `validation-review-2026-12-29.md` for implemented behavior and explicit remaining design/parser work.
 - Implemented optional custom XR display text, independent clarification round-trip metadata, stable destination IDs/anchors, and staging-only removal of the old numeric/quoted-example sentinel. Existing combined style/domain splitting verified by regression. No imports, article edits, archive operations or outbound messages.
