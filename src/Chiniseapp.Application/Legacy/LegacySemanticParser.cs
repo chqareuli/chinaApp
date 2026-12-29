@@ -482,6 +482,8 @@ public static class LegacySemanticParser
                 label.StartsWith("იგივეა") ? "equivalent" : label == "ასევე" ? "seeAlso" : "see";
             var targets = new List<CrossReferenceTargetDto>();
             var display = m.Value.Trim();
+            // In (ფოტო. იხ. სურ. X) the closing bracket ends the surrounding note, not the link.
+            if (complex && field is not null && !display.StartsWith('(')) display = display.TrimEnd(')', ' ');
             var displayCursor = 0;
             var parts = complex ? Rx(@"\s+[,，]\s*|[,，]\s+").Split(m.Groups["body"].Value) : m.Groups["body"].Value.Split([',', '，']);
             foreach (var part in parts.Select(p => p.Trim()).Where(p => p.Length > 0))

@@ -24,6 +24,10 @@ type Annotation = Marker & {
   targetSegmentId?: number | null;
   italic: boolean;
 };
+/** Round brackets still open at the end of the text; a stray closing bracket does not count. */
+const openBrackets = (text: string): number =>
+  [...text].reduce((open, c) => ('(（'.includes(c) ? open + 1 : ')）'.includes(c) ? Math.max(0, open - 1) : open), 0);
+
 export type InlineEntryImage = {
   offset: number;
   url: string;
@@ -271,8 +275,10 @@ export class InlineEntryText {
       }
       const end = start + reference.displayText.length;
       const token = reference.displayText.trim();
-      const opening = /^[（(]/u.test(token) || /[（(]\s*$/u.test(body.slice(0, start));
-      const closing = /[）)]$/u.test(token) || /^\s*[）)]/u.test(body.slice(end));
+      // A link inside a wider bracket, (ფოტო. იხ. სურ. X), needs no brackets of its own.
+      const opening = /^[（(]/u.test(token) || openBrackets(body.slice(0, start)) > 0;
+      const closing = /[）)]$/u.test(token) || /^\s*[）)]/u.test(body.slice(end)) ||
+        (openBrackets(body.slice(0, end)) > 0 && /[）)]/u.test(body.slice(end)));
       return [{start, end, opening, closing}];
     });
     const formatted: typeof parts = [];

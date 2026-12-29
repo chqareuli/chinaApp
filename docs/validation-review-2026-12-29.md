@@ -37,3 +37,8 @@ Validation: 223 frontend tests passed; 452 backend tests passed, 15 PostgreSQL i
 - Without underscores X must contain Y; otherwise the links stay separate. The parser does not check that article Y really contains X: a few joined links (e.g. **剃刀** → 安全) fail that check and must be listed for the editor before any bulk import.
 - Compared on all 91,856 source rows: 290 more links joined, none newly blocked, no other proposal changed except **歼击机** (`战斗机〈旧〉驱逐机` stays two words).
 - Six demonstration articles were added to production as `new_entry` with `tools/LegacyImport` (source system `combined-links-demo-20261229`, entries 1288–1293): 可变, 面包渣儿, 时光, 变动, 黑匣子, 飞行.
+
+## Parser 0.9 — brackets around inline references (2026-12-29)
+
+- In `(ფოტო. იხ. სურ. X)` the closing bracket ends the note, so it is no longer part of the link (190 source rows change, only in the link's display text; nothing newly blocked).
+- The panel and public page no longer draw an extra bracket around a link that already stands inside a wider round bracket. Links without any bracket still get a visual pair.

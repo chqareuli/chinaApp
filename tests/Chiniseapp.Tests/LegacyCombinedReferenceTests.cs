@@ -106,6 +106,16 @@ public sealed class LegacyCombinedReferenceTests
     public void SeparateLinksInsideADefinitionAreNotJoined(string source) =>
         Assert.DoesNotContain(Parse("词", source).Result.Issues, i => i.Code == "CombinedReferenceJoined");
 
+    [Theory]
+    [InlineData("名 თვითმწერი (რეგისტრატორი. იხ. სურ. 黑匣子):.", "იხ. სურ. 黑匣子")]
+    [InlineData("名 თვითმწერი (იხ. სურ. 黑匣子):.", "(იხ. სურ. 黑匣子)")]
+    public void AClosingBracketBelongsToTheLinkOnlyWhenTheLinkOpenedIt(string source, string display)
+    {
+        var sense = Parse("黑匣子", source).Content.GramGroups!.Single().Senses.Single();
+        AssertInline(Assert.Single(sense.CrossReferences), "definition", sense.Definition, "illustration", display, "黑匣子");
+        Assert.EndsWith(")", sense.Definition);
+    }
+
     [Fact]
     public void PlainShownWordBeforeThePartOfSpeechIsJoined()
     {

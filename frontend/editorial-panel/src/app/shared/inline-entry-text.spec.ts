@@ -58,6 +58,23 @@ describe('InlineEntryText', () => {
     expect(fixture.nativeElement.querySelectorAll('.reference-end').length).toBe(body.endsWith(')')?0:1);
     expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/word/73');
   });
+  it.each([
+    ['თვითმწერი (რეგისტრატორი. იხ. სურ. 贵)', 'იხ. სურ. 贵'],
+    ['თვითმწერი (რეგისტრატორი. იხ. სურ. 贵)', 'იხ. სურ. 贵)'],
+    ['(იხ. ანტ. 快; იხ. ანტ. 贵)', 'იხ. ანტ. 贵)'],
+    ['(იხ. ანტ. 贵; იხ. ანტ. 快)', '(იხ. ანტ. 贵'],
+  ])('adds no brackets to a link inside a wider bracket: %s | %s', (body, token) => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(InlineEntryText);
+    fixture.componentRef.setInput('body', body);
+    fixture.componentRef.setInput('references', [{ placement:'Inline', textField:'definition',
+      textOffset:body.indexOf(token), displayText:token, targetEntryId:588,
+      targets:[{displayText:'贵',textOffset:token.indexOf('贵'),targetEntryId:588}] }]);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.reference-start, .reference-end').length).toBe(0);
+    expect(fixture.nativeElement.querySelector('a').textContent).toBe('贵');
+    expect(fixture.nativeElement.textContent).toBe(body);
+  });
   it('formats typed and legacy abbreviations without changing text or link offsets', () => {
     TestBed.configureTestingModule({providers:[provideRouter([])]});
     const fixture=TestBed.createComponent(InlineEntryText);
