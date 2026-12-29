@@ -14,7 +14,8 @@ The original headword, Pinyin, and traditional-form editing controls are retaine
    example annotations sit between Chinese and Georgian. Annotations with saved
    text offsets remain in the text rather than being repeated in the summary.
 4. **Typography:** abbreviations retain bold gray italics. Inline Style and
-   Domain use their purple/blue colors; links use bold underlined blue text.
+   Domain use their purple/blue colors; links use bold blue text, underlined only on hover and focus
+   (changed 2026-12-29 at the user's request).
    Editable links show their actual reference text rather than a generic label.
 5. **Circled points:** keep the saved ①/② characters and newlines intact.
    Add a visual break only for old text that lacks a saved newline before a
