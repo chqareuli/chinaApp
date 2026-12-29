@@ -30,3 +30,10 @@ Validation: 223 frontend tests passed; 452 backend tests passed, 15 PostgreSQL i
 - `(ასევე_ _飞行记录仪 იხ. 飞行)` **before the first part of speech** becomes one seeAlso link: shown 飞行记录仪, target 飞行. A sense number or reading of the target becomes `clarification`. Several shown words share the target; later targets after a comma open themselves. Issue code `CombinedReferenceJoined` marks each one for review. Combined references inside definitions and examples are **not** converted; they still show the text with a working `იხ.` link.
 - A link before the first homograph is kept as an entry-level link. ɡ/g, •/·, NBSP and a missing space before a homograph number no longer create a second pronunciation. `{水火 1} shuǐ-huǒ` links to that reading. `〈…〉` inside `《…》` stays in the title.
 - Still manual in the old source: **呵** (seven readings, limit six), **十之一**, **塞音**, **荨麻疹**, **瘌**.
+
+## Parser 0.8 — combined references inside the text (2026-12-29)
+
+- `(იგივეა, რაც_ _X იხ. Y)`, `(ასევე X იხ. Y)`, `იგივეა, რაც X (იხ. Y)` and the `იხ.` / `ანტ.` forms are now also joined inside definitions and example translations: shown X, target Y, no underscores left in the text. `ანტ.` is written as `იხ. ანტ.`.
+- Without underscores X must contain Y; otherwise the links stay separate. The parser does not check that article Y really contains X: a few joined links (e.g. **剃刀** → 安全) fail that check and must be listed for the editor before any bulk import.
+- Compared on all 91,856 source rows: 290 more links joined, none newly blocked, no other proposal changed except **歼击机** (`战斗机〈旧〉驱逐机` stays two words).
+- Six demonstration articles were added to production as `new_entry` with `tools/LegacyImport` (source system `combined-links-demo-20261229`, entries 1288–1293): 可变, 面包渣儿, 时光, 变动, 黑匣子, 飞行.

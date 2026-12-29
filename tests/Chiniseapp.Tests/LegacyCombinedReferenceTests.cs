@@ -53,6 +53,66 @@ public sealed class LegacyCombinedReferenceTests
         Assert.Equal(new[] { "(ასევე 野麻)", "(ასევე 茶叶花)" }, links.Select(l => l.DisplayText));
     }
 
+    private static void AssertInline(CrossReferenceDto reference, string field, string text, string type, string display, string target)
+    {
+        Assert.Equal((type, "Inline", field, display), (reference.Type, reference.Placement, reference.TextField, reference.DisplayText));
+        Assert.Equal(display, text.Substring(reference.TextOffset!.Value, display.Length));
+        Assert.Equal(target, Assert.Single(reference.Targets).Target);
+        CrossReferenceRules.ValidateTargets(reference);
+    }
+
+    [Theory]
+    [InlineData("იგივეა, რაც 面包屑 (იხ. 面包):.", "equivalent", "იგივეა, რაც 面包屑", "面包")]
+    [InlineData("名 იგივეა, რაც_ _中国同盟会_  _(იხ. 中国):.", "equivalent", "იგივეა, რაც 中国同盟会", "中国")]
+    [InlineData("名 ლიდერი (ასევე_ _青春痘 იხ. 青春):.", "seeAlso", "(ასევე 青春痘)", "青春")]
+    [InlineData("名 საერთო (იხ. ანტ._ _私有制 იხ. 私有):.", "antonym", "(იხ. ანტ. 私有制)", "私有")]
+    [InlineData("名 ცხოველი (ანტ. _低等动物, იხ. 低等):.", "antonym", "(იხ. ანტ. 低等动物)", "低等")]
+    [InlineData("名 კლიტე (იხ. 弹簧锁  იხ. 弹簧 ):.", "see", "(იხ. 弹簧锁)", "弹簧")]
+    public void CombinedLinkInsideADefinitionStaysInTheSentence(string source, string type, string display, string target)
+    {
+        var (result, content) = Parse("词", source);
+        var sense = content.Senses.Concat(content.GramGroups!.SelectMany(g => g.Senses)).Single();
+        AssertInline(Assert.Single(sense.CrossReferences), "definition", sense.Definition, type, display, target);
+        Assert.DoesNotContain("_", sense.Definition);
+        Assert.Contains(result.Issues, i => i.Code == "CombinedReferenceJoined");
+    }
+
+    [Fact]
+    public void LinksAroundACombinedLinkKeepTheirOffsets()
+    {
+        var (_, content) = Parse("词", "名 ერთი (იხ. 甲) ორი (ასევე_ _青春痘 იხ. 青春) სამი (იგივეა, რაც_ _面包屑 იხ. 面包) ოთხი (იხ. 乙):.");
+        var sense = content.GramGroups!.Single().Senses.Single();
+        Assert.Equal("ერთი (იხ. 甲) ორი (ასევე 青春痘) სამი (იგივეა, რაც 面包屑) ოთხი (იხ. 乙)", sense.Definition);
+        Assert.Equal(new[] { "甲", "青春", "面包", "乙" }, sense.CrossReferences.Select(r => r.Target));
+        Assert.All(sense.CrossReferences, r => Assert.Equal(r.DisplayText, sense.Definition.Substring(r.TextOffset!.Value, r.DisplayText!.Length)));
+    }
+
+    [Fact]
+    public void CombinedLinkInAnExampleTranslationIsJoined()
+    {
+        var (_, content) = Parse("变动", "名 ცვლილება: 变动成本 (ასევე__可变成本 იხ. 可变) 【经】 კურსი 变动次序 თანმიმდევრობის შეცვლა:.");
+        var examples = content.GramGroups!.Single().Senses.Single().Examples;
+        Assert.Equal(new[] { "变动成本", "变动次序" }, examples.Select(e => e.Zh));
+        AssertInline(Assert.Single(examples[0].CrossReferences), "ka", examples[0].Ka, "seeAlso", "(ასევე 可变成本)", "可变");
+    }
+
+    [Theory]
+    [InlineData("名 დონე (იხ. 科级; იხ. 局级):.")]
+    [InlineData("名 იგივეა, რაც 外胎 (იხ. ანტ. 内带):.")]
+    [InlineData("名 იგივეა, რაც 人工流产 (იხ. 人工流产 ):.")]
+    [InlineData("名 იგივეა, რაც 甲 (იხ. 乙):.")]
+    [InlineData("名 თვითმფრინავი (ასევე 战斗机〈旧〉驱逐机 იხ. 驱逐):.")]
+    [InlineData("名 ბგერა (ასევე_ _爆发音 (იხ. 爆发) , ასევე 破裂音):.")]
+    public void SeparateLinksInsideADefinitionAreNotJoined(string source) =>
+        Assert.DoesNotContain(Parse("词", source).Result.Issues, i => i.Code == "CombinedReferenceJoined");
+
+    [Fact]
+    public void PlainShownWordBeforeThePartOfSpeechIsJoined()
+    {
+        var reference = Parse("闯江湖", "(ასევე 闯荡江湖 იხ. 闯荡) 动 ხეტიალი:.").Content.GramGroups!.Single().CrossReferences.Single();
+        Assert.Equal(("(ასევე 闯荡江湖)", "闯荡", "Attached"), (reference.DisplayText, reference.Target, reference.Placement));
+    }
+
     [Fact]
     public void OrdinaryLinksAreNotCombined()
     {

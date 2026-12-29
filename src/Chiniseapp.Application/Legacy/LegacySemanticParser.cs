@@ -29,7 +29,9 @@ public static class LegacySemanticParser
         if (complex) text = text.Replace('｛', '{').Replace('｝', '}');
         if (complex)
             text = Rx(@"\([^()]*\)").Replace(text, match =>
-                Rx(@"იხ\.|ასევე|იგივეა").IsMatch(match.Value) ? Markers.Replace(match.Value, "") : match.Value);
+                Rx(@"იხ\.|ასევე|იგივეა").IsMatch(match.Value) ? Markers.Replace(match.Value, marker =>
+                    // 战斗机〈旧〉驱逐机 are two words: removing the marker must not join them.
+                    IsHan(match.Value[marker.Index - 1]) && IsHan(match.Value[marker.Index + marker.Length]) ? " " : "") : match.Value);
         if (!complex && text.IndexOfAny(['{', '}', '｛', '｝', '_', '◊']) >= 0)
             issues.Add(new("UnsupportedSemanticNotation", "translation", 0, source.Translation ?? ""));
         var pinyins = Forms(source.Transcription);
@@ -439,7 +441,8 @@ public static class LegacySemanticParser
     private static string Decorations(string text, List<MarkerDto> markers,
         List<CrossReferenceDto> references, List<LegacyIssue> issues, string? field = null, bool complex = false)
     {
-        if (complex && field is null && CombinedLinks.Match(text) is { Success: true } combined)
+        if (complex && field is null &&
+            (CombinedLinks.Matches(text).FirstOrDefault() ?? InlineCombinedLinks.Matches(text).FirstOrDefault(IsCombined)) is { } combined)
         {
             // Links keep the order in which the editors wrote them.
             var before = Decorations(text[..combined.Index], markers, references, issues, field, complex);
@@ -455,7 +458,24 @@ public static class LegacySemanticParser
             return "";
         });
         text = text.Trim();
-        text = (complex ? ComplexLinks : Links).Replace(text, m =>
+        if (complex && field is not null)
+        {
+            // Inside a definition or translation the joined link stays in the sentence, so the
+            // text around it is processed separately and every offset follows the shorter text.
+            return JoinLinks(text, 0);
+        }
+        return ResolveLinks(text, 0);
+
+        string JoinLinks(string rest, int offset)
+        {
+            var next = InlineCombinedLinks.Matches(rest).FirstOrDefault(IsCombined);
+            if (next is null) return ResolveLinks(rest, offset);
+            var before = ResolveLinks(rest[..next.Index], offset);
+            var link = AddCombinedLink(next, references, issues, field, offset + before.Length);
+            return before + link + JoinLinks(rest[(next.Index + next.Length)..], offset + before.Length + link.Length);
+        }
+
+        string ResolveLinks(string part, int offset) => (complex ? ComplexLinks : Links).Replace(part, m =>
         {
             var label = m.Groups["label"].Value;
             var type = label.Contains("სურ") ? "illustration" : label.Contains("ანტ") ? "antonym" :
@@ -485,20 +505,23 @@ public static class LegacySemanticParser
             if (targets.Count == 0) issues.Add(new("InvalidCrossReference", "translation", 0, m.Value));
             else references.Add(new(null, type, label, targets[0].Target, null, null,
                 display, field is null ? "Attached" : "Inline")
-            { Targets = targets, TextField = field, TextOffset = field is null ? null : m.Index });
+            { Targets = targets, TextField = field, TextOffset = field is null ? null : offset + m.Index });
             return field is null ? "" : m.Value;
         });
-        return text;
     }
 
     // (ასევე_ _飞行记录仪 იხ. 飞行): the word shown has no article of its own, so the editors neutralized
     // its link and named the article containing it. Read as one link: shown 飞行记录仪, opening 飞行.
     // Further targets after a comma are ordinary links to their own articles.
-    private static void AddCombinedLink(Match m, List<CrossReferenceDto> references, List<LegacyIssue> issues)
+    private static string AddCombinedLink(Match m, List<CrossReferenceDto> references, List<LegacyIssue> issues,
+        string? field = null, int? offset = null)
     {
-        var equivalent = m.Groups["label"].Value.StartsWith("იგივეა");
-        var label = equivalent ? "იგივეა, რაც" : "ასევე";
-        var display = "(" + label + " ";
+        var written = m.Groups["label"].Value;
+        var (type, label) = written.StartsWith("იგივეა") ? ("equivalent", "იგივეა, რაც") :
+            written.Contains("ანტ") ? ("antonym", "იხ. ანტ.") : written.StartsWith("იხ") ? ("see", "იხ.") : ("seeAlso", "ასევე");
+        // „იგივეა, რაც X (იხ. Y)“ is a sentence of its own; only a bracketed original stays bracketed.
+        var bracketed = m.Value.StartsWith('(');
+        var display = (bracketed ? "(" : "") + label + " ";
         var targets = new List<CrossReferenceTargetDto>();
         void Add(string target, string shown, string clarification)
         {
@@ -515,9 +538,20 @@ public static class LegacySemanticParser
         foreach (var shown in Rx(@"[,，]\s*_").Split(m.Groups["shown"].Value))
             Add(opened[0].Target, shown.Trim(' ', '_'), opened[0].Clarification);
         foreach (var other in opened.Skip(1)) Add(other.Target, other.Target, other.Clarification);
-        display += ")";
-        references.Add(new(null, equivalent ? "equivalent" : "seeAlso", label, targets[0].Target, null, null, display, "Attached") { Targets = targets });
+        if (bracketed) display += ")";
+        references.Add(new(null, type, label, targets[0].Target, null, null, display, field is null ? "Attached" : "Inline")
+        { Targets = targets, TextField = field, TextOffset = offset });
         issues.Add(new("CombinedReferenceJoined", "translation", 0, m.Value));
+        return display;
+    }
+
+    // Underscores are the editors' own sign that the shown word has no article. Without them the
+    // shown word must contain the target (闯荡江湖 → 闯荡); otherwise these are two separate links.
+    private static bool IsCombined(Match m)
+    {
+        var shown = m.Groups["shown"].Value.Trim(' ', '_');
+        var target = Rx(@"^[\u3400-\u9fff]+").Match(m.Groups["body"].Value).Value;
+        return shown != target && (m.Value[..m.Value.LastIndexOf("იხ", StringComparison.Ordinal)].Contains('_') || shown.Contains(target));
     }
 
     private const string Target = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
@@ -529,6 +563,13 @@ public static class LegacySemanticParser
     private static readonly Regex CombinedLinks = Rx(
         @"\(\s*(?<label>ასევე|ასვე|იგივეა,?\s+რაც)(?:_\s*_|(?=[\u3400-\u9fff]))(?<shown>" + ShownWord + @"(?:[,，]\s*_" + ShownWord + @")*)" +
         @"[_\s]*[,，]?[_\s]*იხ\.\s*(?<body>" + Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)\s*\)");
+
+    private static bool IsHan(char c) => c is >= '\u3400' and <= '\u9fff';
+
+    private const string CombinedLabel = @"(?<label>ასევე|ასვე|იგივეა,?[\s_]*რაც|იხ\.\s*ანტ\.|ანტ\.|იხ\.)[\s_]*(?<shown>" + ShownWord + @"(?:[,，]\s*_" + ShownWord + @")*)";
+    private static readonly Regex InlineCombinedLinks = Rx(
+        @"\(\s*" + CombinedLabel + @"[_\s]*[,，]?[_\s]*იხ\.\s*(?<body>" + Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)\s*\)" +
+        @"|(?<!\(\s*)" + CombinedLabel + @"[_\s]*\(\s*იხ\.\s*(?<body>" + Target + @")\s*\)");
 
     private static int TopLevelColon(string text)
     {
