@@ -23,3 +23,10 @@ Sources: Gmail `1a2bdcaa762cb7ec` (2026-12-28 17:54:33 UTC), its original XLSX, 
 - Unfinished/removed source entries must remain excluded from any future import. In particular **采** is marked unfinished, and **天作孽，犹可违；自作孽，不可活** is not authorization to restore an unfinished article.
 
 Validation: 223 frontend tests passed; 452 backend tests passed, 15 PostgreSQL integration tests skipped because the test database was not configured. UI catalogue check passed. Production clean-build/deployment evidence is recorded separately. This report does not claim authenticated browser acceptance or live article data changes.
+
+## Parser 0.7 — combined references and reading variants (2026-12-29)
+
+- Parser-only change; no import, no rewrite of live entries. Compared on all 91,856 source rows: 50 more articles parse, none newly blocked, 958 proposals changed (825+ are only NBSP → space in header readings/forms). Of the 301 live entries only **一** would parse differently ({შენიშვნა} is no longer added as a pronunciation).
+- `(ასევე_ _飞行记录仪 იხ. 飞行)` **before the first part of speech** becomes one seeAlso link: shown 飞行记录仪, target 飞行. A sense number or reading of the target becomes `clarification`. Several shown words share the target; later targets after a comma open themselves. Issue code `CombinedReferenceJoined` marks each one for review. Combined references inside definitions and examples are **not** converted; they still show the text with a working `იხ.` link.
+- A link before the first homograph is kept as an entry-level link. ɡ/g, •/·, NBSP and a missing space before a homograph number no longer create a second pronunciation. `{水火 1} shuǐ-huǒ` links to that reading. `〈…〉` inside `《…》` stays in the title.
+- Still manual in the old source: **呵** (seven readings, limit six), **十之一**, **塞音**, **荨麻疹**, **瘌**.

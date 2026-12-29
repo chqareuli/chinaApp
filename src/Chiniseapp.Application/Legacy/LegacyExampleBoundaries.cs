@@ -8,12 +8,12 @@ internal static class LegacyExampleBoundaries
     // A Chinese run can contain ASCII punctuation, digits and Latin letters internally.
     // Supplementary CJK characters consist of two UTF-16 code units.
     private const string Chinese = @"(?:[\u3400-\u9fff\u3000-\u303f\uff01-\uff65]|[\ud840-\ud87f][\udc00-\udfff])";
-    private static readonly Regex Run = Rx("(?:(?<![^\\s(（\"“])|(?<=——))" + Chinese + @"(?:[^\s\u10a0-\u10ff]*" + Chinese + @")?[!?.,;]*");
+    private static readonly Regex Run = Rx("(?:(?<![^\\s(（\"“])|(?<=——)|(?<=(?<!\\S)\\.{3}))" + Chinese + @"(?:[^\s\u10a0-\u10ff]*" + Chinese + @")?[!?.,;]*");
 
     public static List<(int Index, int Length)> Find(string text, Regex links)
     {
         var mask = links.Replace(text, m => new string(' ', m.Length));
-        mask = Rx(@"〈[^〈〉]+〉|【[^【】]+】").Replace(mask, m => new string(' ', m.Length));
+        mask = Rx(LegacySemanticParser.MarkerPattern).Replace(mask, m => new string(' ', m.Length));
         var chars = mask.ToCharArray();
         // Parenthetical Georgian notes (including neutralized XR variants) belong to
         // the translation. Chinese-only parenthetical variants remain part of zh.
@@ -36,6 +36,7 @@ internal static class LegacyExampleBoundaries
             var start = match.Index;
             var end = start + match.Length;
             if (start > 0 && text[start - 1] is '(' or '（' or '《' or '"' or '“') start--;
+            else if (start >= 3 && text[(start - 3)..start] == "..." && (start == 3 || char.IsWhiteSpace(text[start - 4]))) start -= 3;
             if (end < text.Length && text[end] is ')' or '）' or '"' or '”') end++;
             while (end < text.Length && text[end] is '.' or '!' or '?' or '。' or '！' or '？') end++;
             if (runs.Count > 0)

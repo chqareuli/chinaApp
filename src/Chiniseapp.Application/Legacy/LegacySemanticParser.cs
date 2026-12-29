@@ -11,7 +11,9 @@ namespace Chiniseapp.Application.Legacy;
 public static class LegacySemanticParser
 {
     private static Regex Rx(string pattern) => new(pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
-    private static readonly Regex Markers = Rx(@"(?<Style>〈[^〈〉]+〉)|(?<Domain>【[^【】]+】)");
+    // 〈…〉 nested in a book title, such as 《〈庄子〉补正》, is part of the title, not a style marker.
+    internal const string MarkerPattern = @"(?<Style>(?<!《[^《》]*)〈[^〈〉]+〉)|(?<Domain>【[^【】]+】)";
+    private static readonly Regex Markers = Rx(MarkerPattern);
     private static readonly Regex Links = Rx(@"\(?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>[^():{}〈【]+)\)?");
     private static readonly Regex Chinese = Rx(@"[\u3400-\u9fff][\u3400-\u9fff，、。！？；：“”《》〈〉·…]*");
     private static readonly Regex Pos = Rx(@"(?<!\S)[名动形副代量数介连助叹象缀素音](?!\S)");
@@ -47,24 +49,36 @@ public static class LegacySemanticParser
             ParseScope(text, headword, groups, direct, issues, complex, scopeMarkers, scopeReferences);
         else
         {
-            if (!string.IsNullOrWhiteSpace(text[..homographLabels[0].Index]))
-                issues.Add(new("UnassignedPrefix", "translation", 0, text[..homographLabels[0].Index]));
+            // A link before the first homograph, such as (ასევე 外面儿) {wàimiàn}, belongs to the whole entry.
+            var entryPrefix = text[..homographLabels[0].Index];
+            if (!string.IsNullOrWhiteSpace(entryPrefix))
+            {
+                var entryMarkers = new List<MarkerDto>();
+                var entryReferences = new List<CrossReferenceDto>();
+                if (string.IsNullOrWhiteSpace(Decorations(entryPrefix, entryMarkers, entryReferences, issues, complex: true)))
+                {
+                    scopeMarkers.AddRange(entryMarkers);
+                    scopeReferences.AddRange(entryReferences);
+                }
+                else issues.Add(new("UnassignedPrefix", "translation", 0, entryPrefix));
+            }
             for (var i = 0; i < homographLabels.Count; i++)
             {
                 var match = homographLabels[i];
                 var label = match.Groups["label"].Value.Trim();
-                var pronunciation = Rx(@"\s+\d+$").Replace(label, "");
+                var pronunciation = Rx(@"\s*\d+$").Replace(label, "");
                 var pronunciations = Forms(pronunciation);
-                if (!Chinese.IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+(?://[\p{L}\p{M}\s;'’-]+)*$").IsMatch(pronunciation))
+                // {შენიშვნა} is an editorial note, never a pronunciation.
+                if (!Chinese.IsMatch(pronunciation) && !Rx(@"[\u10a0-\u10ff]").IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+(?://[\p{L}\p{M}\s;'’-]+)*$").IsMatch(pronunciation))
                     foreach (var reading in pronunciations)
-                        if (!pinyins.Any(p => p.Value.Normalize() == reading.Value.Normalize()))
+                        if (!pinyins.Any(p => SameReading(p.Value, reading.Value)))
                         {
                             issues.Add(new("HomographPronunciationMissingFromHeader", "translation", match.Index, reading.Value));
                             pinyins.Add(new(null, reading.Value, pinyins.Count));
                         }
-                var linkedOrders = pronunciations.Select(p => pinyins.FindIndex(existing => existing.Value.Normalize() == p.Value.Normalize()))
+                var linkedOrders = pronunciations.Select(p => pinyins.FindIndex(existing => SameReading(existing.Value, p.Value)))
                     .Where(index => index >= 0).ToList();
-                var order = pinyins.FindIndex(p => p.Value.Normalize() == pronunciation.Normalize());
+                var order = pinyins.FindIndex(p => SameReading(p.Value, pronunciation));
                 if (order < 0 && pronunciation == source.Word && pinyins.Count == 1) order = 0;
                 var end = i + 1 < homographLabels.Count ? homographLabels[i + 1].Index : text.Length;
                 var localGroups = new List<GramGroupDto>();
@@ -82,6 +96,13 @@ public static class LegacySemanticParser
                     if (order < 0) { order = pinyins.Count; pinyins.Add(new(null, reading, order)); }
                     linkedOrders = [];
                     homographBody = " " + homographBody[neutralReading.Length..];
+                }
+                // {水火 1} shuǐ-huǒ 名: the reading follows a Chinese label and is already in the header.
+                if (order < 0 && Chinese.IsMatch(pronunciation))
+                {
+                    var stated = Rx(@"^\s*(?<reading>[a-zA-Z\u00c0-\u024f\u0261\u0300-\u036f][a-zA-Z\u00c0-\u024f\u0261\u0300-\u036f'’·/ -]*?)(?=\s+[名动形副代量数介连助叹象缀素音]\s)").Match(homographBody);
+                    var statedOrder = stated.Success ? pinyins.FindIndex(p => SameReading(p.Value, stated.Groups["reading"].Value)) : -1;
+                    if (statedOrder >= 0) { order = statedOrder; homographBody = " " + homographBody[stated.Length..]; }
                 }
                 ParseScope(homographBody, headword, localGroups, localSenses, issues, complex, localMarkers, localReferences, homographScope: true);
                 homonyms.Add(new HomonymDto(null) { Text = label, PinyinOrder = order < 0 ? null : order,
@@ -240,8 +261,12 @@ public static class LegacySemanticParser
         };
     }
 
+    // The editors typed the IPA letter ɡ (U+0261) and the bullet • interchangeably with g and ·.
+    private static bool SameReading(string left, string right) => ReadingKey(left) == ReadingKey(right);
+    private static string ReadingKey(string value) => value.Trim().Normalize().Replace('ɡ', 'g').Replace('•', '·');
+
     private static List<FormItemDto> Forms(string? value) => string.IsNullOrWhiteSpace(value) ? [] :
-        value.Split([',', '，', ';', '；', '\n'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+        value.Replace('\u00a0', ' ').Split([',', '，', ';', '；', '\n'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
             .Distinct(StringComparer.OrdinalIgnoreCase).Select((v, i) => new FormItemDto(null, v, i)).ToList();
 
     private static List<SenseDto> ParseSenses(string body, string headword, List<LegacyIssue> issues, bool complex)
@@ -340,7 +365,10 @@ public static class LegacySemanticParser
                 examplesRaw = raw[bracketExample.Length..];
             }
         }
-        if (complex && examplesRaw.TrimStart().StartsWith("."))
+        // The leading underscore stopped the old site from starting a new line; the text is still the example.
+        if (complex && Rx(@"^\s*_[《\u3400-\u9fff]").IsMatch(examplesRaw) && LegacyExampleBoundaries.Find(examplesRaw, ComplexLinks).Count == 0)
+            examplesRaw = examplesRaw.TrimStart()[1..];
+        if (complex && examplesRaw.TrimStart().StartsWith(".") && !Rx(@"^\s*\.{3}[\u3400-\u9fff]").IsMatch(examplesRaw))
             examplesRaw = examplesRaw.TrimStart()[1..];
         if (complex && ComplexLinks.IsMatch(examplesRaw) &&
             Rx(@"^\s*(?:იხ\.\s*)?$").IsMatch(ComplexLinks.Replace(examplesRaw, "")))
@@ -411,6 +439,14 @@ public static class LegacySemanticParser
     private static string Decorations(string text, List<MarkerDto> markers,
         List<CrossReferenceDto> references, List<LegacyIssue> issues, string? field = null, bool complex = false)
     {
+        if (complex && field is null && CombinedLinks.Match(text) is { Success: true } combined)
+        {
+            // Links keep the order in which the editors wrote them.
+            var before = Decorations(text[..combined.Index], markers, references, issues, field, complex);
+            AddCombinedLink(combined, references, issues);
+            var after = Decorations(text[(combined.Index + combined.Length)..], markers, references, issues, field, complex);
+            return (before + " " + after).Trim();
+        }
         text = Markers.Replace(text, m =>
         {
             var kind = m.Groups["Style"].Success ? "Style" : "Domain";
@@ -455,10 +491,44 @@ public static class LegacySemanticParser
         return text;
     }
 
+    // (ასევე_ _飞行记录仪 იხ. 飞行): the word shown has no article of its own, so the editors neutralized
+    // its link and named the article containing it. Read as one link: shown 飞行记录仪, opening 飞行.
+    // Further targets after a comma are ordinary links to their own articles.
+    private static void AddCombinedLink(Match m, List<CrossReferenceDto> references, List<LegacyIssue> issues)
+    {
+        var equivalent = m.Groups["label"].Value.StartsWith("იგივეა");
+        var label = equivalent ? "იგივეა, რაც" : "ასევე";
+        var display = "(" + label + " ";
+        var targets = new List<CrossReferenceTargetDto>();
+        void Add(string target, string shown, string clarification)
+        {
+            if (targets.Count > 0) display += ", ";
+            var visible = clarification.Length > 0 ? shown + " " + clarification : shown;
+            targets.Add(new(null, target, null, null, visible, display.Length) { Clarification = clarification.Length > 0 ? clarification : null });
+            display += visible;
+        }
+        var opened = Rx(@"\s+[,，]\s*|[,，]\s+").Split(m.Groups["body"].Value).Select(part =>
+        {
+            var han = Rx(@"^[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*").Match(part.Trim());
+            return (Target: han.Value, Clarification: part.Trim()[han.Length..].Replace("_", "").Trim());
+        }).ToList();
+        foreach (var shown in Rx(@"[,，]\s*_").Split(m.Groups["shown"].Value))
+            Add(opened[0].Target, shown.Trim(' ', '_'), opened[0].Clarification);
+        foreach (var other in opened.Skip(1)) Add(other.Target, other.Target, other.Clarification);
+        display += ")";
+        references.Add(new(null, equivalent ? "equivalent" : "seeAlso", label, targets[0].Target, null, null, display, "Attached") { Targets = targets });
+        issues.Add(new("CombinedReferenceJoined", "translation", 0, m.Value));
+    }
+
     private const string Target = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
     private static readonly Regex ComplexLinks = Rx(
         @"(?:\(\s*)?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>" +
         Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)(?:\s*\))?");
+
+    private const string ShownWord = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*";
+    private static readonly Regex CombinedLinks = Rx(
+        @"\(\s*(?<label>ასევე|ასვე|იგივეა,?\s+რაც)(?:_\s*_|(?=[\u3400-\u9fff]))(?<shown>" + ShownWord + @"(?:[,，]\s*_" + ShownWord + @")*)" +
+        @"[_\s]*[,，]?[_\s]*იხ\.\s*(?<body>" + Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)\s*\)");
 
     private static int TopLevelColon(string text)
     {
