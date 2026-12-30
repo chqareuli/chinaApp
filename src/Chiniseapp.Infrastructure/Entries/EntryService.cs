@@ -163,6 +163,9 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
             throw new EntryValidationException(EntryValidationMessages.SingleHomographSaveBlocked) {
                 Issues = [new("H1", EntryValidationMessages.SingleHomograph)] };
         var savedTree = EntryTreeMapper.Read(existing);
+        // A client that does not know the note field sends none; that must not erase the note.
+        request = request with { Note = request.Note is null ? savedTree.Note
+            : string.IsNullOrWhiteSpace(request.Note) ? null : request.Note.Trim() };
         string Canonical(SaveEntryContentRequest value) => JsonSerializer.Serialize(value with {
             Lemma = null, Pinyin = null, RowVersion = 0, Pinyins = null, ComplexForms = null,
             Homonyms = value.Homonyms.Select(h => h with { Senses = null }).ToList() });
@@ -400,7 +403,7 @@ public class EntryService(ChiniseDbContext db, IScoringService scoringService, I
         {
             Pinyins = forms.Pinyins, ComplexForms = forms.ComplexForms,
             MainAuthorEditorId = entry.MainAuthorEditorId, LastEditorEditorId = entry.LastEditorEditorId,
-            Markers = tree.Markers, CrossReferences = tree.CrossReferences,
+            Note = tree.Note, Markers = tree.Markers, CrossReferences = tree.CrossReferences,
             GramGroups = tree.GramGroups, DirectPoses = tree.DirectPoses, Senses = tree.Senses,
             ValidationIssues = await StructureIssuesAsync(tree, forms, ct)
         };

@@ -731,6 +731,12 @@
             "$ref": "#/definitions/form"
           }
         },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "traditionalForms": {
           "type": "array",
           "items": {

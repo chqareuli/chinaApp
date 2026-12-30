@@ -104,6 +104,6 @@ public static class PublicEntryMapper
             Groups(tree.GramGroups),
             tree.DirectPoses.Select(p => new PublicDictionaryDirectPos(
                 p.Pos, Markers(p.Markers), References(p.CrossReferences), Senses(p.Senses))).ToList(),
-            Senses(tree.Senses));
+            Senses(tree.Senses), tree.Note);
     }
 }

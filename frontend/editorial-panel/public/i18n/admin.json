@@ -762,5 +762,7 @@
   "homograph_pinyin_choice": "Pinyin for homograph {number} · 同形词 {number} 的拼音",
   "homograph_pinyin_empty": "Select a pinyin reading · 请选择拼音读音",
   "xr_target_clarification": "Target clarification (optional) · 目标说明（可选）",
-  "xr_target_display_text": "ბმულზე ნაჩვენები ტექსტი (არასავალდებულო) · Link display text (optional) · 链接显示文本（可选）"
+  "xr_target_display_text": "ბმულზე ნაჩვენები ტექსტი (არასავალდებულო) · Link display text (optional) · 链接显示文本（可选）",
+  "entry_note": "Note · 注释",
+  "entry_note_placeholder": "Note about the whole entry · 词目注释"
 }

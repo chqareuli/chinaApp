@@ -172,7 +172,8 @@ public sealed class LegacyCombinedReferenceTests
     {
         var (_, content) = Parse("一", "{შენიშვნა} [წარმოთქმა] {一 1} 数 ერთი:.", "yī");
         Assert.Equal("yī", Assert.Single(content.Pinyins!).Value);
-        Assert.Equal(0, content.Homonyms[1].PinyinOrder);
+        Assert.Equal(0, Assert.Single(content.Homonyms).PinyinOrder);
+        Assert.Equal("[წარმოთქმა]", content.Note);
     }
 
     [Theory]

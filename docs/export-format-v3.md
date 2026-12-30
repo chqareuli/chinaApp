@@ -10,6 +10,8 @@ Homonyms have `labelMode: "pinyin"` when they hold an explicit `pinyinId`, other
 
 JSON exports traditional characters in the `traditionalForms` array. Entries without traditional forms have an empty array.
 
+A note about the whole article is exported as the optional `note` string in JSON (`null` when there is none) and as `<note type="entry">` directly inside the article's `entryFree` in XML.
+
 ## Text and annotations
 
 Version 3 adds `labelMode: "labelWithPinyin"`: `text` remains the editor's chosen title while `pinyinId` links independently to a pronunciation. XML emits both `label[@type='labelWithPinyin']` and `form/pron/@corresp`. Existing `pinyin` labels still follow pronunciation edits, and existing independent labels remain unlinked. Several homographs may share the same pronunciation. No label is inferred from its script or spelling.

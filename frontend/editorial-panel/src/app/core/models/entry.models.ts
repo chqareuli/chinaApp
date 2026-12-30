@@ -140,6 +140,7 @@ export interface VocabularyItem {
 
 export interface EntryDetail extends EntrySummary {
   validationIssues?: {path: string; message: string}[];
+  note?: string | null;
   markers?: EditorialMarker[];
   crossReferences?: CrossReference[];
   createdAtUtc: string;
@@ -189,6 +190,7 @@ export interface MediaAssetItem {
 }
 
 export interface SaveEntryContentRequest {
+  note?: string;
   markers?: EditorialMarker[];
   crossReferences?: CrossReference[];
   lemma: string;

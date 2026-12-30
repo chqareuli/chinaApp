@@ -89,6 +89,8 @@ public record HomonymDto(List<SenseDto>? Senses)
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public record SaveEntryContentRequest(string? Lemma, string? Pinyin, List<HomonymDto> Homonyms, uint RowVersion)
 {
+    /// <summary>A note about the whole article. Null on save keeps the stored note; an empty string removes it.</summary>
+    public string? Note { get; init; }
     public List<MarkerDto> Markers { get; init; } = [];
     public List<CrossReferenceDto> CrossReferences { get; init; } = [];
     public List<FormItemDto>? Pinyins { get; init; }
@@ -114,6 +116,7 @@ public record EntryDetail(
     public int? MainAuthorEditorId { get; init; }
     public int LastEditorEditorId { get; init; }
     public List<EntryValidationIssue> ValidationIssues { get; init; } = [];
+    public string? Note { get; init; }
     public List<MarkerDto> Markers { get; init; } = [];
     public List<CrossReferenceDto> CrossReferences { get; init; } = [];
     public List<FormItemDto> Pinyins { get; init; } = [];

@@ -35,6 +35,10 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
 
     public void Apply(SaveEntryContentRequest request)
     {
+        // The note of the whole article is the only definition without a sense above it.
+        if (!string.IsNullOrWhiteSpace(request.Note))
+            Node(existing.FirstOrDefault(s => s.SegmentType == SegmentType.Definition && s.ParentSegmentId is null)?.Id,
+                SegmentType.Definition, null, 0, request.Note.Trim());
         Decorations(null, request.Markers, request.CrossReferences);
         foreach (var (h, i) in (request.Homonyms ?? []).Select((x, i) => (x, i)))
         {
@@ -148,6 +152,7 @@ public sealed class EntryTreeMapper(int entryId, IReadOnlyList<Segment> existing
                     Text = h.Value ?? "", GramGroups = groups, DirectSenses=Senses(h.Id), Markers = Markers(h.Id), CrossReferences = References(h.Id) };
         }).ToList(), 0)
         {
+            Note = Children(null, SegmentType.Definition).FirstOrDefault()?.Value,
             Markers = Markers(null), CrossReferences = References(null),
             GramGroups = Groups(null), Senses = Senses(null),
             DirectPoses = Children(null, SegmentType.Pos).Select(p => new DirectPosDto

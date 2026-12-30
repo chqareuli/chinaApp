@@ -80,6 +80,7 @@ public record PublicDictionaryEntry(
     List<PublicDictionaryHomonym> Homonyms,
     List<PublicDictionaryGramGroup> GramGroups,
     List<PublicDictionaryDirectPos> DirectPoses,
-    List<PublicDictionarySense> Senses);
+    List<PublicDictionarySense> Senses,
+    string? Note = null);
 
 public record PublicDictionaryStats(int PublishedEntries);

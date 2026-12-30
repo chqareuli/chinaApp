@@ -18,6 +18,12 @@
     </div>
 
     <div class="entry-content">
+      @if (article.note) {
+        <p class="entry-note" role="note">
+          <strong>{{ uiText('entry_note') }}</strong>
+          <app-inline-entry-text [body]="article.note" />
+        </p>
+      }
       <ng-template #markerView let-items="items">
         @if (items?.length) {
           <div class="ie-list" [attr.aria-label]="uiText('text_e2e3fdd9568e')">

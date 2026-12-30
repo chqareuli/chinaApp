@@ -42,3 +42,12 @@ Validation: 223 frontend tests passed; 452 backend tests passed, 15 PostgreSQL i
 
 - In `(ფოტო. იხ. სურ. X)` the closing bracket ends the note, so it is no longer part of the link (190 source rows change, only in the link's display text; nothing newly blocked).
 - The panel and public page no longer draw an extra bracket around a link that already stands inside a wider round bracket. Links without any bracket still get a visual pair.
+
+## Parser 0.10 and the article note (2026-12-30)
+
+- `{შენიშვნა}` (only 一 and 一把手 in the old database) is stored as a note about the whole article. It is edited under Entry Markers and shown above the article structure in the panel and on the public page. In the database it is the only `definition` segment without a parent, so no migration is needed.
+- A client that sends no `note` keeps the stored note; an empty string removes it.
+- A headword with commas of its own (挂羊头,卖狗肉) keeps its pinyin and traditional form whole when they contain the same number of separators: 320 rows, 318 of them not in the "new" state.
+- `(ასევე 拖布_ ， _墩布)`: underscores around a comma no longer cut the reference list short, and a comma left before a definition is removed.
+- Full comparison over 91,856 rows: nothing newly blocked; 一把手 and 天作孽,犹可违;自作孽,不可活 are no longer blocked.
+- Known remainder: 栲栳, 驼鹿 (rare characters outside the basic range) and 叹号 (nested brackets) still leave a stray bracket in the definition.

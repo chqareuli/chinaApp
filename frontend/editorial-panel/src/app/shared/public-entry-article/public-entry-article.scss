@@ -48,3 +48,13 @@ article footer { display:flex; justify-content:space-between; padding:15px 36px;
   .example-row > .xr-list { grid-column:1; }
   article footer { padding:14px 20px; }
 }
+
+.entry-note {
+  margin: 0 0 16px;
+  white-space: pre-line;
+
+  strong {
+    margin-right: 6px;
+    color: #b45f06;
+  }
+}

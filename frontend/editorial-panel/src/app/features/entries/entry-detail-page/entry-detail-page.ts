@@ -809,6 +809,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
   readonly vocabularyError = signal<string | null>(null);
 
   readonly entryForm = this.fb.group({
+    note: [''],
     markers: this.createMarkers(),
     crossReferences: this.createCrossReferences(),
     lemma: ['', [Validators.required, Validators.maxLength(255)]],
@@ -1980,6 +1981,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     this.entryForm.setControl('markers', this.createMarkers(entry.markers));
     this.entryForm.setControl('crossReferences', this.createCrossReferences(entry.crossReferences));
     this.entryForm.controls.lemma.setValue(entry.lemma);
+    this.entryForm.controls.note.setValue(entry.note ?? '');
     this.pinyins.clear();
     for (const pinyin of entry.pinyins ?? []) this.pinyins.push(this.createPinyin(pinyin));
     this.complexForms.clear();
@@ -2252,6 +2254,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         order: index,
       })),
       rowVersion,
+      note: raw.note?.trim() ?? '',
       markers: (raw.markers ?? []) as unknown as EditorialMarker[],
       crossReferences: (raw.crossReferences ?? []) as unknown as CrossReference[],
       homonyms: homonyms.map((homonym) => ({

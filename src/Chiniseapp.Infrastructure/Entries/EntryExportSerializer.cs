@@ -27,7 +27,7 @@ public static class EntryExportSerializer
         return new
     {
         SchemaVersion, TextOffsetUnit = "utf16CodeUnit", TextOffsetOrigin = 0, TextNormalization = "none",
-        e.Id, e.Lemma, e.Pinyins, TraditionalForms = e.ComplexForms,
+        e.Id, e.Lemma, e.Pinyins, TraditionalForms = e.ComplexForms, e.Note,
         Markers = Markers(e.Markers), CrossReferences = References(e.CrossReferences),
         Homonyms = e.Homonyms.Select(h => new {
             h.Id, h.Text, LabelMode = h.LabelMode ?? (h.PinyinId.HasValue ? "pinyin" : "independent"), h.PinyinId, h.PinyinIds,
@@ -194,6 +194,7 @@ public static class EntryExportSerializer
                     new XElement(Tei + "pron", new XAttribute(XNamespace.Xml + "id", $"entry-{entry.Id}-pinyin-{p.Id}"), p.Value))),
                 entry.ComplexForms.Select(f => new XElement(Tei + "form", new XAttribute("type", "traditional"),
                     new XElement(Tei + "orth", new XAttribute(XNamespace.Xml + "id", $"entry-{entry.Id}-traditional-{f.Id}"), f.Value))),
+                string.IsNullOrWhiteSpace(entry.Note) ? null : new XElement(Tei + "note", new XAttribute("type", "entry"), entry.Note),
                 Decorations(entry.Markers, entry.CrossReferences),
                 entry.Homonyms.Select(h => new XElement(Tei + "hom", Identity(h.Id), h.LabelMode == "labelWithPinyin"
                     ? new XElement(Tei + "label", new XAttribute("type", "labelWithPinyin"), h.Text) : null,

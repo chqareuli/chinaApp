@@ -17,6 +17,7 @@
   <xs:complexType name="entryContent"><xs:choice minOccurs="0" maxOccurs="unbounded">
     <xs:element ref="t:form"/><xs:element ref="t:hom"/><xs:element ref="t:entryFree"/><xs:element ref="t:gramGrp"/>
     <xs:element ref="t:sense"/><xs:element ref="t:label"/><xs:element ref="t:usg"/><xs:element ref="t:xr"/><xs:element ref="t:figure"/>
+    <xs:element name="note" type="t:labelledText"/>
   </xs:choice><xs:anyAttribute namespace="##other" processContents="lax"/></xs:complexType>
   <xs:element name="hom" type="t:entryContent"/>
   <xs:element name="form"><xs:complexType><xs:choice maxOccurs="unbounded"><xs:element ref="t:orth"/><xs:element ref="t:pron"/></xs:choice>

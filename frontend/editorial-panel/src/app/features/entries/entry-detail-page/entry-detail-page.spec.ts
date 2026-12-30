@@ -78,6 +78,15 @@ describe('EntryDetailPage status confirmation', () => {
     component.startCommentEdit(comment);
     expect(component.editingCommentId()).toBe(31);
   });
+  it('loads the note of the whole article and sends it back, empty when it was cleared', () => {
+    const page = component as any;
+    page.populateEntryForm({ ...entry, note: 'შენიშვნა' });
+    expect(page.toSaveRequest(1).note).toBe('შენიშვნა');
+    page.entryForm.controls.note.setValue('  ');
+    expect(page.toSaveRequest(1).note).toBe('');
+    page.populateEntryForm(entry);
+    expect(page.toSaveRequest(1).note).toBe('');
+  });
   it('toggles reading tools on a second click without entering edit mode', () => {
     const node=new FormGroup({definition:new FormControl('ტექსტი')});
     component.activateEditorNode(node);

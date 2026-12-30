@@ -82,6 +82,7 @@ export interface PublicDictionaryEntry {
   pinyin: string | null;
   pinyins: string[];
   complexForms: string[];
+  note?: string | null;
   updatedAtUtc: string;
   homonyms: PublicDictionaryHomonym[];
   gramGroups: PublicDictionaryGramGroup[];

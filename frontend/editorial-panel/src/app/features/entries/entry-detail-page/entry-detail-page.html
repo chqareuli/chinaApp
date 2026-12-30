@@ -926,8 +926,14 @@
           </section>
         </ng-template>
 
+        @if (!canEditFields() && entryForm.controls.note.value) {
+          <div class="entry-note" role="note">
+            <strong>{{ uiText('entry_note') }}</strong>
+            <app-inline-entry-text [body]="entryForm.controls.note.value" />
+          </div>
+        }
         @if (canEditFields() || (structureKind() !== 'sense' && (entryForm.controls.markers.length || entryForm.controls.crossReferences.length))) {
-          <details class="entry-settings" [open]="!canEditFields()">
+          <details class="entry-settings" [open]="!canEditFields() || !!entry()?.note">
             <summary [title]="uiText('text_73f67f372a6c')"> {{ uiText('text_b485f221fcb0') }} </summary>
           <app-editorial-decorations
             [scopeOnly]="true"
@@ -936,6 +942,12 @@
             [vocabularies]="vocabularies()" [readonly]="!canEditFields()"
             (contentChanged)="markContentChanged()"
           />
+          @if (canEditFields()) {
+            <label class="entry-note-field">
+              <span>{{ uiText('entry_note') }}</span>
+              <textarea rows="2" [formControl]="entryForm.controls.note" [placeholder]="uiText('entry_note_placeholder')"></textarea>
+            </label>
+          }
           </details>
         }
         @if (structureKind() === null) {

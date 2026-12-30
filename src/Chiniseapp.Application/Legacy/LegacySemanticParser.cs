@@ -17,6 +17,8 @@ public static class LegacySemanticParser
     private static readonly Regex Links = Rx(@"\(?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>[^():{}〈【]+)\)?");
     private static readonly Regex Chinese = Rx(@"[\u3400-\u9fff][\u3400-\u9fff，、。！？；：“”《》〈〉·…]*");
     private static readonly Regex Pos = Rx(@"(?<!\S)[名动形副代量数介连助叹象缀素音](?!\S)");
+    // The note ends at :. or at the next label; one source row misspells the word as შენიშნვნა.
+    private static readonly Regex EntryNote = Rx(@"\{\s*შენიშ[\u10a0-\u10ff]*ნა\s*\}\s*(?<note>[^{}]*?)\s*(?::\.|(?=\{)|$)");
     private static readonly Regex Number = Rx(@"(?<!\S)(?<n>30|[12][0-9]|[1-9])(?!\S)");
 
     public static LegacyParseResult Parse(LegacyArticle source, bool complex = false)
@@ -32,10 +34,24 @@ public static class LegacySemanticParser
                 Rx(@"იხ\.|ასევე|იგივეა").IsMatch(match.Value) ? Markers.Replace(match.Value, marker =>
                     // 战斗机〈旧〉驱逐机 are two words: removing the marker must not join them.
                     IsHan(match.Value[marker.Index - 1]) && IsHan(match.Value[marker.Index + marker.Length]) ? " " : "") : match.Value);
+        // (ასევე 拖布_ ， _墩布): the underscores only switched the old site's italics off and on.
+        if (complex)
+            text = Rx(@"\([^()]*(?:იხ\.|ასევე|იგივეა)[^()]*\)").Replace(text, match =>
+                // In a combined reference, (ასევე_ _X, _Y იხ. Z), they separate the shown words from the target.
+                Rx(@"(?:ასევე|იგივეა)[^()]*იხ\.").IsMatch(match.Value) ? match.Value :
+                Rx(@"(?<=(?:იხ\.|ასევე|რაც)[^()\u10a0-\u10ff]*[\u3400-\u9fff])(?=[\s_]*[,，][\s_]*[\u3400-\u9fff])(?=[\s,，]*_)[\s_]*(?<comma>[,，])[\s_]*").Replace(match.Value, " ${comma} "));
+        // {შენიშვნა} is a note about the whole article, not a homograph.
+        string? entryNote = null;
+        if (complex)
+            text = EntryNote.Replace(text, match =>
+            {
+                entryNote = string.Join("\n", new[] { entryNote, match.Groups["note"].Value.Trim() }.Where(n => !string.IsNullOrEmpty(n)));
+                return " ";
+            });
         if (!complex && text.IndexOfAny(['{', '}', '｛', '｝', '_', '◊']) >= 0)
             issues.Add(new("UnsupportedSemanticNotation", "translation", 0, source.Translation ?? ""));
-        var pinyins = Forms(source.Transcription);
-        var traditional = Forms(source.Traditional);
+        var pinyins = Forms(source.Transcription, headword);
+        var traditional = Forms(source.Traditional, headword);
         if (pinyins.Count > 6 || traditional.Count > 3)
             issues.Add(new("TooManyLexicalForms", "word", 0, source.Word));
         if (issues.Any(i => i.Field is "translation" or "word"))
@@ -70,7 +86,7 @@ public static class LegacySemanticParser
                 var label = match.Groups["label"].Value.Trim();
                 var pronunciation = Rx(@"\s*\d+$").Replace(label, "");
                 var pronunciations = Forms(pronunciation);
-                // {შენიშვნა} is an editorial note, never a pronunciation.
+                // A Georgian label is an editorial note, never a pronunciation.
                 if (!Chinese.IsMatch(pronunciation) && !Rx(@"[\u10a0-\u10ff]").IsMatch(pronunciation) && Rx(@"^[\p{L}\p{M}\s;'’-]+(?://[\p{L}\p{M}\s;'’-]+)*$").IsMatch(pronunciation))
                     foreach (var reading in pronunciations)
                         if (!pinyins.Any(p => SameReading(p.Value, reading.Value)))
@@ -116,7 +132,7 @@ public static class LegacySemanticParser
         }
         var proposal = new SaveEntryContentRequest(source.Word.Trim(), source.Transcription, homonyms, 0)
         {
-            Markers = scopeMarkers, CrossReferences = scopeReferences,
+            Note = entryNote, Markers = scopeMarkers, CrossReferences = scopeReferences,
             Pinyins = pinyins, ComplexForms = traditional, GramGroups = groups, Senses = direct
         };
         if (pinyins.Count > 6)
@@ -267,8 +283,20 @@ public static class LegacySemanticParser
     private static bool SameReading(string left, string right) => ReadingKey(left) == ReadingKey(right);
     private static string ReadingKey(string value) => value.Trim().Normalize().Replace('ɡ', 'g').Replace('•', '·');
 
-    private static List<FormItemDto> Forms(string? value) => string.IsNullOrWhiteSpace(value) ? [] :
-        value.Replace('\u00a0', ' ').Split([',', '，', ';', '；', '\n'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+    private static readonly char[] FormSeparators = [',', '，', ';', '；', '\n'];
+
+    /// <summary>A headword such as 挂羊头,卖狗肉 has commas of its own, so the same number of them in a form separates nothing.</summary>
+    private static List<FormItemDto> Forms(string? value, string headword = "")
+    {
+        if (string.IsNullOrWhiteSpace(value)) return [];
+        value = value.Replace('\u00a0', ' ').Trim();
+        var own = headword.Count(FormSeparators.Contains);
+        return own > 0 && value.Count(FormSeparators.Contains) == own
+            ? [new FormItemDto(null, Rx(@"\s+").Replace(value, " "), 0)] : SplitForms(value);
+    }
+
+    private static List<FormItemDto> SplitForms(string value) =>
+        value.Split(FormSeparators, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
             .Distinct(StringComparer.OrdinalIgnoreCase).Select((v, i) => new FormItemDto(null, v, i)).ToList();
 
     private static List<SenseDto> ParseSenses(string body, string headword, List<LegacyIssue> issues, bool complex)
