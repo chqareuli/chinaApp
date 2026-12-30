@@ -382,6 +382,12 @@ export class EntryDetailPage implements OnInit, OnDestroy {
     );
   }
   readonly notesExpanded = signal(false);
+  /** The article note field: open when the article has a note, until the editor toggles it. */
+  private readonly noteFieldToggled = signal<boolean | null>(null);
+  readonly noteFieldOpen = computed(() => this.noteFieldToggled() ?? !!this.entry()?.note);
+  toggleNoteField(): void {
+    this.noteFieldToggled.set(!this.noteFieldOpen());
+  }
   readonly saving = signal(false);
   readonly saveSuccess = signal(false);
   readonly saveError = signal<string | null>(null);
@@ -926,6 +932,7 @@ export class EntryDetailPage implements OnInit, OnDestroy {
         this.posError.set(null);
         this.draftWarning.set(null);
         this.entry.set(null);
+        this.noteFieldToggled.set(null);
         this.comments.set([]);
         this.supportMaterials.set([]);
         this.media.set([]);

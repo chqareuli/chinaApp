@@ -941,12 +941,13 @@
             [crossReferences]="entryForm.controls.crossReferences"
             [vocabularies]="vocabularies()" [readonly]="!canEditFields()"
             (contentChanged)="markContentChanged()"
-          />
-          @if (canEditFields()) {
-            <label class="entry-note-field">
-              <span>{{ uiText('entry_note') }}</span>
-              <textarea rows="2" [formControl]="entryForm.controls.note" [placeholder]="uiText('entry_note_placeholder')"></textarea>
-            </label>
+          >
+            <button toolbar-tools type="button" class="btn btn-ghost note-trigger" aria-controls="entry-note-text"
+              [attr.aria-expanded]="noteFieldOpen()" (click)="toggleNoteField()">{{ uiText('entry_note') }}</button>
+          </app-editorial-decorations>
+          @if (canEditFields() && noteFieldOpen()) {
+            <textarea id="entry-note-text" class="entry-note-field" rows="2" [formControl]="entryForm.controls.note"
+              [attr.aria-label]="uiText('entry_note')" [placeholder]="uiText('entry_note_placeholder')"></textarea>
           }
           </details>
         }

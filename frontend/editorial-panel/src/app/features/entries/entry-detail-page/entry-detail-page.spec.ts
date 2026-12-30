@@ -87,6 +87,18 @@ describe('EntryDetailPage status confirmation', () => {
     page.populateEntryForm(entry);
     expect(page.toSaveRequest(1).note).toBe('');
   });
+  it('opens the note field for an article that has a note and lets the editor toggle it', () => {
+    component.entry.set({ ...entry, note: 'შენიშვნა' } as any);
+    expect(component.noteFieldOpen()).toBe(true);
+    component.toggleNoteField();
+    expect(component.noteFieldOpen()).toBe(false);
+  });
+  it('keeps the note field closed without a note until its button is pressed', () => {
+    component.entry.set({ ...entry, note: null } as any);
+    expect(component.noteFieldOpen()).toBe(false);
+    component.toggleNoteField();
+    expect(component.noteFieldOpen()).toBe(true);
+  });
   it('toggles reading tools on a second click without entering edit mode', () => {
     const node=new FormGroup({definition:new FormControl('ტექსტი')});
     component.activateEditorNode(node);
