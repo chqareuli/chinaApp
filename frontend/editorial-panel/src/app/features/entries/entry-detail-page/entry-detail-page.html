@@ -928,7 +928,8 @@
 
         @if (!canEditFields() && entryForm.controls.note.value) {
           <div class="entry-note" role="note">
-            <strong>{{ uiText('entry_note') }}</strong>
+            @let noteLabel = uiText('entry_note').split(' · ');
+            <span class="entry-note-badge"><span class="entry-note-badge-main">{{ noteLabel[0] }}</span>@if (noteLabel[1]) {<span lang="zh"> · {{ noteLabel[1] }}</span>}</span>
             <app-inline-entry-text [body]="entryForm.controls.note.value" />
           </div>
         }
