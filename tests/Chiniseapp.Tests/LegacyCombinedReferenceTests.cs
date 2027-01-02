@@ -18,9 +18,9 @@ public sealed class LegacyCombinedReferenceTests
     [InlineData("(ასვე_ _蒙古人种 იხ. 蒙古) 名 რასა:.", "(ასევე 蒙古人种)", "蒙古", null)]
     [InlineData("(ასევე_ _老年痴呆_ 〈旧〉 იხ. 老年) 名 დემენცია:.", "(ასევე 老年痴呆)", "老年", null)]
     [InlineData("(ასევე_ _病恹恹_ _ იხ. 恹恹) 形 სუსტი:.", "(ასევე 病恹恹)", "恹恹", null)]
-    [InlineData("(ასევე_ _电影明星 იხ. 明星 2_) 名 ვარსკვლავი:.", "(ასევე 电影明星 2)", "明星", "2")]
-    [InlineData("(ასევე_ _温和派 იხ. 温和 wēnhé) 名 მტრედები:.", "(ასევე 温和派 wēnhé)", "温和", "wēnhé")]
-    [InlineData("(ასევე前身儿  იხ. 前身 2) 名 კალთა:.", "(ასევე 前身儿 2)", "前身", "2")]
+    [InlineData("(ასევე_ _电影明星 იხ. 明星 2_) 名 ვარსკვლავი:.", "(ასევე 电影明星 იხ. 明星 2)", "明星", "იხ. 明星 2")]
+    [InlineData("(ასევე_ _温和派 იხ. 温和 wēnhé) 名 მტრედები:.", "(ასევე 温和派 იხ. 温和 wēnhé)", "温和", "იხ. 温和 wēnhé")]
+    [InlineData("(ასევე前身儿  იხ. 前身 2) 名 კალთა:.", "(ასევე 前身儿 იხ. 前身 2)", "前身", "იხ. 前身 2")]
     public void ShownWordOpensTheArticleContainingIt(string source, string display, string target, string? clarification)
     {
         var (result, content) = Parse("词", source);
@@ -38,7 +38,7 @@ public sealed class LegacyCombinedReferenceTests
     {
         var shared = Parse("迍邅", "(ასევე_ _屯邅, _屯謇 იხ. 屯 zhūn) 形 ძნელი:.").Content.GramGroups!.Single().CrossReferences.Single();
         Assert.Equal(new[] { "屯", "屯" }, shared.Targets.Select(t => t.Target));
-        Assert.Equal(new[] { "屯邅 zhūn", "屯謇 zhūn" }, shared.Targets.Select(t => t.DisplayText));
+        Assert.Equal(new[] { "屯邅", "屯謇 იხ. 屯 zhūn" }, shared.Targets.Select(t => t.DisplayText));
         CrossReferenceRules.ValidateTargets(shared);
         var separate = Parse("痤疮", "(ასევე_ _青春痘 იხ. 青春 , 粉刺 〈通〉) 名 აკნე:.").Content.GramGroups!.Single().CrossReferences.Single();
         Assert.Equal(new[] { "青春", "粉刺" }, separate.Targets.Select(t => t.Target));
@@ -62,8 +62,8 @@ public sealed class LegacyCombinedReferenceTests
     }
 
     [Theory]
-    [InlineData("იგივეა, რაც 面包屑 (იხ. 面包):.", "equivalent", "იგივეა, რაც 面包屑", "面包")]
-    [InlineData("名 იგივეა, რაც_ _中国同盟会_  _(იხ. 中国):.", "equivalent", "იგივეა, რაც 中国同盟会", "中国")]
+    [InlineData("იგივეა, რაც 面包屑 (იხ. 面包):.", "equivalent", "(იგივეა, რაც 面包屑)", "面包")]
+    [InlineData("名 იგივეა, რაც_ _中国同盟会_  _(იხ. 中国):.", "equivalent", "(იგივეა, რაც 中国同盟会)", "中国")]
     [InlineData("名 ლიდერი (ასევე_ _青春痘 იხ. 青春):.", "seeAlso", "(ასევე 青春痘)", "青春")]
     [InlineData("名 საერთო (იხ. ანტ._ _私有制 იხ. 私有):.", "antonym", "(იხ. ანტ. 私有制)", "私有")]
     [InlineData("名 ცხოველი (ანტ. _低等动物, იხ. 低等):.", "antonym", "(იხ. ანტ. 低等动物)", "低等")]
@@ -99,10 +99,8 @@ public sealed class LegacyCombinedReferenceTests
     [Theory]
     [InlineData("名 დონე (იხ. 科级; იხ. 局级):.")]
     [InlineData("名 იგივეა, რაც 外胎 (იხ. ანტ. 内带):.")]
-    [InlineData("名 იგივეა, რაც 人工流产 (იხ. 人工流产 ):.")]
     [InlineData("名 იგივეა, რაც 甲 (იხ. 乙):.")]
     [InlineData("名 თვითმფრინავი (ასევე 战斗机〈旧〉驱逐机 იხ. 驱逐):.")]
-    [InlineData("名 ბგერა (ასევე_ _爆发音 (იხ. 爆发) , ასევე 破裂音):.")]
     public void SeparateLinksInsideADefinitionAreNotJoined(string source) =>
         Assert.DoesNotContain(Parse("词", source).Result.Issues, i => i.Code == "CombinedReferenceJoined");
 
@@ -185,5 +183,90 @@ public sealed class LegacyCombinedReferenceTests
         var (_, content) = Parse("词", source);
         var example = content.GramGroups!.Single().Senses.Single().Examples[0];
         Assert.Equal(zh, example.Zh); Assert.NotEmpty(example.Ka); Assert.Empty(example.Markers);
+    }
+
+    private static readonly HashSet<string> Articles = ["丝绸之路", "屯邅", "白种", "万事开头难", "踢足球", "手机"];
+
+    private static CrossReferenceDto[] DefinitionLinks(string source, out string definition)
+    {
+        var content = Assert.IsType<SaveEntryContentRequest>(LegacySemanticParser.Parse(new("fixture", "词", source), true, Articles.Contains).ProposedContent);
+        var sense = content.Senses.Concat(content.GramGroups!.SelectMany(g => g.Senses)).Single();
+        definition = sense.Definition;
+        foreach (var link in sense.CrossReferences)
+        {
+            CrossReferenceRules.ValidateTargets(link);
+            Assert.Equal(link.DisplayText, sense.Definition.Substring(link.TextOffset!.Value, link.DisplayText!.Length));
+        }
+        return [.. sense.CrossReferences];
+    }
+
+    // The editor's reviewed list of 2027-01-02: what the reader sees and which articles open.
+    [Theory]
+    [InlineData("იგივეა, რაც_ _变动成本 იხ. 变动 :.", "(იგივეა, რაც 变动成本)", "变动")]
+    [InlineData("იგივეა, რაც 丝绸之路 (იხ. 丝绸 ):.", "(იგივეა, რაც 丝绸之路)", "丝绸")]
+    [InlineData("იგივეა, რაც 没奈何 (იხ. 没奈何):.", "(იგივეა, რაც 没奈何)", "没奈何")]
+    [InlineData("იგივეა, რაც_ _手机_ , _移动电话_ (იხ. 手机 , 移动 ):.", "(იგივეა, რაც 手机, 移动电话)", "手机,移动")]
+    [InlineData("იგივეა, რაც_ _生日宴会 იხ. 生日 ,  派对:.", "(იგივეა, რაც 生日宴会, 派对)", "生日,派对")]
+    [InlineData("იგივეა, რაც_ _师傅领进门,修行在个人 იხ. 师傅:.", "(იგივეა, რაც 师傅领进门,修行在个人)", "师傅")]
+    [InlineData("იგივეა, რაც_ _对流层; იხ. 对流:.", "(იგივეა, რაც 对流层)", "对流")]
+    [InlineData("იგივეა რაც_ _协调世界时 იხ. 协调):.", "(იგივეა, რაც 协调世界时)", "协调")]
+    [InlineData("იგივეა, რაც 橡皮膏 (იხ. 橡皮:.", "(იგივეა, რაც 橡皮膏)", "橡皮")]
+    [InlineData("იგივეა, რაც_ _受膏者 იხ. 膏 _gào _1 :.", "(იგივეა, რაც 受膏者 იხ. 膏 gào 1)", "膏")]
+    [InlineData("იგივეა, რაც_ _阀2_ იხ. 阀:.", "(იგივეა, რაც 阀 2)", "阀")]
+    [InlineData("იგივეა, რაც_ _提 იხ. 提 _II _2 :.", "(იგივეა, რაც 提 II 2)", "提")]
+    [InlineData("იგივეა, რაც 𬶏 :.", "(იგივეა, რაც 𬶏)", "𬶏")]
+    [InlineData("იგივეა, რაც 楷书:.", "(იგივეა, რაც 楷书)", "楷书")]
+    public void LinksAreShownAsTheEditorReviewedThem(string source, string display, string targets)
+    {
+        var link = Assert.Single(DefinitionLinks(source, out var definition));
+        Assert.Equal((display, display), (link.DisplayText, definition));
+        Assert.Equal(targets, string.Join(",", link.Targets.Select(t => t.Target)));
+    }
+
+    [Theory]
+    [InlineData("(ასევე 白种 , ასევე_ _欧罗巴人种 იხ. 欧罗巴) 名 რასა:.", "(ასევე 白种, 欧罗巴人种)", "白种,欧罗巴")]
+    [InlineData("(ასევე_ _屯邅, _屯謇 იხ. 屯 zhūn) 形 ძნელი:.", "(ასევე 屯邅, 屯謇 იხ. 屯 zhūn)", "屯邅,屯")]
+    [InlineData("(ასევე 儿麻 〈简〉，脊髓灰质炎 (იხ. 脊髓) 名 პოლიო:.", "(ასევე 儿麻, 脊髓灰质炎)", "儿麻,脊髓")]
+    [InlineData("(ასევე_ _扫帚星 (იხ. 扫帚 ) 名 კომეტა:.", "(ასევე 扫帚星)", "扫帚")]
+    public void SeveralShownWordsOpenTheirOwnArticles(string source, string display, string targets)
+    {
+        var content = LegacySemanticParser.Parse(new("fixture", "词", source), true, Articles.Contains).ProposedContent!;
+        var link = Assert.Single(content.GramGroups.Single().CrossReferences);
+        Assert.Equal(display, link.DisplayText);
+        Assert.Equal(targets, string.Join(",", link.Targets.Select(t => t.Target)));
+        CrossReferenceRules.ValidateTargets(link);
+    }
+
+    [Fact]
+    public void AnOuterBracketStaysAroundSeveralLinks()
+    {
+        var links = DefinitionLinks("名 ბგერა (ასევე_ _爆发音 (იხ. 爆发) , ასევე 破裂音):.", out var definition);
+        Assert.Equal("ბგერა (ასევე 爆发音 , ასევე 破裂音)", definition);
+        Assert.Equal(new[] { "爆发", "破裂音" }, links.Select(l => l.Target));
+        DefinitionLinks("名 ამპლუა (იხ. 戏曲 _1, 旦 _3. (იხ. სურ. 老旦)):.", out definition);
+        Assert.Equal("ამპლუა (იხ. 戏曲 1, 旦 3. (იხ. სურ. 老旦))", definition);
+    }
+
+    [Theory]
+    [InlineData("新闻公报 (იხ. 新闻)", "(იხ. 新闻公报)", "新闻")]
+    [InlineData("踢足球 (იხ. 足球)", "(იხ. 踢足球)", "踢足球")]
+    [InlineData("万事开头难 （იხ. 万事 ）", "(იხ. 万事开头难)", "万事开头难")]
+    [InlineData("失物招领 (იხ.招领)", "(იხ. 失物招领)", "招领")]
+    [InlineData("一掠而过 (იხ. 掠 _lüè _2)", "(იხ. 掠 lüè 2)", "掠")]
+    [InlineData("汉族 (იხ. 汉族)", "(იხ. 汉族)", "汉族")]
+    public void APhraseRepeatsItselfInItsLink(string example, string display, string target)
+    {
+        var content = LegacySemanticParser.Parse(new("fixture", "词", "名 განმარტება: " + example + " ბოლო ტექსტი (იხ. 乙)"), true, Articles.Contains).ProposedContent!;
+        var translation = content.GramGroups.Single().Senses.Single().Examples.Single();
+        Assert.Equal(display + " ბოლო ტექსტი (იხ. 乙)", translation.Ka);
+        Assert.Equal(new[] { target, "乙" }, translation.CrossReferences.Select(r => r.Target));
+        Assert.All(translation.CrossReferences, r => Assert.Equal(r.DisplayText, translation.Ka.Substring(r.TextOffset!.Value, r.DisplayText!.Length)));
+    }
+
+    [Fact]
+    public void APhraseInsideADefinitionRepeatsItselfToo()
+    {
+        Assert.Equal("封建", Assert.Single(DefinitionLinks("名 〈简〉 封建主义 (იხ. 封建 ):.", out var definition)).Target);
+        Assert.Equal("封建主义 (იხ. 封建主义)", definition);
     }
 }

@@ -16,10 +16,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 // The connection string is inherited from the server environment, never a CLI argument.
 // Explicit --apply is required. An entire batch is one transaction and never overwrites entries.
-if (args.Length is < 5 or > 7 || args[0] is not ("--dry-run" or "--apply") ||
+if (args.Length is < 5 or > 8 || args[0] is not ("--dry-run" or "--apply") ||
     (args.Length >= 6 && args[5] != "--complex") || !int.TryParse(args[3], out var actorId))
 {
-    Console.Error.WriteLine("Usage: LegacyImport --dry-run|--apply input.json source-system actor-id report.json [--complex [reviewed-translations.json]]");
+    Console.Error.WriteLine("Usage: LegacyImport --dry-run|--apply input.json source-system actor-id report.json [--complex [reviewed-translations.json [finished-headwords.json]]]");
     return 1;
 }
 var apply = args[0] == "--apply";
@@ -31,10 +31,15 @@ if (rows.Count == 0 || rows.Any(r => r is null || string.IsNullOrWhiteSpace(r.So
     rows.Select(r => r.SourceId).Distinct().Count() != rows.Count ||
     rows.Select(r => TitleNormalizer.Normalize(r.Word.Trim())).Distinct().Count() != rows.Count)
     throw new InvalidDataException("Source IDs and normalized headwords must be nonempty and unique.");
-var reviewedTranslations = args.Length == 7
+var reviewedTranslations = args.Length >= 7
     ? JsonSerializer.Deserialize<Dictionary<string, string>>(await File.ReadAllTextAsync(args[6]), json)
         ?? throw new InvalidDataException("Expected reviewed translations keyed by source ID.")
     : [];
+// Words with a finished article in the source decide whether X (იხ. Y) opens X or Y.
+var finished = args.Length == 8
+    ? JsonSerializer.Deserialize<HashSet<string>>(await File.ReadAllTextAsync(args[7]), json)
+        ?? throw new InvalidDataException("Expected an array of finished headwords.")
+    : null;
 foreach (var (sourceId, reviewedTranslation) in reviewedTranslations)
 {
     var source = rows.SingleOrDefault(row => row.SourceId == sourceId);
@@ -44,7 +49,7 @@ foreach (var (sourceId, reviewedTranslation) in reviewedTranslations)
 }
 if (args[2].Length is < 1 or > 80 || !args[2].All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_'))
     throw new InvalidDataException("Use a stable source-system identifier.");
-if (new[] { args[1], args.Length == 7 ? args[6] : args[1] }
+if (new[] { args[1] }.Concat(args.Skip(6))
     .Any(path => Path.GetFullPath(path).Equals(Path.GetFullPath(args[4]), StringComparison.OrdinalIgnoreCase)))
     throw new InvalidDataException("Source and report paths must differ.");
 var services = new ServiceCollection().AddInfrastructure(new ConfigurationBuilder().AddEnvironmentVariables().Build())
@@ -80,7 +85,7 @@ foreach (var row in rows)
     var normalized = TitleNormalizer.Normalize(row.Word.Trim());
     if (await db.Entries.AnyAsync(e => e.SearchNormalizedTitle == normalized))
         throw new InvalidDataException($"Headword conflict for source {row.SourceId}; batch rolled back.");
-    var parsed = LegacySemanticParser.Parse(reviewed is null ? row : row with { Translation = reviewed }, args.Length >= 6)
+    var parsed = LegacySemanticParser.Parse(reviewed is null ? row : row with { Translation = reviewed }, args.Length >= 6, finished is null ? null : finished.Contains)
         with { Source = row };
     if (IsReferenceOnlySource(row, reviewed))
         parsed = parsed with

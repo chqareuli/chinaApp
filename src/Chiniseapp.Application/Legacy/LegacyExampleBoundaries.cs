@@ -7,7 +7,7 @@ internal static class LegacyExampleBoundaries
     private static Regex Rx(string pattern) => new(pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
     // A Chinese run can contain ASCII punctuation, digits and Latin letters internally.
     // Supplementary CJK characters consist of two UTF-16 code units.
-    private const string Chinese = @"(?:[\u3400-\u9fff\u3000-\u303f\uff01-\uff65]|[\ud840-\ud87f][\udc00-\udfff])";
+    private const string Chinese = @"(?:[\u3400-\u9fff\u3000-\u303f\uff01-\uff65]|[\ud840-\ud8bf][\udc00-\udfff])";
     private static readonly Regex Run = Rx("(?:(?<![^\\s(（\"“])|(?<=——)|(?<=(?<!\\S)\\.{3}))" + Chinese + @"(?:[^\s\u10a0-\u10ff]*" + Chinese + @")?[!?.,;]*");
 
     public static List<(int Index, int Length)> Find(string text, Regex links)

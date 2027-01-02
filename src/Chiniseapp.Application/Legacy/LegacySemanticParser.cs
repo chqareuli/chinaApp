@@ -21,7 +21,8 @@ public static class LegacySemanticParser
     private static readonly Regex EntryNote = Rx(@"\{\s*შენიშ[\u10a0-\u10ff]*ნა\s*\}\s*(?<note>[^{}]*?)\s*(?::\.|(?=\{)|$)");
     private static readonly Regex Number = Rx(@"(?<!\S)(?<n>30|[12][0-9]|[1-9])(?!\S)");
 
-    public static LegacyParseResult Parse(LegacyArticle source, bool complex = false)
+    /// <param name="hasArticle">Tells whether a word has a finished article, which decides what some links open.</param>
+    public static LegacyParseResult Parse(LegacyArticle source, bool complex = false, Func<string, bool>? hasArticle = null)
     {
         var headword = source.Word.Trim();
         var baseline = LegacyParser.Parse(source);
@@ -29,6 +30,8 @@ public static class LegacySemanticParser
             i.Code is "MissingHeadword" or "EmptyTranslation" or "UnmatchedBracket").ToList();
         var text = (source.Translation ?? "").Replace('\u00a0', ' ').Replace('　', ' ').Replace('：', ':');
         if (complex) text = text.Replace('｛', '{').Replace('｝', '}');
+        var joined = new List<LegacyIssue>();
+        if (complex) text = LegacyLinks.Join(text, hasArticle, link => joined.Add(new("CombinedReferenceJoined", "translation", 0, link)));
         if (complex)
             text = Rx(@"\([^()]*\)").Replace(text, match =>
                 Rx(@"იხ\.|ასევე|იგივეა").IsMatch(match.Value) ? Markers.Replace(match.Value, marker =>
@@ -36,9 +39,7 @@ public static class LegacySemanticParser
                     IsHan(match.Value[marker.Index - 1]) && IsHan(match.Value[marker.Index + marker.Length]) ? " " : "") : match.Value);
         // (ასევე 拖布_ ， _墩布): the underscores only switched the old site's italics off and on.
         if (complex)
-            text = Rx(@"\([^()]*(?:იხ\.|ასევე|იგივეა)[^()]*\)").Replace(text, match =>
-                // In a combined reference, (ასევე_ _X, _Y იხ. Z), they separate the shown words from the target.
-                Rx(@"(?:ასევე|იგივეა)[^()]*იხ\.").IsMatch(match.Value) ? match.Value :
+            text = Rx(@"[(（][^()（）]*(?:იხ\.|ასევე|იგივეა)[^()（）]*[)）]").Replace(text, match =>
                 Rx(@"(?<=(?:იხ\.|ასევე|რაც)[^()\u10a0-\u10ff]*[\u3400-\u9fff])(?=[\s_]*[,，][\s_]*[\u3400-\u9fff])(?=[\s,，]*_)[\s_]*(?<comma>[,，])[\s_]*").Replace(match.Value, " ${comma} "));
         // {შენიშვნა} is a note about the whole article, not a homograph.
         string? entryNote = null;
@@ -56,6 +57,7 @@ public static class LegacySemanticParser
             issues.Add(new("TooManyLexicalForms", "word", 0, source.Word));
         if (issues.Any(i => i.Field is "translation" or "word"))
             return baseline with { Issues = issues, ProposedContent = null };
+        issues.AddRange(joined);
 
         var groups = new List<GramGroupDto>();
         var direct = new List<SenseDto>();
@@ -137,7 +139,7 @@ public static class LegacySemanticParser
         };
         if (pinyins.Count > 6)
             return baseline with { ProposedContent = null, Issues = [new("TooManyLexicalForms", "word", 0, source.Word)] };
-        if (complex) proposal = LegacyDisplayText.Clean(proposal);
+        if (complex) proposal = LegacyLinks.ShowPhrases(LegacyDisplayText.Clean(proposal), hasArticle);
         issues.Add(new("StagingDraftNeedsEditorialReview", "migration", 0, source.SourceId));
         var blocking = issues.Any(i => i.Code is "UnassignedPrefix" or "UnparsedExampleText" or
             "InvalidSenseSequence" or "UnparsedChineseDefinition" or "InvalidCrossReference" or "DuplicatePosGroupsNeedReview" or
@@ -209,7 +211,7 @@ public static class LegacySemanticParser
                 var end = i + 1 < matches.Count ? matches[i + 1].Index : block.Length;
                 var body = block[start..end];
                 if (complex && i + 1 < matches.Count && matches[i].Value == matches[i + 1].Value &&
-                    ComplexLinks.IsMatch(body) && string.IsNullOrWhiteSpace(ComplexLinks.Replace(body, "")))
+                    LegacyLinks.Links.IsMatch(body) && string.IsNullOrWhiteSpace(LegacyLinks.Links.Replace(body, "")))
                 {
                     repeatedPosPrefix += body;
                     continue;
@@ -302,7 +304,7 @@ public static class LegacySemanticParser
     private static List<SenseDto> ParseSenses(string body, string headword, List<LegacyIssue> issues, bool complex)
     {
         // Mask references and parentheses before looking for structural numbers.
-        var mask = (complex ? ComplexLinks : Links).Replace(body, m => new string(' ', m.Length));
+        var mask = (complex ? LegacyLinks.Links : Links).Replace(body, m => new string(' ', m.Length));
         var previous = "";
         while (previous != mask)
         {
@@ -360,7 +362,7 @@ public static class LegacySemanticParser
         var examplesRaw = colon < 0 || raw[(colon + 1)..].Trim() == "." ? "" : raw[(colon + 1)..];
         if (complex && colon < 0 && numbered)
         {
-            var candidates = LegacyExampleBoundaries.Find(raw, ComplexLinks);
+            var candidates = LegacyExampleBoundaries.Find(raw, LegacyLinks.Links);
             // Infer only a clear numbered Georgian definition followed by at least
             // two complete Chinese sentences with Georgian translations. A single
             // Chinese term inside a definition is not enough evidence.
@@ -375,7 +377,7 @@ public static class LegacySemanticParser
         }
         if (complex && colon < 0 && examplesRaw.Length == 0)
         {
-            var candidates = LegacyExampleBoundaries.Find(raw, ComplexLinks);
+            var candidates = LegacyExampleBoundaries.Find(raw, LegacyLinks.Links);
             // The article's own headword inside a longer Chinese phrase, or a complete Chinese
             // sentence, marks an example even though the editor omitted the colon.
             bool Evidence((int Index, int Length) c) { var zh = raw.Substring(c.Index, c.Length); return Rx(@"[。！？]").IsMatch(zh) || (zh.Contains(headword) && zh.Trim() != headword); }
@@ -396,12 +398,12 @@ public static class LegacySemanticParser
             }
         }
         // The leading underscore stopped the old site from starting a new line; the text is still the example.
-        if (complex && Rx(@"^\s*_[《\u3400-\u9fff]").IsMatch(examplesRaw) && LegacyExampleBoundaries.Find(examplesRaw, ComplexLinks).Count == 0)
+        if (complex && Rx(@"^\s*_[《\u3400-\u9fff]").IsMatch(examplesRaw) && LegacyExampleBoundaries.Find(examplesRaw, LegacyLinks.Links).Count == 0)
             examplesRaw = examplesRaw.TrimStart()[1..];
         if (complex && examplesRaw.TrimStart().StartsWith(".") && !Rx(@"^\s*\.{3}[\u3400-\u9fff]").IsMatch(examplesRaw))
             examplesRaw = examplesRaw.TrimStart()[1..];
-        if (complex && ComplexLinks.IsMatch(examplesRaw) &&
-            Rx(@"^\s*(?:იხ\.\s*)?$").IsMatch(ComplexLinks.Replace(examplesRaw, "")))
+        if (complex && LegacyLinks.Links.IsMatch(examplesRaw) &&
+            Rx(@"^\s*(?:იხ\.\s*)?$").IsMatch(LegacyLinks.Links.Replace(examplesRaw, "")))
         {
             definition = definition.TrimEnd() + " " + examplesRaw.Trim();
             examplesRaw = "";
@@ -410,11 +412,11 @@ public static class LegacySemanticParser
         {
             // Links, notes and a second colon between the definition's colon and the first
             // example belong to the definition; other unexplained text still blocks.
-            var found = LegacyExampleBoundaries.Find(examplesRaw, ComplexLinks);
+            var found = LegacyExampleBoundaries.Find(examplesRaw, LegacyLinks.Links);
             var lead = found.Count == 0 ? examplesRaw : examplesRaw[..found[0].Index];
             var deco = Rx(@"(?:(?:〈[^〈〉]+〉|【[^【】]+】)\s*)+$").Match(lead);
             if (deco.Success && found.Count > 0) lead = lead[..deco.Index];
-            var bare = Rx(@"[\s:.;()]+").Replace(ComplexLinks.Replace(lead, ""), "");
+            var bare = Rx(@"[\s:.;()]+").Replace(LegacyLinks.Links.Replace(lead, ""), "");
             var isNote = Rx(@"^(?:\s*(?:\[[^\[\]]*\]|\([^()]*\)))+[\s:.;]*$").IsMatch(lead);
             if (lead.Trim().Length > 0 && (bare.Length == 0 || isNote || (found.Count > 0 && lead.TrimEnd().EndsWith(':'))))
             {
@@ -435,9 +437,9 @@ public static class LegacySemanticParser
         if (colon < 0) issues.Add(new("MissingDefinitionTerminator", "translation", 0, raw));
         var examples = new List<ExampleDto>();
         // Protect cross-reference targets from being mistaken for new Chinese examples.
-        var maskedExamples = (complex ? ComplexLinks : Links).Replace(examplesRaw, m => new string(' ', m.Length));
+        var maskedExamples = (complex ? LegacyLinks.Links : Links).Replace(examplesRaw, m => new string(' ', m.Length));
         if (complex) maskedExamples = Markers.Replace(maskedExamples, m => new string(' ', m.Length));
-        var starts = complex ? LegacyExampleBoundaries.Find(examplesRaw, ComplexLinks) :
+        var starts = complex ? LegacyExampleBoundaries.Find(examplesRaw, LegacyLinks.Links) :
             Chinese.Matches(maskedExamples).Cast<Match>().Select(m => (m.Index, m.Length)).ToList();
         var decoratedStarts = starts.Select(start =>
         {
@@ -469,15 +471,6 @@ public static class LegacySemanticParser
     private static string Decorations(string text, List<MarkerDto> markers,
         List<CrossReferenceDto> references, List<LegacyIssue> issues, string? field = null, bool complex = false)
     {
-        if (complex && field is null &&
-            (CombinedLinks.Matches(text).FirstOrDefault() ?? InlineCombinedLinks.Matches(text).FirstOrDefault(IsCombined)) is { } combined)
-        {
-            // Links keep the order in which the editors wrote them.
-            var before = Decorations(text[..combined.Index], markers, references, issues, field, complex);
-            AddCombinedLink(combined, references, issues);
-            var after = Decorations(text[(combined.Index + combined.Length)..], markers, references, issues, field, complex);
-            return (before + " " + after).Trim();
-        }
         text = Markers.Replace(text, m =>
         {
             var kind = m.Groups["Style"].Success ? "Style" : "Domain";
@@ -486,37 +479,18 @@ public static class LegacySemanticParser
             return "";
         });
         text = text.Trim();
-        if (complex && field is not null)
-        {
-            // Inside a definition or translation the joined link stays in the sentence, so the
-            // text around it is processed separately and every offset follows the shorter text.
-            return JoinLinks(text, 0);
-        }
-        return ResolveLinks(text, 0);
-
-        string JoinLinks(string rest, int offset)
-        {
-            var next = InlineCombinedLinks.Matches(rest).FirstOrDefault(IsCombined);
-            if (next is null) return ResolveLinks(rest, offset);
-            var before = ResolveLinks(rest[..next.Index], offset);
-            var link = AddCombinedLink(next, references, issues, field, offset + before.Length);
-            return before + link + JoinLinks(rest[(next.Index + next.Length)..], offset + before.Length + link.Length);
-        }
-
-        string ResolveLinks(string part, int offset) => (complex ? ComplexLinks : Links).Replace(part, m =>
+        if (complex) return LegacyLinks.Resolve(text, field, references, issues).Trim();
+        return Links.Replace(text, m =>
         {
             var label = m.Groups["label"].Value;
             var type = label.Contains("სურ") ? "illustration" : label.Contains("ანტ") ? "antonym" :
                 label.StartsWith("იგივეა") ? "equivalent" : label == "ასევე" ? "seeAlso" : "see";
             var targets = new List<CrossReferenceTargetDto>();
             var display = m.Value.Trim();
-            // In (ფოტო. იხ. სურ. X) the closing bracket ends the surrounding note, not the link.
-            if (complex && field is not null && !display.StartsWith('(')) display = display.TrimEnd(')', ' ');
             var displayCursor = 0;
-            var parts = complex ? Rx(@"\s+[,，]\s*|[,，]\s+").Split(m.Groups["body"].Value) : m.Groups["body"].Value.Split([',', '，']);
-            foreach (var part in parts.Select(p => p.Trim()).Where(p => p.Length > 0))
+            foreach (var part in m.Groups["body"].Value.Split([',', '，']).Select(p => p.Trim()).Where(p => p.Length > 0))
             {
-                var han = Rx(complex ? @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*" : @"[\u3400-\u9fff]+").Matches(part);
+                var han = Rx(@"[\u3400-\u9fff]+").Matches(part);
                 if (han.Count != 1)
                 {
                     issues.Add(new("InvalidCrossReference", "translation", 0, m.Value));
@@ -535,71 +509,12 @@ public static class LegacySemanticParser
             if (targets.Count == 0) issues.Add(new("InvalidCrossReference", "translation", 0, m.Value));
             else references.Add(new(null, type, label, targets[0].Target, null, null,
                 display, field is null ? "Attached" : "Inline")
-            { Targets = targets, TextField = field, TextOffset = field is null ? null : offset + m.Index });
+            { Targets = targets, TextField = field, TextOffset = field is null ? null : m.Index });
             return field is null ? "" : m.Value;
         });
     }
 
-    // (ასევე_ _飞行记录仪 იხ. 飞行): the word shown has no article of its own, so the editors neutralized
-    // its link and named the article containing it. Read as one link: shown 飞行记录仪, opening 飞行.
-    // Further targets after a comma are ordinary links to their own articles.
-    private static string AddCombinedLink(Match m, List<CrossReferenceDto> references, List<LegacyIssue> issues,
-        string? field = null, int? offset = null)
-    {
-        var written = m.Groups["label"].Value;
-        var (type, label) = written.StartsWith("იგივეა") ? ("equivalent", "იგივეა, რაც") :
-            written.Contains("ანტ") ? ("antonym", "იხ. ანტ.") : written.StartsWith("იხ") ? ("see", "იხ.") : ("seeAlso", "ასევე");
-        // „იგივეა, რაც X (იხ. Y)“ is a sentence of its own; only a bracketed original stays bracketed.
-        var bracketed = m.Value.StartsWith('(');
-        var display = (bracketed ? "(" : "") + label + " ";
-        var targets = new List<CrossReferenceTargetDto>();
-        void Add(string target, string shown, string clarification)
-        {
-            if (targets.Count > 0) display += ", ";
-            var visible = clarification.Length > 0 ? shown + " " + clarification : shown;
-            targets.Add(new(null, target, null, null, visible, display.Length) { Clarification = clarification.Length > 0 ? clarification : null });
-            display += visible;
-        }
-        var opened = Rx(@"\s+[,，]\s*|[,，]\s+").Split(m.Groups["body"].Value).Select(part =>
-        {
-            var han = Rx(@"^[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*").Match(part.Trim());
-            return (Target: han.Value, Clarification: part.Trim()[han.Length..].Replace("_", "").Trim());
-        }).ToList();
-        foreach (var shown in Rx(@"[,，]\s*_").Split(m.Groups["shown"].Value))
-            Add(opened[0].Target, shown.Trim(' ', '_'), opened[0].Clarification);
-        foreach (var other in opened.Skip(1)) Add(other.Target, other.Target, other.Clarification);
-        if (bracketed) display += ")";
-        references.Add(new(null, type, label, targets[0].Target, null, null, display, field is null ? "Attached" : "Inline")
-        { Targets = targets, TextField = field, TextOffset = offset });
-        issues.Add(new("CombinedReferenceJoined", "translation", 0, m.Value));
-        return display;
-    }
-
-    // Underscores are the editors' own sign that the shown word has no article. Without them the
-    // shown word must contain the target (闯荡江湖 → 闯荡); otherwise these are two separate links.
-    private static bool IsCombined(Match m)
-    {
-        var shown = m.Groups["shown"].Value.Trim(' ', '_');
-        var target = Rx(@"^[\u3400-\u9fff]+").Match(m.Groups["body"].Value).Value;
-        return shown != target && (m.Value[..m.Value.LastIndexOf("იხ", StringComparison.Ordinal)].Contains('_') || shown.Contains(target));
-    }
-
-    private const string Target = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*(?:\s+(?:_?\d+(?:-\d+)?_?|_?[IVX]+)(?=\s*[),，:.]|$))?(?:\s+[a-zA-Z\u00c0-\u024f\u0300-\u036f]+(?=\s*[),，]|$))?";
-    private static readonly Regex ComplexLinks = Rx(
-        @"(?:\(\s*)?(?<label>იხ\.\s*სურ\.|იხ\.\s*ანტ\.|იგივეა,?\s+რაც|იხილეთ|იხ\.|ასევე)\s+(?<body>" +
-        Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)(?:\s*\))?");
-
-    private const string ShownWord = @"[\u3400-\u9fff]+(?:[,，][\u3400-\u9fff]+)*";
-    private static readonly Regex CombinedLinks = Rx(
-        @"\(\s*(?<label>ასევე|ასვე|იგივეა,?\s+რაც)(?:_\s*_|(?=[\u3400-\u9fff]))(?<shown>" + ShownWord + @"(?:[,，]\s*_" + ShownWord + @")*)" +
-        @"[_\s]*[,，]?[_\s]*იხ\.\s*(?<body>" + Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)\s*\)");
-
     private static bool IsHan(char c) => c is >= '\u3400' and <= '\u9fff';
-
-    private const string CombinedLabel = @"(?<label>ასევე|ასვე|იგივეა,?[\s_]*რაც|იხ\.\s*ანტ\.|ანტ\.|იხ\.)[\s_]*(?<shown>" + ShownWord + @"(?:[,，]\s*_" + ShownWord + @")*)";
-    private static readonly Regex InlineCombinedLinks = Rx(
-        @"\(\s*" + CombinedLabel + @"[_\s]*[,，]?[_\s]*იხ\.\s*(?<body>" + Target + @"(?:(?:\s+[,，]\s*|[,，]\s+)" + Target + @")*)\s*\)" +
-        @"|(?<!\(\s*)" + CombinedLabel + @"[_\s]*\(\s*იხ\.\s*(?<body>" + Target + @")\s*\)");
 
     private static int TopLevelColon(string text)
     {
